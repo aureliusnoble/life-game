@@ -6,7 +6,7 @@
   "says": "Each marks where it goes and turns away from the marks of the others, so they spread over the ground and each feeds where no other has been",
   "unit": "bites eaten by all six in 1500 beats",
   "gap": null,
-  "note": "The atlas writes \"smell a stranger's mark\". In the rig a stranger's mark is one left by another kind, so among its own kind that line never fires: it is kept here as a plainer version, and does the same as taking no notice. It is written with \"another home's mark\", each animal having a home of its own. The vocabulary has no word for a mark of my own kind that is not mine. They do keep farther apart (99 from the nearest of their kind against 85, over the last 500 beats) but eat no more for it, with or without \"only when hungry\": wanderers drawn to food they can see spread over it anyway. The level asked is a fifth more than the 30 bites they eat without.",
+  "note": "The atlas writes \"smell a stranger's mark\". In the rig a stranger's mark is one left by another kind, so among its own kind that line never fires: run in place of the line used here it gave the same 29.6 bites as taking no notice of marks at all. It is written with \"another home's mark\", each animal having a home of its own. The vocabulary has no word for a mark of my own kind that is not mine. They do keep farther apart (99 from the nearest of their kind against 85, over the last 500 beats) but eat no more for it, with or without \"only when hungry\": wanderers drawn to food they can see spread over it anyway. The level asked is a fifth more than the 30 bites they eat without.",
   "text": "\n    always → mark\n    smell another home's mark → move away\n    see plant → approach                  only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -17,8 +17,7 @@
   "with": 31.1,
   "does": false,
   "against": {
-   "marks, and takes no notice of them": 29.6,
-   "the atlas's own words, \"a stranger's mark\"": 29.6
+   "marks, and takes no notice of them": 29.6
   },
   "pays": false,
   "pass": false

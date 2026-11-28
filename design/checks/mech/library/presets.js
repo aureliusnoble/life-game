@@ -132,8 +132,8 @@ entry({ name: 'Frizzles', from: FROM, unit: 'Frizzles and eggs after 1500 beats,
       Scared: lingers a while
     smell seed → approach                       only when a little hungry
     touch seed → bite
-    smell smoke → approach
-    see fire → keep apart (far)
+    smell smoke → approach (strong)
+    see fire → move away (strong)
     see burnt ground → approach
     see new growth → approach
     see bigger creature → raise Scared (quickly)
@@ -151,8 +151,8 @@ entry({ name: 'Frizzles', from: FROM, unit: 'Frizzles and eggs after 1500 beats,
   note: 'New growth grows nothing by itself in the rig, so the setting seeds the burnt patch when it comes back. No hunter is in this setting, so the rows for burrowing are written and do not run; spikes are the body\'s.',
   // two patches of heath far apart: the Frizzles start on one with a little seed, and the other burns at the start and seeds heavily when it grows back
   run: (text, s) => { const w = new World(300, s, { light: 1, ground: 'bare ground' }), heath = w.region('ground', 'scrub', 230, 150, 34); w.region('ground', 'scrub', 70, 150, 34); w.patch('seed', 70, 150, 34, { kind: 'seed', cap: 3, rate: 0.004, wear: 0 });
-    const sp = preset('Frizzles', text, { grown: 300 }); for (let i = 0; i < 4; i++) spawn(w, sp, { x: 60 + i * 6, y: 150, sex: i % 2 ? 'male' : 'female', energy: 0.6 }); w.burn(230, 150, 250); let sown = false;
-    for (let i = 0; i < 1500; i++) { if (!sown && heath.regrown) { sown = true; w.patch('seed', 230, 150, 30, { kind: 'seed', cap: 10, rate: 0.1, wear: 0 }); } step(w); } return count(w, 'Frizzles') + eggs(w, 'Frizzles'); } });
+    const sp = preset('Frizzles', text, { grown: 300 }); for (let i = 0; i < 4; i++) spawn(w, sp, { x: 60 + i * 6, y: 150, sex: i % 2 ? 'male' : 'female', energy: 0.6 }); step(w); w.burn(230, 150, 250); let sown = false; /* the fire starts on the second beat: ground burnt on beat 0 is not counted as burnt by the rig */
+    for (let i = 1; i < 1500; i++) { if (!sown && heath.regrown) { sown = true; w.patch('seed', 230, 150, 30, { kind: 'seed', cap: 10, rate: 0.1, wear: 0 }); } step(w); } return count(w, 'Frizzles') + eggs(w, 'Frizzles'); } });
 
 // a Glump with a simple brain: it goes for whatever it feels moving, and bites what it touches
 const GLUMP = `
@@ -205,8 +205,11 @@ entry({ name: 'Scrumps', from: FROM, unit: 'bites the pair eat in a winter of 12
     smell fallen seed → approach                not when very carrying
     touch fallen seed → grab                    only when autumn, not when very carrying
     my Larder place → approach                  only when very carrying
+    see a larder → approach                     only when very carrying
     touch a larder → drop                       only when a little carrying
     my Larder place → approach                  only when hungry, only when winter
+    smell seed → approach                       only when hungry
+    smell plant → approach                      only when hungry
     touch seed → bite                           only when hungry
     touch plant → bite                          only when hungry
     near my kind → raise Mate (quickly)
@@ -541,7 +544,6 @@ entry({ name: 'Grumbles', from: FROM, unit: 'kinds of food it eats in 1500 beats
     smell plant → approach                          only when a little hungry
     touch plant → bite                              only when a little hungry
     see a stand in fruit → approach                 only when autumn
-    see a larder → approach                         only when a little hungry
     near smaller creature → approach (sprinting)    only when a little hungry
     touch smaller creature → approach
     touch smaller creature → bite (strong)
@@ -552,16 +554,17 @@ entry({ name: 'Grumbles', from: FROM, unit: 'kinds of food it eats in 1500 beats
     see my kind → approach                          only when fertile
     touch my kind → mate                            only when fertile
     feel gravid → lay
+    feel a little hungry → wander (wide)
     always → wander (weak)`),
   plainer: { 'only eating what it touches and wandering': `
     touch plant → bite
     touch smaller creature → bite
     touch meat → bite
     always → wander` },
-  note: 'One adult in one autumn. Sleeping through winter is a setting of the species and is not run. A young one that follows its mother is written; that it learns her places is not, since a place is remembered only by the one that raised the mood there. With claws it eats buried food where it lies, so there is no row for digging.',
-  // heath in autumn: buried roots in one corner, a stand in fruit in another, a larder with food in it, and five Frizzles
-  run: (text, s) => { const w = new World(260, s, { light: 1, season: 'autumn' }); w.patch('root', 60, 70, 20, { cap: 6, rate: 0.05, wear: 0, more: { buried: true } }); w.patch('fruit', 200, 70, 14, { cap: 6, rate: 0.05, wear: 0, season: 'autumn' }); w.region('made', 'a larder', 200, 200, 6); for (let i = 0; i < 5; i++) w.item('plant', 198 + w.rnd() * 4, 198 + w.rnd() * 4, { type: 'store', kept: true });
-    for (let i = 0; i < 5; i++) spawn(w, preset('Frizzles', PREY), { x: 40 + w.rnd() * 60, y: 170 + w.rnd() * 60 }); const g = spawn(w, preset('Grumbles', text, { breed: { sleep: 'adults sleep through a season', eggs: 'a few large' } }), { x: 130, y: 130, energy: 0.4 }), kinds = new Set(); let last = -1;
+  note: 'One adult in one autumn. Sleeping through winter is a setting of the species and is not run. A young one that follows its mother is written; that it learns her places is not, since a place is remembered only by the one that raised the mood there. With claws it eats buried food where it lies, so there is no row for digging. A larder has no row either: stored food is found by the nose like any other, and a row that went to every larder in sight kept it standing at an empty one.',
+  // heath in autumn, with a little of each food and not enough of any one: buried roots in one corner, a stand in fruit in another, a larder with two pieces in it, and five Frizzles
+  run: (text, s) => { const w = new World(200, s, { light: 1, season: 'autumn', torus: true }); w.patch('root', 50, 55, 14, { cap: 3, rate: 0.004, wear: 0, more: { buried: true } }); w.patch('fruit', 150, 55, 12, { cap: 3, rate: 0.004, wear: 0, season: 'autumn' }); w.region('made', 'a larder', 150, 150, 6); for (let i = 0; i < 2; i++) w.item('plant', 148 + w.rnd() * 4, 148 + w.rnd() * 4, { type: 'store', kept: true });
+    for (let i = 0; i < 5; i++) spawn(w, preset('Frizzles', PREY), { x: 25 + w.rnd() * 50, y: 125 + w.rnd() * 50 }); const g = spawn(w, preset('Grumbles', text, { breed: { sleep: 'adults sleep through a season', eggs: 'a few large' } }), { x: 100, y: 100, energy: 0.4 }), kinds = new Set(); let last = -1;
     for (let i = 0; i < 1500; i++) { step(w); if (g.alive && g.just['just ate'] !== last) { last = g.just['just ate']; const it = g.justWho['just ate']; if (it) kinds.add(it.B || it.of === 'Frizzles' ? 'prey' : it.kept ? 'larder' : it.type === 'fruit' ? 'fruit' : it.type === 'root' ? 'root' : 'other'); } } kinds.delete('other'); return kinds.size; } });
 
 // ---------------- scavengers

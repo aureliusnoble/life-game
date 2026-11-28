@@ -20,13 +20,8 @@ entry({ name: 'Spacing out', from: FROM + 'Living in groups', unit: 'bites eaten
     always → mark
     see plant → approach                  only when hungry
     touch plant → bite
-    always → wander (weak)`, 'the atlas\'s own words, "a stranger\'s mark"': `
-    always → mark
-    smell a stranger's mark → move away
-    see plant → approach                  only when hungry
-    touch plant → bite
     always → wander (weak)` },
-  note: 'The atlas writes "smell a stranger\'s mark". In the rig a stranger\'s mark is one left by another kind, so among its own kind that line never fires: it is kept here as a plainer version, and does the same as taking no notice. It is written with "another home\'s mark", each animal having a home of its own. The vocabulary has no word for a mark of my own kind that is not mine. They do keep farther apart (99 from the nearest of their kind against 85, over the last 500 beats) but eat no more for it, with or without "only when hungry": wanderers drawn to food they can see spread over it anyway. The level asked is a fifth more than the 30 bites they eat without.',
+  note: 'The atlas writes "smell a stranger\'s mark". In the rig a stranger\'s mark is one left by another kind, so among its own kind that line never fires: run in place of the line used here it gave the same 29.6 bites as taking no notice of marks at all. It is written with "another home\'s mark", each animal having a home of its own. The vocabulary has no word for a mark of my own kind that is not mine. They do keep farther apart (99 from the nearest of their kind against 85, over the last 500 beats) but eat no more for it, with or without "only when hungry": wanderers drawn to food they can see spread over it anyway. The level asked is a fifth more than the 30 bites they eat without.',
   // six loners, each with a home of its own, start together in the middle of a field where food is thin and comes up everywhere
   run: (text, s) => { const w = new World(300, s, { light: 1 }), kind = species('Loner', text, {}), cs = []; w.patch('plant', 150, 150, 140, { cap: 24, rate: 0.03 }); for (let i = 0; i < 6; i++) cs.push(spawn(w, kind, { x: 140 + w.rnd() * 20, y: 140 + w.rnd() * 20, energy: 0.3, home: i + 1 })); run(w, 1500); return cs.reduce((n, c) => n + c.meals, 0); } });
 
