@@ -7,6 +7,8 @@
   "unit": "matings in a hundred that go to males that display",
   "gap": null,
   "note": "Run on twenty maps: on ten, the gain over the female charmed by a display close by is inside the noise (93 against 86). All of them have eyes on stalks. On the plain body, with eyes on the sides, a suitor that follows a female stands in the blind arc behind her: a displaying male was within reach of \"near\" on 47 beats in a hundred and seen on 17, the charm hardly ever filled, and ten maps gave 23 matings against 1191 for the female that accepts anyone. The bond does not reach the hundred in a hundred of the document's own test, for two reasons that are the rig's. A female that wants to mate is mated by any male that touches her and wants to, whoever her instinct was aimed at. And a male that displays turns to face the female, so he cannot walk to food while one is near; he goes hungry and stops being fertile, and the male beside her that never displayed takes his place. In the first 1000 beats fewer than 2 matings in a hundred went to a male that does not display; between beats 1500 and 2000, about a quarter.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Charmed: Bond, lingers briefly, kicks in high\n    see plant → approach                    only when hungry\n    touch plant → bite\n    always → wander (weak)\n    Female\n      feel fertile → call \"Here\"\n      near male showing → raise Charmed (slowly)\n      touch my Charmed one → mate           only when Charmed\n    Male\n      hear \"Here\" → approach\n      see female → approach\n      see female → show red\n      touch female → mate",
   "written": true,
   "notes": [],
@@ -14,12 +16,12 @@
   "over": [],
   "lines": 10,
   "moods": 1,
-  "with": 94.23993961209742,
+  "with": 100,
   "does": true,
   "against": {
-   "a female that accepts any male at once": 47.90812633462187,
-   "one charmed by any displaying male in sight": 78.25149244307218,
-   "one charmed only by a displaying male close by": 84.3477067324686
+   "a female that accepts any male at once": 50.203744022277235,
+   "one charmed by any displaying male in sight": 85.28952516704653,
+   "one charmed only by a displaying male close by": 91.29451524434646
   },
   "pays": true,
   "pass": true
@@ -32,6 +34,8 @@
   "unit": "females of twelve that lay in the busiest of six patches",
   "gap": null,
   "note": "Fails as written, and not in the way the document's own test first did (moods that never filled). \"see cover → approach\" stops an animal about two steps outside the edge of the cover: approach stops on arrival, and arrival at a place is measured to its edge. It is then never covered, never Settled and never lays. After 2400 beats 85 of 120 females stood within three steps of a patch, still gravid (107 of 120 without the scent rows). Those that did lay had wandered into a patch before they were gravid. The scent rows seem to pay for the wrong reason: approach to a scent has no arrival, so it carries a female on into the cover. The document counted the share of later eggs in the busiest patch (45 in a hundred with the scent, 36 without). That share is not used here, because three maps in ten had no eggs at all.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Settled: lingers briefly, kicks in high\n    see cover → approach                   only when gravid\n    feel covered → raise Settled (slowly)  only when gravid\n    see bigger creature → calm Settled (quickly)\n    see bigger creature → move away (strong)\n    feel gravid → lay                      only when Settled\n    feel gravid → mark \"Nest\"              only when Settled\n    smell \"Nest\" → approach (strong)       only when gravid\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -39,12 +43,12 @@
   "over": [],
   "lines": 8,
   "moods": 1,
-  "with": 2.5,
+  "with": 3.8,
   "does": false,
   "against": {
-   "no scent rows": 1
+   "no scent rows": 3.6
   },
-  "pays": true,
+  "pays": false,
   "pass": false
  },
  {
@@ -55,6 +59,8 @@
   "unit": "prey caught of 16 in 1000 beats",
   "gap": null,
   "note": "Fails as written: locking on catches half of what taking the nearest does, where the document's own test had it a tenth better. A Bond is dropped only when its mood has faded to nothing, and here the mood is raised by any prey in sight, so a hunter stays bound to the one it has killed for as long as it can see the shoal. On these maps a hunter spent one beat in six bound to a dead animal (one in four with three hunters and twenty-four prey), and it does nothing meanwhile. Two things are as the document found: heading off the nearest does a little better than approaching it, and picking a lone one does worst. Catches are fewer than in the document's test: 3 or 4 of 16 here, 10 to 12 of 24 there.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Chasing: Bond, lingers a while\n    see smaller creature → raise Chasing (quickly)\n    see my Chasing one → head off (strong)\n    touch smaller creature → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -62,12 +68,12 @@
   "over": [],
   "lines": 4,
   "moods": 1,
-  "with": 1.6,
-  "does": false,
+  "with": 3.7,
+  "does": true,
   "against": {
    "approach the nearest": 3.3,
    "approach a lone one": 1.1,
-   "lock on to one and approach it": 1.6,
+   "lock on to one and approach it": 3.2,
    "head off the nearest": 4.1
   },
   "pays": false,

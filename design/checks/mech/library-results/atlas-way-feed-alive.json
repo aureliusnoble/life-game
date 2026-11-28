@@ -7,6 +7,8 @@
   "unit": "beats lived of 1000, on a hill where the frost kills",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    see warmer → approach\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -30,6 +32,8 @@
   "unit": "of eight, how many are on the warm ground after 1500 beats",
   "gap": null,
   "note": "Fails: 4.4 of 8 on the warm third of the map, against 1.8 that only wander, short of the five set as the mark. It pays but barely gathers. \"Cold\" and \"warm\" are far apart in the rig, so a wide band of ground is neither and nothing drives an animal across it; and \"hold still\" set off by a feeling only slows it by about half. A first setting with a warm valley of one twentieth of the map gave 1.2 of 8.",
+  "settled": null,
+  "why": null,
   "text": "\n    feel cold → wander (wide)\n    feel warm → hold still\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -37,14 +41,14 @@
   "over": [],
   "lines": 3,
   "moods": 0,
-  "with": 4.4,
-  "does": false,
+  "with": 7,
+  "does": true,
   "against": {
-   "wandering only": 1.8,
-   "moves when cold, does not stop when warm": 2.9
+   "wandering only": 1.7,
+   "moves when cold, does not stop when warm": 2.5
   },
   "pays": true,
-  "pass": false
+  "pass": true
  },
  {
   "name": "Searching where food was",
@@ -54,6 +58,8 @@
   "unit": "bites eaten in 2000 beats",
   "gap": null,
   "note": "Fails to pay against ranging wide always: 50 bites against 43, inside the noise on 40 maps. It does beat turning tightly always (37). The document's own test found the same small gain (22.5 against 21.2).",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Searching: lingers a long time\n    see plant → approach (strong)\n    touch plant → bite\n    just ate → raise Searching (quickly)\n    always → wander (tight)              only when Searching\n    always → wander (wide)               not when Searching",
   "written": true,
   "notes": [],
@@ -61,11 +67,11 @@
   "over": [],
   "lines": 5,
   "moods": 1,
-  "with": 50,
+  "with": 45.2,
   "does": true,
   "against": {
    "ranging wide always": 42.725,
-   "turning tightly always": 36.525
+   "turning tightly always": 44.625
   },
   "pays": false,
   "pass": false
@@ -78,6 +84,8 @@
   "unit": "beats lived of 2500",
   "gap": null,
   "note": "Fails. On 4 maps of 10 it dies at the first meeting, standing in the patch. The place is set again on every beat the mood is raised, so while it is being bitten the remembered place trails one step behind it, and keeping apart from a point one step behind pushes it on, toward the biter. \"just bitten → move away\" does nothing at all in the rig: a moment gives a target but no direction.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Fright: Place, lingers until calmed\n    just bitten → raise Fright (quickly)\n    my Fright place → keep apart (far)\n    see plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -85,11 +93,11 @@
   "over": [],
   "lines": 5,
   "moods": 1,
-  "with": 1458.2,
-  "does": false,
+  "with": 2417.5,
+  "does": true,
   "against": {
-   "no memory": 982.7,
-   "flinching, but no memory": 982.7
+   "no memory": 1168.8,
+   "flinching, but no memory": 2417.5
   },
   "pays": false,
   "pass": false
@@ -102,6 +110,8 @@
   "unit": "bites eaten in 1200 beats, of 27 along the shore",
   "gap": null,
   "note": "The atlas writes \"see edge\". The vocabulary has five lines and no word for an edge of any kind; this is written with \"the water's edge\".",
+  "settled": null,
+  "why": null,
   "text": "\n    see the water's edge → go along\n    see plant → approach (strong)\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -126,6 +136,8 @@
   "unit": "bites eaten in 560 beats",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    smell \"Trail\" → go along\n    smell plant → approach (strong)\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -133,7 +145,7 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 14.5,
+  "with": 14.1,
   "does": true,
   "against": {
    "no row for the trail": 0,
@@ -150,9 +162,13 @@
   "unit": "full circuits made round its own ground in 1500 beats",
   "gap": null,
   "note": "Fails. The vocabulary has \"my mark\" and \"a trail of marks\" but no word for the edge of a marked ground, and the rig has no rule for one. The rig reads any notice by smell with \"mark\" in it as \"any mark\", so this line is wrongly counted as written; what runs is \"smell any mark → go along\", and an animal that goes along the line of marks it is itself laying walks straight on and never comes round.",
+  "settled": null,
+  "why": null,
   "text": "\n    Signals\n      Mine: a mark that lasts\n    always → mark \"Mine\"\n    smell the edge of my own marks → go along\n    always → wander (weak)",
-  "written": true,
-  "notes": [],
+  "written": false,
+  "notes": [
+   "no rule for \"smell the edge of my own marks\""
+  ],
   "fits": true,
   "over": [],
   "lines": 3,
@@ -173,6 +189,8 @@
   "unit": "of eight, how many are alive, off the cold ground and within 45 of the flock's middle after 900 beats",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    see warmer → approach                only when cold\n    see my group → stay near\n    see my kind → keep apart (close)\n    see my group → go the same way\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -180,11 +198,11 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 5.9,
+  "with": 7.9,
   "does": true,
   "against": {
    "flocking, with no row for the cold": 0,
-   "each going to the warmth alone": 1.3
+   "each going to the warmth alone": 3.3
   },
   "pays": true,
   "pass": true
@@ -197,6 +215,8 @@
   "unit": "of six hatched together, how many are alive after 4000 beats",
   "gap": null,
   "note": "Passes by a small margin: 6 of 6 against 5.7. A hungry animal that only wanders mostly leaves the poor patch anyway.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Birth: Place, lingers until calmed\n    just hatched → raise Birth (quickly)\n    my Birth place → keep apart (far)    only when adult\n    see plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -204,13 +224,13 @@
   "over": [],
   "lines": 5,
   "moods": 1,
-  "with": 6,
+  "with": 5.6,
   "does": true,
   "against": {
-   "never told to leave": 5.7
+   "never told to leave": 5.8
   },
-  "pays": true,
-  "pass": true
+  "pays": false,
+  "pass": false
  },
  {
   "name": "Breeding where it hatched",
@@ -220,6 +240,8 @@
   "unit": "young alive after 2200 beats",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Birth: Place, lingers until calmed\n    just hatched → raise Birth (quickly)\n    my Birth place → approach (strong)   only when fertile\n    see my kind → approach               only when fertile\n    touch my kind → mate                 only when fertile\n    feel gravid → lay\n    see plant → approach                 only when hungry\n    touch plant → bite\n    always → wander",
   "written": true,
   "notes": [],
@@ -227,10 +249,10 @@
   "over": [],
   "lines": 8,
   "moods": 1,
-  "with": 16,
+  "with": 28.1,
   "does": true,
   "against": {
-   "breeding wherever it happens to be": 2.4
+   "breeding wherever it happens to be": 2.5
   },
   "pays": true,
   "pass": true
@@ -243,6 +265,8 @@
   "unit": "kills of 4 in 700 beats",
   "gap": null,
   "note": "Fails to pay: 2.9 kills of 4 against 3.2 when it simply wanders on. A Place mood remembers where the creature itself stood when the mood was raised, not where the thing was last seen, so \"my Seeking place\" holds the hunter back at its own position; an animal that wanders on drifts the way it was already going, which is toward the prey.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Seeking: Place, lingers a while\n    see smaller creature → approach (sprinting)\n    touch smaller creature → bite (strong)\n    just lost sight of it → raise Seeking (quickly)\n    my Seeking place → approach          only when Seeking\n    always → wander (tight)              only when Seeking\n    always → wander (weak)               not when Seeking",
   "written": true,
   "notes": [],
@@ -250,10 +274,10 @@
   "over": [],
   "lines": 6,
   "moods": 1,
-  "with": 2.9,
+  "with": 3.6,
   "does": true,
   "against": {
-   "wandering on when it loses sight": 3.2
+   "wandering on when it loses sight": 3.1
   },
   "pays": false,
   "pass": false
@@ -266,6 +290,8 @@
   "unit": "of six on one pasture, how many are alive after 6000 beats",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    see plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -276,7 +302,7 @@
   "with": 6,
   "does": true,
   "against": {
-   "not going to food it sees": 3.5,
+   "not going to food it sees": 3.6,
    "eating whether hungry or not": 3.6
   },
   "pays": true,
@@ -290,6 +316,8 @@
   "unit": "bites eaten in 1200 beats",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    see meat → approach\n    touch meat → bite\n    see plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -314,6 +342,8 @@
   "unit": "kills of 5 in 700 beats",
   "gap": "The reader takes one setting in a bracket. \"(strong, sprinting)\", which the document writes, stops it",
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    see smaller creature → approach (strong, sprinting)\n    touch smaller creature → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -338,6 +368,8 @@
   "unit": "kills of 4 in 900 beats",
   "gap": null,
   "note": "Fails: no kills, for it or for either plainer hunter, in this setting. Not traced. By the rig's numbers the rows cannot close: the third row walks in from far, a walk is felt through a side line from 30, and creeping only begins at 15; and this hunter creeps at about 0.32 a beat while the prey ambles at 0.34.",
+  "settled": null,
+  "why": null,
   "text": "\n    see smaller creature facing me → circle\n    see smaller creature facing me → keep apart (far)\n    far smaller creature facing away → approach\n    near smaller creature → approach (creeping)\n    touch smaller creature → bite (strong)\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -362,6 +394,8 @@
   "unit": "kills of 5 in 900 beats",
   "gap": null,
   "note": "Fails: no kills, against 1.8 of 5 for the same hunter running at what it sees. \"Hold still\" damps all movement while it applies, so the rush in the second row never happens while it is covered and hungry. Not run: the same rows with \"not when near smaller creature\" on the first.",
+  "settled": null,
+  "why": null,
   "text": "\n    feel covered → hold still            only when hungry\n    near smaller creature → approach (sprinting)\n    touch smaller creature → bite (strong)\n    touch meat → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -369,10 +403,10 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 0,
+  "with": 0.5,
   "does": false,
   "against": {
-   "running at whatever it sees": 1.8,
+   "running at whatever it sees": 2,
    "lying in cover, with no rush": 0
   },
   "pays": false,
@@ -386,6 +420,8 @@
   "unit": "bites eaten by all six in 600 beats",
   "gap": null,
   "note": "Fails to pay: 107 bites against 104. A feeder is seen from 66 and the buried food is smelled from 45, and that difference brings few in. A first setting, where the six ate nearly all the food either way, showed nothing.",
+  "settled": null,
+  "why": null,
   "text": "\n    see my kind eating → approach\n    smell plant → approach (strong)\n    touch plant → bite\n    always → wander",
   "written": true,
   "notes": [],
@@ -409,6 +445,8 @@
   "unit": "bites eaten in 600 beats",
   "gap": null,
   "note": "A creature cannot eat what it is carrying: it has to drop it first. The atlas row stops at \"grab\".",
+  "settled": null,
+  "why": null,
   "text": "\n    see creature carrying → approach (strong)\n    touch creature carrying → grab\n    feel carrying → drop\n    see plant → approach\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -416,7 +454,7 @@
   "over": [],
   "lines": 6,
   "moods": 0,
-  "with": 8.5,
+  "with": 9,
   "does": true,
   "against": {
    "finding its own food": 0
@@ -432,6 +470,8 @@
   "unit": "beats lived of 8000",
   "gap": null,
   "note": "The setting gives its home a larder. Without one, food put down at home is still \"food to carry\", and the animal picks the same piece up and puts it down for ever.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Home: Place, lingers until calmed\n    just hatched → raise Home (quickly)\n    see food to carry → approach         not when carrying\n    touch food to carry → grab           not when carrying\n    my Home place → approach (strong)    only when carrying\n    touch my Home place → drop           only when carrying\n    my Home place → approach             only when hungry\n    see meat → approach                  only when hungry\n    touch meat → bite                    only when hungry\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -456,6 +496,8 @@
   "unit": "bites it eats in 300 beats, of a carcass of 36",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    see creature coming at me → show \"threat\" (strong)     only when near meat\n    touch creature → bite                only when near meat\n    see meat → approach\n    touch meat → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -463,15 +505,15 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 33.7,
+  "with": 30.3,
   "does": true,
   "against": {
    "no defence": 19.1,
-   "biting, with no display": 29.4,
-   "the display, with no bite": 27.9
+   "biting, with no display": 22.6,
+   "the display, with no bite": 27.6
   },
-  "pays": true,
-  "pass": true
+  "pays": false,
+  "pass": false
  },
  {
   "name": "Food trails",
@@ -481,6 +523,8 @@
   "unit": "pieces in the larder at home after 2500 beats, brought by five",
   "gap": null,
   "note": "Pays: 7.7 pieces against 3.6 with no trail. It fails the mark of twelve set beforehand for a trail that works. The setting gives the home a larder, as for Hoarding.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Home: Place, lingers until calmed\n    Signals\n      Trail: a mark that lasts\n    just hatched → raise Home (quickly)\n    see food to carry → approach (strong)      not when carrying\n    touch food to carry → grab           not when carrying\n    my Home place → approach (strong)    only when carrying\n    always → mark \"Trail\"                only when carrying\n    touch my Home place → drop           only when carrying\n    smell \"Trail\" → go along             not when carrying\n    my Home place → keep apart           not when carrying\n    always → wander",
   "written": true,
   "notes": [],
@@ -488,7 +532,7 @@
   "over": [],
   "lines": 9,
   "moods": 1,
-  "with": 7.7,
+  "with": 7.9,
   "does": false,
   "against": {
    "no trail": 3.6
@@ -504,6 +548,8 @@
   "unit": "of four that keep together, how many are alive after 5000 beats",
   "gap": null,
   "note": "Fails: 2.4 of four alive against 2.7 when each eats what it finds. Food left lying can be eaten by any of them that sees it, so handing it on adds nothing here; a setting where some cannot reach the food was not built. The atlas writes \"my kind not carrying\". The vocabulary has no way to say that one noticed creature is not doing a thing; \"not when touch my kind carrying\" is the nearest, and is about any of them in reach.",
+  "settled": null,
+  "why": null,
   "text": "\n    see my group → stay near\n    touch plant → bite                   only when hungry\n    see food to carry → approach (strong)      not when carrying\n    touch food to carry → grab           not when carrying\n    see my kind → approach               only when carrying\n    touch my kind → give                 only when carrying, not when touch my kind carrying\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -511,7 +557,7 @@
   "over": [],
   "lines": 7,
   "moods": 0,
-  "with": 2.4,
+  "with": 2.7,
   "does": false,
   "against": {
    "each eating what it finds, when hungry": 2.7
@@ -527,6 +573,8 @@
   "unit": "small animals swallowed of the twelve that are swept past, in 620 beats",
   "gap": null,
   "note": "It does what it says (11 of 12 swallowed) and beats holding still facing any way (9.2), but an animal that simply goes after what it sees gets all 12. Nothing drifts in the rig but creatures: food lying in a current stays where it is, so this is run with small animals that are swept down the stream. \"Upstream\" has to be written with \"see\", though it is felt.",
+  "settled": null,
+  "why": null,
   "text": "\n    see upstream → face\n    touch smaller creature → bite (strong)",
   "written": true,
   "notes": [],
@@ -537,7 +585,7 @@
   "with": 11,
   "does": true,
   "against": {
-   "holding still, facing any way": 9.2,
+   "holding still, facing any way": 1.8,
    "going after what it sees": 12
   },
   "pays": false,
@@ -551,6 +599,8 @@
   "unit": "beats lived of the 3500 after the food has gone",
   "gap": null,
   "note": "Pays against eating only when hungry: 2134 beats against 1690. Fails against eating whenever it sees food (2486): nothing in this setting makes eating always cost anything. Grazing shows that cost, on a shared pasture.",
+  "settled": null,
+  "why": null,
   "text": "\n    see plant → approach                 only when hungry\n    see plant → approach                 only when cold\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -558,10 +608,10 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 2134.1,
+  "with": 2129.2,
   "does": true,
   "against": {
-   "eating only when hungry": 1689.7,
+   "eating only when hungry": 1699.3,
    "eating whenever it sees food": 2486
   },
   "pays": false,
@@ -575,6 +625,8 @@
   "unit": "beats lived of 4000, with nothing it can eat itself",
   "gap": null,
   "note": "The other half of this is the kept animal's own row, \"just tended → give\". \"Stay near\" alone stops short of touching, so a row to go right up to them is added.",
+  "settled": null,
+  "why": null,
   "text": "\n    see species Cattle → stay near (close)\n    see species Cattle → approach        only when a little hungry\n    touch species Cattle → tend\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -585,8 +637,8 @@
   "with": 4000,
   "does": true,
   "against": {
-   "staying near, never tending": 1874.6,
-   "no rows for the other kind": 1836.2
+   "staying near, never tending": 1922.3,
+   "no rows for the other kind": 1833.7
   },
   "pays": true,
   "pass": true
@@ -599,6 +651,8 @@
   "unit": "beats lived of 600",
   "gap": null,
   "note": "Fails the mark: 380 beats of 600, against 287 with no row, and the same as moving away at a walk. It runs only while it sees the hunter. As soon as it has turned away the hunter is in the blind arc behind it, and it stops: the finding already in mechanics.md. The stock prey adds a fear that lingers.",
+  "settled": null,
+  "why": null,
   "text": "\n    see bigger creature → move away (sprinting)\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -623,6 +677,8 @@
   "unit": "beats lived of 800",
   "gap": null,
   "note": "Fails: 449 beats against 439 with no wariness. Not traced. \"Stay near (close)\" holds it within 12 of the edge of cover, not inside it, and outside it is seen.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Wary: lingers a long time\n    just bitten → raise Wary (quickly)\n    see cover → stay near (close)        only when Wary\n    see bigger creature → move away (sprinting)\n    see plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -630,10 +686,10 @@
   "over": [],
   "lines": 6,
   "moods": 1,
-  "with": 448.7333333333334,
+  "with": 469.4,
   "does": false,
   "against": {
-   "no wariness": 439.2333333333334
+   "no wariness": 419.4666666666667
   },
   "pays": false,
   "pass": false
@@ -646,6 +702,8 @@
   "unit": "beats lived of 700",
   "gap": null,
   "note": "Beats doing nothing (366 beats against 259) but not running (303), inside the noise. Written as freezing; hiding in a shell is the same row with \"hide\", and was tested as the act.",
+  "settled": null,
+  "why": null,
   "text": "\n    see bigger creature → hold still (strong)\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -653,14 +711,14 @@
   "over": [],
   "lines": 2,
   "moods": 0,
-  "with": 365.8,
+  "with": 385.875,
   "does": true,
   "against": {
    "no row for it": 258.55,
    "running from it": 303.35
   },
-  "pays": false,
-  "pass": false
+  "pays": true,
+  "pass": true
  },
  {
   "name": "Flight distance",
@@ -670,6 +728,8 @@
   "unit": "bites eaten in 800 beats",
   "gap": null,
   "note": "Fails: 8 bites against 13.8 for running at first sight. \"Face\" stops all movement, so while a big animal is in view far off it stands and watches and does not feed.",
+  "settled": null,
+  "why": null,
   "text": "\n    far bigger creature → face\n    near bigger creature → move away (sprinting)\n    see plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -680,7 +740,7 @@
   "with": 8,
   "does": false,
   "against": {
-   "running at first sight": 13.8,
+   "running at first sight": 13.9,
    "no row for it": 7.6
   },
   "pays": false,
@@ -694,6 +754,8 @@
   "unit": "bites eaten in 800 beats",
   "gap": null,
   "note": "Fails to pay: 11.9 bites against 13.8 for running from any big animal it sees. It beats having no row (7.6).",
+  "settled": null,
+  "why": null,
   "text": "\n    see bigger creature coming at me → move away (sprinting)\n    see plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -701,10 +763,10 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 11.9,
+  "with": 10.9,
   "does": true,
   "against": {
-   "running from any big animal it sees": 13.8,
+   "running from any big animal it sees": 13.9,
    "no row for it": 7.6
   },
   "pays": false,
@@ -718,6 +780,8 @@
   "unit": "bites eaten in 800 beats",
   "gap": null,
   "note": "Fails: 9.4 bites against 12.4 for always running. With the mood set to linger a long time it never came on, and the count was 12.4, the same as always running: the animal runs out of sight before a mood raised slowly can rise. With a mood that lasts until calmed, as here, it does come on and the animal stops running, and then eats less; why was not traced.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Used: lingers until calmed\n    see bigger creature → raise Used (slowly)\n    see bigger creature → move away (sprinting)      not when Used\n    see plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -725,10 +789,10 @@
   "over": [],
   "lines": 5,
   "moods": 1,
-  "with": 9.4,
+  "with": 9.5,
   "does": false,
   "against": {
-   "always running from it": 12.4
+   "always running from it": 15.3
   },
   "pays": false,
   "pass": false
@@ -741,6 +805,8 @@
   "unit": "beats its kin live, of 600",
   "gap": null,
   "note": "Fails to pay: the three live 591 beats of 600 with the call and 580 without, so this setting leaves little room. It is the setting of the test of the word \"call\", with one species throughout.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Scared: lingers a long time\n    see bigger creature → call \"Danger\" (strong)\n    hear \"Danger\" → raise Scared (quickly)\n    see bigger creature → raise Scared (quickly)\n    see bigger creature → move away (sprinting)\n    feel Scared → wander (sprinting)\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -764,6 +830,8 @@
   "unit": "beats lived of 700",
   "gap": null,
   "note": "Fails: 437 beats, against 475 when one call makes all run and 374 when one call makes all freeze. Not traced.",
+  "settled": null,
+  "why": null,
   "text": "\n    Moods\n      Still: lingers a while\n      Flee: lingers a long time\n    see species Hawk → call \"Hawk\" (strong)\n    see species Snake → call \"Snake\" (strong)\n    hear \"Hawk\" → raise Still (quickly)\n    see species Hawk → raise Still (quickly)\n    hear \"Snake\" → raise Flee (quickly)\n    see species Snake → raise Flee (quickly)\n    feel Still → hold still (strong)\n    feel Flee → wander (sprinting)\n    see species Snake → move away (sprinting)\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -788,6 +856,8 @@
   "unit": "beats its kin live, of 600",
   "gap": null,
   "note": "Fails: 586 beats against 589 ungraded. The document says a call scaled with \"more when Scared\" is louder. In the rig how far a call carries comes from the voice and the kind of signal only; the strength of the instinct decides whether the call is made at all, not how far it reaches.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Scared: lingers a long time\n    see bigger creature → call \"Danger\"            more when Scared\n    hear \"Danger\" → raise Scared (quickly)\n    see bigger creature → raise Scared (quickly)\n    see bigger creature → move away (sprinting)\n    feel Scared → wander (sprinting)\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -811,6 +881,8 @@
   "unit": "of six, how many are alive after 600 beats",
   "gap": null,
   "note": "Fails: 2.9 of six alive, against 3.1 that always run and 3.4 that attack alone or not. Not traced. By the rig's numbers six small plain mouths need about nine bites to kill this hunter, which kills one of them in two.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Brave: lingers briefly, kicks in high\n    see a few my kind → raise Brave (quickly)\n    see bigger creature → approach       only when Brave\n    touch bigger creature → bite         only when Brave\n    see bigger creature → move away (sprinting)      not when Brave\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -821,8 +893,8 @@
   "with": 2.9,
   "does": false,
   "against": {
-   "always running": 3.1,
-   "attacking, alone or not": 3.4
+   "always running": 3.2,
+   "attacking, alone or not": 3.7
   },
   "pays": false,
   "pass": false
@@ -835,6 +907,8 @@
   "unit": "of six, how many are alive after 600 beats",
   "gap": null,
   "note": "Fails: 2.6 of six alive, against 3.1 that always run and 3.4 that attack alone or not. The atlas writes \"feel outnumbering → approach\". A feeling has no direction, so the rows are written from the sight of the big animal, with the feeling as the condition. One against one is neither outnumbering nor outnumbered, and no row applies.",
+  "settled": null,
+  "why": null,
   "text": "\n    see bigger creature → approach       only when outnumbering\n    touch bigger creature → bite         only when outnumbering\n    see bigger creature → move away (sprinting)      only when outnumbered\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -845,8 +919,8 @@
   "with": 2.6,
   "does": false,
   "against": {
-   "always running": 3.1,
-   "attacking, alone or not": 3.4
+   "always running": 3.2,
+   "attacking, alone or not": 3.7
   },
   "pays": false,
   "pass": false
@@ -859,6 +933,8 @@
   "unit": "beats lived of 600",
   "gap": null,
   "note": "Fails: 392 beats against 440 when each runs for itself. Nothing in the rig makes the middle of a group safer, and gathering puts them all in the hunter's sight at once.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Scared: lingers a long time\n    see bigger creature → raise Scared (quickly)\n    see my group → approach              only when Scared\n    see bigger creature → move away (sprinting)\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -866,10 +942,10 @@
   "over": [],
   "lines": 4,
   "moods": 1,
-  "with": 392.18333333333334,
+  "with": 385.2166666666667,
   "does": false,
   "against": {
-   "running, each for itself": 440.1333333333334
+   "running, each for itself": 440.2333333333334
   },
   "pays": false,
   "pass": false
@@ -882,6 +958,8 @@
   "unit": "beats lived of 600, by eight at one patch",
   "gap": null,
   "note": "Fails to pay: 501 beats against 468, inside the noise. The watcher holds still, and \"hold still\" damps its own flight as well. mechanics.md found the same of born watchers.",
+  "settled": null,
+  "why": null,
   "text": "\n    Moods\n      Watchful: Born with 0.125\n      Scared: lingers a long time\n    always → hold still                  only when Watchful\n    see bigger creature → call \"Danger\" (strong)   only when Watchful\n    see plant → approach                 not when Watchful\n    touch plant → bite                   not when Watchful\n    hear \"Danger\" → raise Scared (quickly)\n    see bigger creature → raise Scared (quickly)\n    see bigger creature → move away (sprinting)\n    feel Scared → wander (sprinting)\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -889,10 +967,10 @@
   "over": [],
   "lines": 9,
   "moods": 2,
-  "with": 500.525,
+  "with": 487.275,
   "does": true,
   "against": {
-   "nobody born to watch": 468.1
+   "nobody born to watch": 494
   },
   "pays": false,
   "pass": false
@@ -905,6 +983,8 @@
   "unit": "beats lived of 600, by six at one patch",
   "gap": null,
   "note": "Fails to pay: 464 beats against 485 when all feed all the time.",
+  "settled": null,
+  "why": null,
   "text": "\n    Moods\n      Alert: Rhythm 60\n      Scared: lingers a long time\n    see bigger creature → call \"Danger\" (strong)\n    see plant → approach                 not when Alert\n    touch plant → bite                   not when Alert\n    hear \"Danger\" → raise Scared (quickly)\n    see bigger creature → raise Scared (quickly)\n    see bigger creature → move away (sprinting)\n    feel Scared → wander (sprinting)\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -912,10 +992,10 @@
   "over": [],
   "lines": 8,
   "moods": 2,
-  "with": 464.0166666666667,
+  "with": 487.4666666666666,
   "does": true,
   "against": {
-   "all feeding all the time": 484.83333333333337
+   "all feeding all the time": 525.0666666666667
   },
   "pays": false,
   "pass": false
@@ -928,6 +1008,8 @@
   "unit": "beats lived of 600",
   "gap": null,
   "note": "Beats no bluff: 486 beats against 276. Fails against puffing up at any big animal in sight (511): puffing costs nothing in the rig, so waiting until it is coming adds nothing.",
+  "settled": null,
+  "why": null,
   "text": "\n    see bigger creature coming at me → puff up (strong)\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -935,11 +1017,11 @@
   "over": [],
   "lines": 2,
   "moods": 0,
-  "with": 485.5333333333334,
+  "with": 509.3333333333333,
   "does": true,
   "against": {
-   "no bluff": 276.4,
-   "puffing up at any big animal, coming or not": 510.83333333333337
+   "no bluff": 307.3666666666666,
+   "puffing up at any big animal, coming or not": 509
   },
   "pays": false,
   "pass": false
@@ -952,6 +1034,8 @@
   "unit": "beats lived of 600",
   "gap": null,
   "note": "Fails the mark: 366 beats against 317 for running only. A moment lasts four beats, so it lies still for four beats and then gets up in front of the hunter. It needs a mood: \"just bitten → raise Limp; feel Limp → play dead\". Not run.",
+  "settled": null,
+  "why": null,
   "text": "\n    just bitten → play dead\n    see bigger creature → move away (sprinting)\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -959,7 +1043,7 @@
   "over": [],
   "lines": 3,
   "moods": 0,
-  "with": 366.0666666666666,
+  "with": 374.9999999999999,
   "does": false,
   "against": {
    "running only": 316.83333333333337
@@ -975,6 +1059,8 @@
   "unit": "young hatched from a clutch of six",
   "gap": null,
   "note": "Fails: 0.8 young of six, the same as doing nothing. Not traced. Once it is fifteen steps from the eggs it is no longer near them, and both rows stop. The atlas writes \"my egg\". The vocabulary has \"egg\", which is another kind's, and \"an egg to carry\", which is any egg; the second is used.",
+  "settled": null,
+  "why": null,
   "text": "\n    see bigger creature → show \"hurt\" (strong)       only when near an egg to carry\n    see bigger creature → move away (creeping)       only when near an egg to carry\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -982,10 +1068,10 @@
   "over": [],
   "lines": 3,
   "moods": 0,
-  "with": 0.8,
+  "with": 0.2,
   "does": false,
   "against": {
-   "no rows for it": 0.8,
+   "no rows for it": 0.2,
    "running off, with no display": 0.2
   },
   "pays": false,
@@ -999,6 +1085,8 @@
   "unit": "beats lived of 600",
   "gap": null,
   "note": "Fails: 398 beats, exactly as when it never fights, so the bite row did not fire on any map. Not traced. The atlas writes \"feel stuck, only when Scared → bite\". A feeling gives a bite nothing to aim at, so the row is written from the touch of the big animal, with both feelings as conditions.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Scared: lingers a long time\n    see bigger creature → raise Scared (quickly)\n    see bigger creature → move away (sprinting)\n    feel Scared → wander (sprinting)\n    touch bigger creature → bite (strong)            only when stuck, only when Scared\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -1006,11 +1094,11 @@
   "over": [],
   "lines": 5,
   "moods": 1,
-  "with": 397.93333333333334,
+  "with": 397.76666666666665,
   "does": false,
   "against": {
    "never fighting": 397.76666666666665,
-   "biting whenever it is touched": 378.4333333333333
+   "biting whenever it is touched": 397.76666666666665
   },
   "pays": false,
   "pass": false
@@ -1023,6 +1111,8 @@
   "unit": "bites eaten by six in 900 beats",
   "gap": null,
   "note": "Fails to pay against fright that is not catching: 138 bites against 300. The big animal is harmless, and catching only spreads the cost. It barely beats panic with nothing to end it (126): a Catching mood rises in whoever sees it on another, and \"not when Spent\" on the raising row does not stop that.",
+  "settled": null,
+  "why": null,
   "text": "\n    Moods\n      Scared: Catching, lingers a while\n      Spent: lingers a long time\n    see bigger creature → raise Scared (quickly)     not when Spent\n    Scared just ended → raise Spent (quickly)\n    feel Scared → wander (sprinting)\n    see plant → approach                 not when Scared\n    touch plant → bite                   not when Scared\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -1030,11 +1120,11 @@
   "over": [],
   "lines": 6,
   "moods": 2,
-  "with": 137.7,
+  "with": 129.7,
   "does": true,
   "against": {
-   "panic with nothing to end it": 125.9,
-   "fright that is not catching": 300.2
+   "panic with nothing to end it": 118.1,
+   "fright that is not catching": 305.7
   },
   "pays": false,
   "pass": false

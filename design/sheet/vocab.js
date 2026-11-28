@@ -18,7 +18,7 @@
   add('which', 'which one', ['nearest', 'biggest', 'smallest', 'weakest', 'lone', 'my [mood] one', 'the oldest', 'the youngest'], { sec: 3 });
 
   // ---- noticing: what ----
-  add('what', 'food', ['plant', 'meat', 'egg'], { sec: 3 });
+  add('what', 'food', ['plant', 'meat', 'egg', 'my egg', 'a stranger\'s egg'], { sec: 3 });      // egg is another kind's; my egg is of my family or my home; a stranger's egg is of my kind and neither. Added by the mechanics pass
   add('what', 'my kind', ['my kind', 'male', 'female', 'young', 'adult', 'old', 'family', 'stranger', 'of my home', 'of another home', 'bigger than me', 'smaller than me', 'older than me', 'younger than me', 'a named form'], { sec: 3 });
   add('what', 'other creatures', ['bigger creature', 'smaller creature', 'creature about my size'], { sec: 3 });
   add('what', 'what it is covered in', ['spiked', 'shelled', 'slimy', 'fat'], { sec: 3 });
@@ -40,7 +40,7 @@
   add('what', 'keeper', ['my keeper'], { sec: 3 });
 
   // ---- noticing: what it is doing ----
-  add('state', 'what it is doing', ['still', 'coming at me', 'going away', 'facing me', 'facing away', 'eating', 'resting', 'fighting', 'carrying', 'clinging', 'hurt', 'calling', 'showing [display]'], { sec: 3 });
+  add('state', 'what it is doing', ['still', 'coming at me', 'going away', 'facing me', 'facing away', 'eating', 'resting', 'fighting', 'carrying', 'clinging', 'hurt', 'tired', 'calling', 'showing [display]'], { sec: 3 });
 
   // ---- feelings: what conditions test ----
   add('feeling', 'body', ['hungry', 'hurt', 'tired', 'cold', 'warm', 'carrying', 'covered', 'clung to', 'clinging'], { sec: 3 });
@@ -81,7 +81,7 @@
   // ---- how an instinct is weighed ----
   add('condition', 'conditions', ['only when', 'not when', 'more when', 'less when'], { sec: 2 });
   add('strength', 'strength', ['weak', 'normal strength', 'strong'], { sec: 6 });
-  add('setting', 'act settings', ['close', 'mid', 'far apart', 'tight', 'medium', 'wide'], { sec: 4 });
+  add('setting', 'act settings', ['close', 'mid', 'far apart', 'tight', 'wide'], { sec: 4 });
 
   // ---- moods ----
   add('mood', 'raised and calmed', ['raised by', 'calmed by', 'quickly', 'normally', 'slowly'], { sec: 5 });

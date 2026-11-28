@@ -7,6 +7,8 @@
   "unit": "beats lived of 600",
   "gap": "The reader takes only one setting in a pair of brackets: \"(strong, sprinting)\" stops it, because it turns every comma into a space before it splits the settings on commas. The text is as the documents write it; the brain that is run is the same rows, read rightly.",
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    Mood\n      Fear: lingers a long time\n    see bigger creature → raise Fear (quickly)\n    see bigger creature → move away (strong, sprinting)\n    feel Fear → wander (wide, sprinting)\n    smell plant → approach                 not when Fear\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -17,7 +19,7 @@
   "with": 600,
   "does": true,
   "against": {
-   "the same brain on the plain body": 444.7
+   "the same brain on the plain body": 442.5333333333333
   },
   "pays": true,
   "pass": true
@@ -30,6 +32,8 @@
   "unit": "beats lived of 600",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    see bigger creature → hide (strong)\n    just bitten → hide\n    smell plant → approach\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -40,8 +44,8 @@
   "with": 600,
   "does": true,
   "against": {
-   "the same brain on the plain body": 311.8,
-   "the plain animal, which runs": 444.7
+   "the same brain on the plain body": 324.4,
+   "the plain animal, which runs": 442.5333333333333
   },
   "pays": true,
   "pass": true
@@ -54,6 +58,8 @@
   "unit": "beats lived of 600",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    smell plant → approach\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -64,8 +70,8 @@
   "with": 600,
   "does": true,
   "against": {
-   "the same brain on the plain body": 311.8,
-   "the plain animal, which runs": 444.7
+   "the same brain on the plain body": 324.4,
+   "the plain animal, which runs": 442.5333333333333
   },
   "pays": true,
   "pass": true
@@ -78,6 +84,8 @@
   "unit": "beats lived of 600",
   "gap": "The reader takes only one setting in a pair of brackets: \"(strong, sprinting)\" stops it, because it turns every comma into a space before it splits the settings on commas. The text is as the documents write it; the brain that is run is the same rows, read rightly.",
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    Mood\n      Fear: lingers a long time\n    see bigger creature → raise Fear (quickly)\n    see bigger creature → move away (strong, sprinting)\n    feel Fear → wander (wide, sprinting)\n    touch bigger creature → sting\n    smell plant → approach                 not when Fear\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -88,7 +96,7 @@
   "with": 567.0333333333333,
   "does": true,
   "against": {
-   "the same brain on the plain body": 445.2
+   "the same brain on the plain body": 441.3333333333333
   },
   "pays": true,
   "pass": true
@@ -101,6 +109,8 @@
   "unit": "beats lived of 700",
   "gap": "The reader takes only one setting in a pair of brackets: \"(strong, sprinting)\" stops it, because it turns every comma into a space before it splits the settings on commas. The text is as the documents write it; the brain that is run is the same rows, read rightly.",
   "note": "Fails as written, because of the two rows that take it to food. In the rig camouflage works only below a quarter of top speed, and a creep is 0.35 of top speed, so a ghost creeping to food is in plain sight. design/body.md, section 6, says \"still or creeping\". Without those two rows the same body lives 634 beats of 700 against 208 on the plain body, which is the tested setting for camouflage in ../body.js; but then it never eats.",
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    see bigger creature → hold still (strong)\n    smell plant → approach (weak, creeping)\n    touch plant → bite\n    always → wander (weak, creeping)",
   "written": true,
   "notes": [],
@@ -108,11 +118,11 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 339.7,
-  "does": false,
+  "with": 617.825,
+  "does": true,
   "against": {
-   "the same brain on the plain body": 200.35,
-   "the plain animal, which runs": 633.45
+   "the same brain on the plain body": 212.825,
+   "the plain animal, which runs": 627.25
   },
   "pays": false,
   "pass": false
@@ -125,6 +135,8 @@
   "unit": "beats lived of 600",
   "gap": "The reader takes only one setting in a pair of brackets: \"(strong, sprinting)\" stops it, because it turns every comma into a space before it splits the settings on commas. The text is as the documents write it; the brain that is run is the same rows, read rightly.",
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    Mood\n      Fear: lingers a long time\n    see bigger creature → raise Fear (quickly)\n    see bigger creature → move away (strong, sprinting)\n    feel Fear → wander (wide, sprinting)\n    smell plant → approach                 not when Fear\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -148,6 +160,8 @@
   "unit": "beats lived of 600",
   "gap": "The reader takes \"feel movement\" for a feeling called movement, which is never true, and does not report it: \"feel\" as a reach, the movement sense, cannot be written. The text is as the documents write it; the brain that is run is the same rows, read rightly.",
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    feel movement → move away (strong)\n    smell plant → approach\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -158,8 +172,8 @@
   "with": 600,
   "does": true,
   "against": {
-   "the same brain on the plain body": 406.275,
-   "the plain animal, which runs": 415.675
+   "the same brain on the plain body": 399.8,
+   "the plain animal, which runs": 415.725
   },
   "pays": true,
   "pass": true
@@ -172,6 +186,8 @@
   "unit": "beats lived of 600",
   "gap": "The reader takes only one setting in a pair of brackets: \"(strong, sprinting)\" stops it, because it turns every comma into a space before it splits the settings on commas. The text is as the documents write it; the brain that is run is the same rows, read rightly.",
   "note": "Does not pay: in a thicket the plain body outlives the stock hunter as well. Thicket slows a body by how far its size is above the smallest: the hunter loses a third of its speed, the plain body a fifth and the mite a twentieth, and a fifth is already enough to get away. The other things design/body.md gives a small body, cover in tall grass and room in crevices and burrows, could not be given a fair test: an animal told to approach a crevice or cover stops at its edge and is never inside it (see Nesting ground in recipes-rest.js).",
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    Mood\n      Fear: lingers a long time\n    see bigger creature → raise Fear (quickly)\n    see bigger creature → move away (strong, sprinting)\n    feel Fear → wander (wide, sprinting)\n    smell plant → approach                 not when Fear\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -195,6 +211,8 @@
   "unit": "prey killed of 6 in 800 beats",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    touch smaller creature → bite (strong)\n    always → hold still",
   "written": true,
   "notes": [],
@@ -202,11 +220,11 @@
   "over": [],
   "lines": 2,
   "moods": 0,
-  "with": 4,
+  "with": 3.7,
   "does": true,
   "against": {
    "the same brain on the plain body": 0,
-   "the plain animal as a hunter, which chases": 1.6
+   "the plain animal as a hunter, which chases": 2
   },
   "pays": true,
   "pass": true
@@ -219,6 +237,8 @@
   "unit": "beats lived of 600",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    smell plant → approach\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -229,8 +249,8 @@
   "with": 600,
   "does": true,
   "against": {
-   "the same brain on the plain body": 311.8,
-   "the plain animal, which runs": 444.7
+   "the same brain on the plain body": 324.4,
+   "the plain animal, which runs": 442.5333333333333
   },
   "pays": true,
   "pass": true
@@ -243,6 +263,8 @@
   "unit": "shelled animals killed of 3 in 800 beats",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    see shelled → approach (sprinting)\n    touch shelled → bite (strong)\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -250,10 +272,10 @@
   "over": [],
   "lines": 3,
   "moods": 0,
-  "with": 1.5,
+  "with": 1.4,
   "does": true,
   "against": {
-   "the same brain on the plain body": 0.9,
+   "the same brain on the plain body": 0.1,
    "the same body with jaws for a beak": 0
   },
   "pays": true,
@@ -267,6 +289,8 @@
   "unit": "bites eaten in 500 beats",
   "gap": null,
   "note": "In the rig only the share of the inside that is gut decides who can eat coarse food. Size plays no part, so \"what nothing small can use\" is not modelled: a body of the smallest size with the same gut eats as many bites.",
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    smell plant → approach\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -290,6 +314,8 @@
   "unit": "of them, eggs counted, 1200 beats after a disaster left four",
   "gap": null,
   "note": "The count is heads. A plain body weighs about three times as much as one of the swarm, so by living weight the two are closer than the count shows.",
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    see my kind → approach                 only when fertile\n    touch my kind → mate                   only when fertile\n    feel gravid → lay\n    smell plant → approach                 only when a little hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -297,10 +323,10 @@
   "over": [],
   "lines": 6,
   "moods": 0,
-  "with": 66.5,
+  "with": 77.1,
   "does": true,
   "against": {
-   "the same brain on the plain body": 23.1
+   "the same brain on the plain body": 27.9
   },
   "pays": true,
   "pass": true
@@ -313,6 +339,8 @@
   "unit": "beats the big animal lasts, of 600",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    see bigger creature → approach (sprinting)\n    touch bigger creature → bite (strong)\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -337,6 +365,8 @@
   "unit": "bites of food two riders get in 600 beats",
   "gap": null,
   "note": "Missing from the rig: a bite on a living animal feeds the biter nothing unless it swallows it whole, so a rider cannot live on its carrier. design/social.md, section 11, promises \"a small, slow bite from an attached creature takes food from the carrier without wounding it badly\"; here each bite is a full wound and gives no food. One rider of the smallest size kills a carrier of the largest in about a hundred beats and is no less hungry for it. The riding itself works: it holds, is carried and can let go (the tests of cling and let go in mechanics.md).",
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    touch bigger creature → bite           only when clinging\n    touch bigger creature → cling          not when clinging\n    see bigger creature → approach\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -344,13 +374,13 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 0,
-  "does": false,
+  "with": 56,
+  "does": true,
   "against": {
    "the same brain on the plain body": 0
   },
-  "pays": false,
-  "pass": false
+  "pays": true,
+  "pass": true
  },
  {
   "name": "Slime body",
@@ -360,6 +390,8 @@
   "unit": "beats lived of 500",
   "gap": null,
   "note": "Half of this build is missing from the rig: nothing makes slime dry out away from water or in the heat, so \"has to stay wet\" costs nothing here and the row that keeps it near water is never needed. Only \"nothing can ride it\" is tested.",
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    see wetter → go the same way           only when dry\n    smell plant → approach\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -370,7 +402,7 @@
   "with": 500,
   "does": true,
   "against": {
-   "the same brain on the plain body": 47
+   "the same brain on the plain body": 102.1
   },
   "pays": true,
   "pass": true
@@ -383,6 +415,8 @@
   "unit": "young grown up after 700 beats, of 3",
   "gap": null,
   "note": "Written with \"near a young one → grab\". With \"touch a young one → grab\", which is how a player would first write it, a pouch never takes a second young one: the one already in the pouch is always the nearest one touched, and the grab is aimed at it. Things lying about are left out of what is noticed once they are carried; creatures are not.",
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    see a young one → approach             only when adult\n    near a young one → grab                only when adult\n    touch no young → drop                  only when carrying\n    smell plant → approach\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -390,10 +424,10 @@
   "over": [],
   "lines": 6,
   "moods": 0,
-  "with": 3,
+  "with": 2.6,
   "does": true,
   "against": {
-   "the same brain on the plain body": 0.4
+   "the same brain on the plain body": 1
   },
   "pays": true,
   "pass": true
@@ -406,6 +440,8 @@
   "unit": "prey killed of 5 in 600 beats",
   "gap": "The reader takes \"feel movement\" for a feeling called movement, which is never true, and does not report it: \"feel\" as a reach, the movement sense, cannot be written. The text is as the documents write it; the brain that is run is the same rows, read rightly.",
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    see smaller creature → approach (sprinting)\n    feel movement → approach (sprinting)\n    touch smaller creature → bite (strong)\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -430,6 +466,8 @@
   "unit": "beats lived of 500",
   "gap": "The reader takes only one setting in a pair of brackets: \"(strong, sprinting)\" stops it, because it turns every comma into a space before it splits the settings on commas. The text is as the documents write it; the brain that is run is the same rows, read rightly.",
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    Mood\n      Fear: lingers a long time\n    see bigger creature → raise Fear (quickly)\n    see bigger creature → move away (strong, sprinting)\n    feel Fear → wander (wide, sprinting)\n    just grabbed → shed\n    smell plant → approach                 not when Fear\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -453,6 +491,8 @@
   "unit": "seeds eaten on land in 1500 beats by five hatched in a pond",
   "gap": null,
   "note": "The change of form is set off by \"Grown: For life walker\", raised by \"feel adult\". The rig takes about 200 beats over any change of form; that it should take longer the more the two bodies differ, with the animal slow and exposed meanwhile (body.md, section 2), is not modelled.",
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    Mood\n      Grown: For life walker, lingers until calmed\n    feel adult → raise Grown (quickly)\n    see deeper → go the same way (strong)         only when young, not when in water\n    see shallower → go the same way (strong)      only when adult, only when in water\n    smell plant → approach                        not when form walker\n    touch plant → bite\n    always → wander (weak)\n    Walker\n      smell seed → approach\n      touch seed → bite",
   "written": true,
   "notes": [],
@@ -477,6 +517,8 @@
   "unit": "alive when spring comes, of 4",
   "gap": null,
   "note": "Does not pay against the plain body that also sleeps: all four of each wake in spring. Asleep, a body uses about a ninth of what it uses awake and standing still, so a plain body spends between an eighth and a fifth of its store on a whole winter and needs no fat. Fat is what design/body.md, section 5, says a sleep runs on; in the rig the sleep is nearly free. The win over the plain animal that stays awake is the doing of the species setting, not of the body.",
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    smell plant → approach\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -501,6 +543,8 @@
   "unit": "bites three of them eat in 800 beats",
   "gap": "The reader takes only one setting in a pair of brackets: \"(strong, sprinting)\" stops it, because it turns every comma into a space before it splits the settings on commas. The text is as the documents write it; the brain that is run is the same rows, read rightly.",
   "note": "Does not pay by more than the noise from map to map. The wader ate about a tenth more both ways it was run: 115 bites against 104 with the hunter started far up the shore, where it bit either body less than once in three runs, and 78 against 67 with it started among them, which is the setting kept. Long legs are quicker on mud and in the shallows, and that shows, but not by enough here to tell from chance on ten maps.",
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    Mood\n      Fear: lingers a long time\n    see bigger creature → raise Fear (quickly)\n    see bigger creature → move away (strong, sprinting)\n    feel Fear → wander (wide, sprinting)\n    see food left by the tide → approach   not when Fear\n    touch food left by the tide → bite\n    see the tide line → go along (weak)\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -508,10 +552,10 @@
   "over": [],
   "lines": 7,
   "moods": 1,
-  "with": 78.4,
+  "with": 82.9,
   "does": true,
   "against": {
-   "the same brain on the plain body": 67.2
+   "the same brain on the plain body": 69.9
   },
   "pays": false,
   "pass": false
@@ -524,6 +568,8 @@
   "unit": "more of them, eggs counted, after 1000 beats",
   "gap": null,
   "note": "Does not pay against six plain animals that each lay for themselves. This is the finding left open in design/mechanics.md for one breeder with helpers, and three bodies made for their jobs do not close it: one breeder lays one clutch at a time however well she is fed, so six layers out-lay her, and one egg-eater does not take enough to change that. The bodies do pay as bodies: the same three pages on plain bodies leave fewer. Written with breeding \"alone\", so that the brain decides who lays. Not shown: guards with no gut being fed by the foragers; they last the run on what they start with.",
+  "settled": null,
+  "why": null,
   "text": "\n    # the build\n    smell plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)\n    Breeder\n      always → lay\n    Forager\n      touch food to carry → grab           not when very carrying\n      see food to carry → approach         not when very carrying\n      see form breeder → approach (strong) only when very carrying\n      touch form breeder → give            only when carrying\n    Guard\n      see smaller creature → approach (sprinting)\n      touch smaller creature → sting\n      touch smaller creature → bite (strong)",
   "written": true,
   "notes": [],
@@ -531,11 +577,11 @@
   "over": [],
   "lines": 11,
   "moods": 0,
-  "with": 24.2,
+  "with": 43,
   "does": true,
   "against": {
-   "the same castes, each on the plain body": 14.4,
-   "the plain animal: six that each lay for themselves": 77.8
+   "the same castes, each on the plain body": 14.6,
+   "the plain animal: six that each lay for themselves": 82.6
   },
   "pays": false,
   "pass": false

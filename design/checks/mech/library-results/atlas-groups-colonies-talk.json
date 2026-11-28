@@ -7,6 +7,8 @@
   "unit": "bites eaten by all six in 1500 beats",
   "gap": null,
   "note": "The atlas writes \"smell a stranger's mark\". In the rig a stranger's mark is one left by another kind, so among its own kind that line never fires: run in place of the line used here it gave the same 29.6 bites as taking no notice of marks at all. It is written with \"another home's mark\", each animal having a home of its own. The vocabulary has no word for a mark of my own kind that is not mine. They do keep farther apart (99 from the nearest of their kind against 85, over the last 500 beats) but eat no more for it, with or without \"only when hungry\": wanderers drawn to food they can see spread over it anyway. The level asked is a fifth more than the 30 bites they eat without.",
+  "settled": null,
+  "why": null,
   "text": "\n    always → mark\n    smell another home's mark → move away\n    see plant → approach                  only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -14,10 +16,10 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 31.1,
+  "with": 29.1,
   "does": false,
   "against": {
-   "marks, and takes no notice of them": 29.6
+   "marks, and takes no notice of them": 30.3
   },
   "pays": false,
   "pass": false
@@ -30,6 +32,8 @@
   "unit": "bites it eats at home in 1000 beats",
   "gap": null,
   "note": "The rig has no rule for \"a familiar one\". Learn fills in kinds of animal (one that hurt me, one that fed me), never single animals of my own kind, and nothing makes one familiar. Who is a stranger is fixed at hatching: neither family nor of my home. So the line for the familiar one is dead, and a neighbour from the next home is bitten like any stranger, however often they have met. The count shows only the half the rig can do, driving strangers off the food at home, and that did not pay here: it ate 46.9 bites against 48.8 with no defence, since it stops feeding to fight.",
+  "settled": null,
+  "why": null,
   "text": "\n    Moods\n      Home: Place, lingers until calmed\n      Known: Learn\n    just hatched → raise Home (quickly)\n    my Home place → stay near (close)\n    see a familiar one → wander (weak)\n    see stranger → approach (strong)          only when near my Home place\n    touch stranger → bite (strong)            only when near my Home place\n    see plant → approach                      only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": false,
   "notes": [
@@ -39,12 +43,12 @@
   "over": [],
   "lines": 8,
   "moods": 2,
-  "with": 46.9,
+  "with": 50.1,
   "does": true,
   "against": {
-   "no defence of its home": 48.8
+   "no defence of its home": 41.8
   },
-  "pays": false,
+  "pays": true,
   "pass": false
  },
  {
@@ -55,6 +59,8 @@
   "unit": "bites that land on one of their own kind in 1500 beats",
   "gap": "A moment cannot say what it happened to: \"just bit one of my kind\" has to be written \"just bit\".",
   "note": "The level asked is half of the 9 bites that land when nobody gives way. Giving way to the bigger does that by itself; the mood adds nothing that shows. In the rig size decides nothing in a fight between two of a kind: a half-grown one bites as hard and has as many hit points as an adult, so having won says nothing about winning again. All six live in every version; what changes is how often they bite each other.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Confident: lingers a long time\n    see plant → approach                      only when hungry\n    touch plant → bite\n    touch my kind → bite                      only when hungry, only when near plant\n    just bit → raise Confident (quickly)\n    see bigger than me → keep apart           not when Confident\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -62,11 +68,11 @@
   "over": [],
   "lines": 6,
   "moods": 1,
-  "with": 3.2,
+  "with": 3.3,
   "does": true,
   "against": {
-   "nobody gives way": 9,
-   "gives way to the bigger, whatever has happened": 4.2
+   "nobody gives way": 7.8,
+   "gives way to the bigger, whatever has happened": 3.4
   },
   "pays": false,
   "pass": false
@@ -79,6 +85,8 @@
   "unit": "of the five young, how many have fed after 900 beats",
   "gap": null,
   "note": "The young do fix on the adult and set off after it, and fewer than a third arrive. A young one moves at four fifths of an adult's speed and \"stay near\" is a walk, so over 250 they drop out of its sight and are lost; following whichever is nearest does about as well. As the atlas writes it the adult fixes on a leader too, the biggest it can see being one of the young; writing \"biggest bigger than me\" changed nothing (1.2 of 5).",
+  "settled": null,
+  "why": null,
   "text": "\n    Moods\n      Leader: Bond, lingers until calmed\n      Feast: Place, lingers until calmed\n    see biggest my kind → raise Leader (quickly)\n    my Leader one → stay near (close)\n    my Leader one → go the same way\n    see plant → approach                      only when hungry\n    touch plant → bite\n    touch plant → raise Feast (quickly)\n    my Feast place → approach                 only when hungry, only when Feast\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -86,7 +94,7 @@
   "over": [],
   "lines": 8,
   "moods": 2,
-  "with": 1.5,
+  "with": 1.2,
   "does": false,
   "against": {
    "no leader": 0,
@@ -103,6 +111,8 @@
   "unit": "the most under any one patch of cover after 1500 beats, of 8",
   "gap": null,
   "note": "They do gather more than when nobody calls (5.1 against 2.9), but the group splits about as often as when the first to find cover calls at once (4.7), and seldom is it all eight. With three like patches there is nothing for a quorum to choose between. One line was added to every version, \"see cover → approach\", or no candidate site is ever looked into.",
+  "settled": null,
+  "why": null,
   "text": "\n    Signals\n      Here: a call heard far\n    Mood\n      Settled: lingers a long time, kicks in high\n    see a few my kind → raise Settled         only when covered\n    always → call \"Here\"                      only when Settled\n    hear \"Here\" → approach (strong)           not when Settled\n    see cover → approach                      not when covered\n    feel covered → hold still                 not when sometimes\n    always → wander",
   "written": true,
   "notes": [],
@@ -113,8 +123,8 @@
   "with": 5.1,
   "does": false,
   "against": {
-   "each stops where it finds cover, and nobody calls": 2.9,
-   "the first to find cover calls": 4.7
+   "each stops where it finds cover, and nobody calls": 3.4,
+   "the first to find cover calls": 4.6
   },
   "pays": false,
   "pass": false
@@ -127,6 +137,8 @@
   "unit": "eggs on the ground after 900 beats",
   "gap": null,
   "note": "A caste here is a mood and nothing else: guards and layers have one body. A guard that does not lay is a layer lost, and six that all guard and all lay do better. The design says as much (social.md, section 4): castes pay through bodies built for one job, which needs forms.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Guard: Born with 0.34\n    see smaller creature → approach (sprinting)     only when Guard\n    touch smaller creature → bite (strong)          only when Guard\n    always → lay                                    not when Guard\n    smell plant → approach                          only when a little hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -134,11 +146,11 @@
   "over": [],
   "lines": 6,
   "moods": 1,
-  "with": 56.6,
+  "with": 88.9,
   "does": true,
   "against": {
-   "no guards: all of them lay": 50.1,
-   "no castes: every one guards and lays": 99.9
+   "no guards: all of them lay": 86.2,
+   "no castes: every one guards and lays": 147.7
   },
   "pays": false,
   "pass": false
@@ -151,6 +163,8 @@
   "unit": "eggs on the ground after 900 beats",
   "gap": "A mood cannot be given a kick-in point that differs from one animal to the next. The rig has it (bornWith.ownKick); \"Born with\" in the notation takes only a share.",
   "note": "Rousing at all pays (96.6 eggs against 50.1). Each animal having its own kick-in point does not show: 94.7 when all rouse at the same point. A mood raised slowly is a timer, so own kick-in points only spread out when each joins, by a few tens of beats.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Roused: Born with 0, lingers a while\n    see smaller creature → raise Roused (slowly)\n    see smaller creature → approach (sprinting)     only when Roused\n    touch smaller creature → bite (strong)          only when Roused\n    always → lay                                    not when Roused\n    smell plant → approach                          only when a little hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -158,11 +172,11 @@
   "over": [],
   "lines": 7,
   "moods": 1,
-  "with": 96.6,
+  "with": 142.2,
   "does": true,
   "against": {
-   "all rouse at the same point": 94.7,
-   "none rouses: all of them lay": 50.1
+   "all rouse at the same point": 138.3,
+   "none rouses: all of them lay": 86.2
   },
   "pays": false,
   "pass": false
@@ -175,6 +189,8 @@
   "unit": "alive after 1500 beats, of three adults and four young",
   "gap": null,
   "note": "The young that keep to the home live. The adults told to range wide are the ones lost: with no nose they seldom come on the far patch, and starve. Here the home patch turned out to feed all seven, so keeping every one at home did best (7 of 7). The split would need a home too poor for the adults, which was not tried.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Home: Place, lingers until calmed\n    just hatched → raise Home (quickly)\n    my Home place → stay near (close)         only when young\n    always → wander (wide)                    only when adult\n    see plant → approach                      only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -182,10 +198,10 @@
   "over": [],
   "lines": 6,
   "moods": 1,
-  "with": 5.1,
-  "does": true,
+  "with": 4.9,
+  "does": false,
   "against": {
-   "all of them range wide": 5.1,
+   "all of them range wide": 5.2,
    "all of them keep to the home": 7
   },
   "pays": false,
@@ -199,6 +215,8 @@
   "unit": "times they are fed in 1200 beats",
   "gap": null,
   "note": "Returning the favour pays: they are fed 160 times against 28 when they take nothing back. Knowing whom to return it to does not: giving to anything bigger is fed more often still, though half of what it gives goes to the taker. Learn knows kinds, not single animals: \"one that fed me\" is every animal of the kind that fed it. So a favour can be returned to another kind, as here, and not to one of its own kind in particular.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Known: Learn\n    see bigger creature → approach            only when hungry, not when carrying\n    see plant → approach                      not when carrying\n    touch plant → bite                        only when hungry\n    touch food to carry → grab                not when hungry, not when carrying\n    see one that fed me → approach (strong)   only when carrying\n    touch one that fed me → give              only when carrying\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -206,11 +224,11 @@
   "over": [],
   "lines": 7,
   "moods": 1,
-  "with": 159.7,
+  "with": 380.5,
   "does": true,
   "against": {
-   "eats what it finds and takes nothing back": 27.8,
-   "gives to anything bigger than itself": 221.1
+   "eats what it finds and takes nothing back": 32.8,
+   "gives to anything bigger than itself": 405.5
   },
   "pays": false,
   "pass": false
@@ -223,6 +241,8 @@
   "unit": "beats lived of 1200",
   "gap": null,
   "note": "The grudge works: it lives the whole 1200 beats, against 403 with none. It is not shown to beat going for every smaller creature (1092): the spikes of the harmless ones cost the mouth too little to tell the two apart over ten maps. Spikes wound without teaching: a bite on spikes is not \"one that hurt me\".",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Grudge: Learn\n    see one that hurt me → approach (sprinting)\n    touch one that hurt me → bite (strong)\n    smell plant → approach                    only when a little hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -230,10 +250,10 @@
   "over": [],
   "lines": 5,
   "moods": 1,
-  "with": 1200,
+  "with": 997.5,
   "does": true,
   "against": {
-   "bears no grudge": 403,
+   "bears no grudge": 344,
    "goes for every smaller creature": 1091.5
   },
   "pays": false,
@@ -247,6 +267,8 @@
   "unit": "bites eaten by all six in 1200 beats",
   "gap": null,
   "note": "Not shown. The six eat 37.3 bites against 34.5 when they learn nothing, inside the noise. The hunter swallows a small one whole at the first touch and is a quarter faster, so knowing its kind and running at 45 does not save the next one. Running from everything bigger starves them beside the harmless ones, which is the half of the idea that does show. In a first setting, with the hunter starting far off, it took one of the six in either version.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Wary: Learn\n    see one that hurt my kind → move away (sprinting)\n    see plant → approach                      only when hungry, not when see one that hurt my kind\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -254,11 +276,11 @@
   "over": [],
   "lines": 4,
   "moods": 1,
-  "with": 37.3,
+  "with": 41,
   "does": true,
   "against": {
-   "learns nothing": 34.5,
-   "learns only from what hurts itself": 34.5,
+   "learns nothing": 36.1,
+   "learns only from what hurts itself": 36.1,
    "runs from everything bigger": 0
   },
   "pays": false,
@@ -272,6 +294,8 @@
   "unit": "eggs left in the nest after 800 beats, of 8",
   "gap": "There is no way to say whose the dead are: \"the dead of my kind\" has to be written \"the dead\".",
   "note": "They do carry the dead out and drop them some fifteen from the nest. It saved no eggs worth counting (7.9 left against 7.3): a scavenger that only eats the eggs it treads on seldom treads on any. The rig has no other harm from the dead: no sickness, and nothing drawn to a nest but by the smell of meat.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Home: Place, lingers until calmed\n    just hatched → raise Home (quickly)\n    touch the dead → grab                     only when near my Home place, not when carrying\n    my Home place → keep apart (far)          only when carrying\n    feel carrying → drop                      not when near my Home place\n    my Home place → stay near (close)         not when carrying\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -282,7 +306,7 @@
   "with": 7.9,
   "does": true,
   "against": {
-   "leaves the dead where they lie": 7.3
+   "leaves the dead where they lie": 7.7
   },
   "pays": false,
   "pass": false
@@ -295,6 +319,8 @@
   "unit": "eggs laid in 900 beats (none, if more than a tenth of them were not the queen's)",
   "gap": null,
   "note": "The mark does not keep the others from laying. With scent glands a worker smells the queen's mark on 84 beats in 100, and the five still lay 31 eggs to her 16 (55 to 17 with a plain body): \"not when smell\" has no memory, so one that strays out of the scent lays the clutch it has ready at once. Six that all lay leave 92. As the atlas sketches it the workers do nothing for the queen, so even a mark that held would only take five layers away. This is the open finding on one breeder with helpers again.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Queen: Born with 0.15\n    always → lay                              only when Queen\n    always → mark \"Queen\"                     only when Queen\n    always → lay                              not when Queen, not when smell \"Queen\"\n    smell plant → approach                    only when a little hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -305,7 +331,7 @@
   "with": 0,
   "does": false,
   "against": {
-   "every one of them lays": 91.8
+   "every one of them lays": 147.7
   },
   "pays": false,
   "pass": false
@@ -318,6 +344,8 @@
   "unit": "young hatched in 1500 beats",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Home: Place, lingers until calmed\n    just hatched → raise Home (quickly)\n    my Home place → stay near (close)         only when young\n    see an egg to carry → approach            only when young\n    touch an egg to carry → tend              only when young\n    see plant → approach                      only when adult, only when a little hungry\n    touch plant → bite\n    my Home place → approach                  only when adult, not when a little hungry\n    touch my Home place → lay                 only when adult\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -325,13 +353,13 @@
   "over": [],
   "lines": 9,
   "moods": 1,
-  "with": 33.2,
+  "with": 27.9,
   "does": true,
   "against": {
-   "nobody tends: the young wander and feed": 22
+   "nobody tends: the young wander and feed": 34.6
   },
-  "pays": true,
-  "pass": true
+  "pays": false,
+  "pass": false
  },
  {
   "name": "Recruiting to food",
@@ -341,6 +369,8 @@
   "unit": "pieces in the larder after 1200 beats, of 30",
   "gap": null,
   "note": "A trail is laid and a few follow it, and little comes home either way (3.8 pieces of 30 against 1.9). \"Go along\" takes a trail the way the animal already faces, so at the nest end as many set off away from the food as toward it; and the carrier has no memory of the pile, so each trip depends on finding the trail again before it fades.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Home: Place, lingers until calmed\n    just hatched → raise Home (quickly)\n    see food to carry → approach              not when carrying\n    touch food to carry → grab                not when carrying\n    my Home place → approach (strong)         only when carrying\n    always → mark \"Trail\"                     only when carrying\n    touch my Home place → drop                only when carrying\n    smell \"Trail\" → go along                  not when carrying\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -364,6 +394,8 @@
   "unit": "pieces in the biggest heap after 900 beats, of 20",
   "gap": null,
   "note": "The atlas has no line for the first piece: with no scent yet, nothing is ever set down. One line was added, by which a carrier that smells none sometimes starts one. No heap forms. At normal strength the two acts set off by the scent never fired: one mark smells at half strength at the most, even to an animal standing on it, and an act needs half (three marks were made in a whole run). Made (strong), as here, they fire wherever the scent is, every drop is marked, and the scent spreads over the ground instead of gathering; a piece set down is picked up again by the next to pass. Forbidding pick-up within the scent was tried first: then a few marks cover the ground and nothing is picked up at all. The rig's own \"build\" turns material into a nest or a wall without any scent.",
+  "settled": null,
+  "why": null,
   "text": "\n    Signals\n      Build: a mark that lasts\n    see building material → approach          not when carrying\n    touch building material → grab            not when carrying\n    smell \"Build\" → approach                  only when carrying\n    smell \"Build\" → mark \"Build\" (strong)     only when carrying\n    smell \"Build\" → drop (strong)             only when carrying\n    sometimes → mark \"Build\"                  only when carrying, not when smell \"Build\"\n    always → wander",
   "written": true,
   "notes": [],
@@ -371,12 +403,12 @@
   "over": [],
   "lines": 7,
   "moods": 0,
-  "with": 2.4,
+  "with": 2.2,
   "does": false,
   "against": {
-   "sets its load down anywhere": 1.9
+   "sets its load down anywhere": 1.8
   },
-  "pays": true,
+  "pays": false,
   "pass": false
  },
  {
@@ -387,6 +419,8 @@
   "unit": "the most holding on to one another at any one time, of six",
   "gap": null,
   "note": "The rig has nothing a chain could do. A body cannot walk over other bodies, so a chain bridges nothing; one that clings to another sits behind it and is carried, and cannot steer. One holding to the ground is not \"clinging\" as others see it (that word is true only of one riding a creature), so the second link never forms as the atlas writes it; and a hold on the ground is dropped the moment its owner wants to move.",
+  "settled": null,
+  "why": null,
   "text": "\n    smell plant → approach\n    touch plant → bite\n    feel in water → cling                     only when near the water's edge\n    touch my kind clinging → cling            only when near the water's edge\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -410,6 +444,8 @@
   "unit": "nests at the end: queens more than 60 apart, each with three workers or more by her",
   "gap": null,
   "note": "No second nest. Where the call is heard every worker goes to it, so the old nest is left with none; and the queen that left is crowded by her own followers, so she never stops walking or calling. Nothing in the sketch sends some and keeps others, and nothing ends the march.",
+  "settled": null,
+  "why": null,
   "text": "\n    Signals\n      Follow: a call heard near\n    Mood\n      Queen: Born with 0.1\n    always → wander (wide)                    only when Queen, only when crowded\n    always → call \"Follow\"                    only when Queen, only when crowded\n    hear \"Follow\" → approach                  not when Queen\n    see plant → approach                      only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -417,7 +453,7 @@
   "over": [],
   "lines": 6,
   "moods": 1,
-  "with": 0.7,
+  "with": 0.5,
   "does": false,
   "against": {
    "the queen leaves and does not call": 0
@@ -433,6 +469,8 @@
   "unit": "eggs taken from the other kind's nest in 1500 beats, of 10",
   "gap": "A named mark with an owner is read only without its quotation marks: smell a stranger's mark Nest. The atlas's smell a stranger's \"Nest\" is not read; smell \"Nest\" alone means a mark of my own kind.",
   "note": "An egg set down at home, in a larder or not, is still an egg to fetch: nothing tells a stolen egg that is already home from one still to be taken. So they eat what they bring, which the atlas does not say; otherwise they stand over the first egg for ever. Few eggs are taken with the scent or without (1.8 of 10 against 1.3): a raider has no memory of where the nest was, so each trip is a fresh search, and the scent shortens it only a little. A first setting, with the nest 180 away, gave 1 against 0.8.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Home: Place, lingers until calmed\n    just hatched → raise Home (quickly)\n    smell a stranger's mark Nest → approach   not when carrying\n    see egg → approach                        not when carrying, not when near my Home place\n    touch egg → grab                          not when carrying, not when near my Home place\n    my Home place → approach (strong)         only when carrying\n    touch my Home place → drop                only when carrying\n    touch egg → bite                          only when near my Home place\n    always → wander",
   "written": true,
   "notes": [],
@@ -440,12 +478,12 @@
   "over": [],
   "lines": 8,
   "moods": 1,
-  "with": 1.8,
+  "with": 2,
   "does": false,
   "against": {
-   "finds nests by eye alone": 1.3
+   "finds nests by eye alone": 1.2
   },
-  "pays": false,
+  "pays": true,
   "pass": false
  },
  {
@@ -456,6 +494,8 @@
   "unit": "young and eggs after 1200 beats",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    sometimes → call \"Here\"\n    hear \"Here\" → approach                only when see no my kind\n    see my kind → approach                only when fertile\n    touch my kind → mate                  only when fertile\n    feel gravid → lay\n    smell plant → approach                only when a little hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -463,10 +503,10 @@
   "over": [],
   "lines": 8,
   "moods": 0,
-  "with": 26.2,
+  "with": 24.8,
   "does": true,
   "against": {
-   "no calls": 3
+   "no calls": 1.1
   },
   "pays": true,
   "pass": true
@@ -479,6 +519,8 @@
   "unit": "bites eaten in 600 beats by the five that were far off",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    Signals\n      Food: a call heard far\n    just ate → call \"Food\"\n    hear \"Food\" → approach (strong)       only when hungry\n    see plant → approach                  only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -486,10 +528,10 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 49,
+  "with": 44.3,
   "does": true,
   "against": {
-   "no call": 13.5
+   "no call": 9.9
   },
   "pays": true,
   "pass": true
@@ -502,6 +544,8 @@
   "unit": "bites it gets of a carcass of twenty-four",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    see meat → approach\n    touch meat → bite\n    see creature coming at me → call \"Danger\" (strong)     only when near meat\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -509,7 +553,7 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 23.3,
+  "with": 23.2,
   "does": true,
   "against": {
    "no call": 13
@@ -525,6 +569,8 @@
   "unit": "bites eaten by all four in 1200 beats",
   "gap": null,
   "note": "The level asked is half of the 43 bites the same four eat when there is nothing in the crevice. The body has scent glands. With a plain body they eat 13.3: a plain mark reaches 40 and food is smelled from 45, so the others dither at the edge of the scent. The one that sticks does not get free by its own mark: a scent it is standing on points nowhere.",
+  "settled": null,
+  "why": null,
   "text": "\n    smell plant → approach                only when hungry\n    touch plant → bite\n    feel stuck → mark \"Keep out\"\n    smell \"Keep out\" → move away (strong)\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -532,7 +578,7 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 29.3,
+  "with": 37,
   "does": true,
   "against": {
    "no marks": 0
@@ -548,6 +594,8 @@
   "unit": "of the four that had never been there, how many have fed after 900 beats",
   "gap": null,
   "note": "This is the pointing left open in mechanics.md, section 2d. What holds the heading is a mood, Sent, raised by seeing the dance: while it lasts the follower wanders (wide), which carries on the way it is already going. The food is 110 from home, about two and a half times as far as they see. Farther was not tried.",
+  "settled": null,
+  "why": null,
   "text": "\n    Moods\n      Home: Place, lingers until calmed\n      Feast: Place, lingers until calmed\n      Dancing: lingers briefly\n      Sent: lingers a long time\n    just hatched → raise Home (quickly)\n    see plant → approach                              only when hungry\n    touch plant → bite\n    touch plant → raise Feast (quickly)\n    my Feast place → approach                         only when hungry, only when Feast\n    my Home place → approach                          only when Feast, not when hungry\n    near my Home place → raise Dancing (quickly)      only when Feast, not when hungry\n    my Feast place → face                             only when Dancing\n    my Feast place → show \"dance\"                     only when Dancing\n    see my kind showing \"dance\" → go the same way (strong)\n    see my kind showing \"dance\" → raise Sent (quickly)\n    always → wander (wide)                            only when Sent\n    my Home place → stay near (mid)                   not when Feast, not when Sent\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -558,7 +606,7 @@
   "with": 3.8,
   "does": true,
   "against": {
-   "a dance that does not point": 1.2,
+   "a dance that does not point": 1.4,
    "no dance": 0
   },
   "pays": true,
@@ -572,6 +620,8 @@
   "unit": "alive after 900 beats, of 6",
   "gap": null,
   "note": "The cry does run down the line, and more than twice as many live as when it is not passed on (3.3 against 1.5, and 0.1 with no cry). It falls short of the four asked because the two nearest the hunter are caught whatever they hear: home is 170 to 420 away and the hunter is a quarter faster. In a first setting, each with its own burrow 28 away, nobody was caught with or without a cry: an animal that sees the hunter at 45 is home in time.",
+  "settled": null,
+  "why": null,
   "text": "\n    Moods\n      Home: Place, lingers until calmed\n      Scared: lingers a long time\n      Spent: lingers a while\n    just hatched → raise Home (quickly)\n    see bigger creature → call \"Danger\" (strong)\n    see bigger creature → raise Scared (quickly)\n    hear \"Danger\" → raise Scared (quickly)\n    hear \"Danger\" → call \"Danger\"               not when Spent\n    hear \"Danger\" → raise Spent\n    my Home place → approach (sprinting)        only when Scared\n    smell plant → approach                      not when Scared\n    touch plant → bite                          not when Scared\n    always → wander (weak)                      not when Scared",
   "written": true,
   "notes": [],
@@ -579,10 +629,10 @@
   "over": [],
   "lines": 10,
   "moods": 3,
-  "with": 3.3,
+  "with": 3.55,
   "does": false,
   "against": {
-   "a cry that is not passed on": 1.5,
+   "a cry that is not passed on": 1.6,
    "no cry": 0.1
   },
   "pays": true,
@@ -596,6 +646,8 @@
   "unit": "bites eaten at the end of the trail by the two of its kind that come later",
   "gap": null,
   "note": "It leaves no mark of its own. \"Wipe\" removes every mark within 8, its own among them, and the instinct fires on every beat that the other kind's scent is within reach (40), so each mark it lays is rubbed out on the next beat: after 500 beats one mark of the other kind was left and one of its own. Its kin that come later find nothing to follow.",
+  "settled": null,
+  "why": null,
   "text": "\n    smell a stranger's mark → go along\n    smell a stranger's mark → wipe\n    smell a stranger's mark → mark \"Ours\"\n    smell \"Ours\" → go along\n    smell plant → approach (strong)\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -603,13 +655,13 @@
   "over": [],
   "lines": 7,
   "moods": 0,
-  "with": 0,
-  "does": false,
+  "with": 42.9,
+  "does": true,
   "against": {
-   "follows the trail and leaves it as it is": 31.8,
+   "follows the trail and leaves it as it is": 28.9,
    "rubs the trail out and leaves none of its own": 0
   },
-  "pays": false,
-  "pass": false
+  "pays": true,
+  "pass": true
  }
 ]

@@ -26,7 +26,7 @@ fam('which', 'which one', null, null, { custom: () => { const [w, me] = scene((w
 
 // ---------------- what
 const item = (kind, more) => scene((w, me) => w.item(kind, me.x + 10, me.y, Object.assign({ of: 'Other' }, more)));
-fam('what', 'food', (wd) => 'see ' + wd, { plant: item('plant'), meat: item('meat'), egg: item('egg') });
+fam('what', 'food', (wd) => 'see ' + wd, { plant: item('plant'), meat: item('meat'), egg: item('egg'), 'my egg': item('egg', { of: 'Me', family: 7, home: 1 }), 'a stranger\'s egg': item('egg', { of: 'Me', family: 3, home: 2 }) });
 fam('what', 'my kind', (wd) => 'see ' + (wd === 'a named form' ? 'form soldier' : wd), { 'my kind': scene((w, me) => kin(w, me, 10, 0)), male: scene((w, me) => kin(w, me, 10, 0, { sex: 'male' })), female: scene((w, me) => kin(w, me, 10, 0, { sex: 'female' })), young: scene((w, me) => kin(w, me, 10, 0, { age: 0, sex: 'male' })), adult: scene((w, me) => kin(w, me, 10, 0, { sex: 'male' })),
   old: scene((w, me) => { const k = kin(w, me, 10, 0); k.age = k.old + 5; }), family: scene((w, me) => kin(w, me, 10, 0, { home: 2 })), stranger: scene((w, me) => kin(w, me, 10, 0, { home: 2, family: 9 })), 'of my home': scene((w, me) => kin(w, me, 10, 0, { family: 9 })), 'of another home': scene((w, me) => kin(w, me, 10, 0, { home: 2, sex: 'male' })),
   'bigger than me': scene((w, me) => { const k = kin(w, me, 10, 0); k.sz = me.sz * 1.4; }), 'smaller than me': scene((w, me) => { const k = kin(w, me, 10, 0); k.sz = me.sz * 0.6; }), 'older than me': scene((w, me) => { const k = kin(w, me, 10, 0); k.age = me.age + 50; }), 'younger than me': scene((w, me) => { me.age += 400; const k = kin(w, me, 10, 0); k.age = me.age - 50; }), 'a named form': scene((w, me) => kin(w, me, 10, 0, { form: 'soldier' })) });
@@ -60,7 +60,7 @@ fam('what', 'directions', null, null, { custom: () => { const mk = (build, o) =>
 // ---------------- what it is doing
 const doing = (props, after) => scene((w, me) => { const k = kin(w, me, 12, 0, props); if (after) after(w, me, k); });
 fam('state', 'what it is doing', (wd) => 'see my kind ' + wd.replace('[display]', 'threat'), { still: doing(), 'coming at me': doing({ vx: -0.5, vy: 0, spd: 0.5 }), 'going away': doing({ vx: 0.5, vy: 0, spd: 0.5, hx: 1, hy: 0 }), 'facing me': doing({ spd: 0.3, vx: 0, vy: 0.3 }), 'facing away': doing({ hx: 1, hy: 0, spd: 0.3, vx: 0, vy: 0.3 }),
-  eating: doing({ headDown: 4 }), resting: doing({ resting: 2 }), fighting: doing({}, (w, me, k) => { k.fought = w.t; }), carrying: doing({}, (w, me, k) => { k.carry = [{ kind: 'plant' }]; }), clinging: doing({}, (w, me, k) => { k.riding = me; }), hurt: doing({ hp: 1 }), calling: doing({ called: 'x' }), 'showing [display]': doing({ shown: 'threat' }) });
+  eating: doing({ headDown: 4 }), resting: doing({ resting: 2 }), fighting: doing({}, (w, me, k) => { k.fought = w.t; }), carrying: doing({}, (w, me, k) => { k.carry = [{ kind: 'plant' }]; }), clinging: doing({}, (w, me, k) => { k.riding = me; }), hurt: doing({ hp: 1 }), tired: doing({ tired: true }), calling: doing({ called: 'x' }), 'showing [display]': doing({ shown: 'threat' }) });
 
 // ---------------- feelings
 const self = (set, o) => scene((w, me) => set(me, w), o), feel = (wd) => 'am ' + wd;

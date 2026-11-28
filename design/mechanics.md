@@ -434,8 +434,92 @@ One setting was found in which one breeder with helpers does pay: a queen with f
 
 **F. Sources too vague to write.** Castes and Division of labour give no instincts at all. Cheating gives no program. "Choose the best", "hunting roles by signal", "treat as my own" and "hold a territory" do not say what is done. Each agent's report lists its own.
 
+### Step 3.4, first round: the reader and the rules put right
+
+Done 28 November by the main thread, from the seven reports. Nothing here was done to make one behaviour pass: each change is to a fault that several behaviours met, or to a rule that did not do what the documents say. After it the five suites were run again, and then the whole library. **After it: bodies 73 of 73, noticing words all told apart, acting words 56 of 56, moods 20 of 20, signals and species settings 27 of 28. The library stands at 84 of 216:** 59 do not do what they say (66 before), 70 do it and do not pay (62 before), 3 cannot be written. The entries were written round the old faults, so the count of passes has hardly moved; the second round takes each failure in turn.
+
+**The notation.** These change how a brain is read, not what it does.
+
+| Was | Is now |
+|---|---|
+| Two settings in one pair of brackets stopped the reader | "(strong, sprinting)" is read |
+| "feel movement" was read as a feeling called movement, never true, and nothing said so | "feel" followed by a listed feeling, a mood, a ground or a form is a feeling. Anything else is the movement sense. A feeling with no rule fails the first test, and so does a phrase about marks with no rule |
+| A block for a sex or a form ran to the end of an indented text | A block is the lines indented under its heading. Where a text does not indent, it runs to the next heading, and "All" ends it. Young, Adult and Old are headings too. The heading is not one of an instinct's two conditions |
+| Whose mark could be said only the long way | `smell a stranger's "Nest"`, `smell my home's "Alarm"`, `smell no "Queen"` and `hear no "Here"` are read. "Hear no" was true even while the call was heard; that is put right |
+| "Born with" took a share and nothing else | "Born with 0.2, each its own kick-in point" |
+| A display's name had to be one word | It can be two |
+| Named foods of a world ("flower", "lichen") failed the first test | An entry lists the named foods of its world |
+| An entry that threw stopped the whole group | It is reported as failing |
+
+Decided, not changed: the settings of a whole species, the mix of a brood and the body of a form are **not** part of the notation. They are chosen in the designer, and a library entry gives them beside the text.
+
+**The rules of the stand-in.** Each has to be carried into `design/neural-blocks.md` or `design/body.md`.
+
+| Rule | Was | Is now |
+|---|---|---|
+| Reaching a place | An approach stopped two or three steps outside the edge of cover, a nest or a larder | A place is reached when the animal is well inside it; a remembered spot when it stands on it; a scent when it stands on it; a bank or an edge when it is beside it, as before |
+| A moment | "Just bitten" named who did it but not where | It says where: "just bitten → move away" moves away from the biter, and "just lost sight of it → approach" goes to where it was last seen |
+| A remembered place | Set to where the animal itself stood, again on every beat | It is where the thing was: the biter, the food, the nest. Where there was no thing, it is where the animal stood |
+| Standing on what it moves away from | No direction, so it did not move | It goes the way it faces |
+| Holding still, and facing | Stopped all movement, the animal's own flight or rush included | They are pulls like any other. It holds still unless something pulls harder |
+| An act on what it touches | Turned the body but did not stop it, so a hunter with no eyes walked past its prey | It stays by what it acts on unless something pulls it away |
+| What cannot be done this beat | Did not use the beat for a list of acts | True of every act: a sting out of its arc, a dig with nothing to dig, a lay with nothing to lay, a bite out of reach |
+| Biting with nothing named | Did nothing | It bites what it rides, or eats what it carries |
+| A rider's bite | A full wound, and no food for the rider | One that rides by a grip feeds as it rides: each bite is a small meal and a fifth of the wound. Locking jaws still wound in full |
+| Giving | A gland gave four times what it cost | Nothing is made from nothing. A meal brought up again loses half on the way; a gland gives twice as fast and loses nothing. Nothing is given to one that is full |
+| A creature that is carried | Still noticed, touched and bitten, by its carrier too; weighed as much as an adult | One it carries itself, or one in another's pouch, is not there to be noticed. It weighs what it is |
+| A bond | Stayed on a creature that had died | Passes to the next one that raises the mood |
+| Mating | Asked only that the other was willing | Where the other has chosen (a bond, or the one it faces), it has to be this one |
+| A count | Counted the start of an event, so two callers out of step were one | Each new one that sets it off is counted: two callers are two |
+| A habit | Rewarded for every habit whose notice had held lately | Rewarded for what was done: the pull that led, or the act carried out |
+| Camouflage | Failed at a creep | Works still or creeping, as the body document says |
+| Puffing up | Free | A puffed-up body can only shuffle |
+| Scent marks | One mark was too faint to set off an act; wiping removed the wiper's own | One fresh mark underfoot is at full strength. Wiping leaves its own marks. A stranger's mark is any that is neither mine nor my home's |
+| Sleep | Cost a ninth of standing still | Costs a fifth |
+| Cold | A resting body mended as fast as frost wounded it | A cold body does not mend. Cold and warm are felt a little sooner, so frost by day is cold |
+| The gap between clutches | 300 beats for every body | Shorter with a large brood organ and longer with a small one |
+| An egg's home | The home of its mother, wherever it hatched | The home of the nest it hatches in. Its family is still its mother's |
+| A mother | Was not family to her own young unless a family had been set | She is |
+| High ground | No farther sight | Up to half as far again |
+| Light, and the keeper | Followed without eyes | "Brighter" and "darker" need eyes; the keeper is noticed by eye or ear |
+| Smaller slips | | Ground burnt on a world's first beat counts as burnt. Food carried off no longer counts against the stand it grew in. Biting spikes teaches "one that hurt me". Holding on to the ground counts as clinging |
+
+**New mechanics,** each wanted by several behaviours.
+
+| Mechanic | For |
+|---|---|
+| **Founding and joining a home.** One that digs or builds and then lays there has founded a home, unless it is another room of the home it has. A grown animal that tends or builds in a nest of its kind takes that nest's home. The first is `design/social.md` section 3; the second settles a choice that section left open | Founding a new nest, Budding, Swarming, Raiders |
+| **A form can be of one sex,** and a change of form can be a change of sex | Tiny clinging mate, Sex change |
+| **Loose food drifts in a current** | Feeding in a current, Blibs |
+| **Slime dries** away from water, and faster in the heat | Slime body |
+| **Two kinds in one notice:** "a young one of my home", "male bigger than me". It counts as one of the instinct's two conditions | Contests, Feeding young, Herd led by its elders |
+| **A bond with a state:** "my Ally one fighting" | Joining a friend's fight |
+
+**The vocabulary: 352 words,** three added and one cut.
+
+| Word | Change | Why |
+|---|---|---|
+| my egg | Added | An egg of my family or my home. "Egg" alone stays another kind's |
+| a stranger's egg | Added | An egg of my kind that is neither. Wanted for throwing out a cuckoo's eggs and for raiding |
+| tired, of another | Added | "See smaller creature tired": one that is spent, or stung |
+| medium, for wandering | **Cut** | It could not be told from tight on 48 maps. The dial has two settings, tight and wide, and wandering with neither word is tight |
+
+**Tests changed,** each because a rule it leaned on was a fault.
+
+| Test | Change |
+|---|---|
+| Bristles and slime against riders; roll | They counted how long the carrier lived. A rider no longer eats its carrier alive, so they count the bites the riders get |
+| Gland | Passed on energy made from nothing. The food is now a walk from the young, and the gland pays because nothing is lost in the giving: 2.7 of 6 young alive against 1.8 |
+| Shed | Thirty maps, not ten: rolling also throws off locking jaws, and the two are closer than they were |
+| Wide, tight | Two settings. The far-food setting is shorter, 900 beats: ranging wide gets there sooner, 7.4 bites against 3.2 |
+| One breeder with helpers | A new setting: a home a walk from the feeding ground, where a hunter of small things waits; a queen that is mostly brood organ, helpers with a gland, young that stay at home and are fed. It passes on thirty maps, but the gain varies a great deal from map to map; the societies in the library are the fuller test |
+| Pointing (facing while showing) | The follower is given the mood the library's "Pointing the way" found: seeing the dance raises it, and while it lasts the follower ranges wide, which keeps the line. Food two and a half times as far off as they see; thirty maps: 13.1 bites against 4.8 |
+
+**Still open after this round:** mating each time (no advantage over mating once), and the behaviours that still fail, which go to a second round.
+
 ### The open findings from section 2
 
 - **Pointing** is settled: followers that watch a dance which points reach the food, 3.8 of 4 against 1.2 when it does not point ("Pointing the way").
-- **One breeder with helpers** pays in one setting (above) and fails in six others. To settle with the rules in C.
-- **Tight and medium wandering,** and **mating each time,** are still open.
+- **One breeder with helpers** passes its own test in a new setting (first round of 3.4, above), where the young are in danger at the feeding ground and the queen is mostly brood organ. Most of the societies built on it still fail; they go to the second round.
+- **Tight and medium wandering** is settled: the dial has two settings, tight and wide, and medium is cut.
+- **Mating each time** is still open.

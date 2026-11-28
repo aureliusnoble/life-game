@@ -7,6 +7,8 @@
   "unit": "bites the four eat in the spring",
   "gap": null,
   "note": "With one patch of food at each end the travellers reached the right edge of the map in spring and were 150 away from the patch along it, having drifted in winter. A compass finds a latitude, not a place, so the grounds here are bands across the map.",
+  "settled": null,
+  "why": null,
   "text": "\n    see south → approach                   only when autumn\n    see north → approach                   only when spring\n    smell plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -14,11 +16,11 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 12.8,
+  "with": 11.4,
   "does": true,
   "against": {
    "no journey": 0,
-   "south in autumn, and no way back": 0.3
+   "south in autumn, and no way back": 0
   },
   "pays": true,
   "pass": true
@@ -31,6 +33,8 @@
   "unit": "bites the four eat in the spring",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    see downhill → approach                only when autumn\n    see uphill → approach                  only when spring\n    smell plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -38,11 +42,11 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 10.1,
+  "with": 12.7,
   "does": true,
   "against": {
-   "stays high": 1.7,
-   "comes down, and stays down": 1.6
+   "stays high": 2,
+   "comes down, and stays down": 3.6
   },
   "pays": true,
   "pass": true
@@ -55,6 +59,8 @@
   "unit": "bites the four eat in the spring",
   "gap": null,
   "note": "The source says only \"move between biomes as food comes and goes\". It is written here with two remembered places. The setting gives each animal the memory of where it wintered last year; the summer ground it learns for itself in the 300 beats of summer the test begins with. A first-year animal has no winter ground to go to: that would need a leader to follow, which is another behaviour.",
+  "settled": null,
+  "why": null,
   "text": "\n    Moods\n      Summer: Place, lingers until calmed\n      Winter: Place, lingers until calmed\n    touch plant → raise Summer (quickly)       only when summer\n    touch plant → raise Winter (quickly)       only when winter\n    my Winter place → approach                 only when autumn\n    my Summer place → approach                 only when spring\n    smell plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -62,10 +68,10 @@
   "over": [],
   "lines": 7,
   "moods": 2,
-  "with": 17.3,
+  "with": 16.6,
   "does": true,
   "against": {
-   "no memory of either ground": 0,
+   "no memory of either ground": 3.3,
    "remembers the winter ground and not the summer one": 0
   },
   "pays": true,
@@ -79,6 +85,8 @@
   "unit": "bites the six eat in 1500 beats",
   "gap": null,
   "note": "In the rig the keeper is noticed from any distance and without eyes, so \"raised only when young by see my keeper\" tames every young one alive while a keeper is out, wherever it is.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Tame: lingers until calmed\n    see my keeper → raise Tame                 only when young\n    see my keeper → stay near (close)          only when Tame\n    smell plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -86,10 +94,10 @@
   "over": [],
   "lines": 5,
   "moods": 1,
-  "with": 93.6,
+  "with": 103.6,
   "does": true,
   "against": {
-   "never tamed": 0.9
+   "never tamed": 2.8
   },
   "pays": true,
   "pass": true
@@ -102,6 +110,8 @@
   "unit": "bites eaten in the 800 beats after training",
   "gap": "Two settings in one pair of brackets, such as (weak, habit) or (strong, sprinting), are not read: the reader turns the comma into a space before it reads the brackets. An instinct can be given one setting and no more.",
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    see rock → approach (weak, habit)\n    see scrub → approach (weak, habit)\n    see plant → approach\n    touch plant → bite\n    always → wander",
   "written": true,
   "notes": [],
@@ -109,13 +119,13 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 96.1,
+  "with": 82.4,
   "does": true,
   "against": {
-   "the same instincts, not marked as habits": 8.2
+   "the same instincts, not marked as habits": 82.4
   },
-  "pays": true,
-  "pass": true
+  "pays": false,
+  "pass": false
  },
  {
   "name": "Following the tide out",
@@ -125,6 +135,8 @@
   "unit": "alive after sixteen tides, of 3",
   "gap": null,
   "note": "\"See deeper → go along\" does nothing in the rig: go along follows an edge, a bank, a wall or a trail of marks, and a direction is none of these. The source says it should follow the tide line. The sight of the food is what takes them out. Being caught by the tide kills slowly: one that takes no notice of it eats more than twice as fast while it lives (133 bites against 55 in twelve tides, for three) and is dead by about the twelfth tide. Counted in bites over twelve tides the behaviour loses; counted in lives it wins.",
+  "settled": null,
+  "why": null,
   "text": "\n    see deeper → go along (creeping)           only when tide falling\n    see food left by the tide → approach\n    see shallower → approach (strong)          only when tide rising\n    see the tide line → stay near (far apart)\n    touch food left by the tide → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -148,6 +160,8 @@
   "unit": "young alive after 1500 beats",
   "gap": null,
   "note": "The source writes \"on shallows, no upstream → lay\". The rig reads \"see no upstream\" as \"see upstream\": \"no\" is not applied to a direction. It is written here as \"not when in a current\", which the vocabulary has. The pull of \"upstream\" is as strong as the current is fast (the rig does not make it a unit arrow), so in slack water it is barely felt.",
+  "settled": null,
+  "why": null,
   "text": "\n    see upstream → approach (strong)           only when gravid\n    touch shallows → lay                       only when gravid, not when in a current\n    see female → approach                      only when male, only when fertile\n    touch female → mate                        only when male\n    touch male → mate                          only when female\n    see deeper → approach                      not when in water\n    smell plant → approach                     only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -155,13 +169,13 @@
   "over": [],
   "lines": 9,
   "moods": 0,
-  "with": 19,
+  "with": 16,
   "does": true,
   "against": {
-   "lays where she is": 13.3
+   "lays where she is": 16.4
   },
-  "pays": true,
-  "pass": true
+  "pays": false,
+  "pass": false
  },
  {
   "name": "Breeding on the spring flood",
@@ -171,6 +185,8 @@
   "unit": "young alive 1200 beats after the flood",
   "gap": null,
   "note": "The rig has no link between a flood and food, so the setting supplies it: nothing grows until the water rises, and then there is plenty. The species lays once, with everything; with repeated laying a female that has waited 1800 beats without food has nothing left to make eggs from. The moment lasts four beats, so Ready has to be raised quickly; raised at the ordinary rate it never comes on.",
+  "settled": null,
+  "why": null,
   "text": "\n    # Species: once, with everything\n    Mood\n      Ready: lingers a while\n    the water just rose → raise Ready (quickly)\n    feel gravid → lay                          only when Ready\n    see female → approach                      only when male, only when fertile\n    touch female → mate                        only when male\n    touch male → mate                          only when female\n    smell plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -181,10 +197,10 @@
   "with": 2.7,
   "does": true,
   "against": {
-   "lays as soon as she is gravid": 0.4
+   "lays as soon as she is gravid": 2
   },
-  "pays": true,
-  "pass": true
+  "pays": false,
+  "pass": false
  },
  {
   "name": "Decoys",
@@ -194,6 +210,8 @@
   "unit": "alive after 600 beats, of 10",
   "gap": null,
   "note": "The decoy goes to the hunter, is killed in a few bites, and the hunter goes on to the rest. It changes which one dies and not how many. As sketched it would need a decoy that is hard to kill, or a hunter that is satisfied with one.",
+  "settled": null,
+  "why": null,
   "text": "\n    Moods\n      Decoy: Born with 0.1\n      Fear: lingers a long time\n    see bigger creature → approach             only when Decoy\n    see bigger creature → call \"Here\" (strong) only when Decoy\n    see bigger creature → raise Fear (quickly) not when Decoy\n    see bigger creature → move away (sprinting)   not when Decoy\n    feel Fear → wander (sprinting)\n    smell plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -201,10 +219,10 @@
   "over": [],
   "lines": 8,
   "moods": 2,
-  "with": 8.3,
-  "does": true,
+  "with": 7.6,
+  "does": false,
   "against": {
-   "no decoys: all run": 8.3
+   "no decoys: all run": 8.6
   },
   "pays": false,
   "pass": false
@@ -217,6 +235,8 @@
   "unit": "pieces of food in the larder after 2400 beats",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Beacon: Born with 0.15\n    Signals\n      Home: a call heard far\n    always → hold still                        only when Beacon\n    always → call \"Home\"                       only when Beacon\n    hear \"Home\" → approach (strong)            only when carrying, not when Beacon\n    touch a larder → drop                      only when carrying\n    touch plant → bite                         only when hungry\n    touch food to carry → grab                 not when Beacon\n    see food to carry → approach               not when carrying, not when Beacon\n    see a larder → approach                    only when carrying\n    always → wander",
   "written": true,
   "notes": [],
@@ -224,7 +244,7 @@
   "over": [],
   "lines": 9,
   "moods": 1,
-  "with": 16.1,
+  "with": 15.2,
   "does": true,
   "against": {
    "no beacons: they look for home by eye": 1.7
@@ -240,6 +260,8 @@
   "unit": "beats lived, of 1500",
   "gap": null,
   "note": "Against a hunter that hunts by eye, coming out together did not lengthen lives. The hunter kills no faster than it can find them either way, so there is no swamping it. Against a hunter that also comes to calls it was far worse (516 beats lived against 1058): the call that keeps them in step gives them away. Whether they do fall into step was not counted.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Out: Rhythm 160\n    always → call \"Out\"                        only when Out\n    hear \"Out\" → hurry Out (quickly)           not when Out\n    always → hide                              not when Out\n    smell plant → approach                     only when Out\n    touch plant → bite                         only when Out\n    always → wander (weak)                     only when Out",
   "written": true,
   "notes": [],
@@ -247,10 +269,10 @@
   "over": [],
   "lines": 6,
   "moods": 1,
-  "with": 886.69375,
+  "with": 1062.2625,
   "does": true,
   "against": {
-   "each on its own clock": 1058.14375
+   "each on its own clock": 1028.09375
   },
   "pays": false,
   "pass": false
@@ -263,6 +285,8 @@
   "unit": "beats lived, of 600",
   "gap": "A mood cannot be written as \"each with its own kick-in point\", the second option of Born with. The reader takes \"Born with\" and a share and nothing more.",
   "note": "As the source sketches it (show when nobody is showing) all five start and stop together: in 1500 beats all five were on watch on 439 and exactly one on 163. With each given its own kick-in point exactly one is on watch on 1057 of 1500. Two rows are added so that fear ends the watch; without them \"hold still\" keeps the sentinel where it stands while the hunter comes. It still does not pay. The call says that there is danger and not where: hearers run from the caller, not from the hunter.",
+  "settled": null,
+  "why": null,
   "text": "\n    Moods\n      Watch: Born with 0, each with its own kick-in point, lingers a while\n      Fear: lingers a long time\n    Signals\n      Alarm: a call heard far\n    see no my kind showing \"Watch\" → raise Watch (slowly)    not when hungry, not when Fear\n    always → show \"Watch\"                      only when Watch\n    always → hold still                        only when Watch, not when Fear\n    see bigger creature → call \"Alarm\" (strong)   only when Watch\n    hear \"Alarm\" → raise Fear (quickly)\n    hear \"Alarm\" → move away (sprinting)\n    see bigger creature → raise Fear (quickly)\n    see bigger creature → move away (sprinting)\n    feel Fear → wander (sprinting)\n    smell plant → approach                     not when Watch\n    touch plant → bite                         not when Watch\n    always → wander (weak)                     not when Watch",
   "written": true,
   "notes": [],
@@ -270,10 +294,10 @@
   "over": [],
   "lines": 12,
   "moods": 2,
-  "with": 455.98999999999995,
+  "with": 449.32,
   "does": false,
   "against": {
-   "no sentinel: each looks out for itself": 519.23
+   "no sentinel: each looks out for itself": 519.22
   },
   "pays": false,
   "pass": false
@@ -286,6 +310,8 @@
   "unit": "times it is fed in six days",
   "gap": null,
   "note": "The source says \"in a narrow gap → hold still\". The vocabulary has no word for a narrow gap; \"a crossing\" is used. Paid has to be raised quickly: the moment of being fed is short, and at the ordinary rate the mood never comes on. The travellers are part of the setting: they give to whatever is bigger and stops them. Stepping back does not clear the way. \"Move away\" takes the keeper straight back from the one that paid, along the line that one wants to travel, and a body cannot pass a bigger one; the vocabulary has no way to step to one side. So most travellers starve at the gate either way: on three maps 2, 4 and 1 of 4 were alive at the end, against 0, 1 and 1 when the keeper never moves.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Paid: lingers briefly\n    see a crossing → approach                  not when Paid\n    touch a crossing → hold still              not when Paid\n    just fed → raise Paid (quickly)\n    see smaller creature → move away           only when Paid",
   "written": true,
   "notes": [],
@@ -293,10 +319,10 @@
   "over": [],
   "lines": 4,
   "moods": 1,
-  "with": 20.2,
+  "with": 23.4,
   "does": false,
   "against": {
-   "sits in the gap and never steps aside": 18.6
+   "sits in the gap and never steps aside": 20
   },
   "pays": false,
   "pass": false
@@ -309,6 +335,8 @@
   "unit": "eggs the six eat in 1200 beats",
   "gap": null,
   "note": "The source writes \"a stranger's \\\"Nest\\\"\". The reader takes smell \"X\" as my own kind's mark only, so whose mark it is has to be written out: smell a stranger's mark Nest. A Count of calls heard counts the times a call begins to be heard. One caller gives a count every three beats; two callers out of step are heard without a break and give none. So the count is a wait, not a number of raiders. On three maps the raiders that mustered ate 9, 7 and 0 eggs and lost 4, 1 and 0 of six; those that went in one by one ate 6, 6 and 0 and lost 1 each time.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Ready: Count 12, lingers a long time\n    Signals\n      Muster: a call heard far\n      Go: a call heard far\n    smell a stranger's mark Nest → call \"Muster\"       not when Ready\n    smell a stranger's mark Nest → hold still          not when Ready, not when hear \"Go\"\n    hear \"Muster\" → approach                           not when Ready\n    hear \"Muster\" → raise Ready\n    always → call \"Go\"                                 only when Ready\n    smell a stranger's mark Nest → approach            only when Ready\n    smell a stranger's mark Nest → approach            only when hear \"Go\"\n    near egg → approach\n    touch egg → bite\n    always → wander",
   "written": true,
   "notes": [],
@@ -316,10 +344,10 @@
   "over": [],
   "lines": 10,
   "moods": 1,
-  "with": 4.4,
+  "with": 4.6,
   "does": false,
   "against": {
-   "each goes in as it finds the nest": 7.8
+   "each goes in as it finds the nest": 10.7
   },
   "pays": false,
   "pass": false
@@ -332,6 +360,8 @@
   "unit": "kills of 6 in 900 beats",
   "gap": null,
   "note": "The plainer version is the same hunter led by its eyes, which see little on a dark night; so this shows a nose at night as much as it shows the wind. A hunter with another sense that works in the dark would be the fairer rival, and needs another body. It pays (1.3 kills against 0.5) and falls short of the two kills that were set as its level before it was run.",
+  "settled": null,
+  "why": null,
   "text": "\n    smell smaller creature → approach (creeping)\n    see smaller creature facing me → hold still\n    touch smaller creature → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -342,7 +372,7 @@
   "with": 1.3,
   "does": false,
   "against": {
-   "goes by what it sees, from any side": 0.45
+   "goes by what it sees, from any side": 0.5
   },
   "pays": true,
   "pass": false
@@ -355,6 +385,8 @@
   "unit": "eggs and young gained in the first 600 beats of spring",
   "gap": null,
   "note": "The source has the founders rest \"at my Home place\" and the workers die of age. Here the year is cut to 3100 beats, nobody dies of age, and the founders rest where winter finds them. The rule on the brood mix is a species setting, which the notation cannot write.",
+  "settled": null,
+  "why": null,
   "text": "\n    # Species: breeds alone; brood mix: founder 0.1; brood mix: founder 0.9 when autumn\n    smell plant → approach                     only when hungry\n    touch plant → bite\n    always → wander (weak)\n    Founder\n      always → rest                            only when winter\n      always → lay                             not when winter\n      always → dig                             only when spring",
   "written": true,
   "notes": [],
@@ -362,11 +394,11 @@
   "over": [],
   "lines": 6,
   "moods": 0,
-  "with": 35,
+  "with": 35.6,
   "does": true,
   "against": {
-   "the same brood all year": 6.2,
-   "founders that do not lie up": 13.3
+   "the same brood all year": 3.1,
+   "founders that do not lie up": 10.5
   },
   "pays": true,
   "pass": true
@@ -379,6 +411,8 @@
   "unit": "eggs and young gained in the 600 beats after the breeder dies",
   "gap": null,
   "note": "The mark does what it says: the workers lay once the breeder is dead and her mark has faded, and a home whose workers never lay gains nothing. But a home where every one lays from the start gains as much. Holding the workers back has no gain of its own in the rig: the open finding on one breeder with helpers, again.",
+  "settled": null,
+  "why": null,
   "text": "\n    # Species: breeds alone; brood mix: worker 1\n    Signals\n      Queen: a mark that fades soon\n    smell plant → approach                     only when hungry\n    touch plant → bite\n    always → wander (weak)\n    Breeder\n      always → mark \"Queen\"\n      always → lay\n    Worker\n      always → lay                             not when smell \"Queen\"",
   "written": true,
   "notes": [],
@@ -386,11 +420,11 @@
   "over": [],
   "lines": 6,
   "moods": 0,
-  "with": 11,
+  "with": 13,
   "does": true,
   "against": {
    "workers that never lay": 0,
-   "every one lays, mark or no mark": 13.2
+   "every one lays, mark or no mark": 11.1
   },
   "pays": false,
   "pass": false
@@ -403,6 +437,8 @@
   "unit": "eggs and young gained in the 600 beats after the breeder dies",
   "gap": null,
   "note": "The source writes smell no \"Queen\". The reader does not take \"no\" with a quoted mark; it has to be written smell no my kind's mark Queen. The row \"mark Queen, only when Heir\" is added so that the first worker to change stops the others; without it every worker changes, since a mood that is for life cannot be calmed once it is on.",
+  "settled": null,
+  "why": null,
   "text": "\n    # Species: breeds alone; brood mix: worker 1\n    Mood\n      Heir: For life breeder, lingers until calmed\n    Signals\n      Queen: a mark that fades soon\n    smell no my kind's mark Queen → raise Heir (slowly)\n    smell \"Queen\" → calm Heir (quickly)\n    always → mark \"Queen\"                      only when Heir\n    smell plant → approach                     only when hungry\n    touch plant → bite\n    always → wander (weak)\n    Breeder\n      always → mark \"Queen\"\n      always → lay",
   "written": true,
   "notes": [],
@@ -410,7 +446,7 @@
   "over": [],
   "lines": 8,
   "moods": 1,
-  "with": 34.9,
+  "with": 36.6,
   "does": true,
   "against": {
    "no heir": 0
@@ -426,6 +462,8 @@
   "unit": "eggs and young of the home after three raids",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    # Species: breeds alone\n    Mood\n      Soldier: For life soldier, kicks in high\n    Signals\n      Alarm: a mark that fades soon\n    see creature → mark \"Alarm\" (strong)\n    smell my home's mark Alarm → raise Soldier (quickly)    only when young\n    always → lay\n    smell plant → approach                     only when hungry\n    touch plant → bite\n    always → wander (weak)\n    Soldier\n      see creature → approach (sprinting)\n      touch creature → bite (strong)",
   "written": true,
   "notes": [],
@@ -433,10 +471,10 @@
   "over": [],
   "lines": 8,
   "moods": 1,
-  "with": 32.9,
+  "with": 34,
   "does": true,
   "against": {
-   "no soldiers": 23.6
+   "no soldiers": 25.9
   },
   "pays": true,
   "pass": true
@@ -449,6 +487,8 @@
   "unit": "bites the three from the other home get in 1500 beats",
   "gap": null,
   "note": "\"More when near my Home place\" was not tested apart from the fighting itself.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Home: Place, lingers until calmed\n    just hatched → raise Home (quickly)\n    see of another home → approach             more when near my Home place\n    touch of another home → bite               more when near my Home place\n    my Home place → stay near\n    smell plant → approach                     only when hungry\n    touch plant → bite                         only when hungry\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -456,7 +496,7 @@
   "over": [],
   "lines": 7,
   "moods": 1,
-  "with": 2.2,
+  "with": 2.5,
   "does": true,
   "against": {
    "does not fight": 70.1
@@ -472,6 +512,8 @@
   "unit": "young at the raiders' home that carry its scent, after 1600 beats",
   "gap": null,
   "note": "The raid itself can be written and run. What cannot happen in the rig is the last step: an egg keeps the home of the one that laid it, wherever it hatches and whoever tends it, so stolen eggs hatch as members of the home they were stolen from. The rule in neural-blocks.md section 8 (a creature carries the scent of the home where it hatched) is missing. \"Egg\" means an egg of another kind; for an egg of its own kind the word is \"an egg to carry\", which does not tell another home's eggs from its own.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Home: Place, lingers until calmed\n    just hatched → raise Home (quickly)\n    smell another home's mark Nest → approach  not when carrying\n    touch an egg to carry → grab               not when near my Home place\n    my Home place → approach (strong)          only when carrying\n    touch my Home place → drop                 only when carrying\n    always → wander",
   "written": true,
   "notes": [],
@@ -495,17 +537,16 @@
   "unit": "beats the two friends live, of 500",
   "gap": null,
   "note": "Cannot be written, for two reasons. The rig cannot notice what a bonded one is doing: \"my Ally one\" is read only when nothing follows it. And \"the one it is facing\" in the rig is the one the actor itself is facing, not the one the noticed creature is facing, which is what rule 8 of neural-blocks.md section 2 says and what this behaviour needs.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Ally: Bond, lingers until calmed\n    near my kind → raise Ally (quickly)        not when Ally\n    see my Ally one fighting → approach (facing)\n    see my Ally one fighting → bite (facing)\n    smell plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
-  "written": false,
-  "notes": [
-   "no rule for \"see my Ally one fighting\"",
-   "no rule for \"see my Ally one fighting\""
-  ],
+  "written": true,
+  "notes": [],
   "fits": true,
   "over": [],
   "lines": 6,
   "moods": 1,
-  "with": 95.8,
+  "with": 95.55,
   "does": false,
   "against": {
    "no friend": 95.8
@@ -521,6 +562,8 @@
   "unit": "bites the five at home eat in 1500 beats",
   "gap": null,
   "note": "This is the open finding on pointing from mechanics.md section 2d, written as a whole behaviour. A follower takes its heading from the one that shows and then keeps it by wandering wide while a mood lasts; nothing in the vocabulary holds a heading exactly. It pays (8.8 bites against 2 when each searches for itself) and falls short of the level of 15 set before it was run: some of the five reach the food and most do not.",
+  "settled": null,
+  "why": null,
   "text": "\n    Moods\n      Home: Place, lingers until calmed\n      Found: Place, lingers a long time\n    just hatched → raise Home (quickly)\n    just ate → raise Found (quickly)\n    my Found place → approach (strong)         only when hungry\n    smell plant → approach (strong)            only when a little hungry\n    touch plant → bite\n    Mood\n      Sent: lingers until calmed\n    my Home place → approach                   only when Found, not when a little hungry\n    my Found place → face                      only when near my Home place, not when hungry\n    my Found place → show \"Found\"              only when near my Home place, not when hungry\n    see my kind showing \"Found\" → go the same way (strong)\n    see my kind showing \"Found\" → raise Sent (quickly)\n    just ate → calm Sent (quickly)\n    always → wander (wide)                     only when Sent\n    my Home place → stay near (close)          not when Sent, not when Found",
   "written": true,
   "notes": [],
@@ -528,10 +571,10 @@
   "over": [],
   "lines": 13,
   "moods": 3,
-  "with": 8.75,
+  "with": 9.95,
   "does": false,
   "against": {
-   "no showing: each hungry one searches for itself": 1.95
+   "no showing: each hungry one searches for itself": 2.4
   },
   "pays": true,
   "pass": false
@@ -544,6 +587,8 @@
   "unit": "bites it has eaten, and bites standing in its garden, after 2500 beats",
   "gap": null,
   "note": "Sowing pays: one that cannot crack the seeds and does not sow them eats nothing. Tending and guarding add little: 15.4 against 12.1 with neither, inside the noise from map to map. Counted in bites eaten alone the versions are the same, because each eats only when hungry.",
+  "settled": null,
+  "why": null,
   "text": "\n    Mood\n      Garden: Place, lingers until calmed\n    just hatched → raise Garden (quickly)\n    see fallen seed → approach                 not when carrying\n    touch fallen seed → grab                   not when near my Garden place\n    my Garden place → approach (strong)        only when carrying\n    touch my Garden place → drop               only when carrying\n    touch plant → tend                         only when near my Garden place, not when hungry\n    see plant → approach                       only when hungry\n    touch plant → bite                         only when hungry\n    see stranger → approach (sprinting)        only when near my Garden place\n    touch stranger → bite (strong)             only when near my Garden place\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -551,7 +596,7 @@
   "over": [],
   "lines": 11,
   "moods": 1,
-  "with": 15.38235294117647,
+  "with": 16.214705882352938,
   "does": true,
   "against": {
    "no garden": 0,
@@ -568,6 +613,8 @@
   "unit": "bites of food in the larder after 3000 beats",
   "gap": null,
   "note": "The source writes \"touch stored food → tend\". The vocabulary has no word for stored food; it is written as a plant touched at a larder. It tends only some of the time: an animal that is tending sees only what is near, and one that tends whenever it can never looks up to see the food it has still to fetch. In the rig a tended plant grows to twice a whole piece and gets no richer, and tended meat keeps; \"ripens into richer food\" has no rule. It ends with less than one that only stores (10.3 bites against 21.2): time spent tending is time not fetching, and a tended piece grows slowly.",
+  "settled": null,
+  "why": null,
   "text": "\n    see food to carry → approach (strong)      not when carrying\n    touch food to carry → grab\n    see a larder → approach                    only when carrying\n    touch a larder → drop                      only when carrying\n    touch plant → tend                         only when touch a larder, only when sometimes\n    see a larder → stay near (close)           not when carrying\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -575,13 +622,13 @@
   "over": [],
   "lines": 7,
   "moods": 0,
-  "with": 10.346470588235295,
+  "with": 25.028235294117646,
   "does": false,
   "against": {
-   "stores, and does not tend": 21.17647058823529,
+   "stores, and does not tend": 21.76470588235294,
    "no larder": 0
   },
-  "pays": false,
+  "pays": true,
   "pass": false
  },
  {
@@ -592,6 +639,8 @@
   "unit": "beats lived of 2000, with nothing to eat but its host",
   "gap": null,
   "note": "In the rig a bite on a living animal wounds it and feeds the biter nothing, unless the animal is small enough to swallow. The rule in neural-blocks.md section 4 (a small, slow bite from a clinging creature feeds it) is missing. So the parasite is never less hungry, never lets go, and starves on its host.",
+  "settled": null,
+  "why": null,
   "text": "\n    see bigger creature facing away → approach (creeping)\n    touch bigger creature → cling              not when clinging\n    touch bigger creature → bite               only when clinging, only when hungry\n    always → let go                            only when clinging, not when hungry\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -599,12 +648,12 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 823,
+  "with": 1289.8,
   "does": false,
   "against": {
-   "bites, and does not take hold": 818.7
+   "bites, and does not take hold": 819.9
   },
-  "pays": false,
+  "pays": true,
   "pass": false
  },
  {
@@ -615,6 +664,8 @@
   "unit": "beats lived of 600",
   "gap": null,
   "note": "The display is called \"Clean\": the reader does not take a name of two words after \"showing\". Rolling alone does all of it here: the riders are thrown and crushed, and all three hosts live with or without the cleaning. Being cleaned only sets a rider down beside its host, where it can take hold again.",
+  "settled": null,
+  "why": null,
   "text": "\n    feel clung to → roll\n    feel clung to → show \"Clean\"\n    see my kind showing \"Clean\" → approach\n    touch my kind showing \"Clean\" → tend\n    smell plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -625,7 +676,7 @@
   "with": 600,
   "does": true,
   "against": {
-   "does nothing about them": 55.366666666666674,
+   "does nothing about them": 219.9,
    "rolls, and nobody cleans": 600
   },
   "pays": false,
@@ -639,6 +690,8 @@
   "unit": "young alive after 1500 beats",
   "gap": null,
   "note": "Cannot be written: there is no word for noticing that another creature is tired. Two more things are missing. The sheet has one sting, which in the rig wounds and tires at once; \"built to wound or to tire\" is not a choice. And in the rig any smaller animal can be grabbed and carried without being tired first, and goes on acting while it is carried.",
+  "settled": null,
+  "why": null,
   "text": "\n    # Species: breeds alone\n    Mood\n      Nest: Place, lingers until calmed\n    just hatched → raise Nest (quickly)\n    see smaller creature → approach            not when carrying\n    touch smaller creature → sting\n    touch tired creature → grab\n    my Nest place → approach (strong)          only when carrying\n    touch my Nest place → drop                 only when carrying\n    near tired creature → lay                  only when near my Nest place\n    always → wander (weak)",
   "written": false,
   "notes": [
@@ -665,6 +718,8 @@
   "unit": "young alive after 1500 beats",
   "gap": null,
   "note": "The source has the young \"just hatched → cling\". A moment points at nothing, so that clings to the ground or to nothing; it is written \"touch bigger creature → cling, only when young\". In the rig an egg laid on a host hatches with its young fully fed and the host wounded; a bite from the clinging young then feeds it nothing until the host is dead. Laying on the ground did better (9.3 young against 4.6); why was not traced. The young of both find and eat the hosts in the same way, and the one that has to creep up behind a host before it can lay probably lays later and less often.",
+  "settled": null,
+  "why": null,
   "text": "\n    # Species: breeds alone\n    see bigger creature facing away → approach (creeping)   not when young\n    touch bigger creature facing away → lay\n    see bigger creature → approach             only when young\n    touch bigger creature → cling              only when young, not when clinging\n    touch bigger creature → bite               only when clinging\n    see meat → approach\n    touch meat → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -672,10 +727,10 @@
   "over": [],
   "lines": 8,
   "moods": 0,
-  "with": 4.6,
+  "with": 6.7,
   "does": true,
   "against": {
-   "lays on the ground": 9.3
+   "lays on the ground": 99.1
   },
   "pays": false,
   "pass": false
@@ -688,6 +743,8 @@
   "unit": "young alive 700 beats into the next spring",
   "gap": null,
   "note": "The winter here has no frost. In a frost the rig kills an egg that is not in a nest or under shelter, waiting or not, so in a hard winter this way of life needs a nest as well.",
+  "settled": null,
+  "why": null,
   "text": "\n    # Species: breeds alone; once, with everything; the mother dies after laying; wait for a season\n    always → lay                               only when autumn\n    smell plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -712,6 +769,8 @@
   "unit": "alive at the end of the winter, of 4",
   "gap": null,
   "note": "Either half is enough alone. Sleep in the rig costs about a ninth of being awake, so a body with ordinary fat sleeps through a winter on an eighth of what it holds; and a body with this much fat, fed in autumn, just lasts a winter of one season awake. All four live each way, so the two together do no better than either.",
+  "settled": null,
+  "why": null,
   "text": "\n    # Species: breeds alone; adults sleep through a season\n    # Body: fat 0.6\n    smell plant → approach\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -736,6 +795,8 @@
   "unit": "beats lived of 7600",
   "gap": null,
   "note": "In the rig fruit does not rot, so a hoard is only worth having where others clear the ground; the setting has two small fruit-eaters that eat whether hungry or not. Food carried off still counts toward what lies under the tree, so the next fall is smaller by whatever is still in the larder. It lives longer than one that stores nothing (5238 beats of 7600 against 3562) and does not last to the second fall, which is the level set before it was run.",
+  "settled": null,
+  "why": null,
   "text": "\n    touch plant → bite                         only when hungry\n    touch food to carry → grab                 not when hungry\n    see a larder → approach (strong)           only when carrying\n    touch a larder → drop                      only when carrying\n    see food to carry → approach               not when carrying\n    see a larder → approach                    only when hungry\n    near smaller creature → approach           only when near a larder\n    touch smaller creature → bite (strong)\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -743,12 +804,12 @@
   "over": [],
   "lines": 9,
   "moods": 0,
-  "with": 5238.2,
+  "with": 3795.3,
   "does": false,
   "against": {
    "eats under the tree and stores nothing": 3561.8
   },
-  "pays": true,
+  "pays": false,
   "pass": false
  },
  {
@@ -759,6 +820,8 @@
   "unit": "young alive after 1500 beats",
   "gap": null,
   "note": "A young form is a species setting (the brood mix) and a For life mood that comes on when the animal is adult; the notation has no plainer way to say \"young are this form\".",
+  "settled": null,
+  "why": null,
   "text": "\n    # Species: breeds alone; brood mix: tadpole 1\n    Mood\n      Grown: For life adult\n    feel adult → raise Grown (quickly)\n    smell plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)\n    Tadpole\n      see deeper → approach (weak)             not when Grown\n      see shallower → approach                 only when Grown\n    Adult\n    see still water → approach                 only when fertile\n    touch still water → lay\n    see shallower → approach (strong)          only when in water",
   "written": true,
   "notes": [],
@@ -766,7 +829,7 @@
   "over": [],
   "lines": 9,
   "moods": 1,
-  "with": 34.1,
+  "with": 49.4,
   "does": true,
   "against": {
    "young like small adults": 1.9
@@ -782,6 +845,8 @@
   "unit": "young alive after 1500 beats",
   "gap": null,
   "note": "Counted in young alive, the small animal with many eggs wins here too, by a long way: it lays far faster than one egg-eater can eat. The count is of heads, and a large animal is worth more than a small one in ways a head count does not show; but nothing in this setting makes the slow way the better one.",
+  "settled": null,
+  "why": null,
   "text": "\n    # Species: breeds alone; a few large\n    # Body: size 1.4\n    always → lay                               not when hungry\n    see an egg to carry → stay near (close)\n    touch an egg to carry → tend\n    touch a young one → tend\n    near smaller creature → approach (sprinting)\n    touch smaller creature → bite (strong)\n    smell plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -789,10 +854,10 @@
   "over": [],
   "lines": 9,
   "moods": 0,
-  "with": 0.8,
+  "with": 2,
   "does": false,
   "against": {
-   "small, with many eggs and no care": 132.1
+   "small, with many eggs and no care": 161.4
   },
   "pays": false,
   "pass": false
@@ -805,6 +870,8 @@
   "unit": "young and eggs after 800 beats",
   "gap": null,
   "note": null,
+  "settled": null,
+  "why": null,
   "text": "\n    # Species: breeds alone; many small\n    # Body: size 0.7\n    always → lay\n    smell plant → approach                 only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -812,10 +879,10 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 124.5,
+  "with": 128.6,
   "does": true,
   "against": {
-   "large, with a few tended young": 4.6
+   "large, with a few tended young": 5.7
   },
   "pays": true,
   "pass": true

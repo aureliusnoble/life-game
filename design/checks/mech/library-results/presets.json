@@ -7,6 +7,8 @@
   "unit": "Nubbins and eggs after 1600 beats, from 7; the queen dies at beat 300",
   "gap": null,
   "note": "The setting kills the queen at beat 300, in both versions. The egg raider is one Fidget. The sheet has no scent gland, so the queen mark is an ordinary mark; it is set to fade soon, or the colony would not know she was gone for 900 beats.",
+  "settled": null,
+  "why": null,
   "text": "Moods\n  Heir: For life queen, lingers until calmed\nSignals\n  Queen: a mark that fades soon\nsmell plant → approach                                only when a little hungry\ntouch plant → bite\nsmell \"Queen\" → calm Heir (quickly)\nsmell no my kind's mark Queen → raise Heir (slowly)   only when sometimes\nalways → mark \"Queen\"                                 only when Heir\ntouch form queen → give                               not when hungry\nsee a crevice → stay near                             not when a little hungry\nalways → wander (weak)\nQueen\n  always → mark \"Queen\"\n  always → lay\n  touch male → mate                                   only when fertile\nMale\n  see form queen → approach                           only when fertile\n  touch form queen → mate                             only when fertile\nGuard\n  near creature → approach (sprinting)\n  touch creature → sting\n  touch creature → bite",
   "written": true,
   "notes": [],
@@ -14,10 +16,10 @@
   "over": [],
   "lines": 16,
   "moods": 1,
-  "with": 17.3,
+  "with": 108.5,
   "does": true,
   "against": {
-   "only eating what it touches, wandering and breeding": 5.8
+   "only eating what it touches, wandering and breeding": 5.6
   },
   "pays": true,
   "pass": true
@@ -30,6 +32,8 @@
   "unit": "Lollops alive on the winter ground after 1400 beats, of a herd of 6",
   "gap": null,
   "note": "Fails as run: 3.2 of 6 reach the winter ground, against 4 set beforehand and none of the plainer herd. The elders go and the Fidgets that cling are crushed, but in most runs one or two followers lose sight of the elders and stay behind. A year is too long to run, so the setting gives the two elders their memory of the winter ground and turns summer to winter at beat 300. The route is learned by feeding there when young, which the run is too short to show. Young are kept inside until born by the species setting; none is born in the run. The clingers are two Fidgets on the way.",
+  "settled": null,
+  "why": null,
   "text": "Mood\n  Winter: Place, lingers until calmed\nsmell plant → approach                         only when a little hungry\ntouch plant → bite\ntouch plant → raise Winter (quickly)           only when winter, only when young\nmy Winter place → approach                     only when winter\nsee the oldest my kind → stay near (close)\nsee the oldest my kind → go the same way\nfeel clung to → roll\nsee my kind → approach                         only when fertile\ntouch my kind → mate                           only when fertile\nalways → wander (weak)",
   "written": true,
   "notes": [],
@@ -37,13 +41,13 @@
   "over": [],
   "lines": 10,
   "moods": 1,
-  "with": 3.2,
-  "does": false,
+  "with": 5.2,
+  "does": true,
   "against": {
    "only eating what it touches and wandering": 0
   },
   "pays": true,
-  "pass": false
+  "pass": true
  },
  {
   "name": "Frizzles",
@@ -53,6 +57,8 @@
   "unit": "Frizzles and eggs after 1500 beats, from 4; a fire burns a far patch of heath at the start",
   "gap": null,
   "note": "New growth grows nothing by itself in the rig, so the setting seeds the burnt patch when it comes back. No hunter is in this setting, so the rows for burrowing are written and do not run; spikes are the body's.",
+  "settled": null,
+  "why": null,
   "text": "Mood\n  Scared: lingers a while\nsmell seed → approach                       only when a little hungry\ntouch seed → bite\nsmell smoke → approach (strong)\nsee fire → move away (strong)\nsee burnt ground → approach\nsee new growth → approach\nsee bigger creature → raise Scared (quickly)\nfeel Scared → dig                           not when covered\nfeel covered → hide                         only when Scared\nsee my kind → approach                      only when fertile\ntouch my kind → mate                        only when fertile\nfeel gravid → lay\nalways → wander (weak)",
   "written": true,
   "notes": [],
@@ -60,10 +66,10 @@
   "over": [],
   "lines": 13,
   "moods": 1,
-  "with": 64.9,
+  "with": 71.8,
   "does": true,
   "against": {
-   "only eating what it touches, wandering and breeding": 0.4
+   "only eating what it touches, wandering and breeding": 0.6
   },
   "pays": true,
   "pass": true
@@ -76,6 +82,8 @@
   "unit": "Glimps, young and eggs after three days, from 6, with a Glump in the lake",
   "gap": null,
   "note": "The Glump is given its side line in the rig's own form, since the reader cannot write the reach word \"feel\". What pays here is keeping still: the Glump has no eyes and feels only what moves. Spawning together at dusk is there to be seen and is not shown to pay by itself; nothing in this lake eats eggs. \"The same night\" is every dusk on which any of them is ready, since the rig has no rarer cue they could share.",
+  "settled": null,
+  "why": null,
   "text": "Moods\n  Wary: lingers briefly\n  Scared: lingers a while\n  Spawning: Catching, lingers a long time\nsee plant → approach                      only when a little hungry\ntouch plant → bite\nsee my group → stay near\nsee my kind → keep apart (close)\nsee my group → go the same way\nsee bigger creature → raise Wary (quickly)\nfeel Wary → hold still (strong)           not when Scared\nfeel night → hold still                   not when Scared\njust bitten → raise Scared (quickly)\nfeel Scared → wander (sprinting)\nfeel dusk → raise Spawning (quickly)      only when fertile\nsee my kind → approach                    only when Spawning\ntouch my kind → mate                      only when Spawning\nfeel gravid → lay                         only when night\nalways → wander (weak)",
   "written": true,
   "notes": [],
@@ -83,10 +91,10 @@
   "over": [],
   "lines": 15,
   "moods": 3,
-  "with": 40.6,
+  "with": 41,
   "does": true,
   "against": {
-   "only eating what it touches, wandering and breeding": 7.5
+   "only eating what it touches, wandering and breeding": 5.9
   },
   "pays": true,
   "pass": true
@@ -99,6 +107,8 @@
   "unit": "bites the pair eat in a winter of 1200 beats with nothing left on the ground",
   "gap": null,
   "note": "It goes to the larder it can see as well as to the place it remembers: approach to a remembered place stops a few steps short of it, out of touch of the larder. The larder is given by the setting. The setting clears fallen seed from the ground when winter comes, in both versions. No second pair is here, so the territory rows are written and do not run. \"Ripens\" is what the rig does to dropped seed: after 400 beats it sprouts into a plant worth twice as much.",
+  "settled": null,
+  "why": null,
   "text": "Moods\n  Larder: Place, lingers until calmed\n  Mate: Bond, lingers until calmed\nSignals\n  Mine: a mark that lasts\ntouch a larder → raise Larder (quickly)\nsmell fallen seed → approach                not when very carrying\ntouch fallen seed → grab                    only when autumn, not when very carrying\nmy Larder place → approach                  only when very carrying\nsee a larder → approach                     only when very carrying\ntouch a larder → drop                       only when a little carrying\nmy Larder place → approach                  only when hungry, only when winter\nsmell seed → approach                       only when hungry\nsmell plant → approach                      only when hungry\ntouch seed → bite                           only when hungry\ntouch plant → bite                          only when hungry\nnear my kind → raise Mate (quickly)\nsee my Mate one → stay near (far)\ntouch my Mate one → mate                    only when fertile\nfeel gravid → lay\nalways → mark \"Mine\"                        only when sometimes\nsmell another home's mark Mine → move away\nalways → wander (weak)",
   "written": true,
   "notes": [],
@@ -106,7 +116,7 @@
   "over": [],
   "lines": 18,
   "moods": 2,
-  "with": 3.5,
+  "with": 3.4,
   "does": true,
   "against": {
    "only eating what it touches and wandering": 0
@@ -122,6 +132,8 @@
   "unit": "young alive 500 beats into spring, from 6 adults at the end of autumn",
   "gap": null,
   "note": "The row that goes toward the dark is there because approach stops at the edge of cover, and an egg laid at the edge freezes. Nothing in the cast tends them, so the row that gives dew is written and does not run. False eyes are the body's; no stalker is here. The winter is run in full, with frost.",
+  "settled": null,
+  "why": null,
   "text": "see plant → approach                    only when a little hungry\ntouch plant → bite\nsee my kind → approach                  only when fertile\ntouch my kind → mate                    only when fertile\nsee cover → approach (strong)           only when gravid\nsee darker → approach                   only when gravid\nfeel covered → lay                      only when gravid\njust tended → give\nalways → wander (weak)",
   "written": true,
   "notes": [],
@@ -129,7 +141,7 @@
   "over": [],
   "lines": 9,
   "moods": 0,
-  "with": 5.7,
+  "with": 5.6,
   "does": true,
   "against": {
    "only eating what it touches, wandering and breeding": 0
@@ -145,6 +157,8 @@
   "unit": "bites eaten by a flock of 6 over five tides",
   "gap": null,
   "note": "Fails as run by one bite: 28.9 against 30 set beforehand, and 10.7 for the plainer flock. One of the six stands watch at a time and does not feed. The sheet gives Pipkins a big voice and no ears, so the sentinel's call cannot be heard by its own flock: the row that answers it is written and can never run on this body. No hunter is in the setting. The rig has no way to probe for buried food without claws, so the food lies on the mud. The display ground is written and is not what is counted.",
+  "settled": null,
+  "why": null,
   "text": "Mood\n  Charmed: Bond, lingers briefly, kicks in high\nSignals\n  Alarm: a call heard far\nsee food left by the tide → approach\ntouch food left by the tide → bite\nsee the tide line → go along                         only when tide falling\nsee my group → stay near (far)\nsee no my kind showing \"Watch\" → show \"Watch\"        not when hungry\nsee no my kind showing \"Watch\" → hold still          not when hungry\nsee bigger creature → call \"Alarm\" (strong)\nhear \"Alarm\" → move away (sprinting)\nalways → wander (weak)\nMale\n  see sand → approach                                only when fertile\n  feel on sand → show \"Dance\"                        only when fertile\n  feel on sand → puff up                             only when fertile\n  touch female → mate                                only when fertile\nFemale\n  see male showing \"Dance\" → approach                only when fertile\n  near male showing \"Dance\" → raise Charmed (slowly)\n  touch my Charmed one → mate                        only when Charmed\n  feel gravid → lay",
   "written": true,
   "notes": [],
@@ -152,13 +166,13 @@
   "over": [],
   "lines": 17,
   "moods": 1,
-  "with": 28.9,
-  "does": false,
+  "with": 60.3,
+  "does": true,
   "against": {
-   "only eating what it touches and wandering": 10.7
+   "only eating what it touches and wandering": 11.2
   },
   "pays": true,
-  "pass": false
+  "pass": true
  },
  {
   "name": "Splodges",
@@ -168,6 +182,8 @@
   "unit": "young alive after 1500 beats, from two pairs, with two Fibs after the eggs",
   "gap": null,
   "note": "The rig has no form that goes with a stage of life. Every egg is laid as the young form by the brood mix, and growing into the adult form is written with a For life mood raised on coming of age, which is the nearest thing the rig has. The run is too short for a young one to come of age.",
+  "settled": null,
+  "why": null,
   "text": "Mood\n  Grown: For life adult\nsmell plant → approach                         only when a little hungry\ntouch plant → bite\nAdult\n  see adult → approach                         only when fertile\n  touch adult → mate                           only when fertile\n  see still water → approach                   only when gravid\n  touch still water → lay                      only when gravid\n  see still water → stay near                  not when a little hungry\n  near smaller creature → approach (sprinting)\n  touch smaller creature → bite (strong)\nYoung\n  see deeper → approach                        not when in water\n  feel adult → raise Grown (quickly)",
   "written": true,
   "notes": [],
@@ -175,10 +191,10 @@
   "over": [],
   "lines": 11,
   "moods": 1,
-  "with": 30.8,
+  "with": 37.9,
   "does": true,
   "against": {
-   "only eating what it touches, wandering and breeding": 0.5
+   "only eating what it touches, wandering and breeding": 0.8
   },
   "pays": true,
   "pass": true
@@ -191,6 +207,8 @@
   "unit": "Blibs after 1500 beats, from 3",
   "gap": null,
   "note": "The rig has no food that drifts, so \"drift-feeder\" is played as feeling for food on the bed of the shallows. Its slime is the body's and is the same in the plainer version; nothing here tries to cling to it. Without eyes it cannot notice water as a place, so it keeps to the shallows by the direction words, which the rig gives to any body.",
+  "settled": null,
+  "why": null,
   "text": "near plant → approach\ntouch plant → bite\nalways → lay                           not when a little hungry\nnear shallower → approach (strong)     only when out of my depth\nnear wetter → approach                 not when in water\nalways → wander (weak)",
   "written": true,
   "notes": [],
@@ -214,6 +232,8 @@
   "unit": "bites eaten in a winter of 1200 beats with nothing left on the ground, by three of one home and one of another",
   "gap": null,
   "note": "The burrow is given by the setting, and the garden is the ground beside it. The setting clears fallen seed when winter comes, in both versions. No thief is here, so nothing is guarded: there is no row for it. \"With restraint\" is only that they eat when hungry and tend when not.",
+  "settled": null,
+  "why": null,
   "text": "Moods\n  Garden: Place, lingers until calmed\n  Found: Place, lingers until calmed\n  Sent: lingers a while\ntouch a burrow → raise Garden (quickly)\nsmell fallen seed → approach                      not when very carrying\ntouch fallen seed → grab                          not when very carrying\ntouch fallen seed → raise Found (quickly)\nmy Found place → approach                         only when autumn, not when a little carrying\nmy Garden place → approach                        only when very carrying\ntouch my Garden place → drop                      only when a little carrying\nmy Garden place → approach                        only when winter\ntouch seed → tend                                 not when hungry\ntouch plant → tend                                not when hungry\nsmell plant → approach                            only when hungry\ntouch plant → bite                                only when hungry\nmy Found place → show \"Found\"                     only when touch a burrow\nsee my kind showing \"Found\" → go the same way     not when Found\nsee my kind showing \"Found\" → raise Sent (quickly)   not when Found\nfeel Sent → wander (wide)\nalways → wander (weak)",
   "written": true,
   "notes": [],
@@ -221,13 +241,13 @@
   "over": [],
   "lines": 17,
   "moods": 3,
-  "with": 8.9,
-  "does": true,
+  "with": 1.3,
+  "does": false,
   "against": {
    "only eating what it touches and wandering": 0
   },
-  "pays": true,
-  "pass": true
+  "pays": false,
+  "pass": false
  },
  {
   "name": "Yips",
@@ -237,6 +257,8 @@
   "unit": "Lollops killed by a pack of 5 in 1200 beats, of 3",
   "gap": null,
   "note": "The prey are Lollops that graze and bolt when bitten. No young are in the run, so the rows for breeding and for feeding young are written and do not run. Whether cutting ahead and choosing the weakest each add anything is not separated here.",
+  "settled": null,
+  "why": null,
   "text": "Moods\n  Flanker: Born with 0.5\n  Hunting: lingers a while\nSignals\n  Prey!: a call heard far\nsee bigger creature → raise Hunting (quickly)\nalways → call \"Prey!\"                                       only when Hunting\nhear \"Prey!\" → approach                                     not when Hunting\nsee the weakest bigger creature → approach (sprinting)      not when Flanker\nsee the weakest bigger creature → head off (sprinting)      only when Flanker\ntouch bigger creature → approach\ntouch bigger creature → bite (strong)\nsee meat → approach\ntouch meat → bite\nsee my group → stay near (far)\ntouch a young one → give                                    not when hungry\nalways → wander (wide)\nFemale\n  touch male → mate                                         only when fertile\n  feel gravid → lay\nMale\n  touch female → mate                                       only when fertile",
   "written": true,
   "notes": [],
@@ -260,6 +282,8 @@
   "unit": "Splodges caught by two Gawps in 1500 beats, of 6",
   "gap": null,
   "note": "Camouflage on reed works on the ground the rig calls thicket, so the reed bed is thicket. The prey are Splodges that run from any bigger animal they see.",
+  "settled": null,
+  "why": null,
   "text": "see the water's edge → approach              not when on thicket\nsee thicket → approach                       not when on thicket\nsee my kind → keep apart (far)\nfeel on thicket → hold still                 not when see meat, not when near my kind\ntouch smaller creature → bite (strong)\nsee meat → approach\ntouch meat → bite\nalways → wander (weak)",
   "written": true,
   "notes": [],
@@ -267,10 +291,10 @@
   "over": [],
   "lines": 8,
   "moods": 0,
-  "with": 4.4,
+  "with": 4.7,
   "does": true,
   "against": {
-   "only biting what it touches and wandering": 1.8
+   "only biting what it touches and wandering": 1.5
   },
   "pays": true,
   "pass": true
@@ -283,6 +307,8 @@
   "unit": "Glimps killed in 1500 beats in the dark, of 8, by a female with her male",
   "gap": "The reader takes every \"feel …\" as a feeling, so the reach word \"feel\" (the side line) cannot be written: \"feel movement\" is read as a feeling called movement, which is never true, and nothing reports it. The text is as the document writes it",
   "note": "The rig has no form that goes with a sex. The founding male is put in the dwarf form by the setting, in both versions; a son is written to turn dwarf by a For life mood that every male raises, which is the nearest thing the rig has. The side line here tells a female from anything else that moves, which the vocabulary document says it cannot. The sheet gives Glumps a glow that the description does not explain, and no row uses it. With no eyes, nose or whiskers a Glump cannot notice the body of what it has killed except by touching it.",
+  "settled": null,
+  "why": null,
   "text": "Mood\n  Dwarf: For life dwarf\nfeel movement → approach (sprinting)\ntouch smaller creature → approach\ntouch smaller creature → bite (strong)\ntouch meat → bite\nfeel gravid → lay\nalways → wander (weak)\nFemale\n  touch male showing Feed → give               not when hungry\n  touch male → mate                            only when fertile\nMale\n  always → raise Dwarf (quickly)\n  feel female → approach                       not when clinging\n  touch female → cling                         not when clinging\n  touch female → mate                          only when fertile\n  feel hungry → show \"Feed\"                    only when clinging",
   "written": true,
   "notes": [],
@@ -290,10 +316,10 @@
   "over": [],
   "lines": 13,
   "moods": 1,
-  "with": 5.5,
+  "with": 6.2,
   "does": true,
   "against": {
-   "only biting what it touches, wandering and breeding": 0.8
+   "only biting what it touches, wandering and breeding": 0.6
   },
   "pays": true,
   "pass": true
@@ -306,6 +332,8 @@
   "unit": "small animals brought to the nest alive in 1500 beats of night, of 6 Sippets, three of them half grown",
   "gap": null,
   "note": "Fails: in no run did a sting land or anything get carried. By the rig's rule a body can carry, and calls \"smaller\", only what is under 0.8 of its own size. A Snicket is 0.82 across, so that is 0.66, and the smallest adults in the cast are 0.67 (Nubbins, Fidgets) and 0.68 (Sippets): no adult in the cast is prey to it by these words, and only the half-grown can be carried. Its sting is at the rear, and the rig lets a rear sting reach only what is behind it, so it has to turn its back to use it. Creeping up by scent gains nothing here: prey that sees, sees it from the same distance whatever the wind, and runs. No young are at the nest in the run.",
+  "settled": null,
+  "why": null,
   "text": "Mood\n  Nest: Place, lingers until calmed\ntouch a nest → raise Nest (quickly)\nsmell smaller creature → approach (creeping)         not when carrying\nsee smaller creature → approach                      not when carrying\ntouch smaller creature hurt → grab\ntouch smaller creature → sting\ntouch smaller creature → move away (creeping)        not when carrying\nmy Nest place → approach                             only when carrying\ntouch my Nest place → drop                           only when carrying\ntouch creature → bite                                only when young\ntouch meat → bite\nfeel light → rest\nalways → wander (wide)",
   "written": true,
   "notes": [],
@@ -329,6 +357,8 @@
   "unit": "Grumbles brought down by an army of 8 in 1200 beats, of 2",
   "gap": null,
   "note": "Does not pay: 1.4 of 2 Grumbles fall, against 0.9 for the plainer army on ten maps and 1.3 on thirty. One Fidget that bumps into a Grumble locks on and kills it alone, so running at it together adds nothing that can be counted. The prey are Grumbles that bite whatever small thing touches them, and swallow a Fidget that comes at the front. Locking on is the jaws' doing and is the same in the plainer version. There is no queen, no egg and no second home in the run, so those rows are written and do not run.",
+  "settled": null,
+  "why": null,
   "text": "see bigger creature → approach (sprinting)\ntouch bigger creature → bite (strong)\nsee my group → stay near\nsee my group → go the same way\nsee egg → approach\ntouch egg → bite\nsee of another home → approach (sprinting)\ntouch of another home → bite\nsee meat → approach\ntouch meat → bite\ntouch form queen → give                        not when hungry\nalways → wander (wide)\nQueen\n  always → lay\n  touch male → mate                            only when fertile\nMale\n  touch form queen → mate                      only when fertile",
   "written": true,
   "notes": [],
@@ -336,13 +366,13 @@
   "over": [],
   "lines": 15,
   "moods": 0,
-  "with": 1.4,
+  "with": 1.6,
   "does": true,
   "against": {
-   "only biting what it touches and wandering": 0.9
+   "only biting what it touches and wandering": 0.5
   },
-  "pays": false,
-  "pass": false
+  "pays": true,
+  "pass": true
  },
  {
   "name": "Galumphs",
@@ -352,6 +382,8 @@
   "unit": "large animals killed in 1500 beats, of a Lollop and a Clonk, with four Nubbins about",
   "gap": null,
   "note": "\"Very few\" and \"slow to breed\" are settings of the species and of the world and are not counted here: one Galumph hunts alone. Its mating rows are written and do not run.",
+  "settled": null,
+  "why": null,
   "text": "see the biggest creature → approach (sprinting)     only when a little hungry\ntouch creature → approach (sprinting)                only when a little hungry\ntouch creature → bite (strong)                       only when a little hungry\nsee meat → approach\ntouch meat → bite\nsee my kind → approach                               only when fertile\ntouch my kind → mate                                 only when fertile\nfeel gravid → lay\nalways → wander (wide)",
   "written": true,
   "notes": [],
@@ -359,13 +391,13 @@
   "over": [],
   "lines": 9,
   "moods": 0,
-  "with": 1.3,
-  "does": true,
+  "with": 0.9,
+  "does": false,
   "against": {
    "only biting what it touches and wandering": 0
   },
   "pays": true,
-  "pass": true
+  "pass": false
  },
  {
   "name": "Grumbles",
@@ -375,6 +407,8 @@
   "unit": "kinds of food it eats in 1500 beats, of four on offer: buried roots, fruit, small prey and another animal's larder",
   "gap": null,
   "note": "Fails as run: 1.6 kinds of the four, against 3 set beforehand and 0.3 for the plainer one. It is slow, and having eaten one food it is not hungry enough to go looking for the next within the run. One adult in one autumn. Sleeping through winter is a setting of the species and is not run. A young one that follows its mother is written; that it learns her places is not, since a place is remembered only by the one that raised the mood there. With claws it eats buried food where it lies, so there is no row for digging. A larder has no row either: stored food is found by the nose like any other, and a row that went to every larder in sight kept it standing at an empty one.",
+  "settled": null,
+  "why": null,
   "text": "Mood\n  Mother: Bond, lingers until calmed\nsmell plant → approach                          only when a little hungry\ntouch plant → bite                              only when a little hungry\nsee a stand in fruit → approach                 only when autumn\nnear smaller creature → approach (sprinting)    only when a little hungry\ntouch smaller creature → approach\ntouch smaller creature → bite (strong)\nsmell meat → approach\ntouch meat → bite\nnear adult → raise Mother (quickly)             only when young\nsee my Mother one → stay near (close)           only when young\nsee my kind → approach                          only when fertile\ntouch my kind → mate                            only when fertile\nfeel gravid → lay\nfeel a little hungry → wander (wide)\nalways → wander (weak)",
   "written": true,
   "notes": [],
@@ -398,6 +432,8 @@
   "unit": "Mooches that fed at one dead animal, of 5 scattered over the dunes",
   "gap": null,
   "note": "One bite of meat fills a Mooch, so each can feed once at a find; the count is how many of the five got there.",
+  "settled": null,
+  "why": null,
   "text": "Signals\n  Here!: a call heard far\nsmell meat → approach (strong)\nsee meat → approach (strong)\ntouch meat → bite                    only when a little hungry\ntouch meat → call \"Here!\"\nhear \"Here!\" → approach              only when a little hungry\nsmell seed → approach                only when hungry\ntouch seed → bite                    only when hungry\ntouch plant → bite                   only when hungry\nalways → wander (wide)",
   "written": true,
   "notes": [],
@@ -421,6 +457,8 @@
   "unit": "bites eaten by a male and two females over six tides",
   "gap": null,
   "note": "The carriers are two Scrumps that pick up tide food and walk about with it. There is no second male, so the row that drives one off is written and does not run. The sheet gives Clonks hooks, which the description does not explain: taking food from a carrier needs no grip in the rig, and no row uses them.",
+  "settled": null,
+  "why": null,
   "text": "Mood\n  Lord: Bond, lingers until calmed\nsee food left by the tide → approach\nsee creature carrying → approach\ntouch creature carrying → grab\nfeel carrying → drop\ntouch plant → bite\ntouch meat → bite\nalways → wander (weak)\nMale\n  see male → approach (strong)\n  touch male → bite\n  see female → stay near\n  touch female → mate                 only when fertile\nFemale\n  see male → raise Lord (quickly)\n  see my Lord one → stay near (far)\n  touch male → mate                   only when fertile\n  feel gravid → lay",
   "written": true,
   "notes": [],
@@ -428,10 +466,10 @@
   "over": [],
   "lines": 15,
   "moods": 1,
-  "with": 20.6,
+  "with": 22.3,
   "does": true,
   "against": {
-   "only eating what it touches and wandering": 0.6
+   "only eating what it touches and wandering": 0.9
   },
   "pays": true,
   "pass": true
@@ -444,6 +482,8 @@
   "unit": "Fib young alive after 1400 beats, from one mated female near a nest of Scrumps",
   "gap": null,
   "note": "The hosts are two Scrumps that lay alone in a nest the setting gives them, stay by it, and feed whatever shows \"beg\" there. The female starts mated, in both versions. The host's display is a public word, so the chick only has to use the same one. Nothing grabs a Fib in the run, so the row that sheds the tail is written and does not run.",
+  "settled": null,
+  "why": null,
   "text": "see a nest → approach                      only when gravid\ntouch a nest → lay                         only when gravid\nsee egg → approach                         only when a little hungry\ntouch egg → bite\nfeel hungry → show \"beg\"                   only when young\njust grabbed → shed\nsmell plant → approach                     only when hungry\ntouch plant → bite\nsee my kind → approach                     only when fertile\ntouch my kind → mate                       only when fertile\nalways → wander (weak)",
   "written": true,
   "notes": [],
@@ -451,7 +491,7 @@
   "over": [],
   "lines": 11,
   "moods": 0,
-  "with": 21.1,
+  "with": 20.1,
   "does": true,
   "against": {
    "only eating what it touches, wandering and breeding": 0.5

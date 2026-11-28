@@ -62,11 +62,12 @@ class World {
     if (t % DAY === 0) this.moment('day just broke'); if (t % DAY === Math.floor(DAY * 0.56)) this.moment('night just fell'); if (t > 0 && t % SEASON === 0) this.moment('the season just turned');
     if (this.tidal && Math.abs(Math.cos((t / (DAY / 2)) * Math.PI * 2)) < 0.02) this.moment('the tide just turned');
     this.marks = this.marks.filter((m) => m.until > t); this.calls = this.calls.filter((k) => k.t >= t - 1); this.clouds = this.clouds.filter((k) => k.until > t);
-    for (const f of this.fire) { f.r += 0.15; f.left--; for (const g of this.regions) if (g.kind === 'ground' && g.type === 'scrub' && !g.burnt && this.off(f, g)[2] < f.r + g.r * 0.5) { g.burnt = t; g.was = g.type; g.type = 'bare ground'; } }
+    for (const f of this.fire) { f.r += 0.15; f.left--; for (const g of this.regions) if (g.kind === 'ground' && g.type === 'scrub' && !g.burnt && this.off(f, g)[2] < f.r + g.r * 0.5) { g.burnt = t || 1; g.was = g.type; g.type = 'bare ground'; } }
     this.fire = this.fire.filter((f) => f.left > 0);
     for (const g of this.regions) if (g.burnt && !g.regrown && t - g.burnt > 600) { g.regrown = t; g.fresh = t; }                    // new growth comes after a fire
     for (const it of this.items.slice()) { if (it.kind === 'seed' && !it.held && it.sprout && t >= it.sprout) { this.take(it); this.item('plant', it.x, it.y, { type: it.type || 'plant', sown: true }); }
-      if ((it.kind === 'meat' || it.kind === 'the dead') && !it.kept && t - it.born > 1500) this.take(it); }
+      if ((it.kind === 'meat' || it.kind === 'the dead') && !it.kept && t - it.born > 1500) this.take(it);
+      if (!it.held && !it.kept && !it.buried && (it.drift || ['meat', 'the dead', 'seed', 'food'].includes(it.kind))) { const f = this.flowAt(it.x, it.y); if (f) { it.x += f[0] * 0.6; it.y += f[1] * 0.6; } } }      // what lies loose in a current is carried down it
     for (const p of this.patches || []) { const have = this.items.filter((it) => it.patch === p && !it.held).length, put = () => { const a = this.rnd() * Math.PI * 2, d = Math.sqrt(this.rnd()) * p.r; this.item(p.kind, p.x + Math.cos(a) * d, p.y + Math.sin(a) * d, Object.assign({ type: p.type, patch: p }, p.more)); };
       if (p.every) { if (t % p.every === 0 && (!p.season || p.season === this.season)) { for (let i = have; i < p.cap; i++) put(); this.moment('food just arrived', 6); } } else if (have < p.cap && (!p.season || p.season === this.season) && this.rnd() < p.rate * p.stock) put(); p.stock = Math.min(1, p.stock + 0.0004 * (0.3 + have / p.cap)); }
     this.t++; }
