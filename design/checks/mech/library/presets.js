@@ -119,7 +119,7 @@ entry({ name: 'Lollops', from: FROM, unit: 'Lollops alive on the winter ground a
   plainer: { 'only eating what it touches and wandering': `
     touch plant → bite
     always → wander` },
-  note: 'A year is too long to run, so the setting gives the two elders their memory of the winter ground and turns summer to winter at beat 300. The route is learned by feeding there when young, which the run is too short to show. Young are kept inside until born by the species setting; none is born in the run. The clingers are two Fidgets on the way.',
+  note: 'Fails as run: 3.2 of 6 reach the winter ground, against 4 set beforehand and none of the plainer herd. The elders go and the Fidgets that cling are crushed, but in most runs one or two followers lose sight of the elders and stay behind. A year is too long to run, so the setting gives the two elders their memory of the winter ground and turns summer to winter at beat 300. The route is learned by feeding there when young, which the run is too short to show. Young are kept inside until born by the species setting; none is born in the run. The clingers are two Fidgets on the way.',
   // summer grazing in the west, the winter ground far to the east and out of sight, and two Fidgets between them
   run: (text, s) => { const w = new World(400, s, { light: 1, season: 'summer' }), food = { cap: 14, rate: 0.2, wear: 0, more: { bulky: true } }; w.patch('grass', 80, 200, 40, Object.assign({ season: 'summer' }, food)); w.patch('grass', 320, 200, 40, Object.assign({ season: 'winter' }, food));
     const sp = preset('Lollops', text, { breed: { where: 'kept inside until they hatch', eggs: 'a few large' } }), hs = []; for (let i = 0; i < 6; i++) { const c = spawn(w, sp, { x: 65 + (i % 3) * 15, y: 190 + Math.floor(i / 3) * 20, energy: 0.6, age: i < 2 ? 3000 + i * 500 : 800 + i * 10 }); if (i < 2 && 'Winter' in c.moods) { c.moods.Winter = 1; c.on.Winter = true; c.places.Winter = { x: 320, y: 200 }; } hs.push(c); }
@@ -187,7 +187,7 @@ entry({ name: 'Glimps', from: FROM, unit: 'Glimps, young and eggs after three da
     touch my kind → mate
     feel gravid → lay
     always → wander` },
-  note: 'What pays here is keeping still: the Glump has no eyes and feels only what moves. Spawning together at dusk is there to be seen and is not shown to pay by itself; nothing in this lake eats eggs. "The same night" is every dusk on which any of them is ready, since the rig has no rarer cue they could share.',
+  note: 'The Glump is given its side line in the rig\'s own form, since the reader cannot write the reach word "feel". What pays here is keeping still: the Glump has no eyes and feels only what moves. Spawning together at dusk is there to be seen and is not shown to pay by itself; nothing in this lake eats eggs. "The same night" is every dusk on which any of them is ready, since the rig has no rarer cue they could share.',
   // a deep lake with beds of coarse weed, through three days and nights, and one Glump that hunts by feeling movement
   run: (text, s) => { const w = new World(150, s, {}); w.region('water', 'deep water', 75, 75, 400); for (const [x, y] of [[40, 45], [110, 50], [75, 115]]) w.patch('weed', x, y, 20, { cap: 6, rate: 0.03, wear: 0, more: { bulky: true } });
     const sp = preset('Glimps', text, { breed: { way: 'both sexes in one' }, grown: 300 }); for (let i = 0; i < 6; i++) spawn(w, sp, { x: 60 + w.rnd() * 30, y: 55 + w.rnd() * 30, energy: 0.7 });
@@ -223,7 +223,7 @@ entry({ name: 'Scrumps', from: FROM, unit: 'bites the pair eat in a winter of 12
     touch seed → bite
     touch plant → bite
     always → wander` },
-  note: 'The larder is given by the setting. The setting clears fallen seed from the ground when winter comes, in both versions. No second pair is here, so the territory rows are written and do not run. "Ripens" is what the rig does to dropped seed: after 400 beats it sprouts into a plant worth twice as much.',
+  note: 'It goes to the larder it can see as well as to the place it remembers: approach to a remembered place stops a few steps short of it, out of touch of the larder. The larder is given by the setting. The setting clears fallen seed from the ground when winter comes, in both versions. No second pair is here, so the territory rows are written and do not run. "Ripens" is what the rig does to dropped seed: after 400 beats it sprouts into a plant worth twice as much.',
   // a larder, a tree that drops seed through a short autumn, then winter
   run: (text, s) => { const w = new World(200, s, { light: 1, season: 'autumn' }); w.region('made', 'a larder', 70, 100, 7); w.patch('seed', 120, 100, 14, { kind: 'seed', cap: 8, rate: 0.08, wear: 0, season: 'autumn', more: { left: 0.5 } });
     const sp = preset('Scrumps', text), ab = [spawn(w, sp, { x: 68, y: 100, sex: 'female', home: 1, energy: 0.6 }), spawn(w, sp, { x: 72, y: 100, sex: 'male', home: 1, energy: 0.6 })]; let m0 = 0;
@@ -246,7 +246,7 @@ entry({ name: 'Sippets', from: FROM, unit: 'young alive 500 beats into spring, f
     touch my kind → mate
     feel gravid → lay
     always → wander` },
-  note: 'Nothing in the cast tends them, so the row that gives dew is written and does not run. False eyes are the body\'s; no stalker is here. The winter is run in full, with frost.',
+  note: 'The row that goes toward the dark is there because approach stops at the edge of cover, and an egg laid at the edge freezes. Nothing in the cast tends them, so the row that gives dew is written and does not run. False eyes are the body\'s; no stalker is here. The winter is run in full, with frost.',
   // grass with two patches of cover, flowers in autumn and again in spring, and a whole winter of frost between
   run: (text, s) => { const SPRING = 19200, w = new World(160, s, { t0: 14400 - 500 }), food = { cap: 10, rate: 0.1, wear: 0 }; for (const [x, y] of [[50, 60], [110, 100]]) w.region('shelter', 'cover', x, y, 9); w.patch('flower', 80, 80, 45, Object.assign({ season: 'autumn' }, food)); w.patch('flower', 80, 80, 45, Object.assign({ season: 'spring' }, food));
     const sp = preset('Sippets', text, { grown: 300, breed: { lay: 'once, with everything', cost: 'the mother dies after laying', hatch: 'wait for a season' } }); for (let i = 0; i < 6; i++) spawn(w, sp, { x: 60 + w.rnd() * 40, y: 60 + w.rnd() * 40, sex: i % 2 ? 'male' : 'female', energy: 0.7 });
@@ -281,7 +281,7 @@ entry({ name: 'Pipkins', from: FROM, unit: 'bites eaten by a flock of 6 over fiv
   plainer: { 'only eating what it touches and wandering': `
     touch plant → bite
     always → wander` },
-  note: 'The sheet gives Pipkins a big voice and no ears, so the sentinel\'s call cannot be heard by its own flock: the row that answers it is written and can never run on this body. No hunter is in the setting. The rig has no way to probe for buried food without claws, so the food lies on the mud. The display ground is written and is not what is counted.',
+  note: 'Fails as run by one bite: 28.9 against 30 set beforehand, and 10.7 for the plainer flock. One of the six stands watch at a time and does not feed. The sheet gives Pipkins a big voice and no ears, so the sentinel\'s call cannot be heard by its own flock: the row that answers it is written and can never run on this body. No hunter is in the setting. The rig has no way to probe for buried food without claws, so the food lies on the mud. The display ground is written and is not what is counted.',
   // a mud flat that the sea covers and uncovers, a sandbar above high water, and food left at the edge of each falling tide
   run: (text, s) => { const w = new World(240, s, { light: 1, ground: 'mud' }), tide = shore(w, 0.3); w.region('ground', 'sand', 120, 190, 22); const sp = preset('Pipkins', text), ps = []; for (let i = 0; i < 6; i++) ps.push(spawn(w, sp, { x: 80 + i * 16, y: 125, sex: i % 2 ? 'male' : 'female', energy: 0.5 }));
     for (let i = 0; i < 1000; i++) { tide(); step(w); } return meals(ps); } });
@@ -477,7 +477,7 @@ entry({ name: 'Snickets', from: FROM, unit: 'small animals brought to the nest a
     touch smaller creature → bite
     touch meat → bite
     always → wander` },
-  note: 'By the rig\'s rule a body can carry, and calls "smaller", only what is under 0.8 of its own size. A Snicket is 0.82 across, so that is 0.66, and the smallest adults in the cast are 0.67 (Nubbins, Fidgets) and 0.68 (Sippets): no adult in the cast is prey to it by these words, and only the half-grown can be carried. Its sting is at the rear, and the rig lets a rear sting reach only what is behind it, so it has to turn its back to use it. No young are at the nest in the run.',
+  note: 'Fails: in no run did a sting land or anything get carried. By the rig\'s rule a body can carry, and calls "smaller", only what is under 0.8 of its own size. A Snicket is 0.82 across, so that is 0.66, and the smallest adults in the cast are 0.67 (Nubbins, Fidgets) and 0.68 (Sippets): no adult in the cast is prey to it by these words, and only the half-grown can be carried. Its sting is at the rear, and the rig lets a rear sting reach only what is behind it, so it has to turn its back to use it. Creeping up by scent gains nothing here: prey that sees, sees it from the same distance whatever the wind, and runs. No young are at the nest in the run.',
   // a dark, windy wood: a nest, two Snickets, and six Sippets about, three of them half grown
   run: (text, s) => { const w = new World(220, s, { light: 0.15 }); w.windy = true; w.region('made', 'a nest', 110, 110, 5); w.patch('flower', 110, 110, 90, { cap: 10, rate: 0.05, wear: 0 }); const prey = []; for (let i = 0; i < 6; i++) prey.push(spawn(w, preset('Sippets', PREY), i < 3 ? {} : { age: 100 }));
     const sp = preset('Snickets', text); spawn(w, sp, { x: 108, y: 110, energy: 0.6 }); spawn(w, sp, { x: 112, y: 110, energy: 0.6 }); const held = new Set(), home = new Set();
@@ -508,7 +508,7 @@ entry({ name: 'Fidgets', from: FROM, unit: 'Grumbles brought down by an army of 
     touch meat → bite
     touch egg → bite
     always → wander` },
-  note: 'The prey are Grumbles that bite whatever small thing touches them, and swallow a Fidget that comes at the front. Locking on is the jaws\' doing and is the same in the plainer version. There is no queen, no egg and no second home in the run, so those rows are written and do not run.',
+  note: 'Does not pay: 1.4 of 2 Grumbles fall, against 0.9 for the plainer army on ten maps and 1.3 on thirty. One Fidget that bumps into a Grumble locks on and kills it alone, so running at it together adds nothing that can be counted. The prey are Grumbles that bite whatever small thing touches them, and swallow a Fidget that comes at the front. Locking on is the jaws\' doing and is the same in the plainer version. There is no queen, no egg and no second home in the run, so those rows are written and do not run.',
   // open heath with no edge to it, two Grumbles, and the army together some way off
   run: (text, s) => { const w = new World(260, s, { light: 1, torus: true }); for (const [x, y] of [[170, 90], [90, 190]]) spawn(w, preset('Grumbles', BITER), { x, y, energy: 0.7 });
     const sp = preset('Fidgets', text, { breed: { way: 'one breeder with helpers', breeder: 'queen', mating: 'once and lay for life' }, forms: { queen: { sheet: { brood: 0.6 } } } }); for (let i = 0; i < 8; i++) spawn(w, sp, { x: 30 + (i % 4) * 5, y: 30 + Math.floor(i / 4) * 5, home: 1, energy: 0.7 });
@@ -561,7 +561,7 @@ entry({ name: 'Grumbles', from: FROM, unit: 'kinds of food it eats in 1500 beats
     touch smaller creature → bite
     touch meat → bite
     always → wander` },
-  note: 'One adult in one autumn. Sleeping through winter is a setting of the species and is not run. A young one that follows its mother is written; that it learns her places is not, since a place is remembered only by the one that raised the mood there. With claws it eats buried food where it lies, so there is no row for digging. A larder has no row either: stored food is found by the nose like any other, and a row that went to every larder in sight kept it standing at an empty one.',
+  note: 'Fails as run: 1.6 kinds of the four, against 3 set beforehand and 0.3 for the plainer one. It is slow, and having eaten one food it is not hungry enough to go looking for the next within the run. One adult in one autumn. Sleeping through winter is a setting of the species and is not run. A young one that follows its mother is written; that it learns her places is not, since a place is remembered only by the one that raised the mood there. With claws it eats buried food where it lies, so there is no row for digging. A larder has no row either: stored food is found by the nose like any other, and a row that went to every larder in sight kept it standing at an empty one.',
   // heath in autumn, with a little of each food and not enough of any one: buried roots in one corner, a stand in fruit in another, a larder with two pieces in it, and five Frizzles
   run: (text, s) => { const w = new World(200, s, { light: 1, season: 'autumn', torus: true }); w.patch('root', 50, 55, 14, { cap: 3, rate: 0.004, wear: 0, more: { buried: true } }); w.patch('fruit', 150, 55, 12, { cap: 3, rate: 0.004, wear: 0, season: 'autumn' }); w.region('made', 'a larder', 150, 150, 6); for (let i = 0; i < 2; i++) w.item('plant', 148 + w.rnd() * 4, 148 + w.rnd() * 4, { type: 'store', kept: true });
     for (let i = 0; i < 5; i++) spawn(w, preset('Frizzles', PREY), { x: 25 + w.rnd() * 50, y: 125 + w.rnd() * 50 }); const g = spawn(w, preset('Grumbles', text, { breed: { sleep: 'adults sleep through a season', eggs: 'a few large' } }), { x: 100, y: 100, energy: 0.4 }), kinds = new Set(); let last = -1;
