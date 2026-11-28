@@ -39,6 +39,7 @@ entry({ name: 'A long journey with no landmark', from: DRAFT5, unit: 'bites the 
     see north → approach                   only when spring${GRAZE}`,
   plainer: { 'no journey': GRAZE, 'south in autumn, and no way back': `
     see south → approach                   only when autumn${GRAZE}` },
+  note: 'With one patch of food at each end the travellers reached the right edge of the map in spring and were 150 away from the patch along it, having drifted in winter. A compass finds a latitude, not a place, so the grounds here are bands across the map.',
   // a year cut to 4600 beats. The summer food lies all along the north of the map and the winter food all along the south, 520 apart: a compass finds a latitude, not a place.
   // Those that stay in the north have nothing to eat from the start of autumn, for longer than a full belly lasts
   run: (text, s) => outAndBack(text, s, { size: 620, home: across(50), far: across(570), r: 45, cap: 6, start: [310, 50], sheet: { compass: true }, autumn: 1000, winter: 2200, spring: 1400 }) });
@@ -194,6 +195,7 @@ entry({ name: 'Decoys', from: BEYOND, unit: 'alive after 600 beats, of 10', atLe
   plainer: { 'no decoys: all run': `
     Mood
       Fear: lingers a long time${FLEE}${GRAZE}` },
+  note: 'The decoy goes to the hunter, is killed in a few bites, and the hunter goes on to the rest. It changes which one dies and not how many. As sketched it would need a decoy that is hard to kill, or a hunter that is satisfied with one.',
   // ten grazing together in open country, and one hunter that comes to a call as well as to what it sees
   run: (text, s) => { const w = new World(400, s, { light: 1, torus: true }), kind = kindOf('Herd', text, { size: 0.85 }), cs = []; for (let i = 0; i < 10; i++) cs.push(spawn(w, kind, { x: 180 + w.rnd() * 40, y: 180 + w.rnd() * 40 })); w.patch('plant', 200, 200, 40, { cap: 20, rate: 0.3, wear: 0 });
     spawn(w, species('Hunter', LISTENER, hunterBody), { x: 80, y: 200, heading: 0, energy: 0.9 }); run(w, 600); return alive(cs); } });
@@ -243,6 +245,7 @@ entry({ name: 'A population on one clock', from: BEYOND, unit: 'beats lived, of 
     smell plant → approach                     only when Out
     touch plant → bite                         only when Out
     always → wander (weak)                     only when Out` },
+  note: 'Against a hunter that hunts by eye, coming out together did not lengthen lives. The hunter kills no faster than it can find them either way, so there is no swamping it. Against a hunter that also comes to calls it was far worse (516 beats lived against 1058): the call that keeps them in step gives them away. Whether they do fall into step was not counted.',
   // eight with shells on their backs, about a patch of food, and a hunter that never stops hunting. Shut in its shell an animal cannot be seen
   run: (text, s) => { const w = new World(300, s, { light: 1, torus: true }), kind = kindOf('Clam', text, { skinBack: 'shell' }), cs = []; for (let i = 0; i < 8; i++) cs.push(spawn(w, kind, { x: 120 + w.rnd() * 60, y: 120 + w.rnd() * 60 })); w.patch('plant', 150, 150, 40, { cap: 20, rate: 0.3, wear: 0 });
     spawn(w, species('Hunter', HUNTER, hunterBody), { x: 150, y: 40, heading: Math.PI / 2, energy: 0.9 }); return hunted(w, cs, 1500); } });
@@ -275,6 +278,7 @@ entry({ name: 'One sentinel at a time', from: DRAFT5, unit: 'beats lived, of 600
     smell plant → approach
     touch plant → bite
     always → wander (weak)` },
+  note: 'As the source sketches it (show when nobody is showing) all five start and stop together: in 1500 beats all five were on watch on 439 and exactly one on 163. With each given its own kick-in point exactly one is on watch on 1057 of 1500. Two rows are added so that fear ends the watch; without them "hold still" keeps the sentinel where it stands while the hunter comes. It still does not pay. The call says that there is danger and not where: hearers run from the caller, not from the hunter.',
   // five on a thick patch of food, heads down, and a hunter that comes from far off. An animal that is eating sees only what is near
   run: (text, s) => { const w = new World(400, s, { light: 1, torus: true }), kind = kindOf('Grazer', text, { size: 0.85, eyeSize: 0.7 }), cs = []; for (let i = 0; i < 5; i++) cs.push(spawn(w, kind, { x: 190 + w.rnd() * 20, y: 190 + w.rnd() * 20, energy: 0.6 })); w.patch('plant', 200, 200, 14, { cap: 30, rate: 0.6, wear: 0 });
     run(w, 300); spawn(w, species('Hunter', HUNTER, hunterBody), { x: 90, y: 200, heading: 0, energy: 0.9 }); return hunted(w, cs, 600); } });
@@ -291,7 +295,7 @@ entry({ name: 'Toll gates', from: BEYOND, unit: 'times it is fed in six days', a
   plainer: { 'sits in the gap and never steps aside': `
     see a crossing → approach
     touch a crossing → hold still` },
-  note: 'The source says "in a narrow gap → hold still". The vocabulary has no word for a narrow gap; "a crossing" is used. Paid has to be raised quickly: the moment of being fed is short, and at the ordinary rate the mood never comes on. The travellers are part of the setting: they give to whatever is bigger and stops them. A keeper that never steps aside is given more at first and then nothing, because the travellers starve on the wrong side of it.',
+  note: 'The source says "in a narrow gap → hold still". The vocabulary has no word for a narrow gap; "a crossing" is used. Paid has to be raised quickly: the moment of being fed is short, and at the ordinary rate the mood never comes on. The travellers are part of the setting: they give to whatever is bigger and stops them. Stepping back does not clear the way. "Move away" takes the keeper straight back from the one that paid, along the line that one wants to travel, and a body cannot pass a bigger one; the vocabulary has no way to step to one side. So most travellers starve at the gate either way: on three maps 2, 4 and 1 of 4 were alive at the end, against 0, 1 and 1 when the keeper never moves.',
   // two cliffs with a gap four wide between them. Four small travellers sleep on one side and feed on the other, going over each dawn and back each dusk
   run: (text, s) => { const w = new World(300, s, { light: 1 }); w.region('made', 'a wall', 150, 352, 200, { solid: true }); w.region('made', 'a wall', 150, -52, 200, { solid: true }); w.region('ground', 'bare ground', 150, 150, 1, { crossing: true }); w.patch('plant', 215, 150, 10, { cap: 10, rate: 0.3, wear: 0 });
     const k = spawn(w, kindOf('Keeper', text, { size: 1.5, eyes: 'stalk' }), { x: 150, y: 150, energy: 0.6 }), trav = species('Traveller', `
@@ -329,7 +333,7 @@ entry({ name: 'A raid on a signal', from: BEYOND, unit: 'eggs the six eat in 120
     near egg → approach
     touch egg → bite
     always → wander` },
-  note: 'The source writes "a stranger\'s \\"Nest\\"". The reader takes smell "X" as my own kind\'s mark only, so whose mark it is has to be written out: smell a stranger\'s mark Nest. A Count of calls heard counts the times a call begins to be heard. One caller gives a count every three beats; two callers out of step are heard without a break and give none. So the count is a wait, not a number of raiders.',
+  note: 'The source writes "a stranger\'s \\"Nest\\"". The reader takes smell "X" as my own kind\'s mark only, so whose mark it is has to be written out: smell a stranger\'s mark Nest. A Count of calls heard counts the times a call begins to be heard. One caller gives a count every three beats; two callers out of step are heard without a break and give none. So the count is a wait, not a number of raiders. On three maps the raiders that mustered ate 9, 7 and 0 eggs and lost 4, 1 and 0 of six; those that went in one by one ate 6, 6 and 0 and lost 1 each time.',
   // a nest of thirty eggs with two big guards that go for whatever comes near, and mark the place. Six small raiders start scattered 80 to 140 away
   run: (text, s) => { const w = new World(400, s, { light: 1 }); w.region('made', 'a nest', 200, 200, 6); for (let i = 0; i < 30; i++) w.item('egg', 196 + w.rnd() * 8, 196 + w.rnd() * 8, { of: 'Owner', left: 0.25 });
     const guard = species('Owner', `
@@ -358,7 +362,7 @@ entry({ name: 'Hunting from downwind', from: DRAFT5, unit: 'kills of 6 in 900 be
     see smaller creature → approach (creeping)
     touch smaller creature → bite
     always → wander (weak)` },
-  note: 'The plainer version is the same hunter led by its eyes, which see little on a dark night; so this shows a nose at night as much as it shows the wind. A hunter with another sense that works in the dark would be the fairer rival, and needs another body.',
+  note: 'The plainer version is the same hunter led by its eyes, which see little on a dark night; so this shows a nose at night as much as it shows the wind. A hunter with another sense that works in the dark would be the fairer rival, and needs another body. It pays (1.3 kills against 0.5) and falls short of the two kills that were set as its level before it was run.',
   // a dark night with a steady wind. Six small prey that bolt from the smell of anything big, which reaches them from upwind at 45 and from any side at 12. The hunter has a tongue, which strikes from farther than that, and swallows them whole
   run: (text, s) => { const w = new World(260, s, { light: 0.15, torus: true }); w.windy = true; w.wind = [1, 0]; const prey = species('Prey', `
       Mood
@@ -369,7 +373,7 @@ entry({ name: 'Hunting from downwind', from: DRAFT5, unit: 'kills of 6 in 900 be
       always → wander (weak)`, { size: 0.7, length: -0.3 }), ps = []; ring(w, 6, 130, 130, 30, 110, (x, y) => ps.push(spawn(w, prey, { x, y })));
     spawn(w, kindOf('Stalker', text, { size: 1.5, mouth: 'tongue', eyes: 'forward' }), { x: 130, y: 130, energy: 0.9 }); run(w, 900); return ps.filter((c) => !c.alive).length; } });
 
-entry({ name: 'A colony that lasts one year', from: DRAFT5, unit: 'eggs and young 800 beats into spring', atLeast: 6,
+entry({ name: 'A colony that lasts one year', from: DRAFT5, unit: 'eggs and young gained in the first 600 beats of spring', atLeast: 6,
   says: 'In autumn the brood changes to founders. They lie up through the winter while the food is gone, and in spring each of them digs in and lays',
   text: `
     # Species: breeds alone; brood mix: founder 0.1; brood mix: founder 0.9 when autumn
@@ -378,8 +382,8 @@ entry({ name: 'A colony that lasts one year', from: DRAFT5, unit: 'eggs and youn
     always → wander (weak)
     Founder
       always → rest                            only when winter
-      always → dig                             only when spring
-      always → lay                             not when winter`,
+      always → lay                             not when winter
+      always → dig                             only when spring`,
   plainer: { 'the same brood all year': `
     # Species: breeds alone; brood mix: founder 0.1
     smell plant → approach                     only when hungry
@@ -387,26 +391,26 @@ entry({ name: 'A colony that lasts one year', from: DRAFT5, unit: 'eggs and youn
     always → wander (weak)
     Founder
       always → rest                            only when winter
-      always → dig                             only when spring
-      always → lay                             not when winter`, 'founders that do not lie up': `
+      always → lay                             not when winter
+      always → dig                             only when spring`, 'founders that do not lie up': `
     # Species: breeds alone; brood mix: founder 0.1; brood mix: founder 0.9 when autumn
     smell plant → approach                     only when hungry
     touch plant → bite
     always → wander (weak)
     Founder
-      always → dig                             only when spring
-      always → lay                             not when winter` },
-  note: 'The source has the founders rest "at my Home place" and the workers die of age. Here the year is cut to 3700 beats, nobody dies of age, and the founders rest where winter finds them. The rule on the brood mix is a species setting, which the notation cannot write.',
-  // a year cut short: 900 beats of autumn with food, 2000 of winter with none, 800 of spring. One founder and three workers at the start
-  run: (text, s) => { const w = new World(200, s, { light: 1 }); for (const season of ['autumn', 'spring']) w.patch('plant', 100, 100, 40, { cap: 16, rate: 0.3, wear: 0, season }); const kind = kindOf('Wasp', text, {}, { grown: 300, forms: { founder: { sheet: { fat: 0.5 } } } }), cs = [spawn(w, kind, { x: 100, y: 100, energy: 0.9, form: 'founder' })]; for (let i = 0; i < 3; i++) cs.push(spawn(w, kind, { x: 94 + i * 6, y: 106, energy: 0.9 }));
-    turn(w, 'autumn'); run(w, 900); turn(w, 'winter'); run(w, 2000); turn(w, 'spring'); const before = w.creatures.length + eggsOf(w, 'Wasp'); run(w, 800); return w.creatures.length + eggsOf(w, 'Wasp') - before; } });
+      always → lay                             not when winter
+      always → dig                             only when spring` },
+  note: 'The source has the founders rest "at my Home place" and the workers die of age. Here the year is cut to 3100 beats, nobody dies of age, and the founders rest where winter finds them. The rule on the brood mix is a species setting, which the notation cannot write.',
+  // a year cut short: 700 beats of autumn with food, 1800 of winter with none, 600 of spring. One founder and three workers at the start
+  run: (text, s) => { const w = new World(200, s, { light: 1 }); for (const season of ['autumn', 'spring']) w.patch('plant', 100, 100, 40, { cap: 8, rate: 0.1, wear: 0, season }); const kind = kindOf('Wasp', text, {}, { grown: 300, forms: { founder: { sheet: { fat: 0.5 } } } }), cs = [spawn(w, kind, { x: 100, y: 100, energy: 0.9, form: 'founder' })]; for (let i = 0; i < 3; i++) cs.push(spawn(w, kind, { x: 94 + i * 6, y: 106, energy: 0.9 }));
+    turn(w, 'autumn'); run(w, 700); turn(w, 'winter'); run(w, 1800); turn(w, 'spring'); const before = w.creatures.length + eggsOf(w, 'Wasp'); run(w, 600); return w.creatures.length + eggsOf(w, 'Wasp') - before; } });
 
 const HIVE = `
     smell plant → approach                     only when hungry
     touch plant → bite
     always → wander (weak)`;
 // a home of one breeder and five workers about a patch of food. The breeder dies part of the way through. The count is what the home has gained at the end
-function hive(text, s, o) { const w = new World(160, s, { light: 1 }); w.patch('plant', 80, 80, 22, { cap: 16, rate: 0.3, wear: 0 }); const kind = kindOf('Hive', text, {}, { grown: 2500, forms: { breeder: { sheet: { brood: 0.6, scent: true } }, worker: { sheet: {} } } }), q = spawn(w, kind, { x: 80, y: 80, energy: 0.9, form: 'breeder', home: 1 }), cs = [q];
+function hive(text, s, o) { const w = new World(160, s, { light: 1 }); w.patch('plant', 80, 80, 22, { cap: 5, rate: 0.05, wear: 0 }); const kind = kindOf('Hive', text, {}, { grown: 2500, forms: { breeder: { sheet: { brood: 0.6 } }, worker: { sheet: {} } } }), q = spawn(w, kind, { x: 80, y: 80, energy: 0.9, form: 'breeder', home: 1 }), cs = [q];
   for (let i = 0; i < 5; i++) cs.push(spawn(w, kind, { x: 72 + i * 4, y: 86, energy: 0.9, form: 'worker', home: 1 })); run(w, o.dies); MIND.die(w, q, null); const before = w.creatures.length + eggsOf(w, 'Hive'); run(w, o.after); return w.creatures.length + eggsOf(w, 'Hive') - before; }
 entry({ name: 'A queen\'s mark', from: DRAFT5, unit: 'eggs and young gained in the 900 beats after the breeder dies', atLeast: 4,
   says: 'The breeder marks the home, and while the workers can smell her mark they do not lay. When she dies the mark fades, and they begin',
@@ -431,9 +435,10 @@ entry({ name: 'A queen\'s mark', from: DRAFT5, unit: 'eggs and young gained in t
       always → lay
     Worker
       always → lay` },
+  note: 'The mark does what it says: the workers lay once the breeder is dead and her mark has faded, and a home whose workers never lay gains nothing. But a home where every one lays from the start gains as much. Holding the workers back has no gain of its own in the rig: the open finding on one breeder with helpers, again.',
   run: (text, s) => hive(text, s, { dies: 600, after: 900 }) });
 
-entry({ name: 'A queen replaced', from: DRAFT5, unit: 'eggs and young gained in the 1500 beats after the breeder dies', atLeast: 6,
+entry({ name: 'A queen replaced', from: DRAFT5, unit: 'eggs and young gained in the 900 beats after the breeder dies', atLeast: 6,
   says: 'When the breeder dies her mark fades. A worker that smells no mark slowly changes, grows into a breeder, marks the home herself, and lays',
   text: `
     # Species: breeds alone; brood mix: worker 1
@@ -455,7 +460,7 @@ entry({ name: 'A queen replaced', from: DRAFT5, unit: 'eggs and young gained in 
       always → mark "Queen"
       always → lay` },
   note: 'The source writes smell no "Queen". The reader does not take "no" with a quoted mark; it has to be written smell no my kind\'s mark Queen. The row "mark Queen, only when Heir" is added so that the first worker to change stops the others; without it every worker changes, since a mood that is for life cannot be calmed once it is on.',
-  run: (text, s) => hive(text, s, { dies: 300, after: 1500 }) });
+  run: (text, s) => hive(text, s, { dies: 300, after: 900 }) });
 
 entry({ name: 'Soldiers after an attack', from: DRAFT5, unit: 'eggs and young of the home after three raids', atLeast: 6,
   says: 'When strangers come the adults mark the home with alarm. Young that smell it grow up as soldiers, with jaws, and the next raid is met',
@@ -463,6 +468,8 @@ entry({ name: 'Soldiers after an attack', from: DRAFT5, unit: 'eggs and young of
     # Species: breeds alone
     Mood
       Soldier: For life soldier, kicks in high
+    Signals
+      Alarm: a mark that fades soon
     see creature → mark "Alarm" (strong)
     smell my home's mark Alarm → raise Soldier (quickly)    only when young
     always → lay${HIVE}
@@ -473,11 +480,11 @@ entry({ name: 'Soldiers after an attack', from: DRAFT5, unit: 'eggs and young of
     # Species: breeds alone
     always → lay${HIVE}` },
   // three adults and four young at home, with food. An egg-eater comes at 100 beats, two more at 700 and two more at 1100
-  run: (text, s) => { const w = new World(200, s, { light: 1 }); w.patch('plant', 100, 100, 25, { cap: 16, rate: 0.3, wear: 0 }); const kind = kindOf('Home', text, {}, { grown: 400, forms: { soldier: { sheet: { mouth: 'jaws', muscle: 0.5 } } } }), cs = [];
+  run: (text, s) => { const w = new World(200, s, { light: 1 }); w.patch('plant', 100, 100, 25, { cap: 5, rate: 0.05, wear: 0 }); const kind = kindOf('Home', text, {}, { grown: 2500, forms: { soldier: { sheet: { mouth: 'jaws', muscle: 0.5 } } } }), cs = [];
     for (let i = 0; i < 7; i++) cs.push(spawn(w, kind, { x: 92 + (i % 4) * 5, y: 96 + (i > 3 ? 8 : 0), energy: 0.9, home: 1, age: i < 3 ? undefined : 0 })); const egger = species('Egger', EGGER, { size: 0.75 });
     run(w, 1600, (w, i) => { if (i === 100 || i === 700 || i === 1100) for (let k = 0; k < (i === 100 ? 1 : 2); k++) spawn(w, egger, { x: 40 + k * 120, y: 100, energy: 0.5 }); }); return young(w, cs) + eggsOf(w, 'Home'); } });
 
-entry({ name: 'Border wars', from: DRAFT5, unit: 'bites the three of the home eat in 1500 beats', atLeast: 8,
+entry({ name: 'Border wars', from: DRAFT5, unit: 'bites the three from the other home get in 1500 beats', less: true, atMost: 12,
   says: 'Those of another home that come onto its ground are gone for and bitten, the harder the nearer home, and the home keeps its food',
   text: `
     Mood
@@ -500,7 +507,7 @@ entry({ name: 'Border wars', from: DRAFT5, unit: 'bites the three of the home ea
   note: '"More when near my Home place" was not tested apart from the fighting itself.',
   // a home with a patch of food that grows slowly, and three hungry ones of another home of the same kind that come to eat it
   run: (text, s) => { const w = new World(240, s, { light: 1 }); w.patch('plant', 100, 120, 20, { cap: 6, rate: 0.02, wear: 0 }); const kind = kindOf('Kin', text, {}, { grown: 50 }), cs = [0, 1, 2].map((i) => spawn(w, kind, { x: 96 + i * 4, y: 120, age: 0, energy: 0.45, home: 1 }));
-    const other = species('Kin', GRAZE.replace('only when hungry', ''), {}); for (let i = 0; i < 3; i++) spawn(w, other, { x: 170 + i * 5, y: 110 + i * 8, energy: 0.3, home: 2 }); run(w, 1500); return meals(cs); } });
+    const other = species('Kin', GRAZE.replace('only when hungry', ''), {}), os = [0, 1, 2].map((i) => spawn(w, other, { x: 135 + i * 5, y: 110 + i * 8, energy: 0.3, home: 2 })); run(w, 1500); return meals(os); } });
 
 entry({ name: 'Raiders', from: DRAFT5, unit: 'young at the raiders\' home that carry its scent, after 1600 beats', atLeast: 3,
   says: 'They follow another home\'s nest scent to its eggs, carry the eggs home, and the eggs hatch there as members of the raiders\' home',
@@ -567,12 +574,12 @@ entry({ name: 'Telling where food is', from: DRAFT5, unit: 'bites the five at ho
   plainer: { 'no showing: each hungry one searches for itself': `${SCOUT}
     always → wander (wide)                     only when hungry
     my Home place → stay near (close)          not when hungry, not when Found` },
-  note: 'This is the open finding on pointing from mechanics.md section 2d, written as a whole behaviour. A follower takes its heading from the one that shows and then keeps it by wandering wide while a mood lasts; nothing in the vocabulary holds a heading exactly.',
+  note: 'This is the open finding on pointing from mechanics.md section 2d, written as a whole behaviour. A follower takes its heading from the one that shows and then keeps it by wandering wide while a mood lasts; nothing in the vocabulary holds a heading exactly. It pays (8.8 bites against 2 when each searches for itself) and falls short of the level of 15 set before it was run: some of the five reach the food and most do not.',
   // six hatch at home, hungry. Food lies 170 away, in a direction that differs from map to map, out of sight and smell. One of the six is set down at the food
   run: (text, s) => { const w = new World(600, s, { light: 1 }), a = (s % 8) / 8 * TAU + 0.3, fx = 300 + Math.cos(a) * 170, fy = 300 + Math.sin(a) * 170; w.patch('plant', fx, fy, 15, { cap: 12, rate: 0.3, wear: 0 });
     const kind = kindOf('Bee', text, {}, { grown: 40 }), cs = [0, 1, 2, 3, 4, 5].map((i) => spawn(w, kind, { x: 296 + (i % 3) * 4, y: 298 + (i > 2 ? 4 : 0), age: 0, energy: 0.35 })); run(w, 45); cs[0].x = fx; cs[0].y = fy; run(w, 1500); return meals(cs.slice(1)); } });
 
-entry({ name: 'A garden', from: DRAFT5, unit: 'bites the gardener eats in 2500 beats', atLeast: 6,
+entry({ name: 'A garden', from: DRAFT5, unit: 'bites it has eaten, and bites standing in its garden, after 2500 beats', atLeast: 12,
   says: 'It cannot crack the seeds that lie about. It carries them home and drops them, they sprout, it tends what comes up and eats it, and it drives off a stranger that comes to share',
   text: `
     Mood
@@ -604,21 +611,22 @@ entry({ name: 'A garden', from: DRAFT5, unit: 'bites the gardener eats in 2500 b
     see plant → approach                       only when hungry
     touch plant → bite                         only when hungry
     always → wander (weak)` },
+  note: 'Sowing pays: one that cannot crack the seeds and does not sow them eats nothing. Tending and guarding add little: 15.4 against 12.1 with neither, inside the noise from map to map. Counted in bites eaten alone the versions are the same, because each eats only when hungry.',
   // sixteen hard seeds lie 30 to 70 from where it hatched, and nothing else to eat. After 800 beats a hungry stranger of its own kind arrives, which eats any plant it finds
   run: (text, s) => { const w = new World(240, s, { light: 1 }); ring(w, 16, 120, 120, 30, 70, (x, y) => w.item('seed', x, y, { hard: true })); const c = spawn(w, kindOf('Gardener', text, {}, { grown: 40 }), { x: 120, y: 120, age: 0, energy: 0.8, home: 1, family: 1 });
     const thief = species('Gardener', `
       see plant → approach
       touch plant → bite
-      always → wander (weak)`, {}); run(w, 2500, (w, i) => { if (i === 800) spawn(w, thief, { x: 150, y: 120, energy: 0.3, home: 2, family: 2 }); }); return c.meals; } });
+      always → wander (weak)`, {}); run(w, 2500, (w, i) => { if (i === 800) spawn(w, thief, { x: 150, y: 120, energy: 0.3, home: 2, family: 2 }); }); return c.meals + w.items.filter((it) => it.sown).reduce((a, it) => a + it.left / 0.34, 0); } });
 
-entry({ name: 'A larder that ripens', from: DRAFT5, unit: 'bites of food in the larder after 1500 beats', atLeast: 20,
+entry({ name: 'A larder that ripens', from: DRAFT5, unit: 'bites of food in the larder after 3000 beats', atLeast: 30,
   says: 'It carries food home to the larder, and when there is no more to fetch it stands over its store and tends it, and the store grows',
   text: `
     see food to carry → approach (strong)      not when carrying
     touch food to carry → grab
     see a larder → approach                    only when carrying
     touch a larder → drop                      only when carrying
-    touch plant → tend                         only when touch a larder, not when carrying
+    touch plant → tend                         only when touch a larder, only when sometimes
     see a larder → stay near (close)           not when carrying
     always → wander (weak)`,
   plainer: { 'stores, and does not tend': `
@@ -631,9 +639,9 @@ entry({ name: 'A larder that ripens', from: DRAFT5, unit: 'bites of food in the 
     see plant → approach                       only when hungry
     touch plant → bite                         only when hungry
     always → wander (weak)` },
-  note: 'The source writes "touch stored food → tend". The vocabulary has no word for stored food; it is written as a plant touched at a larder. In the rig a tended plant grows to twice a whole piece and gets no richer, and tended meat keeps; "ripens into richer food" has no rule.',
+  note: 'The source writes "touch stored food → tend". The vocabulary has no word for stored food; it is written as a plant touched at a larder. It tends only some of the time: an animal that is tending sees only what is near, and one that tends whenever it can never looks up to see the food it has still to fetch. In the rig a tended plant grows to twice a whole piece and gets no richer, and tended meat keeps; "ripens into richer food" has no rule. It ends with less than one that only stores (10.3 bites against 21.2): time spent tending is time not fetching, and a tended piece grows slowly.',
   // sixteen half pieces of food lie within 60 of a larder
-  run: (text, s) => { const w = new World(200, s, { light: 1 }); w.region('made', 'a larder', 100, 100, 7); ring(w, 16, 100, 100, 15, 60, (x, y) => w.item('plant', x, y, { left: 0.5 })); spawn(w, kindOf('Keeper', text), { x: 100, y: 100, energy: 0.9 }); run(w, 1500); return w.items.filter((it) => it.kept).reduce((a, it) => a + it.left / 0.34, 0); } });
+  run: (text, s) => { const w = new World(200, s, { light: 1 }); w.region('made', 'a larder', 100, 100, 7); ring(w, 16, 100, 100, 15, 60, (x, y) => w.item('plant', x, y, { left: 0.5 })); spawn(w, kindOf('Keeper', text), { x: 100, y: 100, energy: 0.9 }); run(w, 3000); return w.items.filter((it) => it.kept).reduce((a, it) => a + it.left / 0.34, 0); } });
 
 const HOST = `
     smell plant → approach
@@ -669,7 +677,7 @@ entry({ name: 'Throwing off a rider', from: DRAFT5, unit: 'beats lived of 600', 
     touch my kind showing "Clean" → tend${GRAZE}`,
   plainer: { 'does nothing about them': GRAZE, 'rolls, and nobody cleans': `
     feel clung to → roll${GRAZE}` },
-  note: 'The display is called "Clean": the reader does not take a name of two words after "showing".',
+  note: 'The display is called "Clean": the reader does not take a name of two words after "showing". Rolling alone does all of it here: the riders are thrown and crushed, and all three hosts live with or without the cleaning. Being cleaned only sets a rider down beside its host, where it can take hold again.',
   // three big grazers and three small riders with suckers that cling to them and feed
   run: (text, s) => { const w = new World(200, s, { light: 1 }); w.patch('plant', 100, 100, 30, { cap: 14, rate: 0.3, wear: 0 }); const kind = kindOf('Host', text, { size: 1.2 }), cs = [0, 1, 2].map((i) => spawn(w, kind, { x: 90 + i * 10, y: 100, energy: 0.6 })); const rider = species('Rider', RIDER, { size: 0.7, grip: 'suckers' }); for (let i = 0; i < 3; i++) spawn(w, rider, { x: 92 + i * 10, y: 112 }); return hunted(w, cs, 600); } });
 
@@ -720,7 +728,7 @@ entry({ name: 'Young that eat their host', from: DRAFT5, unit: 'young alive afte
     see meat → approach
     touch meat → bite
     always → wander (weak)` },
-  note: 'The source has the young "just hatched → cling". A moment points at nothing, so that clings to the ground or to nothing; it is written "touch bigger creature → cling, only when young". In the rig an egg laid on a host hatches with its young fully fed and the host wounded; a bite from the clinging young then feeds it nothing until the host is dead.',
+  note: 'The source has the young "just hatched → cling". A moment points at nothing, so that clings to the ground or to nothing; it is written "touch bigger creature → cling, only when young". In the rig an egg laid on a host hatches with its young fully fed and the host wounded; a bite from the clinging young then feeds it nothing until the host is dead. Laying on the ground did better (9.3 young against 4.6); why was not traced. The young of both find and eat the hosts in the same way, and the one that has to creep up behind a host before it can lay probably lays later and less often.',
   // two small adults with suckers and three big grazers on a patch of food. Nothing for the young to eat but the grazers
   run: (text, s) => { const w = new World(200, s, { light: 1 }); w.patch('plant', 100, 100, 30, { cap: 14, rate: 0.3, wear: 0 }); const host = species('Host', HOST, { size: 1.4 }); for (let i = 0; i < 3; i++) spawn(w, host, { x: 90 + i * 10, y: 100 });
     const kind = kindOf('Fly', text, { size: 0.7, grip: 'suckers' }, { grown: 400 }), cs = [spawn(w, kind, { x: 130, y: 96, energy: 0.9 }), spawn(w, kind, { x: 130, y: 106, energy: 0.9 })]; run(w, 1500); return young(w, cs); } });
@@ -756,7 +764,7 @@ entry({ name: 'Sleep through it', from: YEAR, unit: 'alive at the end of the win
     # Species: breeds alone
     # Body: fat 0.6${EATER}`, 'sleeps, with no more fat than most': `
     # Species: breeds alone; adults sleep through a season${EATER}` },
-  note: 'Sleep in the rig costs about a ninth of being awake, so a body with ordinary fat sleeps through a whole winter on an eighth of what it holds. Stored fat adds nothing to a sleeper. world.md section 9 found the same from the other side: storing fat without sleeping is never best.',
+  note: 'Either half is enough alone. Sleep in the rig costs about a ninth of being awake, so a body with ordinary fat sleeps through a winter on an eighth of what it holds; and a body with this much fat, fed in autumn, just lasts a winter of one season awake. All four live each way, so the two together do no better than either.',
   run: (text, s) => overWinter(text, s, { autumn: 600, spring: 50, count: (w, cs) => alive(cs) }) });
 
 entry({ name: 'Stay and hoard', from: YEAR, unit: 'beats lived of 7600', atLeast: 7000,
@@ -772,7 +780,7 @@ entry({ name: 'Stay and hoard', from: YEAR, unit: 'beats lived of 7600', atLeast
     touch smaller creature → bite (strong)
     always → wander (weak)`,
   plainer: { 'eats under the tree and stores nothing': EATER },
-  note: 'In the rig fruit does not rot, so a hoard is only worth having where others clear the ground; the setting has two small fruit-eaters that eat whether hungry or not. Food carried off still counts toward what lies under the tree, so the next fall is smaller by whatever is still in the larder.',
+  note: 'In the rig fruit does not rot, so a hoard is only worth having where others clear the ground; the setting has two small fruit-eaters that eat whether hungry or not. Food carried off still counts toward what lies under the tree, so the next fall is smaller by whatever is still in the larder. It lives longer than one that stores nothing (5238 beats of 7600 against 3562) and does not last to the second fall, which is the level set before it was run.',
   // twenty fruits fall under one tree every 3600 beats, longer than a full belly lasts. Two small animals eat whatever lies there. A larder stands 50 away
   run: (text, s) => { const w = new World(260, s, { light: 1 }); w.patch('plant', 100, 130, 14, { cap: 20, every: 3600, type: 'fruit', wear: 0 }); w.region('made', 'a larder', 150, 130, 6); const eater = species('Eater', EATER, { size: 0.75 }); spawn(w, eater, { x: 96, y: 126 }); spawn(w, eater, { x: 104, y: 134 });
     const c = spawn(w, kindOf('Hoarder', text, { pouch: true }), { x: 110, y: 130, energy: 0.5 }); return hunted(w, [c], 7600); } });
@@ -781,7 +789,7 @@ const POND = `
     see still water → approach                 only when fertile
     touch still water → lay
     see shallower → approach (strong)          only when in water`;
-entry({ name: 'Two homes', from: YEAR, unit: 'young alive after 2000 beats', atLeast: 6,
+entry({ name: 'Two homes', from: YEAR, unit: 'young alive after 1500 beats', atLeast: 6,
   says: 'The adults live on land and lay at the water\'s edge. The young hatch with fins and feed in the pond, where the adults cannot go; grown, they change, wade out and live on land',
   text: `
     # Species: breeds alone; brood mix: tadpole 1
@@ -796,8 +804,8 @@ entry({ name: 'Two homes', from: YEAR, unit: 'young alive after 2000 beats', atL
     # Species: breeds alone${GRAZE}${POND}` },
   note: 'A young form is a species setting (the brood mix) and a For life mood that comes on when the animal is adult; the notation has no plainer way to say "young are this form".',
   // a pond with weed in it, deep in the middle, and thin grazing on the land beside it. Two adults on the land
-  run: (text, s) => { const w = new World(260, s, { light: 1 }); w.region('water', 'still water', 160, 130, 40); w.patch('plant', 160, 130, 28, { cap: 14, rate: 0.2, wear: 0 }); w.patch('plant', 70, 130, 25, { cap: 4, rate: 0.03, wear: 0 });
-    const kind = kindOf('Newt', text, {}, { grown: 300, forms: { tadpole: { sheet: { mover: 'fins' } }, adult: { sheet: {} } } }), cs = [spawn(w, kind, { x: 70, y: 126, energy: 0.9, form: 'adult' }), spawn(w, kind, { x: 76, y: 134, energy: 0.9, form: 'adult' })]; run(w, 2000); return young(w, cs); } });
+  run: (text, s) => { const w = new World(260, s, { light: 1 }); w.region('water', 'still water', 160, 130, 40); w.patch('plant', 160, 130, 28, { cap: 8, rate: 0.1, wear: 0 }); w.patch('plant', 70, 130, 25, { cap: 4, rate: 0.03, wear: 0 });
+    const kind = kindOf('Newt', text, {}, { grown: 500, forms: { tadpole: { sheet: { mover: 'fins' } }, adult: { sheet: {} } } }), cs = [spawn(w, kind, { x: 70, y: 126, energy: 0.9, form: 'adult' }), spawn(w, kind, { x: 76, y: 134, energy: 0.9, form: 'adult' })]; run(w, 1500); return young(w, cs); } });
 
 const SLOW = `
     # Species: breeds alone; a few large
@@ -812,13 +820,14 @@ const SLOW = `
     # Body: size 0.7
     always → lay${GRAZE}`;
 // two founders and a patch of food. o.eater: an animal that eats every egg it finds lives there too
-function settle(text, s, o) { const w = new World(160, s, { light: 1 }); w.patch('plant', 80, 80, 40, { cap: o.food, rate: 0.3, wear: 0 }); const kind = kindOf('Settler', text), cs = [spawn(w, kind, { x: 76, y: 80, energy: 0.9 }), spawn(w, kind, { x: 84, y: 80, energy: 0.9 })];
+function settle(text, s, o) { const w = new World(160, s, { light: 1 }); w.patch('plant', 80, 80, 40, { cap: o.food, rate: o.rate || 0.3, wear: 0 }); const kind = kindOf('Settler', text), cs = [spawn(w, kind, { x: 76, y: 80, energy: 0.9 }), spawn(w, kind, { x: 84, y: 80, energy: 0.9 })];
   if (o.eater) spawn(w, species('Egger', EGGER, { size: 0.9 }), { x: 80, y: 60, energy: 0.6 }); run(w, o.beats); return o.eggs ? young(w, cs) + eggsOf(w, 'Settler') : young(w, cs); }
-entry({ name: 'Slow and steady', from: YEAR, unit: 'young alive after 2500 beats', atLeast: 3,
+entry({ name: 'Slow and steady', from: YEAR, unit: 'young alive after 1500 beats', atLeast: 3,
   says: 'A large animal lays one big egg at a time, stays by it, tends it and the young one, and drives off the egg-eater',
   text: SLOW, plainer: { 'small, with many eggs and no care': FAST },
-  // a place that does not change: steady food, and an egg-eater that is always there
-  run: (text, s) => settle(text, s, { food: 16, eater: true, beats: 2500 }) });
+  note: 'Counted in young alive, the small animal with many eggs wins here too, by a long way: it lays far faster than one egg-eater can eat. The count is of heads, and a large animal is worth more than a small one in ways a head count does not show; but nothing in this setting makes the slow way the better one.',
+  // a place that does not change: steady food and not much of it, and an egg-eater that is always there
+  run: (text, s) => settle(text, s, { food: 6, rate: 0.05, eater: true, beats: 1500 }) });
 entry({ name: 'Fast and many', from: YEAR, unit: 'young and eggs after 800 beats', atLeast: 15,
   says: 'A small animal that lays many small eggs and leaves them is on its second generation while a large one is still raising its first young',
   text: FAST, plainer: { 'large, with a few tended young': SLOW },

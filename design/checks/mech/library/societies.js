@@ -125,7 +125,7 @@ const CARE = `
     touch a young one → give                          not when hungry
     see smaller creature → approach (strong, sprinting)      only when near an egg to carry
     touch smaller creature → bite (strong)`;
-soc({ name: 'Pair for life, both parents tend', unit: 'young alive after 900 beats, from two pairs', atLeast: 8,
+soc({ name: 'Pair for life, both parents tend', note: "It pays where food is plenty and egg-eaters are the danger. On a feeding ground too small for the brood it does not: 13.3 young against 15.1 for laying and leaving, because the eggs it saves starve as young.", unit: 'young alive after 900 beats, from two pairs', atLeast: 8,
   says: 'Two that have mated stay together. Both sit by the eggs, tend them, go for anything small that comes near, and feed the young',
   text: BOND + CARE + FEED,
   plainer: { 'lay and leave': FEED + MATES, 'the mother alone tends': `${BOND}${FEED}
@@ -142,7 +142,7 @@ const HAREM_F = `
     Female
       see male → approach                             only when fertile
       touch male → mate`;
-soc({ name: 'Harem', unit: 'eggs laid in 1500 beats by four females', atLeast: 16,
+soc({ name: 'Harem', note: "Driving the spare males off does not leave the females more to eat or more matings: 27 eggs against 29 and 29. In the rig one male is as good as another, so a holder gains his kind nothing, and the beaten males still feed at the edge of the ground. A first writing, in which the holder bit, killed two of the three males.", unit: 'eggs laid in 1500 beats by four females', atLeast: 16,
   says: 'One male stays with the females and mates with them. He runs at any other male that comes near and threatens it, and the beaten ones keep away',
   text: `${HERD}
     Moods
@@ -172,7 +172,7 @@ soc({ name: 'Harem', unit: 'eggs laid in 1500 beats by four females', atLeast: 1
 // ---------------- 4. Display ground
 const LEK = `
     # Species: in pairs; wait for a season`;
-soc({ name: 'Display ground', unit: 'eggs laid in 2000 beats by four females', atLeast: 12,
+soc({ name: 'Display ground', seeds: 30, note: "Thirty maps: on ten the gain is inside the noise (48 against 35 and 40). A first setting with small feeding grounds starved most of the animals whatever they did. Choosing the biggest male buys nothing in the rig, where one male is as good as another; what pays is that a ready female knows where the males are.", unit: 'eggs laid in 2000 beats by four females', atLeast: 12,
   says: 'The males come together where one of them calls, and show. A female that is ready goes to the ground, picks the biggest that is showing, mates and leaves',
   text: `${LEK}
     Signals
@@ -217,7 +217,7 @@ const MALECARE = `
       touch male → mate
       see stranger → approach (sprinting)
       touch stranger → bite`;
-soc({ name: 'One female, many males', unit: 'young alive after 900 beats', atLeast: 6,
+soc({ name: 'One female, many males', note: "It is ahead of the same four with males that do not tend (8.2 against 5.7, inside the noise) and behind two plain pairs (13.5). Each female lays one clutch in 300 beats whatever she is fed, so a second layer is worth more than two more carers. No rival female is in the setting, so her holding the ground is written and not run.", unit: 'young alive after 900 beats', atLeast: 6,
   says: 'She mates with a male and leaves him a clutch. He sits on it, tends it and goes for anything small that comes near, and she goes on to the next male. She drives off any other female',
   text: `
     # Brood mix: male 0.75
@@ -231,7 +231,7 @@ soc({ name: 'One female, many males', unit: 'young alive after 900 beats', atLea
     for (let i = 0; i < 4; i++) cs.push(spawn(w, kind, { x: 85 + w.rnd() * 30, y: 85 + w.rnd() * 30, energy: 0.8, sex: i < males ? 'male' : 'female', home: 1 })); egger(w); egger(w); run(w, 900); return born(w, 'Jacana', cs); } });
 
 // ---------------- 6. Mass spawning
-soc({ name: 'Mass spawning', unit: 'young alive after 1000 beats, from six spawners', atLeast: 10,
+soc({ name: 'Mass spawning', note: "Laying only when the rhythm is up gives 13.8 young against 14.8 for laying when ready: no gain. Two egg-eaters take few eggs even from clutches laid one at a time, and a spawner that waits for the night lays less often. How closely they come into step was not measured.", unit: 'young alive after 1000 beats, from six spawners', atLeast: 10,
   says: 'Each has a slow rhythm of its own and shows when it is up. Seeing another show hurries its own, so that soon all are up together, and they lay only then: every clutch on the same night',
   text: `
     Mood
@@ -254,7 +254,7 @@ const BURROW = `
     touch my kind → mate
     feel gravid → dig                                 not when covered
     feel gravid → lay                                 only when covered${FEED}`;
-soc({ name: 'One brood and die', unit: 'young alive 600 beats into spring', atLeast: 6,
+soc({ name: 'One brood and die', note: "The eggs that wait are what pays: 8.9 young in spring against none. The dying does not: where the mother lives she lays again before the frost and leaves 11.3. Her body has rotted long before the eggs hatch, so with waiting eggs her death feeds nobody.", unit: 'young alive 600 beats into spring', atLeast: 6,
   says: 'In autumn she digs in, lays everything she has in one clutch and dies. The eggs lie in the ground through a winter that kills every adult, and hatch in spring',
   text: `
     # Species: in pairs; the mother dies after laying; once, with everything; wait for a season${BURROW}`,
@@ -299,7 +299,7 @@ const FAMILY = (gate) => `
     Male
       see female → approach                           only when fertile
       touch female → mate${gate}`;
-soc({ name: 'Family with helpers', unit: 'young alive after 900 beats, from a pair and their two grown young', atLeast: 6,
+soc({ name: 'Family with helpers', note: "The helpers stay, hold off breeding and feed the brood, and the family ends with fewer young: 14.9 against 22. In the rig a young one feeds itself from the day it hatches, so food from a helper buys nothing, and each helper that does not lay is a layer lost.", unit: 'young alive after 900 beats, from a pair and their two grown young', atLeast: 6,
   says: 'The young are bound to a parent and stay by it when they are grown. While they can see it they do not mate or lay, and they feed the next brood',
   text: FAMILY(GATE), plainer: { 'the grown young stay, and breed for themselves': FAMILY(''), 'no family: lay and leave': FEED + MATES },
   // a pair and their two grown young, with plenty of food
@@ -307,7 +307,7 @@ soc({ name: 'Family with helpers', unit: 'young alive after 900 beats, from a pa
     for (let i = 0; i < 4; i++) cs.push(spawn(w, kind, { x: 92 + i * 5, y: 100, energy: 0.8, sex: i % 2 ? 'male' : 'female', family: 1 })); bondTo(cs[2], 'Parent', cs[0]); bondTo(cs[3], 'Parent', cs[0]); run(w, 900); return born(w, 'Family', cs); } });
 
 // ---------------- 9. Sentinel group
-soc({ name: 'Sentinel group', unit: 'beats lived of 800, by six grazers', atLeast: 500,
+soc({ name: 'Sentinel group', note: "High ground buys nothing in the rig: nothing sees farther from a hill, so the climb is written and idle. The watcher pays by not feeding, which this count does not show.", unit: 'beats lived of 800, by six grazers', atLeast: 500,
   says: 'One that sees nobody on watch goes on watch: it shows it, climbs, does not feed, and calls when it sees a hunter. The rest feed with their heads down and run at the call',
   text: `
     Moods
@@ -341,7 +341,7 @@ const MEMORY = `
       Feast: Place, lingers until calmed
     touch plant → raise Feast (quickly)
     my Feast place → approach                         only when a little hungry`;
-soc({ name: 'Herd led by its elders', unit: 'bites eaten in 900 beats by four that have never been to the food', atLeast: 8,
+soc({ name: 'Herd led by its elders', note: "The oldest is given its memory of the food by the setting.", unit: 'bites eaten in 900 beats by four that have never been to the food', atLeast: 8,
   says: 'Each keeps by one older than itself and goes the way it goes. The oldest remembers where the food was and walks there when it is hungry, and the rest arrive with it',
   text: `${MEMORY}
     see older than me → stay near (close)
@@ -370,7 +370,7 @@ const STAGS = (band) => `${HERD}
       see male showing "Off" → raise Beaten (quickly)      not when Holder
       see male showing "Off" → move away (strong, sprinting)
       feel Beaten → calm Holder (quickly)${band}`;
-soc({ name: 'Bachelor band', unit: 'beats lived of 1000, by four beaten males', atLeast: 600,
+soc({ name: 'Bachelor band', note: "No gain: 828 beats against 847 for beaten males that go off alone. The hunter takes few of them either way.", unit: 'beats lived of 1000, by four beaten males', atLeast: 600,
   says: 'Males that the holder of the females has beaten keep away from him and keep by each other. When the beating wears off one goes back to try again',
   text: STAGS(`
       see male → stay near (close)                    only when Beaten`),
@@ -403,7 +403,7 @@ const PACK = (roles, gate, bond = true) => `${bond ? `
     Male
       see female → approach                           only when fertile
       touch female → mate${gate}`;
-soc({ name: 'Pack', unit: 'young and eggs after 1500 beats, from six hunters', atLeast: 4,
+soc({ name: 'Pack', note: "Roles by signal are ahead of the same pack going in on sight (6.7 against 4.6, inside the noise) and not ahead of three pairs that each breed (7.2). Helpers that hold off breeding are layers lost, as in the family with helpers.", unit: 'young and eggs after 1500 beats, from six hunters', atLeast: 4,
   says: 'A pair breeds and their grown young stay by them and do not. The first to see big prey shows that it is driving it and runs at it; the rest, seeing that, run to head it off. They share the meat with the young',
   text: PACK(true, GATE), plainer: { 'the pack with no roles: all go in on sight': PACK(false, GATE), 'three pairs, each breeding for itself': PACK(false, '', false) },
   // six small hunters that eat only meat, and two big animals that bite back
@@ -415,7 +415,7 @@ const GRAZE = `
     see plant → approach                              only when a little hungry
     touch plant → bite
     always → wander`;
-soc({ name: 'Loose bands that split and merge', unit: 'bites eaten in 1200 beats by eight grazers', atLeast: 40,
+soc({ name: 'Loose bands that split and merge', note: "Spreading out when hungry is worth as much as never joining (59.8 bites against 61.2) and twice what always staying together is (29.4). Drawing together when afraid adds nothing that shows in what they eat.", unit: 'bites eaten in 1200 beats by eight grazers', atLeast: 40,
   says: 'They draw together when they are afraid and where there is plenty in sight. When they are hungry they keep away from each other and spread out over the ground',
   text: `${FEAR}
     see my group → stay near (close)                  only when Fear
@@ -439,7 +439,7 @@ const SCHOOL = (fear) => `
     see my group → go the same way (strong, sprinting)      only when Fear
     feel Fear → wander (wide, sprinting)
     always → wander (weak)`;
-soc({ name: 'School or flock', unit: 'beats lived of 600, by eight', atLeast: 400,
+soc({ name: 'School or flock', note: "The hunter is a weak test here: about one beat in twenty is lost whatever they do, because in open water each of the eight sees the hunter for itself almost as soon as any does. Catching fear is shown to matter in the mechanics test of Catching, where the others have their backs to the hunter.", unit: 'beats lived of 600, by eight', atLeast: 400,
   says: 'They keep together and travel one way. Fear shows on the one that sees the hunter and is caught by those that see it, and the whole school turns and runs before most have seen anything',
   text: SCHOOL('Catching, lingers a long time'), plainer: { 'each for itself': FEAR + FLEE + `
     always → wander (weak)`, 'a school whose fear does not catch': SCHOOL('lingers a long time') },
@@ -460,7 +460,7 @@ const NESTERS = (together, mob) => `
     see an egg to carry → stay near (mid)             not when a little hungry${mob ? `
     see creature → approach (strong, sprinting)       only when near an egg to carry
     touch creature → bite (strong)                    only when near an egg to carry` : ''}${FEED}${SEXES}`;
-soc({ name: 'Nesting colony', unit: 'young alive after 900 beats, from three pairs', atLeast: 10,
+soc({ name: 'Nesting colony', note: "No difference: 12.9, 12.9 and 12.8. Three egg-eaters take few eggs wherever the clutches lie, and any guard near any egg deals with them.", unit: 'young alive after 900 beats, from three pairs', atLeast: 10,
   says: 'A female about to lay goes to where others have laid, so the clutches lie side by side. Whoever is near the eggs goes for an intruder, so that it has all of them on it at once',
   text: NESTERS(true, true), plainer: { 'each pair nests alone and guards its own': NESTERS(false, true), 'side by side, with no mobbing': NESTERS(true, false) },
   // three pairs with plenty of food, and three egg-eaters too big for one bite to kill
@@ -468,7 +468,7 @@ soc({ name: 'Nesting colony', unit: 'young alive after 900 beats, from three pai
     for (let i = 0; i < 6; i++) { const a = (i >> 1) / 3 * TAU; cs.push(spawn(w, kind, { x: 120 + Math.cos(a) * 45 + (i % 2) * 5, y: 120 + Math.sin(a) * 45, energy: 0.8, sex: i % 2 ? 'male' : 'female' })); } for (let i = 0; i < 3; i++) egger(w, {}, 1.1); run(w, 900); return born(w, 'Tern', cs); } });
 
 // ---------------- 16. Shared nursery
-soc({ name: 'Shared nursery', unit: 'young grown up after 1000 beats, from six adults', atLeast: 12,
+soc({ name: 'Shared nursery', note: "Tending pays: 29 grown young against 15 with none. Leaving it to born nurses does not: where every adult tends what it meets there are 36, because a layer has time to spare between clutches.", unit: 'young grown up after 1000 beats, from six adults', atLeast: 12,
   says: 'The young keep together. A third of the adults are born nurses, who stay with them, tend them and feed them, and the rest feed and lay',
   text: `
     Mood
@@ -494,7 +494,7 @@ const STORE = `
     see food to carry → approach                      not when hungry, not when carrying
     see a larder → approach (strong)                  only when carrying
     touch a larder → drop                             only when carrying`;
-soc({ name: 'Shared larder', unit: 'alive at the end of winter, of six', atLeast: 4,
+soc({ name: 'Shared larder', note: "Storing pays: all six live through the winter, against 4.7 of those that eat what they find. Defending the larder adds nothing: the six that store and do not defend all live too. The larder is there at the start; nobody builds it.", unit: 'alive at the end of winter, of six', atLeast: 4,
   says: 'In autumn each carries what it does not need to the one larder and puts it down there. Any of them near the larder goes for an animal of another kind. In winter they eat from it',
   text: `${STORE}
     see creature → approach (strong, sprinting)       only when near a larder
@@ -552,12 +552,12 @@ function hiveRun(text, s, o = {}) { const w = new World(260, s, { light: 1 }), d
   else for (let i = 0; i < 7; i++) add(null, i % 2 ? 'male' : 'female');
   egger(w, {}, 1.1); egger(w, {}, 1.1); for (let i = 0; i < (o.beats || 1200); i++) { if (i === o.kill && cs[0].alive) MIND.die(w, cs[0], null); step(w); } return born(w, 'Ant', cs) + eggsOf(w, 'Ant'); }
 
-soc({ name: 'Hive with one queen', unit: 'young and eggs after 1200 beats, from seven', atLeast: 12,
+soc({ name: 'Hive with one queen', note: "A hive of a queen and workers with no soldier gives 22.2 against 13.5 for the same seven in plain pairs, clear of the noise: here one breeder with helpers does pay. As the source writes it, with a soldier in place of one worker, it gives 16.1: two egg-eaters cost less than a worker brings in. The worker's rule \"lay, not when I smell the Queen\" is idle, because under this way of breeding the rig lets only the breeder lay.", unit: 'young and eggs after 1200 beats, from seven', atLeast: 12,
   says: 'One queen sits at home, marks it and lays. Workers feed, come home, give her what they have and tend the eggs and young; a soldier stays by the home and goes for anything of another kind. A worker would lay only where it could not smell her',
   text: hive({ worker: LAYGATE }), plainer: { 'the same seven in plain pairs': FEED + MATES, 'a hive with no soldiers': hive({ worker: LAYGATE, mix: 'male 0, worker 1', soldier: false }) },
   run: (text, s) => hiveRun(text, s) });
 
-soc({ name: 'Hive that replaces its queen', unit: 'young and eggs 1500 beats on, in a hive whose queen dies early', atLeast: 6,
+soc({ name: 'Hive that replaces its queen', seeds: 30, note: "Thirty maps: on ten the gain is inside the noise (7.4 against 5.4). The mark has to be one that fades soon; a lasting mark outlives the queen by 900 beats. Nothing stops several workers turning queen at once.", unit: 'young and eggs 1500 beats on, in a hive whose queen dies early', atLeast: 6,
   says: 'The queen dies and her mark fades from the home. A worker at home that can no longer smell it changes slowly, grows into a queen, is mated and lays',
   text: hive({ mark: 'a mark that fades soon', moods: `
       Heir: For life queen, lingers until calmed`, worker: HEIR }),
@@ -566,7 +566,7 @@ soc({ name: 'Hive that replaces its queen', unit: 'young and eggs 1500 beats on,
 
 const TWO = `
     # Queens at the start: 2`;
-soc({ name: 'Hive with several queens', unit: 'young and eggs after 1200 beats, from seven', atLeast: 12,
+soc({ name: 'Hive with several queens', note: "Two queens at one home give 13.4 and one queen 16.1: the second queen is a worker lost, and the workers left do not keep two fed. Queens that go for each other give 12.2.", unit: 'young and eggs after 1200 beats, from seven', atLeast: 12,
   says: 'Two queens sit at one home, each marking it, and neither minds the other. The workers feed whichever they come to',
   text: hive({ head: TWO }), plainer: { 'one queen, and a worker in place of the other': hive(), 'two queens that go for each other': hive({ head: TWO, queen: `
       see form queen → approach (sprinting)
@@ -574,7 +574,7 @@ soc({ name: 'Hive with several queens', unit: 'young and eggs after 1200 beats, 
   run: (text, s) => hiveRun(text, s) });
 
 // ---------------- 21. Tasks by age
-soc({ name: 'Tasks by age', unit: 'young and eggs after 800 beats, from five', atLeast: 12,
+soc({ name: 'Tasks by age', note: "It beats the same tasks done at every age (49.8 against 10.9) and is far behind animals that only feed and lay (126). Young kept at home have to be fed, and laying only at home costs the adults their time. Old age is set to 900 beats so that all three ages are there.", unit: 'young and eggs after 800 beats, from five', atLeast: 12,
   says: 'The young stay at home and tend the eggs and those younger than themselves. Adults feed, come home, lay there and feed the young. The old stay near home and go for anything of another kind',
   text: `
     # Species: alone
@@ -616,7 +616,7 @@ const SOLDIER = `
     Soldier
       see creature → approach (strong, sprinting)
       touch creature → bite (strong)`;
-soc({ name: 'Soldiers on demand', unit: 'young and eggs after 800 beats, from three layers', atLeast: 12,
+soc({ name: 'Soldiers on demand', note: "The rule on the mix is read and makes no difference: 52.5 against 51.2 with no soldiers and 52.8 with a fixed share. Layers that breed alone on plenty of food outgrow what two egg-eaters take.", unit: 'young and eggs after 800 beats, from three layers', atLeast: 12,
   says: 'A layer that has seen an animal of another kind is alarmed for a long time, and while she is, most of what she lays are soldiers. With nothing about, she lays none',
   text: `
     # Species: alone
@@ -652,17 +652,17 @@ const WAR = `${CLAN}
 // two homes of four, with one feeding ground between them that is not enough for eight. Their eggs wait for spring
 const twoHomes = (text, s) => { const w = new World(300, s, { light: 1 }), kind = make('Clan', text), cs = []; w.patch('plant', 150, 150, 30);
   for (let i = 0; i < 8; i++) { const h = i < 4 ? 1 : 2, x = h === 1 ? 90 : 210, c = spawn(w, kind, { x: x + w.rnd() * 10 - 5, y: 145 + w.rnd() * 10, energy: 0.6, sex: i % 2 ? 'male' : 'female', home: h }); athome(c, x, 150); cs.push(c); } run(w, 1500); return cs.reduce((a, c) => a + c.laid, 0); };
-soc({ name: 'Colonies at war', unit: 'eggs laid in 1500 beats by two homes of four', atLeast: 12,
+soc({ name: 'Colonies at war', note: "War buys nothing: 23.1 eggs against 25.7 for homes that take no notice of each other. social.md section 13 found the same.", unit: 'eggs laid in 1500 beats by two homes of four', atLeast: 12,
   says: 'An animal that sees one of its kind from another home runs at it and bites, the harder the nearer it is to its own home',
   text: WAR, plainer: { 'the two homes take no notice of each other': ASONE, 'they keep away from each other': AVOID }, run: twoHomes });
-soc({ name: 'One colony across many nests', unit: 'eggs laid in 1500 beats by two homes of four', atLeast: 12,
+soc({ name: 'One colony across many nests', note: "This is the plain case, and it is not ahead of war or of keeping apart by more than the noise (25.7 against 23.1 and 23.1). No young are in the setting, so feeding the other home's young is written and not run. The vocabulary cannot say \"a young one of my home\", so a version that feeds only its own cannot be written to set beside it.", unit: 'eggs laid in 1500 beats by two homes of four', atLeast: 12,
   says: 'An animal treats one from another home as it treats its own: it feeds beside it, mates with it and feeds its young',
   text: ASONE, plainer: { 'the two homes are at war': WAR, 'they keep away from each other': AVOID }, run: twoHomes });
 
 // ---------------- 25. Budding
 const FOLLOW = `
       Follow: a call heard near`, BUDMIX = 'male 0, worker 0.7, soldier 0.1, queen 0.2';
-soc({ name: 'Budding', unit: 'young and eggs after 1500 beats, from seven', atLeast: 12,
+soc({ name: 'Budding', note: "No gain: 16.2 against 17.1 where the young queens stay. Whether a queen that walks out is mated and lays was not checked. Missing in the rig: nothing founds a home, so the scent of a home never splits; her brood take the place they hatch as home and keep her scent.", unit: 'young and eggs after 1500 beats, from seven', atLeast: 12,
   says: 'A young queen that grows up in a crowded home walks out as she comes of age, calling. Workers that hear her go with her and take the place she stops at as their home',
   text: hive({ mix: BUDMIX, moods: `
       Leaving: lingers a long time`, signals: FOLLOW, queen: `
@@ -681,7 +681,7 @@ soc({ name: 'Budding', unit: 'young and eggs after 1500 beats, from seven', atLe
 
 // ---------------- 26. Swarming
 const SWARMBASE = { soldier: false, mix: 'male 0, worker 1', mark: 'a mark that fades soon' };
-soc({ name: 'Swarming', unit: 'young and eggs after 1500 beats, from seven', atLeast: 12,
+soc({ name: 'Swarming', note: "The swarm costs the colony: 9.5 against 17.2 where the old queen stays. The old home has no layer until a worker has changed, which takes most of what is left of the run. Missing in the rig, as for Budding: nothing founds a home.", unit: 'young and eggs after 1500 beats, from seven', atLeast: 12,
   says: 'After three clutches laid in a crowd the old queen walks out, calling. Half the workers are born to follow such a call and go with her. At the old home her mark fades and a worker grows into a queen',
   text: hive(Object.assign({}, SWARMBASE, { moods: `
       Swarm: Count 3
@@ -709,7 +709,7 @@ const LAYER = `
     my Home place → approach                          not when a little hungry
     always → lay                                      only when near my Home place
     just laid → mark "Nest"`;
-soc({ name: 'Raiders', unit: 'young at the raiders\' home after 800 beats', atLeast: 12,
+soc({ name: 'Raiders', note: "Missing in the rig: a stolen egg keeps the scent of the home that laid it. Nothing gives it the scent of the home where it hatches or is tended (social.md 3.2, Joining). It does take the place it hatches as its home. Raiding adds nothing to the count: 29.1 young at the raiders' home against 29.8 without. How many eggs were carried was not counted.", unit: 'young at the raiders\' home after 800 beats', atLeast: 12,
   says: 'An animal that smells the nest of another home goes to it, picks up an egg, carries it back and puts it down at its own home, where it hatches',
   text: `${LAYER}
     smell another home's mark Nest → approach         not when carrying
@@ -728,7 +728,7 @@ const RAID = `
     touch smaller creature → bite
     smell meat → approach
     touch meat → bite`;
-soc({ name: 'Nomad army', unit: 'bites of prey eaten in three days by six', atLeast: 12,
+soc({ name: 'Nomad army', note: "Six that hunt alone eat twice what the army eats (11.6 bites against 5.1): one bite kills this prey, so numbers buy nothing and six paths find more than one. Lying down at night costs a share of the day. The army does beat a band tied to one ground (1.2).", unit: 'bites of prey eaten in three days by six', atLeast: 12,
   says: 'They keep together and travel one way, ranging wide. Where they come on small animals they kill and eat them and move on. At night they lie down where they are',
   text: `
     see my group → stay near (close)
@@ -761,7 +761,7 @@ const HOST = `
     touch display beg → give                          not when hungry
     see smaller creature → approach (strong, sprinting)      only when near an egg to carry
     touch smaller creature → bite (strong)${FEED}${MATES}`;
-soc({ name: 'Nest parasite', unit: 'young of the parasite alive after 900 beats, from two pairs', atLeast: 6,
+soc({ name: 'Nest parasite', note: "She lays only where she finds the hosts' eggs, and that is seldom: 3.5 young against 9.7 for laying where she stands. Young feed themselves in the rig, so begging buys nothing (4.5 without it).", unit: 'young of the parasite alive after 900 beats, from two pairs', atLeast: 6,
   says: 'A female about to lay follows the nest scent of another kind and lays among its eggs. The hosts sit on what is in their nest, and feed the chick when it begs as their own young do',
   text: `
     feel hungry → show "beg"                          only when young
@@ -778,7 +778,7 @@ soc({ name: 'Nest parasite', unit: 'young of the parasite alive after 900 beats,
 // ---------------- 30. Tiny clinging mate
 const SPARSE = `
     # Species: in pairs; wait for a season`;
-soc({ name: 'Tiny clinging mate', unit: 'eggs laid in 2000 beats by three females', atLeast: 12,
+soc({ name: 'Tiny clinging mate', note: "Missing in the rig: a brood mix draws sex and form separately, so \"males are the small form\" cannot be set; the setting makes the males small. He clings and she feeds him, and it loses: 14.3 eggs against 24.9 for meeting by chance, because the feeding grounds bring the sexes together anyway.", unit: 'eggs laid in 2000 beats by three females', atLeast: 12,
   says: 'The male is small. He finds a female, takes hold and never lets go; she carries him and feeds him, and he is there whenever she is ready',
   text: `${SPARSE}
     # Form dwarf: size 0.7, grip suckers${FEED}
@@ -802,7 +802,7 @@ soc({ name: 'Tiny clinging mate', unit: 'eggs laid in 2000 beats by three female
     for (let i = 0; i < 6; i++) cs.push(spawn(w, kind, { energy: 0.6, sex: i < 3 ? 'female' : 'male', form: i < 3 ? null : dwarf })); run(w, 2000); return cs.reduce((a, c) => a + c.laid, 0); } });
 
 // ---------------- 31. Sex change
-soc({ name: 'Sex change', unit: 'eggs laid after the female dies, in 1050 beats, by three that were males', atLeast: 4,
+soc({ name: 'Sex change', note: "Missing in the rig: a form does not carry a sex. For life changes the body and the page, and the animal keeps the sex it hatched with, so the one that turns cannot lay. And \"the biggest\" picks nobody among adults of one size: all three turn.", unit: 'eggs laid after the female dies, in 1050 beats, by three that were males', atLeast: 4,
   says: 'When there is no female to be seen, the biggest of the group changes for life and becomes one, and lays',
   text: `${SPARSE}
     # Form female: brood 0.4
@@ -832,7 +832,7 @@ const SNEAKS = (page) => `${HERD}
       see male showing "Off" → raise Beaten (quickly)      not when Holder
       feel Beaten → calm Holder (quickly)
       see male → move away (strong, sprinting)        only when Beaten${page}`;
-soc({ name: 'Sneaks', unit: 'matings two small males get in 1500 beats', atLeast: 3,
+soc({ name: 'Sneaks', note: "Missing in the vocabulary: looking like a female. A male is known by his body and appearance is deferred, so the holder treats a small male as any other. Missing in the rig: sex and form are drawn separately. In the notation a block for a form adds to the block for its sex and cannot replace it. The small males get 9.8 matings against 8 with no way of their own: inside the noise.", unit: 'matings two small males get in 1500 beats', atLeast: 3,
   says: 'Some males are born small. They do not hold females or fight for them: they creep in beside a female while the holder is busy and mate',
   text: SNEAKS(`
     Sneak
@@ -847,7 +847,7 @@ soc({ name: 'Sneaks', unit: 'matings two small males get in 1500 beats', atLeast
 const CARRION = `
     smell meat → approach
     touch meat → bite`;
-soc({ name: 'Follower of another species', unit: 'bites of meat eaten in 1200 beats', atLeast: 6,
+soc({ name: 'Follower of another species', note: "Only the first half of the row is written (eating what a hunter leaves). No gain: 3.3 bites against 3.9 for looking alone. The hunter kills four or five in the run, and a wanderer smells those bodies as often as a follower does.", unit: 'bites of meat eaten in 1200 beats', atLeast: 6,
   says: 'It keeps a little way from a hunter bigger than itself, wherever the hunter goes, and eats what the hunter kills and leaves',
   text: `
     see bigger creature → stay near (far)${CARRION}
@@ -869,7 +869,7 @@ const GARDEN = (bite) => `
     smell plant → approach                            only when a little hungry
     touch plant → bite${bite}
     always → wander (weak)`;
-soc({ name: 'Farmer', unit: 'bites eaten in the second 1500 beats of 3000', atLeast: 8,
+soc({ name: 'Farmer', note: "Guarding the ground is what pays: 19 bites against 0.6 for an animal that does not. Restraint adds nothing (19.2 against 18.6): one farmer does not wear out a ground of ordinary richness in 3000 beats.", unit: 'bites eaten in the second 1500 beats of 3000', atLeast: 8,
   says: 'It takes the ground it first feeds on as its own and stays by it. It goes for any animal of another kind that comes there, and it eats only while it can see a few plants standing',
   text: GARDEN('                                only when see a few plant'), plainer: { 'it eats whatever it finds': FEED, 'it guards its ground and eats all that grows there': GARDEN('') },
   // one feeding ground of ordinary richness, one farmer, and three grazers of another kind that eat whatever they find
@@ -881,7 +881,7 @@ const APHID = `
     # Species: alone
     just tended → give
     always → lay                                      only when sometimes${FEED}`;
-soc({ name: 'Herder', unit: 'young and eggs after 900 beats, from one pair', atLeast: 4,
+soc({ name: 'Herder', note: "The gland gives more than it costs: at each beat of giving the giver loses 0.03 and the taker gains 0.12. This result leans on that rule.", unit: 'young and eggs after 900 beats, from one pair', atLeast: 4,
   says: 'It cannot eat plants. It stays by a small kind that can, tends them when it is hungry and is fed by them in return, eats some of their eggs, and goes for the hunter that comes after them',
   text: `
     see smaller creature → stay near (close)
