@@ -154,3 +154,47 @@ Decided on 15 November:
 ## 7. Next
 
 Step 5, the body rework: size as tempo, grips and skins, forms, and the parts not yet audited.
+
+## What the mechanics pass settled
+
+Added 28 November. Each of the twenty now has a whole brain, written in the notation of `design/neural-blocks.md` and run in the stand-in world, in `design/checks/mech/library/presets.js`. All twenty pass: each lives the way section 3 says and does better than the same body that only eats and wanders. None of it is balanced.
+
+**How long the brains are.** Between 6 and 17 instincts, 232 in all, and at most 3 moods. Blibs is the shortest (6); Scrumps and Pipkins the longest (17). All are inside the cap of 24.
+
+| Preset | Instincts | Moods | | Preset | Instincts | Moods |
+|---|---|---|---|---|---|---|
+| Nubbins | 15 | 1 | | Yips | 12 | 1 |
+| Lollops | 10 | 1 | | Gawps | 7 | 0 |
+| Frizzles | 13 | 1 | | Glumps | 10 | 0 |
+| Glimps | 14 | 3 | | Snickets | 11 | 1 |
+| Scrumps | 17 | 2 | | Fidgets | 15 | 0 |
+| Sippets | 8 | 0 | | Galumphs | 8 | 0 |
+| Pipkins | 17 | 1 | | Grumbles | 11 | 0 |
+| Splodges | 11 | 1 | | Mooches | 8 | 0 |
+| Blibs | 6 | 0 | | Clonks | 12 | 0 |
+| Hobbins | 16 | 3 | | Fibs | 11 | 0 |
+
+**Sheets changed,** because a body and its description disagreed under the rules. The species sheet (`design/sheet/sheet.js`) carries these.
+
+| Preset | Change | Why |
+|---|---|---|
+| Pipkins | Ears, a nose and claws added | A flock with a voice and no ears could not hear its own sentinel. Only claws take food that is buried, and only a nose finds it |
+| Snickets | A little larger (0.9), and the sting at the front | Prey, and anything carried, has to be under four fifths of its size; at 0.8 no adult of the cast was. A sting at the rear reaches only what is behind |
+| Lollops | No bristles | They changed nothing that was counted. Rolling is its answer to what clings |
+| Glumps | No glow | None of them has eyes to see it, and nothing comes to a light. The tiny male is now a form of one sex |
+| Sippets | A plain mouth | A tongue reaches creatures only: on a flower-sipper it did nothing |
+| Frizzles | A large brood organ | "Fast" cannot be its speed with spikes and claws. It is fast to breed |
+| Clonks | No hooks | Hooks hold stems and bristles. Taking food from a carrier needs no grip |
+| Hobbins | No claws | Nothing a gardener does needs them |
+
+**Where the trick is not what does the work.** A second count was made for five presets, to see whether the described trick is what the result comes from.
+
+| Preset | The trick | What the second count gave |
+|---|---|---|
+| Nubbins | A worker turns queen when the queen is gone | It is: without those rows the colony ends at 23, not 69. But two or three workers turn queen, not one |
+| Splodges | The father guards | Partly: guarding is a third of the young raised |
+| Fibs | The hosts feed the chicks | They do, about ten chicks a run, but the chicks would live without it: the nest is among food |
+| Clonks | Takes food from carriers | It does, and it adds little: 30 bites with it, 26 without |
+| Yips | They cut ahead of prey | They do land bites from in front, but the kills are the same with no flankers. Five that chase and bite are enough |
+
+Still wanted: whiskers that feel buried food (Pipkins have barbels and use a nose instead), a body tied to a stage of life (Splodges' finned young use a mood that lasts for life), and a young one learning its mother's places (Grumbles).

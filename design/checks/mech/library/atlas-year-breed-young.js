@@ -594,8 +594,8 @@ entry({ name: 'Feeding young', from: YOUNG, unit: 'young alive after 2000 beats,
     always → wander (weak)` },
   run: (text, s) => nestful(text, s) });
 
-entry({ name: 'Begging', from: YOUNG, unit: 'young alive after 2000 beats, of six', atLeast: 2,
-  settled: 'fair setting', why: 'The setting is the one for Feeding young: food a walk from the nest with a hunter of small things at it, and a plainer brood that goes to feed itself and does not live. The bar of five was a guess made before it was run, and is now two. What the entry has to show is in the other test: more live with begging than when the nearest is fed.',
+entry({ name: 'Begging', from: YOUNG, unit: 'young alive after 2000 beats, of six', atLeast: 2, seeds: 30,
+  settled: 'fair setting', why: 'The setting is the one for Feeding young: food a walk from the nest with a hunter of small things at it, and a plainer brood that goes to feed itself and does not live. The bar of five was a guess made before it was run, and is now two. What the entry has to show is in the other test: more live with begging than when the nearest is fed. Thirty maps, because on ten the difference (2.7 of six against 1.4) was inside the noise.',
   says: 'A hungry young one shows that it is hungry, and the parent takes the food to one that is showing, not to whichever is nearest',
   text: `
     always → hold still (strong)        only when young
@@ -680,8 +680,8 @@ entry({ name: 'A nursery', from: YOUNG, unit: 'young alive after 900 beats of a 
   run: (text, s) => { const w = new World(120, s, { light: 0.15, season: 'winter' }); w.frost(true); const kind = species('Chick', text, {}, { grown: 5000 }), ys = []; for (let i = 0; i < 8; i++) ys.push(spawn(w, kind, { x: 58 + w.rnd() * 4, y: 58 + w.rnd() * 4, age: 0, energy: 0.7 })); run(w, 900); return ys.filter((c) => c.alive).length; } });
 
 entry({ name: 'Helpers', from: YOUNG, unit: 'young alive after 2000 beats, of six', atLeast: 1,
-  settled: 'fair setting', why: 'It was run with young that held still by rule and food under the adults\' feet. The setting is now the one for Feeding young, with one breeder, one male and three grown females that do not breed: unfed, or left to feed themselves, none of the six young lives; with helpers one or two do. The bar of four was a guess made before it was run, and is now one. A helper feeds the nearest young one and stands by it once it is full while the rest starve: there is no word for a young one that is hungry. Written with "a young one of my home", which can now be said.',
-  note: 'Tried and not kept: helpers that feed only young showing "beg". It did worse (0.5 of six), and why was not traced',
+  settled: 'needs', why: 'It was run with young that held still by rule and food under the adults\' feet. In the setting for Feeding young, with one breeder, one male and three grown females that do not breed, none of the six young lives unfed or feeding itself, and with helpers fewer than one does (0.6; 1.4 in an earlier form of the setting). A helper feeds the nearest young one and stands by it once it is full while the rest starve. Needed: a word for another\'s hunger, "a young one hungry", as "tired" was added. The bar of four was a guess; it is now one, as for Feeding young.',
+  note: 'Written with "a young one of my home", which can now be said. Tried and not kept: helpers that feed only young showing "beg". It did worse (0.5 of six), and why was not traced',
   says: 'Grown ones that are not breeding go to the young of their home and feed them from what they have eaten',
   text: `
     always → hold still (strong)        only when young

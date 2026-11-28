@@ -41,11 +41,11 @@
   "over": [],
   "lines": 9,
   "moods": 2,
-  "with": 31.3,
+  "with": 34.6,
   "does": true,
   "against": {
-   "no defence of its home": 32.9,
-   "drives off every stranger alike, the one next door too": 13.4
+   "no defence of its home": 35.4,
+   "drives off every stranger alike, the one next door too": 17.1
   },
   "pays": false,
   "pass": false
@@ -217,22 +217,22 @@
   "gap": null,
   "note": "Learn knows kinds, not single animals: \"one that fed me\" is every animal of the kind that fed it. So a favour can be returned to another kind, as here, and not to one of its own kind in particular.",
   "settled": "fair setting",
-  "why": "The small ones could feed themselves and food was everywhere, so a gift to the wrong animal cost nothing and the count was how often they were fed. Now they live only on what the feeder gives, it lives only on what they bring, and nuts are few: a nut carried to one of the three that give nothing back is a meal lost.",
-  "text": "\n    Mood\n      Known: Learn\n    see one that fed me → approach            only when hungry, not when see food to carry\n    see food to carry → approach              not when carrying\n    touch food to carry → grab                not when carrying\n    see one that fed me → approach (strong)   only when carrying\n    touch one that fed me → give              only when carrying\n    always → wander (weak)",
+  "why": "The small ones could feed themselves and food was everywhere, so a gift to the wrong animal cost nothing and the count was how often they were fed. Now they live only on what the feeder gives, it lives only on what they bring, and nuts are few: a nut carried to one of the four that give nothing back is a meal lost.",
+  "text": "\n    Mood\n      Known: Learn\n    see one that fed me → approach            only when hungry, not when see food to carry\n    see food to carry → approach              not when carrying\n    touch food to carry → grab                not when carrying\n    see one that fed me → approach (strong)   only when carrying\n    touch one that fed me → give              only when carrying\n    see one that fed me → stay near (mid)\n    always → wander (weak)",
   "written": true,
   "notes": [],
   "fits": true,
   "over": [],
-  "lines": 6,
+  "lines": 7,
   "moods": 1,
-  "with": 1.9,
-  "does": false,
+  "with": 3.1,
+  "does": true,
   "against": {
-   "takes what it is given and brings nothing back": 0,
-   "gives to anything bigger than itself": 1.9
+   "takes what it is given and brings nothing back": 0.1,
+   "gives to anything bigger than itself": 1
   },
-  "pays": false,
-  "pass": false
+  "pays": true,
+  "pass": true
  },
  {
   "name": "Grudges",
@@ -269,19 +269,19 @@
   "gap": null,
   "note": null,
   "settled": "fair setting",
-  "why": "The hunter was a quarter faster than they are and swallowed at a touch, so knowing its kind saved nobody: no flight could work. It is now a big slow hunter that walks up to whatever does not move off, in country with no edge. The text gains what any flight needs, a fear that lasts after the hunter is out of sight, since one that runs straight away cannot see what is behind it. The count is how many live, not how much they eat.",
-  "text": "\n    Moods\n      Wary: Learn\n      Scared: lingers a while\n    see one that hurt my kind → raise Scared (quickly)\n    see one that hurt my kind → move away (strong, sprinting)\n    always → wander (wide, sprinting)         only when Scared\n    see plant → approach                      only when hungry, not when Scared\n    touch plant → bite\n    always → wander (weak)",
+  "why": "The hunter was a quarter faster than they are and swallowed at a touch, so knowing its kind saved nobody: no flight could work. The hunters now lie in wait on two of the three patches, as big as the harmless animal on the third: one that knows their kind keeps off those patches, and one that does not walks up to them. The count is how many live, not how much they eat.",
+  "text": "\n    Mood\n      Wary: Learn\n    see one that hurt my kind → move away (sprinting)\n    see plant → approach                      only when hungry, not when see one that hurt my kind\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
   "fits": true,
   "over": [],
-  "lines": 6,
-  "moods": 2,
-  "with": 3.3,
+  "lines": 4,
+  "moods": 1,
+  "with": 2.5,
   "does": false,
   "against": {
-   "learns nothing": 3.4,
-   "learns only from what hurts itself": 3.4,
+   "learns nothing": 2.1,
+   "learns only from what hurts itself": 2.1,
    "runs from everything bigger": 0
   },
   "pays": false,
@@ -316,24 +316,24 @@
   "name": "One breeder",
   "group": "atlas-groups-colonies-talk",
   "from": "neural-blocks.md, section 12, Colonies",
-  "says": "One is born a queen. She lays and marks as she goes, and the others, who have smelled her mark, do not lay",
+  "says": "One is born a queen. She lays and marks as she goes, and the others, who keep within her scent, do not lay",
   "unit": "eggs laid in 900 beats (none, if more than a tenth of them were not the queen's)",
   "gap": null,
   "note": null,
   "settled": "merged",
-  "why": "It is Hive with one queen (societies). On one body the helpers are five layers lost, and the row gives them nothing to do: one breeder pays only where her body is built for laying and the others feed her and the young, which is the species setting \"one breeder with helpers\". The scent itself is put right here: \"not when smell\" forgets the moment the scent is out of reach, so a worker that strayed laid at once. With a mood raised by the scent the others do hold back.",
-  "text": "\n    Moods\n      Queen: Born with 0.15\n      Ruled: lingers a long time\n      Home: Place, lingers until calmed\n    just hatched → raise Home (quickly)\n    my Home place → stay near (mid)\n    always → lay                              only when Queen\n    always → mark \"Queen\"                     only when Queen\n    smell \"Queen\" → raise Ruled (quickly)     not when Queen\n    always → lay                              not when Queen, not when Ruled\n    smell plant → approach                    only when a little hungry\n    touch plant → bite\n    always → wander (weak)",
+  "why": "It is Hive with one queen (societies). On one body the helpers are five layers lost, and the row gives them nothing to do: one breeder pays only where her body is built for laying and the others feed her and the young, which is the species setting \"one breeder with helpers\". The scent does hold the others back as the row writes it, once something keeps them within it: here, a home they stay near. With nothing to keep them there, each strayed out of the scent and laid.",
+  "text": "\n    Moods\n      Queen: Born with 0.15\n      Home: Place, lingers until calmed\n    just hatched → raise Home (quickly)\n    my Home place → stay near (mid)\n    always → lay                              only when Queen\n    always → mark \"Queen\"                     only when Queen\n    always → lay                              not when Queen, not when smell \"Queen\"\n    smell plant → approach                    only when a little hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
   "fits": true,
   "over": [],
-  "lines": 9,
-  "moods": 3,
+  "lines": 8,
+  "moods": 2,
   "with": 26,
   "does": true,
   "against": {
    "every one of them lays": 159.4,
-   "as the source writes it": 26
+   "as the source writes it, with nothing to keep them in her scent": 0
   },
   "pays": false,
   "pass": false
@@ -347,7 +347,7 @@
   "gap": null,
   "note": null,
   "settled": "fair setting",
-  "why": "Nothing was out to take the young, so young that wandered off and fed themselves did as well as young that stayed. A hunter of small things now waits by the feeding ground, as in the setting where one breeder with helpers pays. Staying home keeps the young alive, and tending is set against staying home and doing nothing.",
+  "why": "Nothing was out to take the young, so young that wandered off and fed themselves did as well as young that stayed. A hunter of small things now waits by the feeding ground, as in the setting where one breeder with helpers pays. Staying home keeps the young alive, and tending is set against staying home and doing nothing. The egg-eater is left out: where it camped at the nest no egg hatched whatever the young did, and where it stayed away the brood boomed, from 6 young to 67 from one map to the next, which hid everything else.",
   "text": "\n    Mood\n      Home: Place, lingers until calmed\n    just hatched → raise Home (quickly)\n    my Home place → stay near (close)         only when young\n    see an egg to carry → approach            only when young\n    touch an egg to carry → tend              only when young\n    see plant → approach                      only when adult, only when a little hungry\n    touch plant → bite\n    my Home place → approach                  only when adult, not when a little hungry\n    touch my Home place → lay                 only when adult\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -355,14 +355,14 @@
   "over": [],
   "lines": 9,
   "moods": 1,
-  "with": 23.9,
+  "with": 37.4,
   "does": true,
   "against": {
-   "nobody tends: the young wander and feed": 12.8,
-   "the young keep to the nest and do not tend": 8.7
+   "nobody tends: the young wander and feed": 21.8,
+   "the young keep to the nest and do not tend": 18.3
   },
-  "pays": false,
-  "pass": false
+  "pays": true,
+  "pass": true
  },
  {
   "name": "Recruiting to food",
@@ -399,7 +399,7 @@
   "gap": null,
   "note": null,
   "settled": "reworked",
-  "why": "As the row writes it the load is dropped wherever the scent is first smelled, the scent spreads with every drop, and a piece set down is picked up by the next to pass. Three things are added: go to the scent, set the load down only against a piece that already lies there, and take nothing from where the scent is. The row has no first piece, so the setting gives one: a marked piece where the mound is begun.",
+  "why": "As the row writes it the load is dropped wherever the scent is first smelled, the scent spreads with every drop, and a piece set down is picked up by the next to pass. Three things are added: go to the scent, set the load down only against a piece that already lies there, and take nothing from where the scent is. The row has no first piece, so the setting gives one: a marked piece where the mound is begun. The level asked is three times the biggest heap that forms by chance; the eight first guessed was not reached.",
   "text": "\n    Signals\n      Build: a mark that lasts\n    see building material → approach          not when carrying, not when smell \"Build\"\n    touch building material → grab            not when carrying, not when smell \"Build\"\n    smell \"Build\" → approach                  only when carrying\n    touch building material → drop            only when carrying, only when smell \"Build\"\n    touch building material → mark \"Build\"    only when carrying, only when smell \"Build\"\n    always → wander (wide)",
   "written": true,
   "notes": [],
@@ -408,13 +408,13 @@
   "lines": 6,
   "moods": 0,
   "with": 7.8,
-  "does": false,
+  "does": true,
   "against": {
    "sets its load down anywhere": 2,
    "as the source writes it": 2
   },
   "pays": true,
-  "pass": false
+  "pass": true
  },
  {
   "name": "Living chains",
