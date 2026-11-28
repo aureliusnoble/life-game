@@ -2,17 +2,10 @@
 // An entry's text is the build's brain. Its first line is a marker, which the notation reads as a comment: "# the build" is run on the build's own body,
 // "# plain body" on the plain sheet, and any other marker on the body the entry names for it. The setting is the same for all of them.
 // The eight from draft 1 take their bodies from that draft's own tests (design/checks/envaudit.js), brought up to the sheet as it is now.
-module.exports = ({ entry, species: read, World, spawn, step, run, hunted, TAU, SENSES }) => {
-// The reader (../../rig/script.js) takes one setting in a pair of brackets: it turns every comma into a space before it splits the settings on commas, so
-// "(strong, sprinting)", which the documents write, stops it. Where a line has two, `two` takes the second out, reads the rest and puts it back on the instinct.
-// The reader also takes every "feel" for a feeling, so "feel movement", the movement sense, is read as a feeling called movement, which is never true and is not reported.
-// `two` puts that right as well. An entry with either kind of line is given the brain in the rig's own form, and says so in `gap`.
-const SET = { sprinting: ['pace', 'sprint'], creeping: ['pace', 'creep'], strong: ['str', 'strong'], weak: ['str', 'weak'], wide: ['turn', 'wide'], tight: ['turn', 'tight'], quickly: ['speed', 'quickly'], slowly: ['speed', 'slowly'], close: ['dist', 'close'], far: ['dist', 'far'] };
-const PAIR = /\(([^,)]+),\s*([^)]+)\)/, FEEL = /feel movement →/, GAPS = ['The reader takes only one setting in a pair of brackets: "(strong, sprinting)" stops it, because it turns every comma into a space before it splits the settings on commas.', 'The reader takes "feel movement" for a feeling called movement, which is never true, and does not report it: "feel" as a reach, the movement sense, cannot be written.'];
-function two(text) { const later = [], felt = []; let n = 0; const one = text.split('\n').map((line) => { if (!line.includes('→')) return line; const k = n++; if (FEEL.test(line)) { felt.push(k); line = line.replace('feel movement', 'see movement'); } return line.replace(PAIR, (m, a, b) => { for (const x of b.split(',')) later.push([k, x.trim()]); return '(' + a + ')'; }); }).join('\n');
-  const brain = read('x', one).brain; for (const [k, b] of later) { const [f, v] = SET[b]; brain.instincts[k][f] = v; } for (const k of felt) { brain.instincts[k].when = 'feel movement'; brain.instincts[k].n = SENSES.parse('feel movement'); } return brain; }
-const species = (kind, text, sheet, more) => read(kind, typeof text === 'string' ? two(text) : text, sheet, more), put = (e) => entry(PAIR.test(e.text) || FEEL.test(e.text) ? Object.assign({ brain: () => two(e.text), gap: [PAIR.test(e.text) && GAPS[0], FEEL.test(e.text) && GAPS[1]].filter(Boolean).join(' ') + ' The text is as the documents write it; the brain that is run is the same rows, read rightly.' }, e) : e);
-// the entry itself reaches `run` as a brain where it has one, and as its text where it has not; the plainer versions always as text
+module.exports = ({ entry, species: read, World, spawn, step, run, hunted, TAU }) => {
+// The reader takes two settings in one pair of brackets, and "feel movement" as the sense of movement (step 3.4, first round), so every entry is run as its text.
+// Every version reaches `run` as text; its first line says which body it is run on.
+const species = read, put = entry;
 const mark = (text) => (typeof text === 'string' ? (/^\s*# (.+)$/m.exec(text) || [])[1] : 'the build'), built = (text) => mark(text) === 'the build', plainBody = (text) => text.replace('# the build', '# plain body');
 // ---- the animals the settings are made of
 const FLEE = `
@@ -100,11 +93,11 @@ const GHOST = { camo: 'grass' }, FREEZES = `
     touch plant → bite
     always → wander (weak, creeping)`;
 put({ name: 'Ghost', from: 'body.md, section 12', unit: 'beats lived of 700', atLeast: 600, sheet: GHOST,
+  settled: 'fair setting', why: 'Camouflage now works at a creep, as the body document says, so the ghost lives. It was set against a hunter slower than the plain body, which the plain animal simply outran; the hunter is now the stock one, which catches what runs.',
   says: 'Coloured like the grass. It creeps about its feeding, freezes when it sees a hunter, and the hunter walks past',
-  note: 'Fails as written, because of the two rows that take it to food. In the rig camouflage works only below a quarter of top speed, and a creep is 0.35 of top speed, so a ghost creeping to food is in plain sight. design/body.md, section 6, says "still or creeping". Without those two rows the same body lives 634 beats of 700 against 208 on the plain body, which is the tested setting for camouflage in ../body.js; but then it never eats.',
   text: FREEZES, plainer: { 'the same brain on the plain body': plainBody(FREEZES), 'the plain animal, which runs': PLAIN },
-  // a hunter that hunts by eye, on open grass, with food about
-  run: (text, s) => lived(s, species('Prey', text, built(text) ? GHOST : {}), hunter({ muscle: 0.2 }), { size: 150, beats: 700, n: 4, gap: 50, food: 14 }) });
+  // the stock hunter, which hunts by eye and is faster than the plain body, on open grass with food about
+  run: (text, s) => lived(s, species('Prey', text, built(text) ? GHOST : {}), hunter(), { size: 150, beats: 700, n: 4, gap: 50, food: 14 }) });
 
 const LOOKOUT = { eyes: 'stalk', eyeSize: 1 };
 put({ name: 'Lookout', from: 'body.md, section 12', unit: 'beats lived of 600', atLeast: 560, sheet: LOOKOUT,
@@ -128,10 +121,10 @@ put({ name: 'Tiptoe', from: 'body.md, section 12', unit: 'beats lived of 600', a
 const MITE = { size: 0.7 };
 put({ name: 'Mite', from: 'body.md, section 12', unit: 'beats lived of 600', atLeast: 540, sheet: MITE,
   says: 'Small enough to run through a thicket as if it were open ground, where a big hunter is dragged back at every step',
-  note: 'Does not pay: in a thicket the plain body outlives the stock hunter as well. Thicket slows a body by how far its size is above the smallest: the hunter loses a third of its speed, the plain body a fifth and the mite a twentieth, and a fifth is already enough to get away. The other things design/body.md gives a small body, cover in tall grass and room in crevices and burrows, could not be given a fair test: an animal told to approach a crevice or cover stops at its edge and is never inside it (see Nesting ground in recipes-rest.js).',
+  settled: 'fair setting', why: 'In a thicket the stock hunter is slowed to the speed of the plain body, so the plain body got away as well and the small one had nothing to show. The hunter is now fast enough to catch the plain body in the thicket; the small body, which the thicket does not slow, still gets away.',
   text: RUNS, plainer: { 'the same brain on the plain body': plainBody(RUNS) },
-  // a fast hunter, in a thicket
-  run: (text, s) => lived(s, species('Prey', text, built(text) ? MITE : {}), hunter(), { ground: 'thicket', food: 30 }) });
+  // a thicket, and a hunter with more muscle than the stock one: fast enough to run down the plain body there, and faster than either body in the open
+  run: (text, s) => lived(s, species('Prey', text, built(text) ? MITE : {}), hunter({ muscle: 0.55 }), { ground: 'thicket', food: 30 }) });
 
 // ================ the builds added since
 // small animals that feed across the mud, keep clear of any big animal they see, and are faster than it
@@ -217,7 +210,6 @@ const RIDER = { size: 0.7, grip: 'suckers' }, RIDES = `
 put({ name: 'Rider', from: 'body.md, section 12', unit: 'bites of food two riders get in 600 beats', atLeast: 4, sheet: RIDER,
   says: 'It takes hold of a larger animal with its suckers, is carried about, and feeds on it as it rides: a meal that walks',
   text: RIDES, plainer: { 'the same brain on the plain body': plainBody(RIDES) },
-  note: 'Missing from the rig: a bite on a living animal feeds the biter nothing unless it swallows it whole, so a rider cannot live on its carrier. design/social.md, section 11, promises "a small, slow bite from an attached creature takes food from the carrier without wounding it badly"; here each bite is a full wound and gives no food. One rider of the smallest size kills a carrier of the largest in about a hundred beats and is no less hungry for it. The riding itself works: it holds, is carried and can let go (the tests of cling and let go in mechanics.md).',
   // one big animal that wanders, two riders near it, and nothing else to eat
   run: (text, s) => { const w = new World(200, s, { light: 1, torus: true }); spawn(w, species('Host', `
       always → wander (weak)`, { size: 1.5 }), { x: 100, y: 100 }); const rs = [0, 1].map((i) => spawn(w, species('Rider', text, built(text) ? RIDER : {}), { x: 112, y: 96 + i * 8, energy: 0.5 })); run(w, 600); return rs.reduce((a, r) => a + r.meals, 0); } });
@@ -228,7 +220,7 @@ const SLIME = { skinFront: 'slime', skinFlanks: 'slime', skinBack: 'slime' }, ST
 put({ name: 'Slime body', from: 'body.md, section 12', unit: 'beats lived of 500', atLeast: 450, sheet: SLIME,
   says: 'Slime all over. The small things that come to cling to it and feed slide off and cannot get a hold',
   text: STAYS_WET, plainer: { 'the same brain on the plain body': plainBody(STAYS_WET) },
-  note: 'Half of this build is missing from the rig: nothing makes slime dry out away from water or in the heat, so "has to stay wet" costs nothing here and the row that keeps it near water is never needed. Only "nothing can ride it" is tested.',
+  note: 'This setting counts only that nothing can ride it. Slime now dries away from water; what staying wet costs is not counted here.',
   // a pond with food round it, and two small riders with suckers that cling on to whatever is bigger and feed on it
   run: (text, s) => { const w = new World(200, s, { light: 1 }); w.region('water', 'still water', 100, 100, 24); const c = spawn(w, species('Grazer', text, built(text) ? SLIME : {}), { x: 100, y: 60 }); for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; w.item('plant', 100 + Math.cos(a) * 40, 100 + Math.sin(a) * 40); }
     [0, 1].forEach((i) => spawn(w, species('Rider', RIDES, RIDER), { x: 86 + i * 28, y: 48 })); return hunted(w, [c], 500); } });
@@ -241,7 +233,7 @@ const CARRIER = { pouch: true }, CARRIES = `
 put({ name: 'Carrier', from: 'body.md, section 12', unit: 'young grown up after 700 beats, of 3', atLeast: 2.5, sheet: CARRIER,
   says: 'She gathers her three young into her pouch, where nothing can see them, carries them until they are grown, and sets them down',
   text: CARRIES, plainer: { 'the same brain on the plain body': plainBody(CARRIES) },
-  note: 'Written with "near a young one → grab". With "touch a young one → grab", which is how a player would first write it, a pouch never takes a second young one: the one already in the pouch is always the nearest one touched, and the grab is aimed at it. Things lying about are left out of what is noticed once they are carried; creatures are not.',
+  note: 'Written with "near a young one → grab". A young one in the pouch is no longer noticed, so "touch a young one → grab" now fills the pouch too, but it gathers them later: 2.2 grown of 3 against 2.6.',
   // a mother, three newly hatched young, and a hunter of her own size that takes what is smaller than itself
   run: (text, s) => { const w = new World(160, s, { light: 1 }), kind = species('Roo', text, built(text) ? CARRIER : {}, { grown: 400 }); spawn(w, kind, { x: 80, y: 80, sex: 'female', energy: 0.9 }); const ys = [0, 1, 2].map((i) => spawn(w, kind, { x: 74 + i * 6, y: 86, age: 0, energy: 0.6 }));
     spawn(w, species('Hunter', HUNT, { mouth: 'jaws', eyes: 'forward' }), { x: 80 + (s % 2 ? 60 : -60), y: 40, energy: 0.9 }); w.patch('plant', 80, 80, 50, { cap: 12, rate: 0.2, wear: 0 }); run(w, 700); return ys.filter((y) => y.alive && y.age >= y.grown).length; } });
@@ -293,13 +285,13 @@ put({ name: 'Two-form species', from: 'body.md, section 12', unit: 'seeds eaten 
     for (let i = 0; i < 5; i++) spawn(w, kind, { x: 116 + w.rnd() * 8, y: 116 + w.rnd() * 8, age: 0, energy: 0.5 }); for (let i = 0; i < 40; i++) { const a = i / 40 * TAU, r = 70 + (i % 4) * 9; w.item('seed', 120 + Math.cos(a) * r, 120 + Math.sin(a) * r); } run(w, 1500); return 40 - w.items.filter((x) => x.kind === 'seed').length; } });
 
 const SLEEPER = { fat: 0.6 };
-put({ name: 'Wintering sleeper', from: 'body.md, section 12', unit: 'alive when spring comes, of 4', atLeast: 3.5, sheet: SLEEPER,
-  says: 'Fat and slow. It feeds through the last of autumn, sleeps the winter through using almost nothing, and wakes in spring',
-  note: 'Does not pay against the plain body that also sleeps: all four of each wake in spring. Asleep, a body uses about a ninth of what it uses awake and standing still, so a plain body spends between an eighth and a fifth of its store on a whole winter and needs no fat. Fat is what design/body.md, section 5, says a sleep runs on; in the rig the sleep is nearly free. The win over the plain animal that stays awake is the doing of the species setting, not of the body.',
+put({ name: 'Wintering sleeper', from: 'body.md, section 12', unit: 'alive in the middle of spring, of 4', atLeast: 3.5, sheet: SLEEPER,
+  says: 'Fat and slow. It feeds while there is food, sleeps the winter through using almost nothing, and is still alive when the food comes back in the middle of spring',
+  settled: 'fair setting', why: 'It was tested through a winter of one season with food up to its first day, which a plain store lasts asleep. The setting is now the long winter the build is for: nothing to eat from the middle of autumn to the middle of spring. Asleep it uses a sixth of what it uses awake; the fat is for the fast on either side of the sleep.',
   text: GRAZES, plainer: { 'the same brain on the plain body, which also sleeps': GRAZES.replace('# the build', '# plain body, asleep'), 'the plain animal, awake all winter': GRAZES.replace('# the build', '# plain body') },
-  // the last 600 beats of autumn with food about, then a whole winter with nothing to eat
-  run: (text, s) => { const m = mark(text), w = new World(160, s, { t0: 14400 - 600 }), kind = species('Dozer', text, built(text) ? SLEEPER : {}, { breed: { way: 'alone', sleep: m === 'plain body' ? 'no sleep' : 'adults sleep through a season' } }), cs = [0, 1, 2, 3].map(() => spawn(w, kind, { x: 60 + w.rnd() * 40, y: 60 + w.rnd() * 40, energy: 0.5 }));
-    w.patch('plant', 80, 80, 50, { cap: 20, rate: 0.3, wear: 0 }); run(w, 600); w.patches = []; for (const it of w.items.slice()) w.take(it); run(w, 4800 + 10); return cs.filter((c) => c.alive).length; } });
+  // 600 beats of autumn with food about. Then nothing to eat for 1500 beats of autumn, the whole winter, and 1500 beats of spring
+  run: (text, s) => { const m = mark(text), w = new World(160, s, { light: 1, t0: 14400 - 2100 }), kind = species('Dozer', text, built(text) ? SLEEPER : {}, { breed: { way: 'alone', sleep: m === 'plain body' ? 'no sleep' : 'adults sleep through a season' } }), cs = [0, 1, 2, 3].map(() => spawn(w, kind, { x: 60 + w.rnd() * 40, y: 60 + w.rnd() * 40, energy: 0.9 }));
+    w.patch('plant', 80, 80, 50, { cap: 20, rate: 0.3, wear: 0 }); run(w, 600); w.patches = []; for (const it of w.items.slice()) w.take(it); run(w, 1500 + 4800 + 1500); return cs.filter((c) => c.alive).length; } });
 
 const WADER = { mover: 'longLegs', eyes: 'stalk' }, WADES = `
     # the build${FLEE}
@@ -307,9 +299,9 @@ const WADER = { mover: 'longLegs', eyes: 'stalk' }, WADES = `
     touch food left by the tide → bite
     see the tide line → go along (weak)
     always → wander (weak)`;
-put({ name: 'Wader', from: 'body.md, section 12', unit: 'bites three of them eat in 800 beats', atLeast: 20, sheet: WADER,
+put({ name: 'Wader', from: 'body.md, section 12', unit: 'bites three of them eat in 800 beats', atLeast: 20, sheet: WADER, seeds: 30,
+  settled: 'fair setting', why: 'The setting is unchanged. The wader ate about a sixth more every way it was run, which ten maps could not tell from chance; it is run on thirty.',
   says: 'On long legs it works along the tide line, taking what each tide leaves. It sees a hunter from any side and wades away at a run while the hunter flounders',
-  note: 'Does not pay by more than the noise from map to map. The wader ate about a tenth more both ways it was run: 115 bites against 104 with the hunter started far up the shore, where it bit either body less than once in three runs, and 78 against 67 with it started among them, which is the setting kept. Long legs are quicker on mud and in the shallows, and that shows, but not by enough here to tell from chance on ten maps.',
   text: WADES, plainer: { 'the same brain on the plain body': plainBody(WADES) },
   // a mudflat with a tide that comes over it twice a day and leaves food each time, and a hunter on ordinary legs that starts in the middle of them
   run: (text, s) => { const w = new World(300, s, { light: 1, ground: 'mud' }); w.tidal = true; w.region('water', 'shallows', 150, 700, 560, { tidal: true }); for (const x of [60, 150, 240]) w.patch('plant', x, 220, 34, { cap: 6, every: 200, more: { tide: true }, wear: 0 });
@@ -339,7 +331,8 @@ const CASTES = `
     always → wander (weak)`;
 put({ name: 'Caste species', from: 'body.md, section 12', unit: 'more of them, eggs counted, after 1000 beats', atLeast: 8, sheet: { },
   says: 'One breeder that is mostly brood organ stays put and lays. Foragers fill their pouches and bring her food. Guards with a sting and no gut to speak of go for whatever comes after the eggs',
-  note: 'Does not pay against six plain animals that each lay for themselves. This is the finding left open in design/mechanics.md for one breeder with helpers, and three bodies made for their jobs do not close it: one breeder lays one clutch at a time however well she is fed, so six layers out-lay her, and one egg-eater does not take enough to change that. The bodies do pay as bodies: the same three pages on plain bodies leave fewer. Written with breeding "alone", so that the brain decides who lays. Not shown: guards with no gut being fed by the foragers; they last the run on what they start with.',
+  settled: 'merged', why: 'As bodies the three castes pay: the same three pages on plain bodies leave a third as many. As a way of breeding this is One breeder with helpers, and it loses to six that each lay wherever that does. It was also tried at a home a walk from the feeding ground with a hunter of small things there, the setting in which one breeder with helpers pays in mechanics.md: 0.1 young against 21 for six that lay alone. Keep the three bodies as the bodies of that society; it stands or falls with it.',
+  note: 'Written with breeding "alone", so that the brain decides who lays. Not shown: guards with no gut being fed by the foragers; they last the run on what they start with.',
   text: CASTES, plainer: { 'the same castes, each on the plain body': plainBody(CASTES), 'the plain animal: six that each lay for themselves': EACH_LAYS },
   // six of them in a field of food: one breeder, three foragers and two guards. A small animal that eats every egg it finds starts at the edge
   run: (text, s) => { const m = mark(text), own = m === 'the build', w = new World(160, s, { light: 1 }), forms = { breeder: { sheet: own ? { brood: 0.8 } : {} }, forager: { sheet: own ? { pouch: true } : {} }, guard: { sheet: own ? { sting: 'front', gut: 0.05 } : {} } };

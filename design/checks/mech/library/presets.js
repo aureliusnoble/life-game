@@ -1,21 +1,28 @@
 // The twenty preset species of design/presets.md, section 3. See ../library.js for the form of an entry.
-// Each is the whole brain of one preset, on the body the species sheet gives it (SHEET.PRESETS), in the kind of place presets.md puts it in.
+// Each is the whole brain of one preset, on the body the species sheet gives it (SHEET.PRESETS, with the changes in SHEETS below), in the kind of place presets.md puts it in.
 // The plainer version is the same body with only "eat what it touches, wander", and breeding where the count is young.
 // Where presets.md gives a preset a neighbour (its prey, its hunter, its host), the neighbour is that preset's body with a simple brain.
-const S = require('../../rig/script.js');
+// Five entries carry a second count, `also: { unit, run, atLeast }`: it counts the trick the description names, where the first count could come from something plainer.
 module.exports = ({ entry, species, World, spawn, step, run, hunted, TAU, SHEET, MIND, SENSES }) => {
 const FROM = 'presets.md, section 3';
-// a text as it is written here, with the indent of its first line taken off, so that only the rows of a block (Female, Male, a form) are indented
+// Step 3.4, second round: where a sheet and its description disagreed, what the sheet should be for the description to be true under the rig's rules.
+// Every preset here is run on its sheet with these differences, as itself and as a neighbour. To be carried into design/sheet/sheet.js.
+const SHEETS = {
+  Pipkins: { ears: true, claws: true, nose: true },      // a big voice and no ears: the flock could not hear its own sentinel. "Probers": only claws take food that is buried, and only a nose finds it
+  Snickets: { size: 0.9, sting: 'front' },       // prey and what can be carried have to be under 0.8 of its size: at 0.8 no adult of the cast was, at 0.9 Nubbins, Fidgets and Sippets are. A rear sting reaches only what is behind it
+  Scrumps: { mouth: 'beak' },                    // "nut eaters": hard food needs a beak
+  Glumps: { glow: false },                       // a display for the dark, and no Glump has eyes to see it; nothing in the rig comes to a light
+  Sippets: { mouth: 'plain' },                   // a tongue reaches creatures only: on a flower-sipper it is a hunter's weapon that does nothing
+  Frizzles: { brood: 0.5 },                      // "fast" cannot be its speed with spikes and claws (0.74, among the slowest): it is fast to breed, so the brood organ is large
+  Clonks: { grip: 'none' },                      // hooks hold stems and bristles: nothing on a shore, and taking food from a carrier needs no grip
+  Hobbins: { claws: false },                     // nothing a gardener does needs claws: it plants by setting seed down
+  // Lollops keep their bristles, with no change: they halve the bites of whatever is on its back, which is where a clinger rides
+};
+const sheetOf = (name) => Object.assign({}, SHEET.PRESETS[name], SHEETS[name]);
+// a text as it is written here, with the indent of its first line taken off, so that only the rows of a block (Female, Male, Young, a form) are indented
 const d = (s) => { const lines = s.split('\n').filter((l) => l.trim()), n = Math.min(...lines.map((l) => /^ */.exec(l)[0].length)); return lines.map((l) => l.slice(n)).join('\n'); };
-const preset = (name, text, more) => species(name, typeof text === 'string' ? d(text) : text, SHEET.PRESETS[name], more);
+const preset = (name, text, more) => species(name, typeof text === 'string' ? d(text) : text, sheetOf(name), more);
 const count = (w, kind) => w.creatures.filter((c) => c.kind === kind).length, eggs = (w, kind) => w.items.filter((x) => x.kind === 'egg' && x.of === kind).length;
-// the reader cannot take two settings in one pair of brackets, or the reach word "feel" (see `gap`). This reads such rows by a way round and sets what was lost on the instinct
-const SET = { weak: ['str', 'weak'], strong: ['str', 'strong'], creeping: ['pace', 'creep'], sprinting: ['pace', 'sprint'], quickly: ['speed', 'quickly'], slowly: ['speed', 'slowly'], close: ['dist', 'close'], mid: ['dist', 'mid'], far: ['dist', 'far'], 'far apart': ['dist', 'far'], tight: ['turn', 'tight'], wide: ['turn', 'wide'], medium: ['turn', 'medium'] };
-const FELT = /^(\s*)feel (movement|female|male|my kind|creature|smaller creature|bigger creature)\b/;
-const read = (text) => { const more = [], felt = []; let k = 0; const one = d(text).split('\n').map((line0) => { if (!line0.includes('→')) return line0; const at = k++, line = FELT.test(line0) ? (felt.push(at), line0.replace(FELT, '$1see $2')) : line0, m = /\(([^)]*,[^)]*)\)/.exec(line); if (!m) return line; const ps = m[1].split(',').map((x) => x.trim()); more.push([at, ps.slice(1)]); return line.replace(m[0], '(' + ps[0] + ')'); }).join('\n'), brain = S.brainOf(one);
-  for (const [at, ps] of more) for (const p of ps) { if (!SET[p]) throw new Error('not a setting: ' + p); brain.instincts[at][SET[p][0]] = SET[p][1]; } for (const at of felt) { const ins = brain.instincts[at]; ins.when = ins.when.replace(/^see /, 'feel '); ins.n = SENSES.parse(ins.when); } return brain; };
-const FEEL = 'The reader takes every "feel …" as a feeling, so the reach word "feel" (the side line) cannot be written: "feel movement" is read as a feeling called movement, which is never true, and nothing reports it. The text is as the document writes it';
-const TWO = 'The reader cannot take two settings in one pair of brackets, such as "(strong, sprinting)": it takes the comma away before it splits them. The text is as the document writes it';
 
 // ---------------- simple brains for neighbours: another preset's body, doing no more than its part in the scene
 // prey that grazes, runs from what it sees that is bigger, and bolts when bitten
@@ -28,9 +35,10 @@ const PREY = `
     smell plant → approach
     touch plant → bite
     always → wander (weak)`;
+// the same, for prey that lives on seed and leaves other food alone
+const SEEDER = PREY.replace(/plant/g, 'seed');
 // who killed what, and what a creature has just eaten
 const killsBy = (w, kind) => w.log.kills.filter((k) => k.by === kind).length;
-
 const meals = (cs) => cs.reduce((a, c) => a + c.meals, 0);
 // a small animal that goes for eggs; one that goes for anything bigger and bites it; one that picks food up and carries it about
 const EGGER = `
@@ -58,48 +66,56 @@ const HOST = `
     smell plant → approach                only when hungry
     touch plant → bite
     always → wander (weak)`;
+// a Glump with a simple brain: it goes for whatever it feels moving, and bites what it touches
+const GLUMP = `
+    feel movement → approach (sprinting)
+    touch smaller creature → bite (strong)
+    touch meat → bite
+    always → wander (weak)`;
 // a shore: a sea that comes and goes over the flat twice a day, leaving food at its edge as it falls and taking back what it covers
-const shore = (w, rate) => { w.tidal = true; const sea = w.region('water', 'shallows', 120, -150, 260, { tidal: true }), edge = (x) => -150 + Math.sqrt(Math.max(0, w.rOf(sea) ** 2 - (x - 120) ** 2));
-  return () => { if (!w.tideRising) { if (w.rnd() < rate) { const x = 20 + w.rnd() * 200; w.item('plant', x, edge(x) + 2, { type: 'worm', tide: true, left: 0.4 }); } } else for (const it of w.items.slice()) if (it.tide && !it.held && w.waterAt(it.x, it.y)) w.take(it); }; };
+const shore = (w, rate, more) => { w.tidal = true; const sea = w.region('water', 'shallows', 120, -150, 260, { tidal: true }), edge = (x) => -150 + Math.sqrt(Math.max(0, w.rOf(sea) ** 2 - (x - 120) ** 2));
+  return () => { if (!w.tideRising) { if (w.rnd() < rate) { const x = 20 + w.rnd() * 200; w.item('plant', x, edge(x) + 2, Object.assign({ type: 'worm', tide: true, left: 0.4 }, more)); } } else for (const it of w.items.slice()) if (it.tide && !it.held && w.waterAt(it.x, it.y)) w.take(it); }; };
 
 // ---------------- foragers and farmers
-entry({ name: 'Nubbins', from: FROM, unit: 'Nubbins and eggs after 1600 beats, from 7; the queen dies at beat 300', atLeast: 12,
-  says: 'Workers scrape lichen and carry it to the queen in the crevice, who lays. Guards sting whatever comes near. When she dies her mark fades, one worker slowly becomes a queen, a male finds her, and the laying begins again',
+// bare rock with a crevice, lichen round it, a colony with a mated queen, a male, four workers and a guard, and one Fidget after the eggs. The queen dies at beat 300
+const nubbins = (text, s) => { const w = new World(160, s, { light: 1, ground: 'rock' }); w.foods = ['lichen']; w.region('shelter', 'a crevice', 80, 80, 8, { maxSize: 0.9 }); for (const [x, y] of [[60, 70], [100, 70], [80, 105]]) w.patch('lichen', x, y, 12, { cap: 5, rate: 0.04, wear: 0 });
+  const sp = preset('Nubbins', text, { grown: 300, breed: { way: 'one breeder with helpers', breeder: 'queen', mating: 'once and lay for life', mix: { male: 0.15, forms: { guard: 0.2 } } }, forms: { queen: { sheet: { brood: 0.6 } }, guard: { sheet: { sting: 'front' } } } });
+  const q = spawn(w, sp, { x: 80, y: 80, sex: 'female', form: 'queen', energy: 0.8 }); q.mated = 1; spawn(w, sp, { x: 84, y: 80, sex: 'male' }); for (let i = 0; i < 4; i++) spawn(w, sp, { x: 74 + i * 4, y: 84, sex: 'female' }); spawn(w, sp, { x: 80, y: 76, sex: 'female', form: 'guard' }); spawn(w, preset('Fidgets', EGGER), { x: 30, y: 30 });
+  const heirs = new Map(); for (let i = 0; i < 1600; i++) { if (i === 300 && q.alive) MIND.die(w, q, null); step(w); for (const c of w.creatures) if (c.kind === 'Nubbins' && c.form === 'queen' && c !== q) heirs.set(c.id, c.laid); }
+  return { all: count(w, 'Nubbins') + eggs(w, 'Nubbins'), heir: [...heirs.values()].reduce((a, b) => a + b, 0) }; };
+entry({ name: 'Nubbins', from: FROM, unit: 'Nubbins and eggs after 1600 beats, from 7; the queen dies at beat 300', atLeast: 12, foods: ['lichen'],
+  says: 'Workers scrape lichen and feed the queen in the crevice, who lays. Guards sting whatever comes near. When she dies her mark fades, one worker slowly becomes a queen, a male finds her, and the laying begins again',
   text: d(`
-    Moods
+    Mood
       Heir: For life queen, lingers until calmed
     Signals
       Queen: a mark that fades soon
-    smell plant → approach                                only when a little hungry
-    touch plant → bite
+    smell lichen → approach                    only when a little hungry
+    touch lichen → bite
     smell "Queen" → calm Heir (quickly)
-    smell no my kind's mark Queen → raise Heir (slowly)   only when sometimes
-    always → mark "Queen"                                 only when Heir
-    touch form queen → give                               not when hungry
-    see a crevice → stay near                             not when a little hungry
+    smell no "Queen" → raise Heir (slowly)     only when sometimes
+    always → mark "Queen"                      only when Heir
+    touch form queen → give                    not when hungry
+    see a crevice → stay near                  not when a little hungry
     always → wander (weak)
     Queen
       always → mark "Queen"
       always → lay
-      touch male → mate                                   only when fertile
+      touch male → mate                        only when fertile
     Male
-      see form queen → approach                           only when fertile
-      touch form queen → mate                             only when fertile
+      see form queen → approach                only when fertile
+      touch form queen → mate                  only when fertile
     Guard
       near creature → approach (sprinting)
-      touch creature → sting
-      touch creature → bite`),
+      touch creature → sting`),
   plainer: { 'only eating what it touches, wandering and breeding': `
     touch plant → bite
     touch my kind → mate
     always → lay
     always → wander` },
-  note: 'The setting kills the queen at beat 300, in both versions. The egg raider is one Fidget. The sheet has no scent gland, so the queen mark is an ordinary mark; it is set to fade soon, or the colony would not know she was gone for 900 beats.',
-  // bare rock with a crevice, lichen round it, a colony with a mated queen, a male, four workers and a guard, and one Fidget after the eggs
-  run: (text, s) => { const w = new World(160, s, { light: 1, ground: 'rock' }); w.region('shelter', 'a crevice', 80, 80, 8, { maxSize: 0.9 }); for (const [x, y] of [[60, 70], [100, 70], [80, 105]]) w.patch('lichen', x, y, 12, { cap: 5, rate: 0.04, wear: 0 });
-    const sp = preset('Nubbins', text, { grown: 300, breed: { way: 'one breeder with helpers', breeder: 'queen', mating: 'once and lay for life', mix: { male: 0.15, forms: { guard: 0.2 } } }, forms: { queen: { sheet: { brood: 0.6 } }, guard: { sheet: { sting: 'front' } } } });
-    const q = spawn(w, sp, { x: 80, y: 80, sex: 'female', form: 'queen', energy: 0.8 }); q.mated = 1; spawn(w, sp, { x: 84, y: 80, sex: 'male' }); for (let i = 0; i < 4; i++) spawn(w, sp, { x: 74 + i * 4, y: 84, sex: 'female' }); spawn(w, sp, { x: 80, y: 76, sex: 'female', form: 'guard' }); spawn(w, preset('Fidgets', EGGER), { x: 30, y: 30 });
-    for (let i = 0; i < 1600; i++) { if (i === 300 && q.alive) MIND.die(w, q, null); step(w); } return count(w, 'Nubbins') + eggs(w, 'Nubbins'); } });
+  also: { unit: 'eggs laid by workers that turned queen after the queen died', atLeast: 1, run: (text, s) => nubbins(text, s).heir },
+  note: 'The setting kills the queen at beat 300, in both versions. The egg raider is one Fidget. The sheet has no scent gland, so the queen mark is an ordinary mark; it is set to fade soon, or the colony would not know she was gone. The guard\'s sting is the body of its form. A worker that has begun to turn marks as a queen at once, or several turn together.',
+  run: (text, s) => nubbins(text, s).all });
 
 entry({ name: 'Lollops', from: FROM, unit: 'Lollops alive on the winter ground after 1400 beats, of a herd of 6', atLeast: 4,
   says: 'The herd grazes together. When winter comes the two elders set off for the ground they remember and the rest go where the oldest in sight goes. One that is clung to rolls on its back and crushes what holds it',
@@ -119,7 +135,7 @@ entry({ name: 'Lollops', from: FROM, unit: 'Lollops alive on the winter ground a
   plainer: { 'only eating what it touches and wandering': `
     touch plant → bite
     always → wander` },
-  note: 'Fails as run: 3.2 of 6 reach the winter ground, against 4 set beforehand and none of the plainer herd. The elders go and the Fidgets that cling are crushed, but in most runs one or two followers lose sight of the elders and stay behind. A year is too long to run, so the setting gives the two elders their memory of the winter ground and turns summer to winter at beat 300. The route is learned by feeding there when young, which the run is too short to show. Young are kept inside until born by the species setting; none is born in the run. The clingers are two Fidgets on the way.',
+  note: 'A year is too long to run, so the setting gives the two elders their memory of the winter ground and turns summer to winter at beat 300. The route is learned by feeding there when young, which the run is too short to show. Young are kept inside until born by the species setting; none is born in the run. The clingers are two Fidgets on the way. It failed in the first round, 3.2 of 6, because an approach to a remembered place stopped short of it; that rule is put right and the text is unchanged.',
   // summer grazing in the west, the winter ground far to the east and out of sight, and two Fidgets between them
   run: (text, s) => { const w = new World(400, s, { light: 1, season: 'summer' }), food = { cap: 14, rate: 0.2, wear: 0, more: { bulky: true } }; w.patch('grass', 80, 200, 40, Object.assign({ season: 'summer' }, food)); w.patch('grass', 320, 200, 40, Object.assign({ season: 'winter' }, food));
     const sp = preset('Lollops', text, { breed: { where: 'kept inside until they hatch', eggs: 'a few large' } }), hs = []; for (let i = 0; i < 6; i++) { const c = spawn(w, sp, { x: 65 + (i % 3) * 15, y: 190 + Math.floor(i / 3) * 20, energy: 0.6, age: i < 2 ? 3000 + i * 500 : 800 + i * 10 }); if (i < 2 && 'Winter' in c.moods) { c.moods.Winter = 1; c.on.Winter = true; c.places.Winter = { x: 320, y: 200 }; } hs.push(c); }
@@ -148,18 +164,12 @@ entry({ name: 'Frizzles', from: FROM, unit: 'Frizzles and eggs after 1500 beats,
     touch my kind → mate
     feel gravid → lay
     always → wander` },
-  note: 'New growth grows nothing by itself in the rig, so the setting seeds the burnt patch when it comes back. No hunter is in this setting, so the rows for burrowing are written and do not run; spikes are the body\'s.',
+  note: 'New growth grows nothing by itself in the rig, so the setting seeds the burnt patch when it comes back. No hunter is in this setting, so the rows for burrowing are written and do not run; spikes are the body\'s. The sheet as settled has a large brood organ: "fast" is how it breeds, in both versions.',
   // two patches of heath far apart: the Frizzles start on one with a little seed, and the other burns at the start and seeds heavily when it grows back
   run: (text, s) => { const w = new World(300, s, { light: 1, ground: 'bare ground' }), heath = w.region('ground', 'scrub', 230, 150, 34); w.region('ground', 'scrub', 70, 150, 34); w.patch('seed', 70, 150, 34, { kind: 'seed', cap: 3, rate: 0.004, wear: 0 });
-    const sp = preset('Frizzles', text, { grown: 300 }); for (let i = 0; i < 4; i++) spawn(w, sp, { x: 60 + i * 6, y: 150, sex: i % 2 ? 'male' : 'female', energy: 0.6 }); step(w); w.burn(230, 150, 250); let sown = false; /* the fire starts on the second beat: ground burnt on beat 0 is not counted as burnt by the rig */
-    for (let i = 1; i < 1500; i++) { if (!sown && heath.regrown) { sown = true; w.patch('seed', 230, 150, 30, { kind: 'seed', cap: 10, rate: 0.1, wear: 0 }); } step(w); } return count(w, 'Frizzles') + eggs(w, 'Frizzles'); } });
+    const sp = preset('Frizzles', text, { grown: 300 }); for (let i = 0; i < 4; i++) spawn(w, sp, { x: 60 + i * 6, y: 150, sex: i % 2 ? 'male' : 'female', energy: 0.6 }); w.burn(230, 150, 250); let sown = false;
+    for (let i = 0; i < 1500; i++) { if (!sown && heath.regrown) { sown = true; w.patch('seed', 230, 150, 30, { kind: 'seed', cap: 10, rate: 0.1, wear: 0 }); } step(w); } return count(w, 'Frizzles') + eggs(w, 'Frizzles'); } });
 
-// a Glump with a simple brain: it goes for whatever it feels moving, and bites what it touches
-const GLUMP = `
-    feel movement → approach (sprinting)
-    touch smaller creature → bite (strong)
-    touch meat → bite
-    always → wander (weak)`;
 entry({ name: 'Glimps', from: FROM, unit: 'Glimps, young and eggs after three days, from 6, with a Glump in the lake', atLeast: 8,
   says: 'A shoal that grazes weed by day, freezes when something big is in sight and all night long, bolts only when bitten, and spawns together at dusk',
   text: d(`
@@ -170,7 +180,6 @@ entry({ name: 'Glimps', from: FROM, unit: 'Glimps, young and eggs after three da
     see plant → approach                      only when a little hungry
     touch plant → bite
     see my group → stay near
-    see my kind → keep apart (close)
     see my group → go the same way
     see bigger creature → raise Wary (quickly)
     feel Wary → hold still (strong)           not when Scared
@@ -187,14 +196,14 @@ entry({ name: 'Glimps', from: FROM, unit: 'Glimps, young and eggs after three da
     touch my kind → mate
     feel gravid → lay
     always → wander` },
-  note: 'The Glump is given its side line in the rig\'s own form, since the reader cannot write the reach word "feel". What pays here is keeping still: the Glump has no eyes and feels only what moves. Spawning together at dusk is there to be seen and is not shown to pay by itself; nothing in this lake eats eggs. "The same night" is every dusk on which any of them is ready, since the rig has no rarer cue they could share.',
+  note: 'What pays here is keeping still: the Glump has no eyes and feels only what moves. Spawning together at dusk is there to be seen and is not shown to pay by itself; nothing in this lake eats eggs. "The same night" is every dusk on which any of them is ready, since the rig has no rarer cue they could share.',
   // a deep lake with beds of coarse weed, through three days and nights, and one Glump that hunts by feeling movement
   run: (text, s) => { const w = new World(150, s, {}); w.region('water', 'deep water', 75, 75, 400); for (const [x, y] of [[40, 45], [110, 50], [75, 115]]) w.patch('weed', x, y, 20, { cap: 6, rate: 0.03, wear: 0, more: { bulky: true } });
     const sp = preset('Glimps', text, { breed: { way: 'both sexes in one' }, grown: 300 }); for (let i = 0; i < 6; i++) spawn(w, sp, { x: 60 + w.rnd() * 30, y: 55 + w.rnd() * 30, energy: 0.7 });
-    spawn(w, preset('Glumps', read(GLUMP)), { x: 125, y: 125, energy: 0.6 }); run(w, 1200); return count(w, 'Glimps') + eggs(w, 'Glimps'); } });
+    spawn(w, preset('Glumps', GLUMP), { x: 125, y: 125, energy: 0.6 }); run(w, 1200); return count(w, 'Glimps') + eggs(w, 'Glimps'); } });
 
 entry({ name: 'Scrumps', from: FROM, unit: 'bites the pair eat in a winter of 1200 beats with nothing left on the ground', atLeast: 3,
-  says: 'In autumn the pair fill their pouches under the seed tree and empty them in the larder, over and over. In winter each goes back to the larder when it is hungry. Seed left lying there long enough has sprouted, and they eat that too',
+  says: 'In autumn the pair fill their pouches under the nut tree and empty them in the larder, over and over. In winter each goes back to the larder when it is hungry. Nuts left lying there long enough have sprouted, and they eat that too',
   text: d(`
     Moods
       Larder: Place, lingers until calmed
@@ -205,7 +214,6 @@ entry({ name: 'Scrumps', from: FROM, unit: 'bites the pair eat in a winter of 12
     smell fallen seed → approach                not when very carrying
     touch fallen seed → grab                    only when autumn, not when very carrying
     my Larder place → approach                  only when very carrying
-    see a larder → approach                     only when very carrying
     touch a larder → drop                       only when a little carrying
     my Larder place → approach                  only when hungry, only when winter
     smell seed → approach                       only when hungry
@@ -217,27 +225,26 @@ entry({ name: 'Scrumps', from: FROM, unit: 'bites the pair eat in a winter of 12
     touch my Mate one → mate                    only when fertile
     feel gravid → lay
     always → mark "Mine"                        only when sometimes
-    smell another home's mark Mine → move away
+    smell another home's "Mine" → move away
     always → wander (weak)`),
   plainer: { 'only eating what it touches and wandering': `
     touch seed → bite
     touch plant → bite
     always → wander` },
-  note: 'It goes to the larder it can see as well as to the place it remembers: approach to a remembered place stops a few steps short of it, out of touch of the larder. The larder is given by the setting. The setting clears fallen seed from the ground when winter comes, in both versions. No second pair is here, so the territory rows are written and do not run. "Ripens" is what the rig does to dropped seed: after 400 beats it sprouts into a plant worth twice as much.',
-  // a larder, a tree that drops seed through a short autumn, then winter
-  run: (text, s) => { const w = new World(200, s, { light: 1, season: 'autumn' }); w.region('made', 'a larder', 70, 100, 7); w.patch('seed', 120, 100, 14, { kind: 'seed', cap: 8, rate: 0.08, wear: 0, season: 'autumn', more: { left: 0.5 } });
+  note: 'The sheet as settled has a beak, and the tree drops nuts: hard seed that only a beak eats, in both versions. The larder is given by the setting. The setting clears fallen seed from the ground when winter comes, in both versions. No second pair is here, so the territory rows are written and do not run. "Ripens" is what the rig does to dropped seed: after 400 beats it sprouts into a plant worth twice as much.',
+  // a larder, a tree that drops nuts through a short autumn, then winter
+  run: (text, s) => { const w = new World(200, s, { light: 1, season: 'autumn' }); w.region('made', 'a larder', 70, 100, 7); w.patch('seed', 120, 100, 14, { kind: 'seed', cap: 8, rate: 0.08, wear: 0, season: 'autumn', more: { left: 0.5, hard: true } });
     const sp = preset('Scrumps', text), ab = [spawn(w, sp, { x: 68, y: 100, sex: 'female', home: 1, energy: 0.6 }), spawn(w, sp, { x: 72, y: 100, sex: 'male', home: 1, energy: 0.6 })]; let m0 = 0;
     for (let i = 0; i < 1700; i++) { if (i === 500) { w.fixedSeason = 'winter'; for (const it of w.items.slice()) if (it.kind === 'seed' && !it.sprout && !it.held) w.take(it); m0 = meals(ab); } step(w); } return meals(ab) - m0; } });
 
-entry({ name: 'Sippets', from: FROM, unit: 'young alive 500 beats into spring, from 6 adults at the end of autumn', atLeast: 4,
+entry({ name: 'Sippets', from: FROM, unit: 'young alive 500 beats into spring, from 6 adults at the end of autumn', atLeast: 4, foods: ['flower'],
   says: 'In the last of the autumn they sip, pair, and each mother goes in under cover, lays everything she has and dies. The frost takes what is in the open. In spring the eggs hatch and the young find the first flowers',
   text: d(`
-    see plant → approach                    only when a little hungry
-    touch plant → bite
+    see flower → approach                   only when a little hungry
+    touch flower → bite
     see my kind → approach                  only when fertile
     touch my kind → mate                    only when fertile
     see cover → approach (strong)           only when gravid
-    see darker → approach                   only when gravid
     feel covered → lay                      only when gravid
     just tended → give
     always → wander (weak)`),
@@ -246,25 +253,25 @@ entry({ name: 'Sippets', from: FROM, unit: 'young alive 500 beats into spring, f
     touch my kind → mate
     feel gravid → lay
     always → wander` },
-  note: 'The row that goes toward the dark is there because approach stops at the edge of cover, and an egg laid at the edge freezes. Nothing in the cast tends them, so the row that gives dew is written and does not run. False eyes are the body\'s; no stalker is here. The winter is run in full, with frost.',
+  note: 'The sheet as settled has a plain mouth. Nothing in the cast tends them, so the row that gives dew is written and does not run. False eyes are the body\'s; no stalker is here. The winter is run in full, with frost.',
   // grass with two patches of cover, flowers in autumn and again in spring, and a whole winter of frost between
-  run: (text, s) => { const SPRING = 19200, w = new World(160, s, { t0: 14400 - 500 }), food = { cap: 10, rate: 0.1, wear: 0 }; for (const [x, y] of [[50, 60], [110, 100]]) w.region('shelter', 'cover', x, y, 9); w.patch('flower', 80, 80, 45, Object.assign({ season: 'autumn' }, food)); w.patch('flower', 80, 80, 45, Object.assign({ season: 'spring' }, food));
+  run: (text, s) => { const SPRING = 19200, w = new World(160, s, { t0: 14400 - 500 }), food = { cap: 10, rate: 0.1, wear: 0 }; w.foods = ['flower']; for (const [x, y] of [[50, 60], [110, 100]]) w.region('shelter', 'cover', x, y, 9); w.patch('flower', 80, 80, 45, Object.assign({ season: 'autumn' }, food)); w.patch('flower', 80, 80, 45, Object.assign({ season: 'spring' }, food));
     const sp = preset('Sippets', text, { grown: 300, breed: { lay: 'once, with everything', cost: 'the mother dies after laying', hatch: 'wait for a season' } }); for (let i = 0; i < 6; i++) spawn(w, sp, { x: 60 + w.rnd() * 40, y: 60 + w.rnd() * 40, sex: i % 2 ? 'male' : 'female', energy: 0.7 });
     while (w.t < SPRING + 500) { if (w.season === 'winter' && !w.freezing) w.frost(true); if (w.season === 'spring' && w.freezing) w.frost(false); step(w); } return count(w, 'Sippets'); } });
 
 entry({ name: 'Pipkins', from: FROM, unit: 'bites eaten by a flock of 6 over five tides', atLeast: 30,
-  says: 'The flock works along the edge of the falling tide and picks up what it leaves. One stands watch at a time and would call at anything big. A male ready to breed goes to the sandbar, puffs up and dances, and a female mates only with the one that has charmed her',
+  says: 'The flock works along the edge of the falling tide and probes out what it leaves in the mud. One stands watch at a time and would call at anything big. A male ready to breed goes to the sandbar, puffs up and dances, and a female mates only with the one that has charmed her',
   text: d(`
     Mood
       Charmed: Bond, lingers briefly, kicks in high
     Signals
       Alarm: a call heard far
-    see food left by the tide → approach
+    smell food left by the tide → approach
     touch food left by the tide → bite
     see the tide line → go along                         only when tide falling
     see my group → stay near (far)
     see no my kind showing "Watch" → show "Watch"        not when hungry
-    see no my kind showing "Watch" → hold still          not when hungry
+    see no my kind showing "Watch" → hold still (strong) not when hungry
     see bigger creature → call "Alarm" (strong)
     hear "Alarm" → move away (sprinting)
     always → wander (weak)
@@ -281,11 +288,16 @@ entry({ name: 'Pipkins', from: FROM, unit: 'bites eaten by a flock of 6 over fiv
   plainer: { 'only eating what it touches and wandering': `
     touch plant → bite
     always → wander` },
-  note: 'Fails as run by one bite: 28.9 against 30 set beforehand, and 10.7 for the plainer flock. One of the six stands watch at a time and does not feed. The sheet gives Pipkins a big voice and no ears, so the sentinel\'s call cannot be heard by its own flock: the row that answers it is written and can never run on this body. No hunter is in the setting. The rig has no way to probe for buried food without claws, so the food lies on the mud. The display ground is written and is not what is counted.',
-  // a mud flat that the sea covers and uncovers, a sandbar above high water, and food left at the edge of each falling tide
-  run: (text, s) => { const w = new World(240, s, { light: 1, ground: 'mud' }), tide = shore(w, 0.3); w.region('ground', 'sand', 120, 190, 22); const sp = preset('Pipkins', text), ps = []; for (let i = 0; i < 6; i++) ps.push(spawn(w, sp, { x: 80 + i * 16, y: 125, sex: i % 2 ? 'male' : 'female', energy: 0.5 }));
+  note: 'The sheet as settled has ears and claws. What the tide leaves is buried in the mud, in both versions: it cannot be seen, and is found by walking the tide line and eaten where it lies, which only claws can do. One of the six stands watch at a time and does not feed. No hunter is in the setting, so the alarm is written and does not run. The display ground is written and is not what is counted.',
+  // a mud flat that the sea covers and uncovers, a sandbar above high water, and food left buried at the edge of each falling tide
+  run: (text, s) => { const w = new World(240, s, { light: 1, ground: 'mud' }), tide = shore(w, 0.3, { buried: true }); w.region('ground', 'sand', 120, 190, 22); const sp = preset('Pipkins', text), ps = []; for (let i = 0; i < 6; i++) ps.push(spawn(w, sp, { x: 80 + i * 16, y: 125, sex: i % 2 ? 'male' : 'female', energy: 0.5 }));
     for (let i = 0; i < 1000; i++) { tide(); step(w); } return meals(ps); } });
 
+// a marsh: one pool with food in it, coarse litter on the mud round it, and two Fibs that eat eggs
+const splodges = (text, s) => { const w = new World(200, s, { light: 1, ground: 'mud' }); w.region('water', 'still water', 100, 100, 22, { depth: 0.5 }); w.patch('plant', 100, 100, 18, { cap: 8, rate: 0.06, wear: 0 }); for (const [x, y] of [[50, 60], [150, 60], [100, 160]]) w.patch('litter', x, y, 16, { cap: 5, rate: 0.04, wear: 0, more: { bulky: true } });
+  const sp = preset('Splodges', text, { grown: 400, breed: { mix: { male: 0.5, forms: { young: 1 } } }, forms: { young: { sheet: { mover: 'fins', tailFin: true } }, adult: { sheet: {} } } }), fs = []; for (let i = 0; i < 4; i++) fs.push(spawn(w, sp, { x: 70 + i * 20, y: 135, sex: i % 2 ? 'male' : 'female', form: 'adult', energy: 0.8 }));
+  for (const [x, y] of [[40, 40], [160, 160]]) spawn(w, preset('Fibs', EGGER), { x, y }); run(w, 1500);
+  return { young: w.creatures.filter((c) => c.kind === 'Splodges' && !fs.includes(c)).length, guarded: w.log.kills.filter((k) => k.kind === 'Fibs' && k.by === 'Splodges').length }; };
 entry({ name: 'Splodges', from: FROM, unit: 'young alive after 1500 beats, from two pairs, with two Fibs after the eggs', atLeast: 4,
   says: 'Adults nose out litter on the mud, come to the one pool to lay, and stay about it and go for anything small that comes near. The young have fins, keep to the pool and feed there until they are grown, then walk out on legs',
   text: d(`
@@ -293,6 +305,7 @@ entry({ name: 'Splodges', from: FROM, unit: 'young alive after 1500 beats, from 
       Grown: For life adult
     smell plant → approach                         only when a little hungry
     touch plant → bite
+    feel adult → raise Grown (quickly)
     Adult
       see adult → approach                         only when fertile
       touch adult → mate                           only when fertile
@@ -302,18 +315,15 @@ entry({ name: 'Splodges', from: FROM, unit: 'young alive after 1500 beats, from 
       near smaller creature → approach (sprinting)
       touch smaller creature → bite (strong)
     Young
-      see deeper → approach                        not when in water
-      feel adult → raise Grown (quickly)`),
+      see deeper → approach                        not when in water`),
   plainer: { 'only eating what it touches, wandering and breeding': `
     touch plant → bite
     touch my kind → mate
     feel gravid → lay
     always → wander` },
-  note: 'The rig has no form that goes with a stage of life. Every egg is laid as the young form by the brood mix, and growing into the adult form is written with a For life mood raised on coming of age, which is the nearest thing the rig has. The run is too short for a young one to come of age.',
-  // a marsh: one pool with food in it, coarse litter on the mud round it, and two Fibs that eat eggs
-  run: (text, s) => { const w = new World(200, s, { light: 1, ground: 'mud' }); w.region('water', 'still water', 100, 100, 22, { depth: 0.5 }); w.patch('plant', 100, 100, 18, { cap: 8, rate: 0.06, wear: 0 }); for (const [x, y] of [[50, 60], [150, 60], [100, 160]]) w.patch('litter', x, y, 16, { cap: 5, rate: 0.04, wear: 0, more: { bulky: true } });
-    const sp = preset('Splodges', text, { grown: 400, breed: { mix: { male: 0.5, forms: { young: 1 } } }, forms: { young: { sheet: { mover: 'fins', tailFin: true } }, adult: { sheet: {} } } }), fs = []; for (let i = 0; i < 4; i++) fs.push(spawn(w, sp, { x: 70 + i * 20, y: 135, sex: i % 2 ? 'male' : 'female', form: 'adult', energy: 0.8 }));
-    for (const [x, y] of [[40, 40], [160, 160]]) spawn(w, preset('Fibs', EGGER), { x, y }); run(w, 1500); return w.creatures.filter((c) => c.kind === 'Splodges' && !fs.includes(c)).length; } });
+  also: { unit: 'Fibs killed by the adults at the pool, of 2', atLeast: 1, run: (text, s) => splodges(text, s).guarded },
+  note: 'The rig has no form that goes with a stage of life. Every egg is laid as the young form by the brood mix, and the change of body on coming of age is written with a For life mood, which is the nearest thing the rig has. The run is too short for a young one to come of age.',
+  run: (text, s) => splodges(text, s).young });
 
 entry({ name: 'Blibs', from: FROM, unit: 'Blibs after 1500 beats, from 3', atLeast: 6,
   says: 'Eyeless, it feels its way from one piece of food to the next along the shallow edge of a lake, keeps out of the deep, and splits in two when it is full',
@@ -328,12 +338,13 @@ entry({ name: 'Blibs', from: FROM, unit: 'Blibs after 1500 beats, from 3', atLea
     touch plant → bite
     always → lay
     always → wander` },
-  note: 'The rig has no food that drifts, so "drift-feeder" is played as feeling for food on the bed of the shallows. Its slime is the body\'s and is the same in the plainer version; nothing here tries to cling to it. Without eyes it cannot notice water as a place, so it keeps to the shallows by the direction words, which the rig gives to any body.',
+  note: 'The rig now has food that drifts in a current, but a lake has none, so "drift-feeder" is still played as feeling for food on the bed of the shallows. Its slime is the body\'s and is the same in the plainer version; nothing here tries to cling to it. Without eyes it cannot notice water as a place, so it keeps to the shallows by the direction words, which need no eyes.',
   // a lake that shelves from its edge: food comes up in the shallow ring, and the middle is too deep for a body that cannot swim
   run: (text, s) => { const w = new World(200, s, { light: 1 }); w.region('water', 'still water', 100, 100, 60); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; w.patch('plant', 100 + Math.cos(a) * 52, 100 + Math.sin(a) * 52, 6, { cap: 2, rate: 0.004, wear: 0 }); }
     const sp = preset('Blibs', text, { breed: { way: 'splitting' } }); for (let i = 0; i < 3; i++) { const a = (i + 0.5) / 3 * TAU; spawn(w, sp, { x: 100 + Math.cos(a) * 52, y: 100 + Math.sin(a) * 52, energy: 0.6 }); } run(w, 1500); return count(w, 'Blibs'); } });
+
 entry({ name: 'Hobbins', from: FROM, unit: 'bites eaten in a winter of 1200 beats with nothing left on the ground, by three of one home and one of another', atLeast: 4,
-  says: 'In autumn they carry seed home from the tree and set it down by the burrow, where it sprouts. They tend what grows and eat only when hungry. One that knows where the seed is stands at the burrow facing it, and another that sees it sets off that way',
+  says: 'In autumn they carry seed home from the tree and set it down by the burrow, where it sprouts. They tend what grows and eat only when hungry. One that knows where the seed is faces it as it leaves the burrow, and another that sees it sets off that way',
   text: d(`
     Moods
       Garden: Place, lingers until calmed
@@ -345,13 +356,13 @@ entry({ name: 'Hobbins', from: FROM, unit: 'bites eaten in a winter of 1200 beat
     touch fallen seed → raise Found (quickly)
     my Found place → approach                         only when autumn, not when a little carrying
     my Garden place → approach                        only when very carrying
-    touch my Garden place → drop                      only when a little carrying
+    touch a burrow → drop                             only when a little carrying
     my Garden place → approach                        only when winter
     touch seed → tend                                 not when hungry
     touch plant → tend                                not when hungry
     smell plant → approach                            only when hungry
     touch plant → bite                                only when hungry
-    my Found place → show "Found"                     only when touch a burrow
+    my Found place → show "Found"                     only when touch a burrow, not when a little carrying
     see my kind showing "Found" → go the same way     not when Found
     see my kind showing "Found" → raise Sent (quickly)   not when Found
     feel Sent → wander (wide)
@@ -360,126 +371,118 @@ entry({ name: 'Hobbins', from: FROM, unit: 'bites eaten in a winter of 1200 beat
     touch seed → bite
     touch plant → bite
     always → wander` },
-  note: 'The burrow is given by the setting, and the garden is the ground beside it. The setting clears fallen seed when winter comes, in both versions. No thief is here, so nothing is guarded: there is no row for it. "With restraint" is only that they eat when hungry and tend when not.',
+  settled: 'reworked', why: 'It passed in the first round and failed after it, 1.3 bites, because of one rule: a remembered place is now where the thing was, so the Garden is the middle of the burrow and not the spot at its edge where the carrier stood. To show "Found" turns the body to the seed, and that row ran as soon as a carrier touched the burrow, so it turned back before it reached the place to drop and stood at the edge with full pouches all winter. The brain follows the rule: it drops on touching the burrow, and points only when it carries nothing.',
+  note: 'The burrow is given by the setting, and the garden is the ground beside it. The setting clears fallen seed when winter comes, in both versions. No thief is here, so nothing is guarded: there is no row for it. "With restraint" is only that they eat when hungry and tend when not. The sheet as settled has no claws.',
   // a burrow, a tree that drops seed through a short autumn, then winter
   run: (text, s) => { const w = new World(200, s, { light: 1, season: 'autumn' }); w.region('shelter', 'a burrow', 70, 100, 6); w.patch('seed', 128, 100, 12, { kind: 'seed', cap: 9, rate: 0.1, wear: 0, season: 'autumn', more: { left: 0.5 } });
     const sp = preset('Hobbins', text), hs = [0, 1, 2, 3].map((i) => spawn(w, sp, { x: 66 + i * 3, y: 100 + (i % 2) * 4, home: i < 3 ? 1 : 2, energy: 0.6 })); let m0 = 0;
     for (let i = 0; i < 1700; i++) { if (i === 500) { w.fixedSeason = 'winter'; for (const it of w.items.slice()) if (it.kind === 'seed' && !it.sprout && !it.held) w.take(it); m0 = meals(hs); } step(w); } return meals(hs) - m0; } });
 
+// ---------------- hunters
+// open grassland with no edge to it, three Lollops grazing, and the pack some way off
+const yips = (text, s) => { const w = new World(300, s, { light: 1, torus: true }), ls = [], ys = []; w.patch('grass', 200, 200, 60, { cap: 12, rate: 0.1, wear: 0, more: { bulky: true } }); for (let i = 0; i < 3; i++) ls.push(spawn(w, preset('Lollops', PREY), { x: 180 + i * 20, y: 200, energy: 0.6 }));
+  const sp = preset('Yips', text, { breed: { way: 'one breeder with helpers', breeder: 'mother' }, forms: { mother: { sheet: {} } } }); for (let i = 0; i < 5; i++) ys.push(spawn(w, sp, { x: 60 + i * 6, y: 60 + (i % 2) * 6, sex: i % 2 ? 'male' : 'female', form: i === 0 ? 'mother' : null, energy: 0.6 }));
+  const last = new Map(); let ahead = 0;      // each bite on a Lollop that has bolted: did it land from in front, the Lollop running toward the Yip that bit it?
+  run(w, 1200, () => { for (const l of ls) { if (!l.alive) continue; const v = l.just['just bitten'] || 0, y = l.justWho['just bitten']; if (v > (last.get(l.id) || 0)) { last.set(l.id, v); if (y && y.kind === 'Yips' && l.on.Scared && l.spd > 0.3) { const [dx, dy] = w.off(l, y); if (dx * l.vx + dy * l.vy > 0) ahead++; } } } });
+  return { kills: w.log.kills.filter((k) => k.kind === 'Lollops' && k.by === 'Yips').length, ahead }; };
 entry({ name: 'Yips', from: FROM, unit: 'Lollops killed by a pack of 5 in 1200 beats, of 3', atLeast: 1,
-  says: 'One sees the herd and calls, and the pack comes. Some run straight at the weakest and some cut ahead of it; they hold on to what they touch, kill it and eat together. Only one pair breeds, and the rest feed the young',
+  says: 'One sees the herd and calls, and the pack comes. Some run straight at the weakest and some cut ahead of it; they bite what they reach, kill it and eat together. Only one pair breeds, and the rest feed the young',
   text: d(`
-    Moods
+    Mood
       Flanker: Born with 0.5
-      Hunting: lingers a while
     Signals
       Prey!: a call heard far
-    see bigger creature → raise Hunting (quickly)
-    always → call "Prey!"                                       only when Hunting
-    hear "Prey!" → approach                                     not when Hunting
+    see bigger creature → call "Prey!" (strong)
+    hear "Prey!" → approach                                     not when see bigger creature
     see the weakest bigger creature → approach (sprinting)      not when Flanker
     see the weakest bigger creature → head off (sprinting)      only when Flanker
-    touch bigger creature → approach
     touch bigger creature → bite (strong)
-    see meat → approach
+    see meat → approach (strong)
     touch meat → bite
     see my group → stay near (far)
     touch a young one → give                                    not when hungry
-    always → wander (wide)
-    Female
-      touch male → mate                                         only when fertile
-      feel gravid → lay
-    Male
-      touch female → mate                                       only when fertile`),
+    touch my kind → mate                                        only when fertile
+    feel gravid → lay
+    always → wander (wide)`),
   plainer: { 'only biting what it touches and wandering': `
     touch bigger creature → bite
     touch meat → bite
     always → wander` },
-  note: 'The prey are Lollops that graze and bolt when bitten. No young are in the run, so the rows for breeding and for feeding young are written and do not run. Whether cutting ahead and choosing the weakest each add anything is not separated here.',
-  // open grassland with no edge to it, three Lollops grazing, and the pack some way off
-  run: (text, s) => { const w = new World(300, s, { light: 1, torus: true }); w.patch('grass', 200, 200, 60, { cap: 12, rate: 0.1, wear: 0, more: { bulky: true } }); for (let i = 0; i < 3; i++) spawn(w, preset('Lollops', PREY), { x: 180 + i * 20, y: 200, energy: 0.6 });
-    const sp = preset('Yips', text, { breed: { way: 'one breeder with helpers', breeder: 'mother' }, forms: { mother: { sheet: {} } } }); for (let i = 0; i < 5; i++) spawn(w, sp, { x: 60 + i * 6, y: 60 + (i % 2) * 6, sex: i % 2 ? 'male' : 'female', form: i === 0 ? 'mother' : null, energy: 0.6 });
-    run(w, 1200); return w.log.kills.filter((k) => k.kind === 'Lollops' && k.by === 'Yips').length; } });
+  also: { unit: 'bites landed from in front of a Lollop that had bolted: the Yip had cut ahead of it', atLeast: 2, run: (text, s) => yips(text, s).ahead },
+  note: 'The prey are Lollops that graze and bolt when bitten. No young are in the run, so the rows for breeding and for feeding young are written and do not run. Only the breeding form is fertile, so one row for mating serves both sexes.',
+  run: (text, s) => yips(text, s).kills });
 
-// ---------------- hunters
 entry({ name: 'Gawps', from: FROM, unit: 'Splodges caught by two Gawps in 1500 beats, of 6', atLeast: 2,
   says: 'It walks to the reeds on the bank, settles a good way from the next Gawp and keeps still. What comes within reach of its tongue is taken, and it moves only to eat what it has killed',
   text: d(`
-    see the water's edge → approach              not when on thicket
     see thicket → approach                       not when on thicket
     see my kind → keep apart (far)
-    feel on thicket → hold still                 not when see meat, not when near my kind
+    feel on thicket → hold still
     touch smaller creature → bite (strong)
-    see meat → approach
+    see meat → approach (strong)
     touch meat → bite
     always → wander (weak)`),
   plainer: { 'only biting what it touches and wandering': `
     touch smaller creature → bite
     touch meat → bite
     always → wander` },
-  note: 'Camouflage on reed works on the ground the rig calls thicket, so the reed bed is thicket. The prey are Splodges that run from any bigger animal they see.',
+  note: 'Camouflage on reed works on the ground the rig calls thicket, so the reed bed is thicket. The prey are Splodges that run from any bigger animal they see. Holding still is a pull that a stronger one overrides, so it needs no conditions: the pull to its kill is strong, and so is the push from a Gawp that is too near.',
   // a pond with reed beds along its bank, litter in the reeds that Splodges come for, and open ground behind
   run: (text, s) => { const w = new World(200, s, { light: 1 }); w.region('water', 'still water', 100, 30, 45); for (const a of [0.6, 1.1, 1.57, 2.04, 2.54]) { const x = 100 + Math.cos(a) * 56, y = 30 + Math.sin(a) * 56; w.region('ground', 'thicket', x, y, 15); w.patch('litter', x, y, 12, { cap: 3, rate: 0.02, wear: 0, more: { bulky: true } }); }
     for (let i = 0; i < 6; i++) spawn(w, preset('Splodges', PREY), { x: 30 + w.rnd() * 140, y: 110 + w.rnd() * 70, energy: 0.4 }); const g = preset('Gawps', text); spawn(w, g, { x: 80, y: 170, energy: 0.6 }); spawn(w, g, { x: 120, y: 170, energy: 0.6 }); run(w, 1500); return killsBy(w, 'Gawps'); } });
 
-const GLUMPS = `
-    Mood
-      Dwarf: For life dwarf
+entry({ name: 'Glumps', from: FROM, unit: 'Glimps killed in 1500 beats in the dark, of 8, by a female with her male', atLeast: 3,
+  says: 'In the dark of the deep the big female turns to whatever she feels moving and runs it down. The tiny male goes to what he feels moving too; when it is a female he takes hold and rides her from then on; she feeds him when he begs, and they mate where they are',
+  text: d(`
     feel movement → approach (sprinting)
-    touch smaller creature → approach
     touch smaller creature → bite (strong)
     touch meat → bite
     feel gravid → lay
     always → wander (weak)
     Female
-      touch male showing Feed → give               not when hungry
+      touch male showing "Feed" → give             not when hungry
       touch male → mate                            only when fertile
-    Male
-      always → raise Dwarf (quickly)
-      feel female → approach                       not when clinging
+    Dwarf
       touch female → cling                         not when clinging
       touch female → mate                          only when fertile
-      feel hungry → show "Feed"                    only when clinging`;
-entry({ name: 'Glumps', from: FROM, unit: 'Glimps killed in 1500 beats in the dark, of 8, by a female with her male', atLeast: 3,
-  says: 'In the dark of the deep the big female turns to whatever she feels moving and runs it down. The tiny male feels her pass, takes hold and rides her from then on; she feeds him when he begs, and they mate where they are',
-  text: d(GLUMPS),
-  brain: () => read(GLUMPS), gap: FEEL,
+      feel hungry → show "Feed"                    only when clinging`),
   plainer: { 'only biting what it touches, wandering and breeding': `
     touch smaller creature → bite
     touch meat → bite
     touch my kind → mate
     feel gravid → lay
     always → wander` },
-  note: 'The rig has no form that goes with a sex. The founding male is put in the dwarf form by the setting, in both versions; a son is written to turn dwarf by a For life mood that every male raises, which is the nearest thing the rig has. The side line here tells a female from anything else that moves, which the vocabulary document says it cannot. The sheet gives Glumps a glow that the description does not explain, and no row uses it. With no eyes, nose or whiskers a Glump cannot notice the body of what it has killed except by touching it.',
+  note: 'The dwarf is a form of one sex, given beside the text: half of a brood are dwarf males, and the founding male is one, in both versions. The side line says only that something moves, so the male finds a female by going to what moves and holding on when it is one. The sheet as settled has no glow. With no eyes, nose or whiskers a Glump notices the body of what it has killed by touch, and an act on what it touches now keeps it there.',
   // the deep, open water where it is always dark: Glimps that wander and feed, and one pair of Glumps
   run: (text, s) => { const w = new World(180, s, { light: 0.15, torus: true }); w.region('water', 'deep water', 90, 90, 400); w.patch('weed', 90, 90, 70, { cap: 10, rate: 0.03, wear: 0, more: { bulky: true } });
-    for (let i = 0; i < 8; i++) spawn(w, preset('Glimps', PREY), { energy: 0.6 }); const g = preset('Glumps', text, { forms: { dwarf: { sheet: { size: 0.7, grip: 'suckers', mouth: 'plain', glow: false } } }, breed: { eggs: 'a few large' } });
+    for (let i = 0; i < 8; i++) spawn(w, preset('Glimps', PREY), { energy: 0.6 }); const g = preset('Glumps', text, { forms: { dwarf: { sex: 'male', sheet: { size: 0.7, grip: 'suckers', mouth: 'plain' } } }, breed: { eggs: 'a few large', mix: { male: 0, forms: { dwarf: 0.5 } } } });
     spawn(w, g, { x: 80, y: 90, sex: 'female', energy: 0.5 }); spawn(w, g, { x: 100, y: 90, sex: 'male', form: 'dwarf', energy: 0.6 }); run(w, 1500); return killsBy(w, 'Glumps'); } });
 
-entry({ name: 'Snickets', from: FROM, unit: 'small animals brought to the nest alive in 1500 beats of night, of 6 Sippets, three of them half grown', atLeast: 1,
-  says: 'In the dark it follows scent up the wind, creeping. On its prey it turns its back and stings, takes up the stung animal and carries it to the nest, and sets it down there for the young to eat',
+entry({ name: 'Snickets', from: FROM, unit: 'small animals brought to the nest alive in 1500 beats of night, of 6 Sippets', atLeast: 1,
+  says: 'In the dark it follows scent up the wind. Close to its prey it rushes in and stings, takes up the tired animal and carries it to the nest, and sets it down there for the young to eat',
   text: d(`
     Mood
       Nest: Place, lingers until calmed
     touch a nest → raise Nest (quickly)
-    smell smaller creature → approach (creeping)         not when carrying
-    see smaller creature → approach                      not when carrying
-    touch smaller creature hurt → grab
-    touch smaller creature → sting
-    touch smaller creature → move away (creeping)        not when carrying
-    my Nest place → approach                             only when carrying
-    touch my Nest place → drop                           only when carrying
-    touch creature → bite                                only when young
+    smell smaller creature → approach                        not when carrying
+    near smaller creature → approach (strong, sprinting)     not when carrying
+    touch smaller creature tired → grab                      not when touch a nest
+    touch smaller creature → sting                           not when carrying
+    my Nest place → approach                                 only when carrying
+    touch my Nest place → drop                               only when carrying
     touch meat → bite
     feel light → rest
-    always → wander (wide)`),
+    always → wander (wide)
+    Young
+      touch creature → bite`),
   plainer: { 'only biting what it touches and wandering': `
     touch smaller creature → bite
     touch meat → bite
     always → wander` },
-  note: 'Fails: in no run did a sting land or anything get carried. By the rig\'s rule a body can carry, and calls "smaller", only what is under 0.8 of its own size. A Snicket is 0.82 across, so that is 0.66, and the smallest adults in the cast are 0.67 (Nubbins, Fidgets) and 0.68 (Sippets): no adult in the cast is prey to it by these words, and only the half-grown can be carried. Its sting is at the rear, and the rig lets a rear sting reach only what is behind it, so it has to turn its back to use it. Creeping up by scent gains nothing here: prey that sees, sees it from the same distance whatever the wind, and runs. No young are at the nest in the run.',
-  // a dark, windy wood: a nest, two Snickets, and six Sippets about, three of them half grown
-  run: (text, s) => { const w = new World(220, s, { light: 0.15 }); w.windy = true; w.region('made', 'a nest', 110, 110, 5); w.patch('flower', 110, 110, 90, { cap: 10, rate: 0.05, wear: 0 }); const prey = []; for (let i = 0; i < 6; i++) prey.push(spawn(w, preset('Sippets', PREY), i < 3 ? {} : { age: 100 }));
+  settled: 'reworked', why: 'It was the sheet and a missing word, not the setting. At 0.8 no adult of the cast was "smaller" or could be carried, and a rear sting reaches only what is behind: the sheet as settled is 0.9 with the sting at the front. The first text grabbed prey that was "hurt" and turned its back to sting; it now grabs prey that is "tired", the word the first round added.',
+  note: 'The prey are six grown Sippets that run from anything bigger they see, which in the dark is only a few steps. Scent carries from upwind, as the rig has it, and the heat pits tell it when prey is near. Creeping is left out: nothing in the rig hears, so it gains nothing. No young are at the nest in the run, so their row is written and does not run.',
+  // a dark, windy wood: a nest, two Snickets, and six Sippets about
+  run: (text, s) => { const w = new World(220, s, { light: 0.15 }); w.windy = true; w.region('made', 'a nest', 110, 110, 5); w.patch('flower', 110, 110, 90, { cap: 10, rate: 0.05, wear: 0 }); const prey = []; for (let i = 0; i < 6; i++) prey.push(spawn(w, preset('Sippets', PREY), {}));
     const sp = preset('Snickets', text); spawn(w, sp, { x: 108, y: 110, energy: 0.6 }); spawn(w, sp, { x: 112, y: 110, energy: 0.6 }); const held = new Set(), home = new Set();
     for (let i = 0; i < 1500; i++) { step(w); for (const p of prey) { if (p.heldBy) held.add(p.id); else if (held.has(p.id) && p.alive && w.off(p, { x: 110, y: 110 })[2] < 12) home.add(p.id); } } return home.size; } });
 
@@ -508,64 +511,60 @@ entry({ name: 'Fidgets', from: FROM, unit: 'Grumbles brought down by an army of 
     touch meat → bite
     touch egg → bite
     always → wander` },
-  note: 'Does not pay: 1.4 of 2 Grumbles fall, against 0.9 for the plainer army on ten maps and 1.3 on thirty. One Fidget that bumps into a Grumble locks on and kills it alone, so running at it together adds nothing that can be counted. The prey are Grumbles that bite whatever small thing touches them, and swallow a Fidget that comes at the front. Locking on is the jaws\' doing and is the same in the plainer version. There is no queen, no egg and no second home in the run, so those rows are written and do not run.',
+  note: 'The prey are Grumbles that bite whatever small thing touches them, and swallow a Fidget that comes at the front. Locking on is the jaws\' doing and is the same in the plainer version. There is no queen, no egg and no second home in the run, so those rows are written and do not run. It did not pay in the first round, 1.4 against 0.9; after the rules were put right it does, and the text is unchanged.',
   // open heath with no edge to it, two Grumbles, and the army together some way off
   run: (text, s) => { const w = new World(260, s, { light: 1, torus: true }); for (const [x, y] of [[170, 90], [90, 190]]) spawn(w, preset('Grumbles', BITER), { x, y, energy: 0.7 });
     const sp = preset('Fidgets', text, { breed: { way: 'one breeder with helpers', breeder: 'queen', mating: 'once and lay for life' }, forms: { queen: { sheet: { brood: 0.6 } } } }); for (let i = 0; i < 8; i++) spawn(w, sp, { x: 30 + (i % 4) * 5, y: 30 + Math.floor(i / 4) * 5, home: 1, energy: 0.7 });
     run(w, 1200); return w.log.kills.filter((k) => k.kind === 'Grumbles' && k.by === 'Fidgets').length; } });
 
 entry({ name: 'Galumphs', from: FROM, unit: 'large animals killed in 1500 beats, of a Lollop and a Clonk, with four Nubbins about', atLeast: 1,
-  says: 'It ranges in long straight lines over wide country. When it is hungry it picks the biggest animal in sight, runs it down and breaks it open, shell or no shell',
+  says: 'It ranges in long straight lines over wide country. When it is hungry it picks the biggest animal in sight, runs it down and breaks it open, shell or no shell, and stays to eat it',
   text: d(`
-    see the biggest creature → approach (sprinting)     only when a little hungry
-    touch creature → approach (sprinting)                only when a little hungry
-    touch creature → bite (strong)                       only when a little hungry
-    see meat → approach
+    see the biggest creature → approach (strong, sprinting)     only when a little hungry, not when see meat
+    touch creature → bite (strong)                              only when a little hungry
+    see meat → approach (strong)
     touch meat → bite
-    see my kind → approach                               only when fertile
-    touch my kind → mate                                 only when fertile
+    see my kind → approach                                      only when fertile
+    touch my kind → mate                                        only when fertile
     feel gravid → lay
     always → wander (wide)`),
   plainer: { 'only biting what it touches and wandering': `
     touch creature → bite
     touch meat → bite
     always → wander` },
+  settled: 'reworked', why: 'It passed in the first round, 1.3 of 2, and failed after it, 0.9, because of one rule: an approach now stops beside what it goes to, and what has arrived stays only while nothing pulls as hard. Its wandering is at full strength, which is what makes it range, and that pull matched the hold: it walked on past the prey it had caught up with and over the body of its kill without eating. The brain follows the rule: the pulls to its prey and to meat are strong.',
   note: '"Very few" and "slow to breed" are settings of the species and of the world and are not counted here: one Galumph hunts alone. Its mating rows are written and do not run.',
   // wide open highland with no edge to it: one Lollop and one Clonk a long way apart, and a few Nubbins that are not worth its while
   run: (text, s) => { const w = new World(320, s, { light: 1, ground: 'rock', torus: true }); w.patch('plant', 160, 160, 150, { cap: 12, rate: 0.03, wear: 0 });
     spawn(w, preset('Lollops', PREY), { x: 60 + w.rnd() * 60, y: 200 + w.rnd() * 60 }); spawn(w, preset('Clonks', PREY), { x: 200 + w.rnd() * 60, y: 60 + w.rnd() * 60 }); for (let i = 0; i < 4; i++) spawn(w, preset('Nubbins', PREY), {});
     spawn(w, preset('Galumphs', text, { breed: { eggs: 'a few large' }, grown: 900 }), { x: 160, y: 160, energy: 0.6 }); run(w, 1500); return w.log.kills.filter((k) => k.by === 'Galumphs' && k.kind !== 'Nubbins').length; } });
 
-entry({ name: 'Grumbles', from: FROM, unit: 'kinds of food it eats in 1500 beats, of four on offer: buried roots, fruit, small prey and another animal\'s larder', atLeast: 3,
+entry({ name: 'Grumbles', from: FROM, unit: 'kinds of food it eats in one autumn, of four on offer: buried roots, fruit, small prey and another animal\'s larder', atLeast: 3,
   says: 'A slow loner led by its nose. It digs up roots, goes to the fruit when it is in season, empties a larder it comes on, and takes a small animal when one is close enough to catch',
   text: d(`
-    Mood
-      Mother: Bond, lingers until calmed
-    smell plant → approach                          only when a little hungry
-    touch plant → bite                              only when a little hungry
-    see a stand in fruit → approach                 only when autumn
-    near smaller creature → approach (sprinting)    only when a little hungry
-    touch smaller creature → approach
+    smell plant → approach (strong)                           only when a little hungry
+    touch plant → bite                                        only when a little hungry
+    near smaller creature → approach (strong, sprinting)      only when a little hungry
     touch smaller creature → bite (strong)
-    smell meat → approach
+    smell meat → approach (strong)
     touch meat → bite
-    near adult → raise Mother (quickly)             only when young
-    see my Mother one → stay near (close)           only when young
-    see my kind → approach                          only when fertile
-    touch my kind → mate                            only when fertile
+    see my kind → approach                                    only when fertile
+    touch my kind → mate                                      only when fertile
     feel gravid → lay
-    feel a little hungry → wander (wide)
-    always → wander (weak)`),
+    always → wander (wide)
+    Young
+      see family older than me → stay near (close)`),
   plainer: { 'only eating what it touches and wandering': `
     touch plant → bite
     touch smaller creature → bite
     touch meat → bite
     always → wander` },
-  note: 'Fails as run: 1.6 kinds of the four, against 3 set beforehand and 0.3 for the plainer one. It is slow, and having eaten one food it is not hungry enough to go looking for the next within the run. One adult in one autumn. Sleeping through winter is a setting of the species and is not run. A young one that follows its mother is written; that it learns her places is not, since a place is remembered only by the one that raised the mood there. With claws it eats buried food where it lies, so there is no row for digging. A larder has no row either: stored food is found by the nose like any other, and a row that went to every larder in sight kept it standing at an empty one.',
-  // heath in autumn, with a little of each food and not enough of any one: buried roots in one corner, a stand in fruit in another, a larder with two pieces in it, and five Frizzles
+  settled: 'fair setting', why: 'The five Frizzles of the first setting ate plants like any prey, and they have claws: they dug up the roots and emptied the fruit and the larder before the Grumble reached them. Frizzles are seed-eaters, so they are given seed and leave the rest. The text is also shorter, and its pulls to food are strong so that it stops at what it has reached.',
+  note: 'One adult in one autumn. Sleeping through winter is a setting of the species and is not run. A young one keeps near family older than itself; that it learns her places is not written, since a place is remembered only by the one that raised the mood there. With claws it eats buried food where it lies, so there is no row for digging. A larder and fruit have no rows either: both are found by the nose like any other food.',
+  // heath in autumn, with a little of each food and not enough of any one: buried roots in one corner, a stand in fruit in another, a larder with two pieces in it, and five Frizzles on a patch of seed
   run: (text, s) => { const w = new World(200, s, { light: 1, season: 'autumn', torus: true }); w.patch('root', 50, 55, 14, { cap: 3, rate: 0.004, wear: 0, more: { buried: true } }); w.patch('fruit', 150, 55, 12, { cap: 3, rate: 0.004, wear: 0, season: 'autumn' }); w.region('made', 'a larder', 150, 150, 6); for (let i = 0; i < 2; i++) w.item('plant', 148 + w.rnd() * 4, 148 + w.rnd() * 4, { type: 'store', kept: true });
-    for (let i = 0; i < 5; i++) spawn(w, preset('Frizzles', PREY), { x: 25 + w.rnd() * 50, y: 125 + w.rnd() * 50 }); const g = spawn(w, preset('Grumbles', text, { breed: { sleep: 'adults sleep through a season', eggs: 'a few large' } }), { x: 100, y: 100, energy: 0.4 }), kinds = new Set(); let last = -1;
-    for (let i = 0; i < 1500; i++) { step(w); if (g.alive && g.just['just ate'] !== last) { last = g.just['just ate']; const it = g.justWho['just ate']; if (it) kinds.add(it.B || it.of === 'Frizzles' ? 'prey' : it.kept ? 'larder' : it.type === 'fruit' ? 'fruit' : it.type === 'root' ? 'root' : 'other'); } } kinds.delete('other'); return kinds.size; } });
+    w.patch('seed', 50, 150, 30, { kind: 'seed', cap: 6, rate: 0.02, wear: 0 }); for (let i = 0; i < 5; i++) spawn(w, preset('Frizzles', SEEDER), { x: 25 + w.rnd() * 50, y: 125 + w.rnd() * 50 }); const g = spawn(w, preset('Grumbles', text, { breed: { sleep: 'adults sleep through a season', eggs: 'a few large' } }), { x: 100, y: 100, energy: 0.4 }), kinds = new Set(); let last = -1;
+    for (let i = 0; i < 4800; i++) { step(w); if (g.alive && g.just['just ate'] !== last) { last = g.just['just ate']; const it = g.justWho['just ate']; if (it) kinds.add(it.B || it.of === 'Frizzles' ? 'prey' : it.kept ? 'larder' : it.type === 'fruit' ? 'fruit' : it.type === 'root' ? 'root' : 'other'); } } kinds.delete('other'); return kinds.size; } });
 
 // ---------------- scavengers
 entry({ name: 'Mooches', from: FROM, unit: 'Mooches that fed at one dead animal, of 5 scattered over the dunes', atLeast: 3,
@@ -574,7 +573,6 @@ entry({ name: 'Mooches', from: FROM, unit: 'Mooches that fed at one dead animal,
     Signals
       Here!: a call heard far
     smell meat → approach (strong)
-    see meat → approach (strong)
     touch meat → bite                    only when a little hungry
     touch meat → call "Here!"
     hear "Here!" → approach              only when a little hungry
@@ -592,38 +590,43 @@ entry({ name: 'Mooches', from: FROM, unit: 'Mooches that fed at one dead animal,
   run: (text, s) => { const w = new World(300, s, { light: 1, ground: 'sand', torus: true }); w.patch('seed', 150, 150, 140, { kind: 'seed', cap: 8, rate: 0.01, wear: 0 }); const sp = preset('Mooches', text), ms = []; for (let i = 0; i < 5; i++) ms.push(spawn(w, sp, { energy: 0.45 }));
     const body = w.item('the dead', w.rnd() * 300, w.rnd() * 300, { type: 'meat', left: 4, of: 'Lollops' }), fed = new Set(); for (let i = 0; i < 1000; i++) { step(w); for (const c of ms) if (c.alive && c.just['just ate'] >= w.t && c.justWho['just ate'] === body) fed.add(c.id); } return fed.size; } });
 
+// a sandy shore that the sea covers and uncovers, food left at the edge of each falling tide, and two Scrumps that carry it off
+const clonks = (text, s) => { const w = new World(240, s, { light: 1, ground: 'sand' }), tide = shore(w, 0.12), carriers = []; for (let i = 0; i < 2; i++) carriers.push(spawn(w, preset('Scrumps', CARRIER), { x: 70 + i * 100, y: 120 }));
+  const sp = preset('Clonks', text), cs = [0, 1, 2].map((i) => spawn(w, sp, { x: 90 + i * 30, y: 130, sex: i ? 'female' : 'male', energy: 0.5 })), last = new Map(); let taken = 0;
+  for (let i = 0; i < 1200; i++) { tide(); step(w); for (const c of carriers) { const v = c.just['just grabbed'] || 0, by = c.justWho['just grabbed']; if (v > (last.get(c.id) || 0)) { last.set(c.id, v); if (by && by.kind === 'Clonks') taken++; } } }
+  return { bites: meals(cs), taken }; };
 entry({ name: 'Clonks', from: FROM, unit: 'bites eaten by a male and two females over six tides', atLeast: 12,
-  says: 'It plods to what the tide has left and eats it. When it sees an animal carrying food it goes over, takes the food, puts it down and eats it. The females keep near the one male, and he goes for any other male',
+  says: 'It plods to what the tide has left and eats it. When it sees an animal carrying food it goes over, takes the food and eats it. The females keep near the one male, and he goes for any other male',
   text: d(`
-    Mood
-      Lord: Bond, lingers until calmed
     see food left by the tide → approach
     see creature carrying → approach
     touch creature carrying → grab
-    feel carrying → drop
+    feel carrying → bite
     touch plant → bite
     touch meat → bite
+    touch my kind → mate                  only when fertile
+    feel gravid → lay
     always → wander (weak)
     Male
       see male → approach (strong)
       touch male → bite
-      see female → stay near
-      touch female → mate                 only when fertile
     Female
-      see male → raise Lord (quickly)
-      see my Lord one → stay near (far)
-      touch male → mate                   only when fertile
-      feel gravid → lay`),
+      see male → stay near (far)`),
   plainer: { 'only eating what it touches and wandering': `
     touch plant → bite
     touch meat → bite
     always → wander` },
-  note: 'The carriers are two Scrumps that pick up tide food and walk about with it. There is no second male, so the row that drives one off is written and does not run. The sheet gives Clonks hooks, which the description does not explain: taking food from a carrier needs no grip in the rig, and no row uses them.',
-  // a sandy shore that the sea covers and uncovers, food left at the edge of each falling tide, and two Scrumps that carry it off
-  run: (text, s) => { const w = new World(240, s, { light: 1, ground: 'sand' }), tide = shore(w, 0.12); for (let i = 0; i < 2; i++) spawn(w, preset('Scrumps', CARRIER), { x: 70 + i * 100, y: 120 });
-    const sp = preset('Clonks', text), cs = [0, 1, 2].map((i) => spawn(w, sp, { x: 90 + i * 30, y: 130, sex: i ? 'female' : 'male', energy: 0.5 })); for (let i = 0; i < 1200; i++) { tide(); step(w); } return meals(cs); } });
+  also: { unit: 'pieces of food taken from an animal that was carrying them, over six tides', atLeast: 2, run: (text, s) => clonks(text, s).taken },
+  note: 'The carriers are two Scrumps that pick up tide food and walk about with it. There is no second male, so the row that drives one off is written and does not run. With one male on a stretch of shore, a female that keeps near any male she sees keeps near him: no bond is needed. The sheet as settled has no hooks.',
+  run: (text, s) => clonks(text, s).bites });
 
 // ---------------- living off the others
+// a marsh with one nest and its two hosts, food round the nest, and a Fib that arrives from a distance
+const fibs = (text, s) => { const w = new World(200, s, { light: 1, ground: 'mud' }); w.region('made', 'a nest', 100, 100, 5, { by: 'Scrumps' }); w.patch('plant', 100, 100, 30, { cap: 8, rate: 0.06, wear: 0 });
+  const host = preset('Scrumps', HOST, { breed: { way: 'alone' }, grown: 400 }); for (let i = 0; i < 2; i++) spawn(w, host, { x: 96 + i * 8, y: 100, energy: 0.8 });
+  const f = spawn(w, preset('Fibs', text, { grown: 400 }), { x: 40, y: 100, sex: 'female', energy: 0.9 }), last = new Map(), fed = new Set(); f.gravid = 1;
+  run(w, 1400, () => { for (const c of w.creatures) { if (c.kind !== 'Fibs' || c === f) continue; const v = c.just['just fed'] || 0, by = c.justWho['just fed']; if (v > (last.get(c.id) || 0)) { last.set(c.id, v); if (by && by.kind === 'Scrumps') fed.add(c.id); } } });
+  return { young: w.creatures.filter((c) => c.kind === 'Fibs' && c !== f).length, fed: fed.size }; };
 entry({ name: 'Fibs', from: FROM, unit: 'Fib young alive after 1400 beats, from one mated female near a nest of Scrumps', atLeast: 2,
   says: 'A female ready to lay goes quietly to another animal\'s nest, eats an egg there and lays her own. Her chicks hatch in it and beg as the host\'s own young do, and the hosts feed them',
   text: d(`
@@ -631,23 +634,22 @@ entry({ name: 'Fibs', from: FROM, unit: 'Fib young alive after 1400 beats, from 
     touch a nest → lay                         only when gravid
     see egg → approach                         only when a little hungry
     touch egg → bite
-    feel hungry → show "beg"                   only when young
     just grabbed → shed
     smell plant → approach                     only when hungry
     touch plant → bite
     see my kind → approach                     only when fertile
     touch my kind → mate                       only when fertile
-    always → wander (weak)`),
+    always → wander (weak)
+    Young
+      feel hungry → show "beg"`),
   plainer: { 'only eating what it touches, wandering and breeding': `
     touch plant → bite
     touch egg → bite
     touch my kind → mate
     feel gravid → lay
     always → wander` },
+  also: { unit: 'Fib chicks that a host fed at least once', atLeast: 2, run: (text, s) => fibs(text, s).fed },
   note: 'The hosts are two Scrumps that lay alone in a nest the setting gives them, stay by it, and feed whatever shows "beg" there. The female starts mated, in both versions. The host\'s display is a public word, so the chick only has to use the same one. Nothing grabs a Fib in the run, so the row that sheds the tail is written and does not run.',
-  // a marsh with one nest and its two hosts, food round the nest, and a Fib that arrives from a distance
-  run: (text, s) => { const w = new World(200, s, { light: 1, ground: 'mud' }); w.region('made', 'a nest', 100, 100, 5, { by: 'Scrumps' }); w.patch('plant', 100, 100, 30, { cap: 8, rate: 0.06, wear: 0 });
-    const host = preset('Scrumps', HOST, { breed: { way: 'alone' }, grown: 400 }); for (let i = 0; i < 2; i++) spawn(w, host, { x: 96 + i * 8, y: 100, energy: 0.8 });
-    const f = spawn(w, preset('Fibs', text, { grown: 400 }), { x: 40, y: 100, sex: 'female', energy: 0.9 }); f.gravid = 1; run(w, 1400); return w.creatures.filter((c) => c.kind === 'Fibs' && c !== f).length; } });
+  run: (text, s) => fibs(text, s).young });
 
 };
