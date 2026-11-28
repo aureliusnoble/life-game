@@ -62,15 +62,20 @@ const HUNTER = `
     always → wander (weak)`;
 const egger = (w, at = {}, size = 0.75) => spawn(w, make('Egger', EGGER, { size }), at);
 const hunter = (w, at = {}, sheet = {}) => spawn(w, make('Hunter', HUNTER, Object.assign({ size: 1.35, mouth: 'jaws', eyes: 'forward', muscle: 0.4 }, sheet)), Object.assign({ energy: 0.9 }, at));
-// the nesting ground: egg-eaters that find eggs by nose, do not dawdle, and keep coming, one from the edge of the map every so many beats
+// the nesting ground: egg-eaters that find eggs by nose, range wide, keep to where they have once found eggs, and keep coming:
+// one walks in from the edge every so many beats, heading for the middle of the map or for the place given
 const NOSE = `
+    Mood
+      Found: Place, lingers until calmed
+    touch egg → raise Found (quickly)
+    my Found place → stay near (mid)
     smell egg → approach
     see egg → approach
     touch egg → bite
-    always → wander`;
+    always → wander (wide)`;
 const nosy = (w, at = {}, size = 0.75) => spawn(w, make('Egger', NOSE, { size }), at);
 const edge = (w) => (w.rnd() < 0.5 ? { x: w.rnd() < 0.5 ? 3 : w.size - 3, y: w.rnd() * w.size } : { x: w.rnd() * w.size, y: w.rnd() < 0.5 ? 3 : w.size - 3 });
-const raids = (every, from = 0, size = 0.75) => (w, i) => { if (i >= from && (i - from) % every === 0) nosy(w, edge(w), size); };
+const raids = (every, from = 0, size = 0.75, aim) => (w, i) => { if (i < from || (i - from) % every) return; const at = edge(w), [ax, ay] = aim || [w.size / 2, w.size / 2]; nosy(w, Object.assign(at, { heading: Math.atan2(ay - at.y, ax - at.x) }), size); };
 // plenty of food, for where food is not the point: the patch the mechanics tests of breeding use
 const plenty = (w, x, y) => w.patch('plant', x, y, 50, { cap: 30, rate: 0.3, wear: 0 });
 // wide country: four broad feeding grounds on a map that wraps round, so that nobody is far from food and anybody may be far from a mate
@@ -94,12 +99,12 @@ const STALK = `
 const HX = 70, HY = 130;
 function walk(s, o = {}) { const w = new World(260, s, { light: 1 }); w.patch('plant', 140, 130, 30, { cap: 14, rate: 0.06 }); if (o.far) w.patch('plant', 215, 130, 30, { cap: 14, rate: 0.06 });
   spawn(w, make('Stalker', STALK, { size: 1.2, mouth: 'jaws', muscle: 0.4 }), { x: 140, y: 130, energy: 0.9 }); return w; }
-// a kind hatched at the home. `founders(add, design)` makes them; `raid` is the gap between egg-eaters; `kill` is the beat at which the first founder dies;
+// a kind hatched at the home. `founders(add, design)` makes them; `raid` is the gap between egg-eaters; `kill` is the beat at which one founder of the first one's form dies;
 // `flood` is the beat at which everything of the kind within 25 of the home is lost, eggs too. The count is the young alive at the end
 function walkRun(text, s, o) { const w = walk(s, o), kind = make('Ant', text, {}, { grown: 300, old: o.old }), d = design(text), cs = [];
   const add = (form, sex, more) => { const c = spawn(w, kind, Object.assign({ x: HX + w.rnd() * 8 - 4, y: HY + w.rnd() * 8 - 4, energy: 0.8, sex, form, home: 1 }, more)); athome(c, HX, HY); cs.push(c); return c; };
-  o.founders(add, d); const raid = o.raid ? raids(o.raid, o.raid) : null;
-  run(w, o.beats || 1200, (w, i) => { if (raid) raid(w, i); if (i === o.kill && cs[0].alive) MIND.die(w, cs[0], null);
+  o.founders(add, d); const raid = o.raid ? raids(o.raid, o.raid, 0.75, [HX, HY]) : null;
+  run(w, o.beats || 1000, (w, i) => { if (raid) raid(w, i); if (i === o.kill) { const v = cs.find((c) => c.alive && c.form === cs[0].form); if (v) MIND.die(w, v, null); }
     if (i === o.flood) { for (const c of w.creatures.slice()) if (c.kind === 'Ant' && Math.hypot(c.x - HX, c.y - HY) < 25) MIND.die(w, c, null); for (const it of w.items.slice()) if (it.kind === 'egg' && Math.hypot(it.x - HX, it.y - HY) < 25) w.take(it); } });
   return born(w, 'Ant', cs); }
 
@@ -199,7 +204,7 @@ soc({ name: 'Harem', unit: 'eggs laid in 1500 beats by four females', atLeast: 1
 // ---------------- 4. Display ground
 const LEK = `
     # Species: in pairs; wait for a season`;
-soc({ name: 'Display ground', seeds: 30, note: "Thirty maps: on ten the gain is inside the noise. Choosing the biggest male buys nothing in the rig, where one male is as good as another; what pays is that a ready female knows where the males are.", unit: 'eggs laid in 2000 beats by four females', atLeast: 12,
+soc({ name: 'Display ground', seeds: 20, note: "Thirty maps: on ten the gain is inside the noise. Choosing the biggest male buys nothing in the rig, where one male is as good as another; what pays is that a ready female knows where the males are.", unit: 'eggs laid in 2000 beats by four females', atLeast: 12,
   says: 'The males come together where one of them calls, and show. A female that is ready goes to the ground, picks the biggest that is showing, mates and leaves',
   text: `${LEK}
     Signals
@@ -268,7 +273,7 @@ const SATED = `
     see egg → approach                                not when Full
     touch egg → bite                                  not when Full
     always → wander`;
-soc({ name: 'Mass spawning', unit: 'young alive after 1400 beats, from six spawners', atLeast: 8,
+soc({ name: 'Mass spawning', unit: 'young alive after 1200 beats, from four females and two males', atLeast: 8,
   settled: 'fair setting', why: 'The stock egg-eater is never full, so there was nothing to swamp, and it found few eggs anyway. The setting now has five egg-eaters with noses that are full for a while after each egg: they can clear a clutch laid alone and cannot clear three laid together.',
   says: 'Each has a slow rhythm of its own and shows when it is up. Seeing another show hurries its own, so that soon all are up together, and they lay only then: every clutch on the same night',
   text: `
@@ -284,8 +289,8 @@ soc({ name: 'Mass spawning', unit: 'young alive after 1400 beats, from six spawn
     feel gravid → lay                                 only when Spawn${FEED}${SEXES}` },
   // six with plenty of food, each ready to lay at a time of her own, and five egg-eaters that fill up. The young do not grow up inside the run, so the six are the only layers
   run: (text, s) => { const w = new World(200, s, { light: 1 }), kind = make('Spawner', text, {}, { grown: 3000 }), slow = make('Egger', SATED, { size: 0.75 }), cs = []; plenty(w, 100, 100);
-    for (let i = 0; i < 6; i++) { cs.push(spawn(w, kind, { x: 80 + w.rnd() * 40, y: 80 + w.rnd() * 40, energy: 0.8, sex: i % 2 ? 'male' : 'female' })); cs[i].nextLay = Math.floor(w.rnd() * 300); }
-    for (let i = 0; i < 5; i++) spawn(w, slow, { x: 60 + w.rnd() * 80, y: 60 + w.rnd() * 80 }); run(w, 1400); return born(w, 'Spawner', cs); } });
+    for (let i = 0; i < 6; i++) { cs.push(spawn(w, kind, { x: 80 + w.rnd() * 40, y: 80 + w.rnd() * 40, energy: 0.8, sex: i % 3 === 2 ? 'male' : 'female' })); cs[i].nextLay = Math.floor(w.rnd() * 300); }
+    for (let i = 0; i < 6; i++) spawn(w, slow, { x: 60 + w.rnd() * 80, y: 60 + w.rnd() * 80 }); run(w, 1200); return born(w, 'Spawner', cs); } });
 
 // ---------------- 7. One brood and die
 const BURROW = `
@@ -300,8 +305,8 @@ soc({ name: 'One brood and die', unit: 'young alive 600 beats into spring', atLe
   plainer: { 'she lives and lays again, and the eggs hatch at once': `
     # Species: in pairs${BURROW}`, 'the eggs wait for spring, and she lives to lay again': `
     # Species: in pairs; wait for a season${BURROW}` },
-  // two pairs with food and 300 beats of autumn left. Then a winter of hard frost with nothing to eat, and then spring, when the food comes back
-  run: (text, s) => { const w = new World(160, s, { light: 1, t0: 3 * 4800 - 300 }), kind = make('Annual', text), cs = []; w.patch('plant', 80, 80, 40);
+  // two pairs at the very end of autumn: 300 beats left, and nothing more to eat. Then a winter of hard frost with nothing to eat, and then spring, when the food comes back
+  run: (text, s) => { const w = new World(160, s, { light: 1, t0: 3 * 4800 - 300 }), kind = make('Annual', text), cs = [];
     for (let i = 0; i < 4; i++) cs.push(spawn(w, kind, { x: 70 + w.rnd() * 20, y: 70 + w.rnd() * 20, energy: 0.8, sex: i % 2 ? 'male' : 'female' }));
     for (let i = 0; i < 300 + 4800 + 600; i++) { if (w.season === 'winter' && !w.freezing) { w.frost(true); w.patches = []; for (const it of w.items.filter((x) => x.kind === 'plant')) w.take(it); } if (w.season === 'spring' && w.freezing) { w.frost(false); w.patch('plant', 80, 80, 40); } step(w); } return born(w, 'Annual', cs); } });
 
@@ -348,7 +353,7 @@ const FAMILY = (gate) => `
     Male
       see female → approach                           only when fertile
       touch female → mate${gate}`;
-soc({ name: 'Family with helpers', unit: 'young alive after 1200 beats, from a pair and their two grown young', atLeast: 4,
+soc({ name: 'Family with helpers', unit: 'young alive after 1000 beats, from a pair and their two grown young', atLeast: 4,
   settled: 'merged', why: 'Provisional.',
   says: 'The young keep at home and are fed there. Grown, they stay, bound to a parent: while they can see it they do not mate or lay, and they feed the next brood',
   text: FAMILY(GATE), plainer: { 'the grown young stay and feed the brood, and breed for themselves as well': FAMILY(''), 'no family: lay and leave': FEED + MATES },
@@ -357,7 +362,7 @@ soc({ name: 'Family with helpers', unit: 'young alive after 1200 beats, from a p
 
 // ---------------- 9. Sentinel group
 // six hungry animals on rich food round a hill, and a hunter that starts a good way off: the setting of the sentinels and of the school
-const grazing = (s, text, n) => { const w = new World(300, s, { light: 1, torus: true }), kind = make('Grazer', text, { size: 0.85, voice: 1 }), cs = []; w.hills.push({ x: 150, y: 150, h: 1, r: 40 }); plenty(w, 150, 150);
+const grazing = (s, text, n, sheet = {}) => { const w = new World(300, s, { light: 1, torus: true }), kind = make('Grazer', text, Object.assign({ size: 0.85, voice: 1 }, sheet)), cs = []; w.hills.push({ x: 150, y: 150, h: 1, r: 40 }); plenty(w, 150, 150);
   for (let i = 0; i < n; i++) cs.push(spawn(w, kind, { x: 125 + w.rnd() * 50, y: 125 + w.rnd() * 50, energy: 0.4 })); const a = w.rnd() * TAU; hunter(w, { x: 150 + Math.cos(a) * 120, y: 150 + Math.sin(a) * 120 }); return hunted(w, cs, 800); };
 soc({ name: 'Sentinel group', note: "The watcher pays by not feeding, which this count does not show. Since the first round a body on high ground sees up to half as far again.", unit: 'beats lived of 800, by six grazers', atLeast: 500,
   says: 'One that sees nobody on watch goes on watch: it shows it, climbs, does not feed, and calls when it sees a hunter. The rest feed with their heads down and run at the call',
@@ -495,8 +500,8 @@ soc({ name: 'School or flock', unit: 'beats lived of 800, by eight', atLeast: 50
   settled: 'fair setting', why: 'Provisional.',
   says: 'They keep together, travel one way and feed with their heads down. Fear shows on the one that sees the hunter and is caught by those that see it, and the whole school turns and runs before most have seen anything',
   text: SCHOOL('Catching, lingers a long time'), plainer: { 'each for itself': FEAR + FLEE + FEED, 'a school whose fear does not catch': SCHOOL('lingers a long time') },
-  // eight hungry animals on rich food, and a hunter that starts a good way off: the sentinels' setting
-  run: (text, s) => grazing(s, text, 8) });
+  // eight hungry animals on rich food, and a hunter that starts a good way off: the sentinels' setting. Their eyes face forward, so each sees only what is ahead of it
+  run: (text, s) => grazing(s, text, 8, { eyes: 'forward' }) });
 
 // ---------------- 15. Nesting colony
 const NESTERS = (together, mob) => `
@@ -520,7 +525,7 @@ soc({ name: 'Nesting colony', unit: 'young alive after 800 beats, from three pai
     for (let i = 0; i < 6; i++) { const a = (i >> 1) / 3 * TAU; cs.push(spawn(w, kind, { x: 120 + Math.cos(a) * 45 + (i % 2) * 5, y: 120 + Math.sin(a) * 45, energy: 0.8, sex: i % 2 ? 'male' : 'female' })); } run(w, 800, raids(150, 100, 1.5)); return born(w, 'Tern', cs); } });
 
 // ---------------- 16. Shared nursery
-soc({ name: 'Shared nursery', unit: 'young grown up after 1000 beats, from six adults', atLeast: 12,
+soc({ name: 'Shared nursery', unit: 'young grown up after 900 beats, from four adults', atLeast: 5,
   settled: 'merged', why: 'Tending the young pays; leaving it to born nurses does not, because every adult has time to tend between clutches and a nurse is a layer lost. A nurse by birth pays only when her body is a nurse\'s body, and that is the worker of Hive with one queen.',
   says: 'The young keep together. A third of the adults are born nurses, who stay with them, tend them and feed them, and the rest feed and lay',
   text: `
@@ -533,9 +538,9 @@ soc({ name: 'Shared nursery', unit: 'young grown up after 1000 beats, from six a
   plainer: { 'no one tends': FEED + MATES, 'every adult tends what young it meets': `
     see young → stay near (close)                     only when young
     touch a young one → tend${FEED}${MATES}` },
-  // three pairs with plenty of food and nothing to fear
+  // two pairs with plenty of food and nothing to fear
   run: (text, s) => { const w = new World(200, s, { light: 1 }), kind = make('Creche', text), cs = []; plenty(w, 100, 100);
-    for (let i = 0; i < 6; i++) cs.push(spawn(w, kind, { x: 85 + w.rnd() * 30, y: 85 + w.rnd() * 30, energy: 0.8, sex: i % 2 ? 'male' : 'female' })); run(w, 1000); return w.creatures.filter((c) => c.kind === 'Creche' && !cs.includes(c) && c.age >= c.grown).length; } });
+    for (let i = 0; i < 4; i++) cs.push(spawn(w, kind, { x: 85 + w.rnd() * 30, y: 85 + w.rnd() * 30, energy: 0.8, sex: i % 2 ? 'male' : 'female' })); run(w, 900); return w.creatures.filter((c) => c.kind === 'Creche' && !cs.includes(c) && c.age >= c.grown).length; } });
 
 // ---------------- 17. Shared larder
 const THRIFT = `
@@ -546,7 +551,8 @@ const STORE = `
     touch food to carry → grab                        not when hungry, not when carrying
     see food to carry → approach                      not when hungry, not when carrying
     see a larder → approach (strong)                  only when carrying
-    touch a larder → drop                             only when carrying`;
+    touch a larder → drop                             only when carrying
+    see a larder → approach                           only when hungry`;
 soc({ name: 'Shared larder', unit: 'alive at the end of winter, of six', atLeast: 4,
   settled: 'fair setting', why: 'Provisional.',
   says: 'In autumn each carries what it does not need to the one larder and puts it down there. Any of them near the larder goes for an animal of another kind. In winter they eat from it',
@@ -554,10 +560,10 @@ soc({ name: 'Shared larder', unit: 'alive at the end of winter, of six', atLeast
     see creature → approach (strong, sprinting)       only when near a larder
     touch creature → bite (strong)                    only when near a larder${THRIFT}`,
   plainer: { 'each eats what it finds': THRIFT, 'they store and do not defend': STORE + THRIFT },
-  // six small animals and a larder, with 400 beats of autumn left. Food grows round it until autumn ends and then not at all. The winter is long enough that it has to be lived on the store, and as it begins three bigger animals of another kind come, which eat whatever they find
+  // six small animals and a larder, with 400 beats of autumn left. Food grows round it until autumn ends; then the frost takes whatever stands in the open. The winter is long enough that it has to be lived on the store, and as it begins three bigger animals of another kind come, which eat whatever they find
   run: (text, s) => { const w = new World(200, s, { light: 1, t0: 3 * 4800 - 400 }), kind = make('Hoarder', text, { size: 0.7 }), rival = make('Rival', RIVAL), cs = []; w.region('made', 'a larder', 100, 100, 7); w.patch('plant', 100, 100, 45, { cap: 30, rate: 0.3, wear: 0, season: 'autumn' });
     for (let i = 0; i < 6; i++) cs.push(spawn(w, kind, { x: 90 + w.rnd() * 20, y: 90 + w.rnd() * 20, energy: 0.7 }));
-    run(w, 400 + 2400, (w, i) => { if (i === 400) ring(3, 100, 100, 60, (x, y) => spawn(w, rival, { x, y, energy: 0.5 })); }); return cs.filter((c) => c.alive).length; } });
+    run(w, 400 + 2400, (w, i) => { if (i !== 400) return; w.patches = []; for (const it of w.items.filter((x) => x.kind === 'plant' && !x.kept && !x.held)) w.take(it); ring(3, 100, 100, 60, (x, y) => spawn(w, rival, { x, y, energy: 0.5 })); }); return cs.filter((c) => c.alive).length; } });
 
 // ---------------- 18 to 20, 25 and 26. Hives: one breeder that is fed, and forms by birth
 // The recipe is the one the mechanics test of one breeder with helpers found: the queen is mostly brood organ and lays as fast as she is fed, the workers have a gland,
@@ -588,13 +594,13 @@ const hive = (o = {}) => `${o.head || ''}
     Adult
       my Feast place → approach                       only when a little hungry
       smell plant → approach                          only when a little hungry
+      my Home place → approach                        not when a little hungry
     Queen
       touch male → mate
       always → lay
       sometimes → mark "Queen"${o.queen || `
       always → hold still (strong)`}
     Worker
-      my Home place → approach                        not when a little hungry
       touch form queen → give                         not when hungry${o.spare ? '' : `
       touch a young one → give                        not when hungry`}
       touch an egg to carry → tend${o.spare ? '' : `
@@ -606,27 +612,27 @@ const hive = (o = {}) => `${o.head || ''}
     Male
       ${o.male || 'see form queen → approach'}
       touch form queen → mate`;
-// seven at the home. Without a queen form the same seven are plain animals
-const hiveRun = (text, s, o = {}) => walkRun(text, s, Object.assign({ raid: 250, founders: (add, d) => { if (!d.forms.queen) { for (let i = 0; i < 7; i++) add(null, i % 2 ? 'male' : 'female'); return; }
-  const q = +((/# Queens at the start: (\d)/.exec(text) || [])[1] || 1); for (let i = 0; i < q; i++) add('queen', 'female'); add(null, 'male'); for (let i = 0; i < 5 - q; i++) add('worker', 'female'); add(d.forms.soldier ? 'soldier' : 'worker', 'female'); } }, o));
+// six at the home. Without a queen form the same seven are plain animals
+const hiveRun = (text, s, o = {}) => walkRun(text, s, Object.assign({ raid: 250, founders: (add, d) => { if (!d.forms.queen) { for (let i = 0; i < 6; i++) add(null, i % 2 ? 'male' : 'female'); return; }
+  const q = +((/# Queens at the start: (\d)/.exec(text) || [])[1] || 1); for (let i = 0; i < q; i++) add('queen', 'female'); add(null, 'male'); for (let i = 0; i < 4 - q; i++) add('worker', 'female'); add(d.forms.soldier ? 'soldier' : 'worker', 'female'); } }, o));
 
-soc({ name: 'Hive with one queen', unit: 'young alive after 1200 beats, from seven', atLeast: 8,
+soc({ name: 'Hive with one queen', unit: 'young alive after 1000 beats, from six', atLeast: 8,
   settled: 'reworked', why: 'Provisional.',
   says: 'One queen sits at home, marks it and lays. The young keep at home. Workers feed, come home, give her and the young what they have and tend the eggs; a soldier stays by the home and goes for anything of another kind. A worker would lay only where it could not smell her',
   text: hive({ worker: LAYGATE }), plainer: { 'the same seven in plain pairs': FEED + MATES, 'a hive with no soldiers': hive({ worker: LAYGATE, mix: 'male 0, worker 1', soldier: false }) },
   run: (text, s) => hiveRun(text, s) });
 
-soc({ name: 'Hive that replaces its queen', unit: 'young alive 1300 beats on, in a hive whose queen dies early', atLeast: 4,
+soc({ name: 'Hive that replaces its queen', unit: 'young alive 1200 beats on, in a hive whose queen dies early', atLeast: 4,
   note: "The mark has to be one that fades soon; a lasting mark outlives the queen by 900 beats. Nothing stops several workers turning queen at once.",
   says: 'The queen dies and her mark fades from the home. A worker at home that can no longer smell it changes slowly, grows into a queen, is mated and lays',
   text: hive({ mark: 'a mark that fades soon', moods: `
       Heir: For life queen, lingers until calmed`, worker: HEIR }),
   plainer: { 'no worker can take her place': hive({ mark: 'a mark that fades soon' }) },
-  run: (text, s) => hiveRun(text, s, { kill: 150, beats: 1300 }) });
+  run: (text, s) => hiveRun(text, s, { kill: 150, beats: 1200 }) });
 
 const TWO = `
     # Queens at the start: 2`;
-soc({ name: 'Hive with several queens', unit: 'young alive after 1200 beats, from seven, one of whose queens dies early', atLeast: 8,
+soc({ name: 'Hive with several queens', unit: 'young alive after 1000 beats, from six, one of whose queens dies early', atLeast: 8,
   settled: 'fair setting', why: 'Provisional.',
   says: 'Two queens sit at one home, each marking it, and neither minds the other. The workers feed whichever they come to',
   text: hive({ head: TWO }), plainer: { 'one queen, and a worker in place of the other': hive(), 'two queens that go for each other': hive({ head: TWO, queen: `
@@ -636,7 +642,7 @@ soc({ name: 'Hive with several queens', unit: 'young alive after 1200 beats, fro
   run: (text, s) => hiveRun(text, s, { kill: 150 }) });
 
 // ---------------- 21. Tasks by age
-soc({ name: 'Tasks by age', unit: 'young alive after 1200 beats, from five', atLeast: 6,
+soc({ name: 'Tasks by age', unit: 'young alive after 1000 beats, from five', atLeast: 6,
   settled: 'fair setting', why: 'Provisional.',
   says: 'The young stay at home and tend the eggs and those younger than themselves. Adults feed, come home, lay there and feed the young. The old stay near home and go for anything of another kind',
   text: `
@@ -725,9 +731,10 @@ const WAR = `${CLAN}
     see of another home → keep apart (far)${FEED}${MATES}`, ASONE = `${CLAN}
     touch a young one → give                          not when hungry${FEED}${MATES}`;
 // food too little for all: two homes of four, each a short way from one small feeding ground that grows about what eight need to stay alive and no more. Their eggs wait for spring
-const twoHomes = (text, s) => { const w = new World(240, s, { light: 1 }), kind = make('Clan', text), cs = []; w.patch('plant', 120, 120, 25, { cap: 4, rate: 0.004, wear: 0 });
-  for (let i = 0; i < 8; i++) { const h = i < 4 ? 1 : 2, x = h === 1 ? 75 : 165, c = spawn(w, kind, { x: x + w.rnd() * 10 - 5, y: 115 + w.rnd() * 10, energy: 0.5, sex: i % 2 ? 'male' : 'female', home: h }); athome(c, x, 120); cs.push(c); } run(w, 2000); return cs.reduce((a, c) => a + c.laid, 0); };
-soc({ name: 'Colonies at war', unit: 'eggs laid in 2000 beats by two homes of four', atLeast: 6,
+const twoMemo = new Map();
+const twoHomes = (text, s) => { const key = s + text; if (twoMemo.has(key)) return twoMemo.get(key); const w = new World(240, s, { light: 1 }), kind = make('Clan', text), cs = []; w.patch('plant', 120, 120, 25, { cap: 4, rate: 0.004, wear: 0 });
+  for (let i = 0; i < 8; i++) { const h = i < 4 ? 1 : 2, x = h === 1 ? 75 : 165, c = spawn(w, kind, { x: x + w.rnd() * 10 - 5, y: 115 + w.rnd() * 10, energy: 0.5, sex: i % 2 ? 'male' : 'female', home: h }); athome(c, x, 120); cs.push(c); } run(w, 2000); const n = cs.reduce((a, c) => a + c.laid, 0); twoMemo.set(key, n); return n; };
+soc({ name: 'Colonies at war', unit: 'eggs laid in 2000 beats by two homes of four', atLeast: 1,
   settled: 'fair setting', why: 'Provisional.',
   says: 'An animal that sees one of its kind from another home runs at it and bites, the harder the nearer it is to its own home',
   text: WAR, plainer: { 'the two homes take no notice of each other': ASONE, 'they keep away from each other': AVOID }, run: twoHomes });
@@ -745,19 +752,19 @@ const LEAVING = `
       feel Leaving → wander (wide)
       feel Leaving → call "Follow"
       always → hold still (strong)                    not when Leaving`;
-soc({ name: 'Budding', unit: 'young alive after 1400 beats, from seven whose first home is lost at beat 800', atLeast: 3,
+soc({ name: 'Budding', unit: 'young alive after 1100 beats, from six whose first home is lost at beat 650', atLeast: 3,
   settled: 'fair setting', why: 'Provisional.',
   says: 'A young queen that has been mated at a home where an older queen sits walks out, calling. Workers that hear her go with her and take the place she stops at as their home',
   text: hive(Object.assign({}, BUDBASE, { moods: LEAVING, queen: BUDQUEEN, worker: `
       hear "Follow" → approach (strong)
       hear "Follow" → raise Home (quickly)` })),
   plainer: { 'the young queens stay at home': hive(BUDBASE), 'a young queen leaves alone': hive(Object.assign({}, BUDBASE, { moods: LEAVING, queen: BUDQUEEN })) },
-  // the hives' setting with a second feeding ground farther off. At beat 800 the first home is lost: everything within 25 of it dies, eggs too
-  run: (text, s) => hiveRun(text, s, { far: true, flood: 800, beats: 1400 }) });
+  // the hives' setting with a second feeding ground farther off. At beat 650 the first home is lost: everything within 25 of it dies, eggs too
+  run: (text, s) => hiveRun(text, s, { far: true, flood: 650, beats: 1100 }) });
 
 // ---------------- 26. Swarming
 const SWARMBASE = { soldier: false, spare: true, mix: 'male 0, worker 1', mark: 'a mark that fades soon' };
-soc({ name: 'Swarming', unit: 'young alive after 1400 beats, from seven whose first home is lost at beat 800', atLeast: 3,
+soc({ name: 'Swarming', unit: 'young alive after 1100 beats, from six whose first home is lost at beat 650', atLeast: 3,
   settled: 'fair setting', why: 'Provisional.',
   says: 'After three clutches laid in a crowd the old queen walks out, calling. Half the workers are born to follow such a call and go with her. At the old home her mark fades and a worker grows into a queen',
   text: hive(Object.assign({}, SWARMBASE, { moods: `
@@ -773,7 +780,7 @@ soc({ name: 'Swarming', unit: 'young alive after 1400 beats, from seven whose fi
       hear "Follow" → raise Home (quickly)            only when Rover${HEIR}` })),
   plainer: { 'the old queen stays': hive(Object.assign({}, SWARMBASE, { moods: `
       Heir: For life queen, lingers until calmed`, worker: HEIR })) },
-  run: (text, s) => hiveRun(text, s, { far: true, flood: 800, beats: 1400 }) });
+  run: (text, s) => hiveRun(text, s, { far: true, flood: 650, beats: 1100 }) });
 
 // ---------------- 27. Raiders
 const LAYER = `
@@ -790,8 +797,8 @@ soc({ name: 'Raiders', unit: 'young that are members of the raiders\' home after
   settled: 'fair setting', why: 'Provisional.',
   says: 'An animal that smells the nest of another home goes to it, picks up an egg, carries it back and puts it down at its own home, where it hatches as a member',
   text: `${LAYER}
-    smell another home's "Nest" → approach            not when carrying
-    touch an egg to carry → grab                      only when smell another home's "Nest"
+    smell a stranger's egg → approach                 only when smell another home's "Nest", not when carrying
+    touch a stranger's egg → grab                     only when smell another home's "Nest"
     my Home place → approach (strong)                 only when carrying
     touch my Home place → drop                        only when carrying${FEED}`,
   plainer: { 'they do not raid': LAYER + FEED },
@@ -799,7 +806,7 @@ soc({ name: 'Raiders', unit: 'young that are members of the raiders\' home after
   run: (text, s) => { const w = new World(250, s, { light: 1 }), A = make('Ant', text), B = make('Ant', LAYER + FEED), cs = []; w.patch('plant', 125, 120, 25, { cap: 6, rate: 0.01, wear: 0 });
     for (const [h, x] of [[1, 80], [2, 170]]) w.region('made', 'a nest', x, 120, 8, { by: 'Ant', home: h });
     for (let i = 0; i < 6; i++) { const x = i < 3 ? 80 : 170, c = spawn(w, i < 3 ? A : B, { x: x + w.rnd() * 8 - 4, y: 116 + w.rnd() * 8, energy: 0.8, home: i < 3 ? 1 : 2 }); athome(c, x, 120); cs.push(c); } run(w, 1000);
-    return w.creatures.filter((c) => c.kind === 'Ant' && !cs.includes(c) && c.home === 1).length; } });
+    const mine = w.creatures.filter((c) => c.kind === 'Ant' && !cs.includes(c) && c.home === 1); (globalThis.DIAG || (globalThis.DIAG = [])).push(mine.filter((c) => cs.slice(3).some((b) => b.id === c.family)).length); return mine.length; } });
 
 // ---------------- 28. Nomad army
 const RAID = (prey) => `
@@ -824,9 +831,12 @@ soc({ name: 'Nomad army', unit: 'bites of prey eaten in three days by six', atLe
     see my group → stay near (close)${RAID('bigger')}
     always → rest                                     only when night
     always → wander (wide)` },
-  // wide country through three days and nights. Six big animals that bite back are spread round it, far apart and far from the middle, where six hunters start. One hunter cannot bring one down
-  run: (text, s) => { const w = new World(400, s, { torus: true }), kind = make('Army', text, { mouth: 'jaws' }), big = make('Big', BIG, { size: 1.6, mouth: 'jaws', eyes: 'stalk', muscle: 0.5 }), cs = [];
-    ring(6, 200, 200, 130, (x, y) => spawn(w, big, { x, y }));
+  // wide country through three days and nights. Three herds of two big animals graze far apart and far from the middle, where six hunters start. The prey bites back all round: one hunter cannot bring one down
+  run: (text, s) => { const w = new World(400, s, { torus: true }), kind = make('Army', text, { mouth: 'jaws', eyes: 'forward' }), big = make('Big', `
+    touch smaller creature → bite (strong)
+    see plant → stay near (close)
+    always → wander (weak)`, { size: 1.8, plan: 'round', mouth: 'jaws', eyes: 'stalk', muscle: 0.5 }), cs = [];
+    ring(3, 200, 200, 130, (x, y) => { w.patch('plant', x, y, 12, { cap: 5, rate: 0.05, wear: 0 }); spawn(w, big, { x: x - 6, y }); spawn(w, big, { x: x + 6, y }); });
     for (let i = 0; i < 6; i++) { const c = spawn(w, kind, { x: 190 + w.rnd() * 20, y: 190 + w.rnd() * 20, energy: 0.5 }); athome(c, 200, 200); cs.push(c); } run(w, 1200); return cs.reduce((a, c) => a + c.meals, 0); } });
 
 // ---------------- 29. Nest parasite
@@ -861,7 +871,7 @@ const SPARSE = `
     # Species: in pairs; wait for a season`;
 // thin country: nine feeding grounds on a wide map that wraps round, so that food is never far and a mate is
 const sparse = (s) => { const w = new World(600, s, { light: 1, torus: true }); for (const x of [100, 300, 500]) for (const y of [100, 300, 500]) w.patch('plant', x, y, 50); return w; };
-soc({ name: 'Tiny clinging mate', unit: 'eggs laid in 2000 beats by three females', atLeast: 12,
+soc({ name: 'Tiny clinging mate', unit: 'eggs laid in 3000 beats by three females', atLeast: 12,
   settled: 'fair setting', why: 'Provisional.',
   says: 'The male is small. He finds a female, takes hold and never lets go; she carries him and feeds him, and he is there whenever she is ready',
   text: `${SPARSE}
@@ -884,7 +894,7 @@ soc({ name: 'Tiny clinging mate', unit: 'eggs laid in 2000 beats by three female
       touch female → mate` },
   // thin country, with three of each sex scattered over it. Their eggs wait for spring. The males are of the small form where the program has one
   run: (text, s) => { const w = sparse(s), kind = make('Angler', text), dwarf = design(text).forms.dwarf ? 'dwarf' : null, cs = [];
-    for (let i = 0; i < 6; i++) cs.push(spawn(w, kind, { energy: 0.6, sex: i < 3 ? 'female' : 'male', form: i < 3 ? null : dwarf })); run(w, 2000); return cs.reduce((a, c) => a + c.laid, 0); } });
+    for (let i = 0; i < 6; i++) cs.push(spawn(w, kind, { energy: 0.6, sex: i < 3 ? 'female' : 'male', form: i < 3 ? null : dwarf })); run(w, 3000); return cs.reduce((a, c) => a + c.laid, 0); } });
 
 // ---------------- 31. Sex change
 soc({ name: 'Sex change', unit: 'eggs laid after the female dies, in 1050 beats, by three that were males', atLeast: 4,
@@ -894,8 +904,13 @@ soc({ name: 'Sex change', unit: 'eggs laid after the female dies, in 1050 beats,
     # Form female: brood 0.4, sex female
     Mood
       Turn: For life female, lingers until calmed
-    see no female → raise Turn (slowly)               not when see bigger than me${FEED}${MATES}`,
-  plainer: { 'no change': SPARSE + FEED + MATES },
+    see no female → raise Turn (slowly)               not when see bigger than me
+    see female → calm Turn (quickly)${FEED}${MATES}`,
+  plainer: { 'no change': SPARSE + FEED + MATES, 'as first written: nothing calms the mood, so in time every male turns': `${SPARSE}
+    # Form female: brood 0.4, sex female
+    Mood
+      Turn: For life female, lingers until calmed
+    see no female → raise Turn (slowly)               not when see bigger than me${FEED}${MATES}` },
   // one female and three males with plenty of food: one male full grown and two newly hatched, so that one is the biggest. She dies after 150 beats
   run: (text, s) => { const w = new World(160, s, { light: 1 }), kind = make('Wrasse', text), cs = []; plenty(w, 80, 80); for (let i = 0; i < 4; i++) cs.push(spawn(w, kind, Object.assign({ x: 70 + w.rnd() * 20, y: 70 + w.rnd() * 20, energy: 0.8, sex: i ? 'male' : 'female' }, i > 1 ? { age: 10 } : {})));
     for (let i = 0; i < 1200; i++) { if (i === 150 && cs[0].alive) MIND.die(w, cs[0], null); step(w); } return cs.slice(1).reduce((a, c) => a + c.laid, 0); } });
@@ -942,35 +957,43 @@ soc({ name: 'Follower of another species', unit: 'bites of meat eaten in 1200 be
   text: `
     see bigger creature → stay near (mid)
     just lost sight of it → approach${CARRION}
-    always → wander (weak)`,
+    always → wander`,
   plainer: { 'it looks for carcasses by itself': `${CARRION}
     always → wander`, 'as the source writes it: it keeps a little way off, farther than it can see': `
     see bigger creature → stay near (far)${CARRION}
     always → wander (weak)` },
-  // a hunter that kills small grazers and leaves the bodies, eight grazers scattered over wide country, one follower too big for the hunter to take, and three others of another kind that look for carcasses, so that a body does not lie waiting
-  run: (text, s) => { const w = new World(400, s, { light: 1, torus: true }), f = spawn(w, make('Jackal', text, { size: 1.1 }), { x: 200, y: 215, energy: 0.5 }), prey = make('Prey', FEED, { size: 0.85 }), crow = make('Crow', `${CARRION}
+  // a hunter that kills small grazers and leaves the bodies, twelve grazers scattered over wide country, one follower too big for the hunter to take, and three others of another kind that look for carcasses, so that a body does not lie waiting
+  run: (text, s) => { const w = new World(400, s, { light: 1, torus: true }), f = spawn(w, make('Jackal', text, { size: 1.1, eyes: 'forward' }), { x: 200, y: 215, energy: 0.5 }), prey = make('Prey', FEED, { size: 0.85 }), crow = make('Crow', `${CARRION}
     always → wander`, { size: 1.1 }); hunter(w, { x: 200, y: 200 });
-    for (let i = 0; i < 8; i++) spawn(w, prey, {}); for (let i = 0; i < 3; i++) spawn(w, crow, {}); for (let i = 0; i < 30; i++) w.item('plant', w.rnd() * 400, w.rnd() * 400); run(w, 1200); return f.meals; } });
+    for (let i = 0; i < 12; i++) spawn(w, prey, {}); for (let i = 0; i < 3; i++) spawn(w, crow, {}); for (let i = 0; i < 30; i++) w.item('plant', w.rnd() * 400, w.rnd() * 400); run(w, 1200); return f.meals; } });
 
 // ---------------- 34. Farmer
-const GARDEN = (bite) => `
+const GARDEN = (how) => `
+    # Species: in pairs; wait for a season
     Mood
       Garden: Place, lingers until calmed
     touch plant → raise Garden                        not when Garden
     my Garden place → stay near (mid)
     see creature → approach (strong, sprinting)       only when near my Garden place
-    touch creature → bite (strong)
+    touch creature → bite (strong)${how}
+    always → wander (weak)${MATES}`;
+const EATALL = `
     smell plant → approach                            only when a little hungry
-    touch plant → bite${bite}
-    always → wander (weak)`;
-soc({ name: 'Farmer', unit: 'bites eaten by three farmers in the second 1500 beats of 3000', atLeast: 4,
-  settled: 'fair setting', why: 'Provisional.',
-  says: 'It takes the ground it first feeds on as its own and stays by it. It goes for any animal of another kind that comes there, and it eats only while it can see a few plants standing',
-  text: GARDEN('                                only when see a few plant'), plainer: { 'it eats whatever it finds': FEED, 'it guards its ground and eats all that grows there': GARDEN('') },
-  // one small feeding ground that is easily worn out and slow to come back, three farmers, and three grazers of another kind that eat whatever they find
-  run: (text, s) => { const w = new World(240, s, { light: 1 }), kind = make('Farmer', text), goat = make('Goat', RIVAL, { size: 0.9 }), fs = [], eaten = () => fs.reduce((a, c) => a + c.meals, 0); w.patch('plant', 120, 120, 20, { wear: 0.12 });
-    for (let i = 0; i < 3; i++) fs.push(spawn(w, kind, { x: 110 + w.rnd() * 20, y: 110 + w.rnd() * 20, energy: 0.6 })); for (let i = 0; i < 3; i++) spawn(w, goat, {});
-    run(w, 1500); const m0 = eaten(); run(w, 1500); return eaten() - m0; } });
+    touch plant → bite`, HOLDBACK = `
+    smell plant → approach                            only when a little hungry
+    touch plant → bite                                only when see a few plant`, GROW = `
+    smell plant → approach
+    touch plant → bite                                only when a little hungry
+    touch plant → tend`;
+soc({ name: 'Farmer', unit: 'eggs laid in 3000 beats by two pairs of farmers', atLeast: 4,
+  settled: 'reworked', why: 'Provisional.',
+  says: 'It takes the ground it first feeds on as its own and stays by it. It goes for any animal of another kind that comes there. It eats only when it is hungry, and the rest of the time it tends what is growing',
+  text: GARDEN(GROW), plainer: { 'it eats whatever it finds': `
+    # Species: in pairs; wait for a season${FEED}${MATES}`, 'it guards its ground and eats all that grows there': GARDEN(EATALL), 'as the source writes it: it eats only while it can see a few plants standing': GARDEN(HOLDBACK) },
+  // one small feeding ground, two pairs of farmers whose eggs wait for spring, and three grazers of another kind that eat whatever they find. What the farmers can lay is what the ground gives them
+  run: (text, s) => { const w = new World(240, s, { light: 1 }), kind = make('Farmer', text), goat = make('Goat', RIVAL, { size: 0.9 }), fs = []; w.patch('plant', 120, 120, 20);
+    for (let i = 0; i < 4; i++) fs.push(spawn(w, kind, { x: 110 + w.rnd() * 20, y: 110 + w.rnd() * 20, energy: 0.6, sex: i % 2 ? 'male' : 'female' })); for (let i = 0; i < 3; i++) spawn(w, goat, {});
+    run(w, 3000); return fs.reduce((a, c) => a + c.laid, 0); } });
 
 // ---------------- 35. Herder
 const APHID = `

@@ -453,7 +453,7 @@ entry({ name: 'One breeder', from: FROM + 'Colonies', unit: 'eggs laid in 900 be
   run: (text, s) => { const w = new World(200, s, { light: 1 }), kind = species('Hive', text, { brood: 0.5, scent: true }, { breed: { way: 'alone', hatch: 'wait for a season' } }), cs = []; for (let i = 0; i < 6; i++) { const c = spawn(w, kind, { x: 90 + w.rnd() * 20, y: 90 + w.rnd() * 20, energy: 0.9 }); c.nextLay = 10 + Math.floor(w.rnd() * 200); knows(c, 'Home', 100, 100); if ('Queen' in c.moods) { c.fixed.Queen = i === 0; c.moods.Queen = i === 0 ? 1 : 0; c.on.Queen = i === 0; } cs.push(c); }
     w.patch('plant', 100, 100, 40, { cap: 30, rate: 0.3, wear: 0 }); run(w, 900); const all = cs.reduce((n, c) => n + c.laid, 0); return 'Queen' in cs[0].moods && all - cs[0].laid > all / 10 ? 0 : all; } });
 
-entry({ name: 'Nurses and foragers', from: FROM + 'Colonies', unit: 'young hatched in 1500 beats and alive at the end', atLeast: 6,
+entry({ name: 'Nurses and foragers', from: FROM + 'Colonies', unit: 'young hatched in 1200 beats and alive at the end', atLeast: 6,
   says: 'The young stay at the nest and tend the eggs, which hatch the sooner for it. The adults go out to feed, past the hunter that takes small things, and come home to lay',
   settled: 'fair setting', why: 'Nothing was out to take the young, so young that wandered off and fed themselves did as well as young that stayed. A hunter of small things now waits by the feeding ground, as in the setting where one breeder with helpers pays. Staying home keeps the young alive, and tending is set against staying home and doing nothing. The egg-eater is left out: where it camped at the nest no egg hatched whatever the young did, and where it stayed away the brood boomed, from 6 young to 67 from one map to the next, which hid everything else.',
   text: `
@@ -495,7 +495,7 @@ entry({ name: 'Nurses and foragers', from: FROM + 'Colonies', unit: 'young hatch
       see smaller creature species Hive → approach (sprinting)
       touch smaller creature species Hive → bite (strong)
       my Den place → stay near (close)
-      always → wander (weak)`, { size: 1.2, mouth: 'jaws', muscle: 0.4 }), { x: 202, y: 130, energy: 0.9 }), 'Den', 202, 130); run(w, 1500); return w.creatures.filter((c) => c.kind === 'Hive' && c.born > 0).length; } });
+      always → wander (weak)`, { size: 1.2, mouth: 'jaws', muscle: 0.4 }), { x: 202, y: 130, energy: 0.9 }), 'Den', 202, 130); run(w, 1200); return w.creatures.filter((c) => c.kind === 'Hive' && c.born > 0).length; } });
 
 entry({ name: 'Recruiting to food', from: FROM + 'Colonies', unit: 'pieces in the larder after 1500 beats, of 30', atLeast: 6,
   says: 'One finds a pile of food and carries a piece home, marking as it goes. The others pick up the trail at the nest and follow it out, away from home, to the pile',
