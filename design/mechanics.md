@@ -319,9 +319,9 @@ What the tests found:
 
 ## 3. The promised behaviours
 
-Status on 16 November: begun. The way of doing it is in place and five of the eight tested recipes have been through it. About 220 behaviours are promised across the documents.
+Status on 28 November: step 3.3 is done. Every behaviour the documents promise has been written out in full and run: **216 behaviours, of which 85 pass all four tests.** Three cannot be written, 66 do not do what they say and 62 do what they say but do not pay. None was rewritten to pass. Settling the failures is step 3.4, and what it has to settle is listed below.
 
-**How it is done.** Each behaviour is written in full in the notation of `design/neural-blocks.md`, as a player would read it. `design/checks/rig/script.js` reads that notation into the rig, so what is tested is the text itself. The entries are in `design/checks/mech/library.js`, each with a body the species sheet allows, a setting, and the plainer versions of the same animal that it has to beat. Run with `node design/checks/mechaudit.js library [name]`.
+**How it is done.** Each behaviour is written in full in the notation of `design/neural-blocks.md`, as a player would read it. `design/checks/rig/script.js` reads that notation into the rig, so what is tested is the text itself. The entries are in `design/checks/mech/library/`, one file for each source, each entry with a body the species sheet allows, a setting, and the plainer versions of the same animal that it has to beat. Run with `node design/checks/mechaudit.js library [group or name]`. `node design/checks/mech/verdicts.js` makes one table of verdicts, `design/checks/mech/library-results/verdicts.md`, from the kept results.
 
 | Test | Passes when |
 |---|---|
@@ -330,25 +330,112 @@ Status on 16 November: begun. The way of doing it is in place and five of the ei
 | It does what it says | Run in the rig, the count that shows the behaviour reaches what the entry says it should |
 | It pays somewhere | It does better than each plainer version, by more than the noise from map to map |
 
-**Where the promises are,** and how many are done:
+**Who wrote them.** Five recipes by the main thread; the rest by seven agents, one source each, told to write only their own file, to change no rule, and to leave a failure failing with its reason. Each agent's report is kept beside the results as `design/checks/mech/library-results/report-*.md`. The main thread then ran every group itself; the counts below are from that run.
 
-| Source | What | Done |
+| Source | Behaviours | Pass | Cannot be written | Do not fit | Do not do it | Do not pay | Gaps in the notation |
+|---|---|---|---|---|---|---|---|
+| Tested recipes (`neural-blocks.md`, section 11) | 5 | 3 | 0 | 0 | 1 | 1 | 0 |
+| Tested recipes, the last three (`neural-blocks.md`, section 11) | 3 | 1 | 0 | 0 | 2 | 0 | 0 |
+| Atlas: finding the way, feeding, staying alive (`neural-blocks.md`, section 12) | 44 | 13 | 0 | 0 | 18 | 13 | 1 |
+| Atlas: day and year, breeding, raising young (`neural-blocks.md`, section 12) | 25 | 8 | 0 | 0 | 13 | 4 | 1 |
+| Atlas: living in groups, colonies, talking (`neural-blocks.md`, section 12) | 26 | 6 | 1 | 0 | 11 | 8 | 4 |
+| Atlas: beyond nature; seasons, journeys and societies; ways through the year (`neural-blocks.md`, section 12; `life-cycles.md`, section 7) | 35 | 16 | 2 | 0 | 10 | 7 | 2 |
+| Societies (`social.md`, section 5) | 35 | 6 | 0 | 0 | 5 | 24 | 20 |
+| Builds (`body.md`, section 12) | 23 | 17 | 0 | 0 | 2 | 4 | 9 |
+| The twenty presets (`presets.md`, section 3) | 20 | 15 | 0 | 0 | 4 | 1 | 1 |
+| **All** | **216** | **85** | 3 | 0 | 66 | 62 | 38 |
+
+A verdict names the first test a behaviour fails. The row for each behaviour, with its count, the plainer versions and the reason for a failure, is in `verdicts.md`.
+
+**What the counts mean.** Everything fits the cap, and all but three can be said: the vocabulary is wide enough. The failures are of three kinds, and only the first is about the behaviours themselves.
+
+1. **The stand-in has faults** that no word test caught, because they only show when words are used together. One fault (an approach stops just short of a place) breaks every behaviour that hides, nests, sleeps or stores under cover.
+2. **The stand-in's world is too kind.** Social behaviours do what they say and still lose to animals that live each for itself, because nothing in the test worlds is scarce or dangerous enough for help to matter. Twenty-four of the thirty-five societies fail this way.
+3. **Some behaviours are not worth having as written.** They are beaten by something plainer for a reason that would hold in the game too.
+
+### What step 3.4 has to settle
+
+Each line says how many of the seven reports found it.
+
+**A. The notation and its reader.** None of these changes a rule of the game.
+
+| Gap | Found by |
+|---|---|
+| Two settings in one pair of brackets, "(strong, sprinting)", stop the reader. The document's own examples are written this way | 7 |
+| A word the reader does not know is read as a feeling that is never true, with no error: "feel movement", "feel upstream", "only in autumn". The first test does not catch it | 4 |
+| A block for a sex or a form never ends when the text is indented. A block counts as one of the two conditions. A form's block adds to its sex's block and cannot replace it | 5 |
+| Whose mark it is can be written only the long way: `smell a stranger's "Nest"` and `smell no "Queen"` are not read, and `hear no "X"` is read as always true | 4 |
+| There is nowhere to write the settings of a species, the mix of a brood, or the body of a form. Two agents carried them as comment lines | 2 |
+| "Born with, each with its own kick-in point" cannot be written | 2 |
+| Named foods ("flower", "lichen"), a display name of two words, and "no" with a direction are not read | 2 |
+| There is no block for a stage of life ("young:", "adult:") | 1 |
+| When an entry's run throws, the report stops for the whole group | 3 |
+
+**B. Faults in the stand-in.** Each is a place where the rig does not do what the documents say, or does something no one intended.
+
+| Fault | Breaks | Found by |
 |---|---|---|
-| `design/neural-blocks.md` section 11 | Eight tested recipes | 5 run: three pass, two fail as written. Choosy courtship, Nesting ground and Choosing a target are still to write |
-| `design/neural-blocks.md` section 12 | The behaviour atlas, about 140 rows | 0 |
-| `design/social.md` section 5 | About thirty-five societies | 0 |
-| `design/life-cycles.md` section 7 | Ways of living through the year | 0 |
-| `design/body.md` section 12 | Builds this should allow | 0 |
-| `design/presets.md` section 3 | The twenty preset species | 0 |
+| An approach to a place, a patch of cover or a region stops two or three steps outside its edge | Nesting ground, Night habits, Winter sleep, any larder, any run to a crevice | 5 |
+| A moment ("just bitten") gives a target and no direction, so "move away" from it does nothing | Avoiding where it was hurt, and every reflex | 3 |
+| A creature that is carried is still noticed, can still be touched and bitten, and weighs as much as an adult | Carrying young; a pouch for three holds one | 2 |
+| A remembered place is set again to where the animal now stands on every beat its mood is raised | Avoiding where it was hurt, Searching where it lost something | 1 |
+| A bite on a living carrier feeds the biter nothing, and kills the carrier | Rider, A parasite, Young that eat their host | 3 |
+| The gland that gives makes energy from nothing: the giver loses 0.03 and the taker gains 0.12 | Herder passes on it | 1 |
+| An act that cannot be done still uses the beat when it is a sting out of its arc, a dig with nothing to dig, or a lay with nothing to lay | Snickets; founders that never lay | 3 |
+| Biting turns a body to its prey but does not stop it, so a hunter walks past prey that is stuck | Every hunter needs a second line | 1 |
+| A bond stays on a creature that has died | Choosing a target: hunters bound to dead prey | 1 |
+| Mating asks only that the other is willing, not that it is the one bonded to | Choosy courtship, Guarding a mate | 1 |
+| Camouflage stops working above a quarter of top speed, and a creep is faster than that | Ghost | 1 |
+| Sleep costs a ninth of standing still, and resting in the open outlasts frost | Winter sleep, Wintering sleeper, Sleep through it: fat and cover add nothing | 3 |
+| Hurrying a rhythm does not bring six animals into step | Breeding all at once, A population on one clock | 1 |
+| One scent mark is too faint to set off an act; wiping removes the wiper's own marks; a scent stood on gives no direction; "a stranger's mark" means another kind's although "stranger" means my own kind | Building a mound, Overmarking, Spacing out | 1 |
+| Ground burnt on the first beat of a world is not burnt | Frizzles, until the fire was moved | 1 |
+| A count of calls counts when calling starts, so two callers out of step are not counted | A raid on a signal | 1 |
+| A habit's reward goes to every habit whose notice held lately, not to the one acted on | Trained individuals | 1 |
+| Catching raises a mood whatever "not when" says | A wave of panic | 1 |
+| Direction words and "my keeper" need no sense: an eyeless animal follows "shallower" | Blibs | 2 |
+| Smaller slips: one against one is neither outnumbering nor outnumbered; frost by day on flat ground is never "cold"; under cover by day feels dark; a mother with no family set is not family to her young; giving costs the giver when the taker is full; food carried to a larder still counts against its patch; tending narrows sight to what is near | Several | 1 each |
 
-**So far:**
+**C. Rules of the world that keep helping from paying.** From the societies, where thirty do what they say and six pay.
 
-| Behaviour | Written | Fits | Does what it says | Pays | Note |
-|---|---|---|---|---|---|
-| Remembering a place | Yes | 5 instincts, 1 mood | Yes: 10.8 bites in 2000 beats | Yes: 4.1 with no memory | |
-| Torn between food and fear | Yes | 4 instincts, no moods | **No** | **No**: 2.6 bites against 6.1 with no fear at all | As written ("move away, not when very hungry") it goes in only when it is nearly starved, takes one bite and is driven off again. The tests of "more when" and "less when" in 2b show the same idea working when hunger weakens the fear by degrees. To settle in 3.4: rewrite the recipe that way |
-| Flocking | Yes | 4 instincts, no moods | Yes: all eight together and moving on 400 of the last 400 beats | Yes: 0 when they only wander, 88 when they gather but each goes its own way | |
-| Flashing in time | Yes | 2 instincts, 1 mood | Yes: all four lit together on 90 of the last 300 beats | Yes: 27 without the hurrying | |
-| Pack hunt on big prey | Yes | 8 instincts, 2 moods | Yes: the prey falls with 5.2 of 8 hunters left, over a hundred maps | **No**: 7.7 are left when they simply attack on sight | The behaviour is there to be seen: one calls, the rest come, and they go in together. It does not pay because eight hunters that attack on sight arrive within moments of each other and mob the prey anyway, so holding back only costs time. In very wide country the pack never forms: the call does not carry far enough. To settle in 3.4: the pack needs prey that can kill or outrun the first few to arrive, or the recipe should be offered for what it is, a way to bring help |
+| Rule as it stands | What it stops |
+|---|---|
+| A female lays one clutch every 300 beats however well she is fed, so one more layer is always worth more than a helper | One breeder, castes, helpers, harems, packs, every hive |
+| Young feed themselves from the moment they hatch | Feeding young, nurseries, nurses, helpers at the nest |
+| The stock egg-eater and the stock hunter take little | Guards, alarms, sentinels, mobbing, nesting together, swamping |
+| Food does not run short inside a test | Territories, larders, restraint in a garden, spacing out |
+| One male is as good as another, and all grown males are one size | Choice, contests, harems, sneaks |
+| An egg-eater is never full | Mass spawning, breeding all at once |
+| "Hold still" and "face" stop all movement, the animal's own rush or flight included | Ambush, Flight distance, Sentinels |
+| Puffing up costs nothing | Bluff: puffing at everything is best |
 
-The four findings left open by section 2 (tight and medium wandering, pointing, one breeder with helpers, mating each time) are settled here or in step 3.4.
+One setting was found in which one breeder with helpers does pay: a queen with five workers raised 22.2 young against 13.5 for the same seven in plain pairs, on a lean feeding ground far from home with egg-eaters about. It was not tried against pairs that tend and guard.
+
+**D. Words and mechanics that are missing.** For each, 3.4 decides: add it, say it another way, or cut the behaviour.
+
+| Missing | Wanted by |
+|---|---|
+| My own egg; an egg of a stranger of my kind; an egg of another home. An egg that is stolen or adopted keeps its mother's home | Throwing out strangers' eggs, Raiders (twice), Budding, Swarming, Nest parasite |
+| A notice that takes two kinds at once: "a bigger male", "a young one of my family", "family older than me" | Contests, Feeding young, Herd led by its elders |
+| A single animal that is known: "a familiar one" | Neighbours and strangers |
+| Another creature's state: tired, not carrying, fighting ("my Ally one fighting") | A larder of living prey, Snickets, Passing food along, Joining a friend's fight |
+| The edge of my own marks | Patrolling a border |
+| A form tied to a sex or to a stage of life; a change of sex; looking like the other sex | Tiny clinging mate, Sex change, Sneaks, three presets |
+| A small bite that feeds a rider without killing its carrier | Rider, A parasite |
+| Something that founds a new home | Founding a new nest, Budding, Swarming |
+| A louder call from a stronger instinct | Graded alarm |
+| Food that drifts in a current; food that ripens in store; slime that dries; coarse food that needs a big body | Feeding in a current, Blibs, A larder that ripens, Slime body, Bulk grazer |
+| Bodies that can be walked over | Living chains |
+| Harm from the dead | Removing the dead |
+| High ground that gives longer sight; a gap too narrow to pass | Sentinel group, Toll gates |
+| Laying without a mate when none is found | Breeding alone |
+
+**E. The presets.** All twenty have a whole brain; fifteen pass. Most need nine to eighteen instincts. In about a dozen places a preset's sheet and its description disagree, and four of them break the preset: Pipkins has a voice and no ears; Snickets is too big to count any adult of the cast as prey, and its sting is at the rear; Pipkins probes without claws and Scrumps eats nuts without a beak; Glumps has no sense but touch. For five that pass (Nubbins, Fibs, Splodges, Clonks, Yips) it has not been checked that the count comes from the trick the description names.
+
+**F. Sources too vague to write.** Castes and Division of labour give no instincts at all. Cheating gives no program. "Choose the best", "hunting roles by signal", "treat as my own" and "hold a territory" do not say what is done. Each agent's report lists its own.
+
+### The open findings from section 2
+
+- **Pointing** is settled: followers that watch a dance which points reach the food, 3.8 of 4 against 1.2 when it does not point ("Pointing the way").
+- **One breeder with helpers** pays in one setting (above) and fails in six others. To settle with the rules in C.
+- **Tight and medium wandering,** and **mating each time,** are still open.

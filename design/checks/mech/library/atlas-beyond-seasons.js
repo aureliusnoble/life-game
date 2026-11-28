@@ -412,7 +412,7 @@ const HIVE = `
 // a home of one breeder and five workers about a patch of food. The breeder dies part of the way through. The count is what the home has gained at the end
 function hive(text, s, o) { const w = new World(160, s, { light: 1 }); w.patch('plant', 80, 80, 22, { cap: 5, rate: 0.05, wear: 0 }); const kind = kindOf('Hive', text, {}, { grown: 2500, forms: { breeder: { sheet: { brood: 0.6 } }, worker: { sheet: {} } } }), q = spawn(w, kind, { x: 80, y: 80, energy: 0.9, form: 'breeder', home: 1 }), cs = [q];
   for (let i = 0; i < 5; i++) cs.push(spawn(w, kind, { x: 72 + i * 4, y: 86, energy: 0.9, form: 'worker', home: 1 })); run(w, o.dies); MIND.die(w, q, null); const before = w.creatures.length + eggsOf(w, 'Hive'); run(w, o.after); return w.creatures.length + eggsOf(w, 'Hive') - before; }
-entry({ name: 'A queen\'s mark', from: DRAFT5, unit: 'eggs and young gained in the 900 beats after the breeder dies', atLeast: 4,
+entry({ name: 'A queen\'s mark', from: DRAFT5, unit: 'eggs and young gained in the 600 beats after the breeder dies', atLeast: 4,
   says: 'The breeder marks the home, and while the workers can smell her mark they do not lay. When she dies the mark fades, and they begin',
   text: `
     # Species: breeds alone; brood mix: worker 1
@@ -436,9 +436,9 @@ entry({ name: 'A queen\'s mark', from: DRAFT5, unit: 'eggs and young gained in t
     Worker
       always → lay` },
   note: 'The mark does what it says: the workers lay once the breeder is dead and her mark has faded, and a home whose workers never lay gains nothing. But a home where every one lays from the start gains as much. Holding the workers back has no gain of its own in the rig: the open finding on one breeder with helpers, again.',
-  run: (text, s) => hive(text, s, { dies: 600, after: 900 }) });
+  run: (text, s) => hive(text, s, { dies: 600, after: 600 }) });
 
-entry({ name: 'A queen replaced', from: DRAFT5, unit: 'eggs and young gained in the 900 beats after the breeder dies', atLeast: 6,
+entry({ name: 'A queen replaced', from: DRAFT5, unit: 'eggs and young gained in the 600 beats after the breeder dies', atLeast: 6,
   says: 'When the breeder dies her mark fades. A worker that smells no mark slowly changes, grows into a breeder, marks the home herself, and lays',
   text: `
     # Species: breeds alone; brood mix: worker 1
@@ -460,7 +460,7 @@ entry({ name: 'A queen replaced', from: DRAFT5, unit: 'eggs and young gained in 
       always → mark "Queen"
       always → lay` },
   note: 'The source writes smell no "Queen". The reader does not take "no" with a quoted mark; it has to be written smell no my kind\'s mark Queen. The row "mark Queen, only when Heir" is added so that the first worker to change stops the others; without it every worker changes, since a mood that is for life cannot be calmed once it is on.',
-  run: (text, s) => hive(text, s, { dies: 300, after: 900 }) });
+  run: (text, s) => hive(text, s, { dies: 300, after: 600 }) });
 
 entry({ name: 'Soldiers after an attack', from: DRAFT5, unit: 'eggs and young of the home after three raids', atLeast: 6,
   says: 'When strangers come the adults mark the home with alarm. Young that smell it grow up as soldiers, with jaws, and the next raid is met',
