@@ -114,7 +114,7 @@ entry({ name: 'Nubbins', from: FROM, unit: 'Nubbins and eggs after 1300 beats, f
     always → lay
     always → wander` },
   also: { unit: 'eggs laid by workers that turned queen after the queen died', atLeast: 1, run: (text, s) => nubbins(text, s).heir },
-  note: 'The setting kills the queen at beat 300, in both versions. The egg raider is one Fidget. The sheet has no scent gland, so the queen mark is an ordinary mark; it is set to fade soon, or the colony would not know she was gone. The guard\'s sting is the body of its form. A worker that has begun to turn marks as a queen at once, or several turn together. The second count is the trick itself: workers that turned queen laid 78 eggs a run, on ten maps of ten, and with the three rows for it taken out the colony ends at 23 and not 96. Two or three workers turn in most runs, not one.',
+  note: 'The setting kills the queen at beat 300, in both versions. The egg raider is one Fidget. The sheet has no scent gland, so the queen mark is an ordinary mark; it is set to fade soon, or the colony would not know she was gone. The guard\'s sting is the body of its form. A worker that has begun to turn marks as a queen at once, or several turn together. The second count is the trick itself: workers that turned queen laid 48 eggs a run, on ten maps of ten, and with the three rows for it taken out the colony ends at 23 and not 69. Two or three workers turn in most runs, not one.',
   run: (text, s) => nubbins(text, s).all });
 
 entry({ name: 'Lollops', from: FROM, unit: 'Lollops alive on the winter ground after 1400 beats, of a herd of 6', atLeast: 4,

@@ -33,9 +33,9 @@
   "says": "A female ready to lay goes under cover, settles if nothing big is about, lays and scents the place; later females follow the scent and lay beside her, so one patch becomes the nesting ground",
   "unit": "females of twelve that lay in the busiest of six patches",
   "gap": null,
-  "note": "Fails as written, and not in the way the document's own test first did (moods that never filled). \"see cover → approach\" stops an animal about two steps outside the edge of the cover: approach stops on arrival, and arrival at a place is measured to its edge. It is then never covered, never Settled and never lays. After 2400 beats 85 of 120 females stood within three steps of a patch, still gravid (107 of 120 without the scent rows). Those that did lay had wandered into a patch before they were gravid. The scent rows seem to pay for the wrong reason: approach to a scent has no arrival, so it carries a female on into the cover. The document counted the share of later eggs in the busiest patch (45 in a hundred with the scent, 36 without). That share is not used here, because three maps in ten had no eggs at all.",
-  "settled": null,
-  "why": null,
+  "note": "Each female leaves one mark, as she lays. With the first setting and scent glands alone it was 4 of twelve against 2.8",
+  "settled": "fair setting",
+  "why": "It failed because an approach to cover stopped outside it; that is put right. Three things in the setting were also unfair to the scent. The females had no scent glands, so a mark reached 40 steps where the patches lay 50 from the start. They wandered for up to 1300 beats before coming into lay, and so began anywhere. And each came into lay before the one before had laid. They now have scent glands, the patches are 40 steps out, and they come to the middle one at a time, 200 beats apart. All twelve lay in one patch, against four without the scent rows.",
   "text": "\n    Mood\n      Settled: lingers briefly, kicks in high\n    see cover → approach                   only when gravid\n    feel covered → raise Settled (slowly)  only when gravid\n    see bigger creature → calm Settled (quickly)\n    see bigger creature → move away (strong)\n    feel gravid → lay                      only when Settled\n    feel gravid → mark \"Nest\"              only when Settled\n    smell \"Nest\" → approach (strong)       only when gravid\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -43,13 +43,13 @@
   "over": [],
   "lines": 8,
   "moods": 1,
-  "with": 3.8,
-  "does": false,
+  "with": 12,
+  "does": true,
   "against": {
-   "no scent rows": 3.6
+   "no scent rows": 4
   },
-  "pays": false,
-  "pass": false
+  "pays": true,
+  "pass": true
  },
  {
   "name": "Choosing a target",
@@ -58,9 +58,9 @@
   "says": "Each hunter fixes on one of the shoal and runs to where that one is going, and is not drawn off by whichever comes nearer",
   "unit": "prey caught of 16 in 1000 beats",
   "gap": null,
-  "note": "Fails as written: locking on catches half of what taking the nearest does, where the document's own test had it a tenth better. A Bond is dropped only when its mood has faded to nothing, and here the mood is raised by any prey in sight, so a hunter stays bound to the one it has killed for as long as it can see the shoal. On these maps a hunter spent one beat in six bound to a dead animal (one in four with three hunters and twenty-four prey), and it does nothing meanwhile. Two things are as the document found: heading off the nearest does a little better than approaching it, and picking a lone one does worst. Catches are fewer than in the document's test: 3 or 4 of 16 here, 10 to 12 of 24 there.",
-  "settled": null,
-  "why": null,
+  "note": "Two things are as the document found: heading off the nearest does a little better than approaching it, and picking a lone one does worst. Catches are fewer than in the document's test: 3 or 4 of 16 here, 10 to 12 of 24 there",
+  "settled": "cut",
+  "why": "Locking on to one of the shoal catches no more than heading off whichever is nearest (3.7 of 16 against 4.1), now that a bond leaves the dead. Nothing in the rules could make it better: a hunter sees every one of the shoal exactly, so the nearest is always at least as easy to reach as the one it chose. The same would hold in the game unless a hunter among many moving bodies aims worse, a confusion rule the design does not have.",
   "text": "\n    Mood\n      Chasing: Bond, lingers a while\n    see smaller creature → raise Chasing (quickly)\n    see my Chasing one → head off (strong)\n    touch smaller creature → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],

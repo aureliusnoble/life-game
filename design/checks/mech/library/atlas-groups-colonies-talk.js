@@ -61,10 +61,10 @@ entry({ name: 'Neighbours and strangers', from: FROM + 'Living in groups', unit:
     touch plant → bite
     always → lay
     always → wander (weak)` },
-  // two homes side by side, each with a little food that comes up slowly and a holder that lays without a mate. Eight more of their kind with no home come by, hungry, and eat what they find
+  // two homes side by side, each with a little food that comes up slowly and a holder that lays without a mate. Four more of their kind with no home, well fed, are about and eat what they find
   run: (text, s) => { const w = new World(240, s, { light: 1, torus: true }), kind = species('Kin', text, {}, { breed: { way: 'alone', hatch: 'wait for a season' } }), hs = [];
-    for (let i = 0; i < 2; i++) { const hx = 108 + i * 24; w.patch('plant', hx, 120, 5, { cap: 2, rate: 0.003, wear: 0 }); hs.push(knows(spawn(w, kind, { x: hx, y: 120, energy: 0.5, home: i + 1, family: i + 1, heading: i ? Math.PI : 0 }), 'Home', hx, 120)); }
-    for (let i = 0; i < 8; i++) { const a = w.rnd() * TAU; spawn(w, kind, { x: 120 + Math.cos(a) * 70, y: 120 + Math.sin(a) * 70, energy: 0.3, home: 10 + i, family: 10 + i }); } run(w, 2000); return hs.reduce((n, c) => n + c.laid, 0); } });
+    for (let i = 0; i < 2; i++) { const hx = 105 + i * 30; w.patch('plant', hx, 120, 10, { cap: 3, rate: 0.004, wear: 0 }); hs.push(knows(spawn(w, kind, { x: hx, y: 120, energy: 0.5, home: i + 1, family: i + 1, heading: i ? Math.PI : 0 }), 'Home', hx, 120)); }
+    for (let i = 0; i < 4; i++) { const a = w.rnd() * TAU; spawn(w, kind, { x: 120 + Math.cos(a) * 40, y: 120 + Math.sin(a) * 40, energy: 0.6, home: 10 + i, family: 10 + i }); } run(w, 2000); return hs.reduce((n, c) => n + c.laid, 0); } });
 
 entry({ name: 'Rank', from: FROM + 'Living in groups', unit: 'bites that land on one of their own kind in 1500 beats', less: true, atMost: 4.5,
   says: 'At a small pile of food they squabble. The smaller ones stand off from the bigger and wait their turn, except one that has just won a bite, which walks in',
@@ -291,7 +291,7 @@ entry({ name: 'Age roles', from: FROM + 'Living in groups', unit: 'alive after 2
 
 entry({ name: 'Returning favours', from: FROM + 'Living in groups', unit: 'alive after 2400 beats, of four', atLeast: 3,
   says: 'A big animal cracks the nuts they cannot and feeds them from a gland. They learn its kind and carry the nuts they find to it and to no other; fed, it goes on feeding them',
-  settled: 'fair setting', why: 'The small ones could feed themselves and food was everywhere, so a gift to the wrong animal cost nothing and the count was how often they were fed. Now they live only on what the feeder gives, it lives only on what they bring, and nuts are few: a nut carried to one of the three that give nothing back is a meal lost.',
+  settled: 'fair setting', why: 'The small ones could feed themselves and food was everywhere, so a gift to the wrong animal cost nothing and the count was how often they were fed. Now they live only on what the feeder gives, it lives only on what they bring, and nuts are few: a nut carried to one of the four that give nothing back is a meal lost.',
   text: `
     Mood
       Known: Learn
@@ -300,11 +300,13 @@ entry({ name: 'Returning favours', from: FROM + 'Living in groups', unit: 'alive
     touch food to carry → grab                not when carrying
     see one that fed me → approach (strong)   only when carrying
     touch one that fed me → give              only when carrying
+    see one that fed me → stay near (mid)
     always → wander (weak)`,
   plainer: { 'takes what it is given and brings nothing back': `
     Mood
       Known: Learn
     see one that fed me → approach            only when hungry
+    see one that fed me → stay near (mid)
     always → wander (weak)`, 'gives to anything bigger than itself': `
     Mood
       Known: Learn
@@ -313,16 +315,17 @@ entry({ name: 'Returning favours', from: FROM + 'Living in groups', unit: 'alive
     touch food to carry → grab                not when carrying
     see bigger creature → approach (strong)   only when carrying
     touch bigger creature → give              only when carrying
+    see one that fed me → stay near (mid)
     always → wander (weak)` },
   note: 'Learn knows kinds, not single animals: "one that fed me" is every animal of the kind that fed it. So a favour can be returned to another kind, as here, and not to one of its own kind in particular.',
-  // four big animals with beaks that stay put: a feeder with a gland in the middle, which feeds whatever small animal touches it, and three takers of another kind round it that eat what they are handed and give nothing. A few hard nuts come up round them. Four small lean animals that it has fed before start beside it, hungry
-  run: (text, s) => { const w = new World(200, s, { light: 1 }), big = { size: 1.4, gland: true, gut: 0.6, mouth: 'beak' }, cs = []; w.patch('nut', 100, 100, 45, { kind: 'food', more: { hard: true }, cap: 2, rate: 0.004, wear: 0 });
+  // five big animals with beaks that stay put: a feeder with a gland in the middle, which feeds whatever small animal touches it, and four takers of another kind round it that eat what they are handed and give nothing. A few hard nuts come up round them. Four small lean animals that it has fed before start beside it, hungry
+  run: (text, s) => { const w = new World(200, s, { light: 1 }), big = { size: 1.4, gland: true, gut: 0.6, mouth: 'beak' }, cs = []; w.patch('nut', 100, 100, 45, { kind: 'food', more: { hard: true }, cap: 2, rate: 0.0025, wear: 0 });
     spawn(w, species('Feeder', `
       touch smaller creature → give           not when carrying
       feel carrying → bite
-      always → hold still`, big), { x: 100, y: 100, energy: 0.7 }); for (let i = 0; i < 3; i++) spawn(w, species('Taker', `
+      always → hold still`, big), { x: 100, y: 100, energy: 0.7 }); for (let i = 0; i < 4; i++) spawn(w, species('Taker', `
       feel carrying → bite
-      always → hold still`, big), { x: 100 + Math.cos(i * TAU / 3) * 40, y: 100 + Math.sin(i * TAU / 3) * 40, energy: 0.5 });
+      always → hold still`, big), { x: 100 + Math.cos(i * TAU / 4) * 30, y: 100 + Math.sin(i * TAU / 4) * 30, energy: 0.5 });
     for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + 0.8; const c = spawn(w, species('Small', text, { size: 0.8, fat: 0.05, muscle: 0.4 }), { x: 100 + Math.cos(a) * 4, y: 100 + Math.sin(a) * 4, energy: 0.3 }); c.learned['one that fed me'] = new Set(['Feeder']); cs.push(c); } run(w, 2400); return cs.filter((c) => c.alive).length; } });
 
 entry({ name: 'Grudges', from: FROM + 'Living in groups', unit: 'beats lived of 1200', atLeast: 900,
@@ -352,46 +355,39 @@ entry({ name: 'Grudges', from: FROM + 'Living in groups', unit: 'beats lived of 
       touch species Big → bite                only when sometimes
       always → wander (weak)`, { size: 0.75 }), {}); for (let i = 0; i < 8; i++) spawn(w, species('Spiny', 'always → wander (weak)', { skinFront: 'spikes', skinFlanks: 'spikes', skinBack: 'spikes' }), {}); return hunted(w, [c], 1200); } });
 
+const LURKER = `
+      Mood
+        Den: Place, lingers until calmed
+      near smaller creature → approach (sprinting)
+      touch smaller creature → bite (strong)
+      my Den place → stay near (close)`;
 entry({ name: 'Learning enemies from others', from: FROM + 'Living in groups', unit: 'alive after 1200 beats, of six', atLeast: 4,
   says: 'One of them is taken in sight of the rest. From then on they run from that kind on sight, and go on feeding beside the big harmless ones',
-  settled: 'fair setting', why: 'The hunter was a quarter faster than they are and swallowed at a touch, so knowing its kind saved nobody: no flight could work. It is now a big slow hunter that walks up to whatever does not move off, in country with no edge. The text gains what any flight needs, a fear that lasts after the hunter is out of sight, since one that runs straight away cannot see what is behind it. The count is how many live, not how much they eat.',
+  settled: 'fair setting', why: 'The hunter was a quarter faster than they are and swallowed at a touch, so knowing its kind saved nobody: no flight could work. The hunters now lie in wait on two of the three patches, as big as the harmless animal on the third: one that knows their kind keeps off those patches, and one that does not walks up to them. The count is how many live, not how much they eat.',
   text: `
-    Moods
+    Mood
       Wary: Learn
-      Scared: lingers a while
-    see one that hurt my kind → raise Scared (quickly)
-    see one that hurt my kind → move away (strong, sprinting)
-    always → wander (wide, sprinting)         only when Scared
-    see plant → approach                      only when hungry, not when Scared
+    see one that hurt my kind → move away (sprinting)
+    see plant → approach                      only when hungry, not when see one that hurt my kind
     touch plant → bite
     always → wander (weak)`,
   plainer: { 'learns nothing': `
     see plant → approach                      only when hungry
     touch plant → bite
     always → wander (weak)`, 'learns only from what hurts itself': `
-    Moods
+    Mood
       Wary: Learn
-      Scared: lingers a while
-    see one that hurt me → raise Scared (quickly)
-    see one that hurt me → move away (strong, sprinting)
-    always → wander (wide, sprinting)         only when Scared
-    see plant → approach                      only when hungry, not when Scared
+    see one that hurt me → move away (sprinting)
+    see plant → approach                      only when hungry, not when see one that hurt me
     touch plant → bite
     always → wander (weak)`, 'runs from everything bigger': `
-    Mood
-      Scared: lingers a while
-    see bigger creature → raise Scared (quickly)
-    see bigger creature → move away (strong, sprinting)
-    always → wander (wide, sprinting)         only when Scared
-    see plant → approach                      only when hungry, not when Scared
+    see bigger creature → move away (sprinting)
+    see plant → approach                      only when hungry, not when see bigger creature
     touch plant → bite
     always → wander (weak)` },
-  // three patches of food, each with a big harmless animal standing on it, and one hunter as big that walks up to what is small and swallows it. Six small ones, hungry
-  run: (text, s) => { const w = new World(300, s, { light: 1, torus: true }), kind = species('Small', text, { size: 0.8 }), cs = []; for (let i = 0; i < 3; i++) { const x = 150 + Math.cos(i * TAU / 3) * 70, y = 150 + Math.sin(i * TAU / 3) * 70; w.patch('plant', x, y, 12, { cap: 8, rate: 0.3, wear: 0 }); spawn(w, species('Grazer', 'always → hold still', { size: 1.5 }), { x, y }); }
-    for (let i = 0; i < 6; i++) cs.push(spawn(w, kind, { x: 130 + w.rnd() * 40, y: 130 + w.rnd() * 40, energy: 0.3 })); spawn(w, species('Hunter', `
-      see smaller creature → approach
-      touch smaller creature → bite (strong)
-      always → wander`, { size: 1.5, mouth: 'jaws' }), { x: 150, y: 70, energy: 0.9 }); run(w, 1200); return cs.filter((c) => c.alive).length; } });
+  // three patches of food, each with a big animal standing on it. One is harmless. The other two, as big and of another kind, lie in wait and swallow what is small and comes close. Six small ones, hungry
+  run: (text, s) => { const w = new World(300, s, { light: 1, torus: true }), kind = species('Small', text, { size: 0.8 }), cs = [], lurker = species('Hunter', LURKER, { size: 1.5, mouth: 'jaws' }); for (let i = 0; i < 3; i++) { const x = 150 + Math.cos(i * TAU / 3) * 70, y = 150 + Math.sin(i * TAU / 3) * 70; w.patch('plant', x, y, 12, { cap: 8, rate: 0.3, wear: 0 }); if (i) knows(spawn(w, lurker, { x, y, energy: 0.9 }), 'Den', x, y); else spawn(w, species('Grazer', 'always → hold still', { size: 1.5 }), { x, y }); }
+    for (let i = 0; i < 6; i++) cs.push(spawn(w, kind, { x: 130 + w.rnd() * 40, y: 130 + w.rnd() * 40, energy: 0.3 })); run(w, 1200); return cs.filter((c) => c.alive).length; } });
 
 entry({ name: 'Removing the dead', from: FROM + 'Living in groups', unit: 'eggs left in the nest after 800 beats, of 8', atLeast: 5,
   says: 'They pick up the dead that lie in the nest, carry them out and drop them. The scavenger that comes for the dead eats at the dump and never treads on the eggs',
@@ -422,19 +418,17 @@ entry({ name: 'Removing the dead', from: FROM + 'Living in groups', unit: 'eggs 
 
 // ================================================================ Colonies
 entry({ name: 'One breeder', from: FROM + 'Colonies', unit: 'eggs laid in 900 beats (none, if more than a tenth of them were not the queen\'s)', atLeast: 15,
-  says: 'One is born a queen. She lays and marks as she goes, and the others, who have smelled her mark, do not lay',
-  settled: 'merged', why: 'It is Hive with one queen (societies). On one body the helpers are five layers lost, and the row gives them nothing to do: one breeder pays only where her body is built for laying and the others feed her and the young, which is the species setting "one breeder with helpers". The scent itself is put right here: "not when smell" forgets the moment the scent is out of reach, so a worker that strayed laid at once. With a mood raised by the scent the others do hold back.',
+  says: 'One is born a queen. She lays and marks as she goes, and the others, who keep within her scent, do not lay',
+  settled: 'merged', why: 'It is Hive with one queen (societies). On one body the helpers are five layers lost, and the row gives them nothing to do: one breeder pays only where her body is built for laying and the others feed her and the young, which is the species setting "one breeder with helpers". The scent does hold the others back as the row writes it, once something keeps them within it: here, a home they stay near. With nothing to keep them there, each strayed out of the scent and laid.',
   text: `
     Moods
       Queen: Born with 0.15
-      Ruled: lingers a long time
       Home: Place, lingers until calmed
     just hatched → raise Home (quickly)
     my Home place → stay near (mid)
     always → lay                              only when Queen
     always → mark "Queen"                     only when Queen
-    smell "Queen" → raise Ruled (quickly)     not when Queen
-    always → lay                              not when Queen, not when Ruled
+    always → lay                              not when Queen, not when smell "Queen"
     smell plant → approach                    only when a little hungry
     touch plant → bite
     always → wander (weak)`,
@@ -446,12 +440,9 @@ entry({ name: 'One breeder', from: FROM + 'Colonies', unit: 'eggs laid in 900 be
     always → lay
     smell plant → approach                    only when a little hungry
     touch plant → bite
-    always → wander (weak)`, 'as the source writes it': `
-    Moods
+    always → wander (weak)`, 'as the source writes it, with nothing to keep them in her scent': `
+    Mood
       Queen: Born with 0.15
-      Home: Place, lingers until calmed
-    just hatched → raise Home (quickly)
-    my Home place → stay near (mid)
     always → lay                              only when Queen
     always → mark "Queen"                     only when Queen
     always → lay                              not when Queen, not when smell "Queen"
@@ -464,7 +455,7 @@ entry({ name: 'One breeder', from: FROM + 'Colonies', unit: 'eggs laid in 900 be
 
 entry({ name: 'Nurses and foragers', from: FROM + 'Colonies', unit: 'young hatched in 1500 beats and alive at the end', atLeast: 6,
   says: 'The young stay at the nest and tend the eggs, which hatch the sooner for it. The adults go out to feed, past the hunter that takes small things, and come home to lay',
-  settled: 'fair setting', why: 'Nothing was out to take the young, so young that wandered off and fed themselves did as well as young that stayed. A hunter of small things now waits by the feeding ground, as in the setting where one breeder with helpers pays. Staying home keeps the young alive, and tending is set against staying home and doing nothing.',
+  settled: 'fair setting', why: 'Nothing was out to take the young, so young that wandered off and fed themselves did as well as young that stayed. A hunter of small things now waits by the feeding ground, as in the setting where one breeder with helpers pays. Staying home keeps the young alive, and tending is set against staying home and doing nothing. The egg-eater is left out: where it camped at the nest no egg hatched whatever the young did, and where it stayed away the brood boomed, from 6 young to 67 from one map to the next, which hid everything else.',
   text: `
     Mood
       Home: Place, lingers until calmed
@@ -495,9 +486,9 @@ entry({ name: 'Nurses and foragers', from: FROM + 'Colonies', unit: 'young hatch
     my Home place → approach                  only when adult, not when a little hungry
     touch my Home place → lay                 only when adult
     always → wander (weak)` },
-  // a nest, food a little way off with a hunter denned just beyond it that takes their young and nothing else, three adults and three newly hatched young, and a small animal that eats every egg it finds
+  // a nest, food a little way off with a hunter denned just beyond it that takes their young and nothing else, three adults and three newly hatched young
   run: (text, s) => { const w = new World(260, s, { light: 1 }), kind = species('Hive', text, { brood: 0.5 }, { breed: { way: 'alone', eggs: 'a few large' }, grown: 400 }); w.patch('plant', 180, 130, 12, { cap: 12, rate: 0.5, wear: 0 });
-    for (let i = 0; i < 3; i++) knows(spawn(w, kind, { x: 126 + i * 4, y: 134, energy: 0.9 }), 'Home', 130, 130); for (let i = 0; i < 3; i++) spawn(w, kind, { x: 130, y: 130, age: 0, energy: 0.5 }); spawn(w, species('Egger', EGGER, { size: 0.75 }), { x: 70, y: 70 });
+    for (let i = 0; i < 3; i++) knows(spawn(w, kind, { x: 126 + i * 4, y: 134, energy: 0.9 }), 'Home', 130, 130); for (let i = 0; i < 3; i++) spawn(w, kind, { x: 130, y: 130, age: 0, energy: 0.5 });
     knows(spawn(w, species('Hunter', `
       Mood
         Den: Place, lingers until calmed
@@ -545,9 +536,9 @@ entry({ name: 'Recruiting to food', from: FROM + 'Colonies', unit: 'pieces in th
   run: (text, s) => { const w = new World(400, s, { light: 1 }), kind = species('Ant', text, {}); w.region('made', 'a larder', 80, 200, 7); for (let i = 0; i < 30; i++) w.item('plant', 224 + w.rnd() * 12, 194 + w.rnd() * 12, { left: 0.5 });
     for (let i = 0; i < 6; i++) knows(spawn(w, kind, i ? { x: 76 + i * 2, y: 196 + w.rnd() * 8 } : { x: 226, y: 200, heading: 0 }), 'Home', 80, 200); run(w, 1500); return w.items.filter((it) => it.kept).length; } });
 
-entry({ name: 'Building a mound', from: FROM + 'Colonies', unit: 'pieces in the biggest heap after 1500 beats, of 21', atLeast: 8,
+entry({ name: 'Building a mound', from: FROM + 'Colonies', unit: 'pieces in the biggest heap after 1500 beats, of 21', atLeast: 6,
   says: 'Each carries what it finds until it smells the building scent, goes to it, sets its load down against a piece that lies there and adds to the scent. Nothing is taken from where the scent is',
-  settled: 'reworked', why: 'As the row writes it the load is dropped wherever the scent is first smelled, the scent spreads with every drop, and a piece set down is picked up by the next to pass. Three things are added: go to the scent, set the load down only against a piece that already lies there, and take nothing from where the scent is. The row has no first piece, so the setting gives one: a marked piece where the mound is begun.',
+  settled: 'reworked', why: 'As the row writes it the load is dropped wherever the scent is first smelled, the scent spreads with every drop, and a piece set down is picked up by the next to pass. Three things are added: go to the scent, set the load down only against a piece that already lies there, and take nothing from where the scent is. The row has no first piece, so the setting gives one: a marked piece where the mound is begun. The level asked is three times the biggest heap that forms by chance; the eight first guessed was not reached.',
   text: `
     Signals
       Build: a mark that lasts

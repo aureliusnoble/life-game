@@ -4,9 +4,9 @@
   "group": "presets",
   "from": "presets.md, section 3",
   "says": "Workers scrape lichen and feed the queen in the crevice, who lays. Guards sting whatever comes near. When she dies her mark fades, one worker slowly becomes a queen, a male finds her, and the laying begins again",
-  "unit": "Nubbins and eggs after 1600 beats, from 7; the queen dies at beat 300",
+  "unit": "Nubbins and eggs after 1300 beats, from 7; the queen dies at beat 300",
   "gap": null,
-  "note": "The setting kills the queen at beat 300, in both versions. The egg raider is one Fidget. The sheet has no scent gland, so the queen mark is an ordinary mark; it is set to fade soon, or the colony would not know she was gone. The guard's sting is the body of its form. A worker that has begun to turn marks as a queen at once, or several turn together. The second count is the trick itself: workers that turned queen laid 78 eggs a run, on ten maps of ten, and with the three rows for it taken out the colony ends at 23 and not 96. Two or three workers turn in most runs, not one.",
+  "note": "The setting kills the queen at beat 300, in both versions. The egg raider is one Fidget. The sheet has no scent gland, so the queen mark is an ordinary mark; it is set to fade soon, or the colony would not know she was gone. The guard's sting is the body of its form. A worker that has begun to turn marks as a queen at once, or several turn together. The second count is the trick itself: workers that turned queen laid 48 eggs a run, on ten maps of ten, and with the three rows for it taken out the colony ends at 23 and not 69. Two or three workers turn in most runs, not one.",
   "settled": null,
   "why": null,
   "text": "Mood\n  Heir: For life queen, lingers until calmed\nSignals\n  Queen: a mark that fades soon\nsmell lichen → approach                    only when a little hungry\ntouch lichen → bite\nsmell \"Queen\" → calm Heir (quickly)\nsmell no \"Queen\" → raise Heir (slowly)     only when sometimes\nalways → mark \"Queen\"                      only when Heir\ntouch form queen → give                    not when hungry\nsee a crevice → stay near                  not when a little hungry\nalways → wander (weak)\nQueen\n  always → mark \"Queen\"\n  always → lay\n  touch male → mate                        only when fertile\nMale\n  see form queen → approach                only when fertile\n  touch form queen → mate                  only when fertile\nGuard\n  near creature → approach (sprinting)\n  touch creature → sting",
@@ -16,10 +16,10 @@
   "over": [],
   "lines": 15,
   "moods": 1,
-  "with": 95.7,
+  "with": 69,
   "does": true,
   "against": {
-   "only eating what it touches, wandering and breeding": 5.6
+   "only eating what it touches, wandering and breeding": 6.7
   },
   "pays": true,
   "pass": true
@@ -54,7 +54,7 @@
   "group": "presets",
   "from": "presets.md, section 3",
   "says": "They smell smoke and go toward it, keep back from the flames, wait on the burnt ground, and are there when the new growth seeds. Then they breed fast. From anything big they dig in and hide",
-  "unit": "Frizzles and eggs after 1500 beats, from 4; a fire burns a far patch of heath at the start",
+  "unit": "Frizzles and eggs after 1300 beats, from 4; a fire burns a far patch of heath at the start",
   "gap": null,
   "note": "New growth grows nothing by itself in the rig, so the setting seeds the burnt patch when it comes back. No hunter is in this setting, so the rows for burrowing are written and do not run; spikes are the body's. The sheet as settled has a large brood organ: \"fast\" is how it breeds, in both versions.",
   "settled": null,
@@ -66,7 +66,7 @@
   "over": [],
   "lines": 13,
   "moods": 1,
-  "with": 210.8,
+  "with": 107.5,
   "does": true,
   "against": {
    "only eating what it touches, wandering and breeding": 0.7
@@ -79,7 +79,7 @@
   "group": "presets",
   "from": "presets.md, section 3",
   "says": "A shoal that grazes weed by day, freezes when something big is in sight and all night long, bolts only when bitten, and spawns together at dusk",
-  "unit": "Glimps, young and eggs after three days, from 6, with a Glump in the lake",
+  "unit": "Glimps, young and eggs after two days, from 6, with a Glump in the lake",
   "gap": null,
   "note": "What pays here is keeping still: the Glump has no eyes and feels only what moves. Spawning together at dusk is there to be seen and is not shown to pay by itself; nothing in this lake eats eggs. \"The same night\" is every dusk on which any of them is ready, since the rig has no rarer cue they could share.",
   "settled": null,
@@ -91,10 +91,10 @@
   "over": [],
   "lines": 14,
   "moods": 3,
-  "with": 46.6,
+  "with": 35.4,
   "does": true,
   "against": {
-   "only eating what it touches, wandering and breeding": 5.9
+   "only eating what it touches, wandering and breeding": 10.6
   },
   "pays": true,
   "pass": true
