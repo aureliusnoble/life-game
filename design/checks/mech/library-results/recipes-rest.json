@@ -1,0 +1,76 @@
+[
+ {
+  "name": "Choosy courtship",
+  "group": "recipes-rest",
+  "from": "neural-blocks.md, section 11",
+  "says": "A fertile female calls; males come, and some of them display. She is slowly charmed by one that displays close to her, and mates with that one and no other",
+  "unit": "matings in a hundred that go to males that display",
+  "gap": null,
+  "note": null,
+  "text": "\n    Mood\n      Charmed: Bond, lingers briefly, kicks in high\n    see plant → approach                    only when hungry\n    touch plant → bite\n    always → wander (weak)\n    Female\n      feel fertile → call \"Here\"\n      near male showing → raise Charmed (slowly)\n      touch my Charmed one → mate           only when Charmed\n    Male\n      hear \"Here\" → approach\n      see female → approach\n      see female → show red\n      touch female → mate",
+  "written": true,
+  "notes": [],
+  "fits": true,
+  "over": [],
+  "lines": 10,
+  "moods": 1,
+  "with": 58.88888888888889,
+  "does": false,
+  "against": {
+   "a female that accepts any male at once": 48.58177793551446,
+   "one charmed by any displaying male in sight": 46.27458162752281,
+   "one charmed only by a displaying male close by": 42.66666666666667
+  },
+  "pays": false,
+  "pass": false
+ },
+ {
+  "name": "Nesting ground",
+  "group": "recipes-rest",
+  "from": "neural-blocks.md, section 11",
+  "says": "A female ready to lay goes under cover, settles if nothing big is about, lays and scents the place; later females follow the scent and lay beside her, so one patch becomes the nesting ground",
+  "unit": "later eggs in a hundred that are laid in the busiest patch",
+  "gap": null,
+  "note": null,
+  "text": "\n    Mood\n      Settled: lingers briefly, kicks in high\n    see cover → approach                   only when gravid\n    feel covered → raise Settled (slowly)  only when gravid\n    see bigger creature → calm Settled (quickly)\n    see bigger creature → move away (strong)\n    feel gravid → lay                      only when Settled\n    feel gravid → mark \"Nest\"              only when Settled\n    smell \"Nest\" → approach (strong)       only when gravid\n    always → wander (weak)",
+  "written": true,
+  "notes": [],
+  "fits": true,
+  "over": [],
+  "lines": 8,
+  "moods": 1,
+  "with": 52.916666666666664,
+  "does": true,
+  "against": {
+   "no scent rows": 15
+  },
+  "pays": true,
+  "pass": true
+ },
+ {
+  "name": "Choosing a target",
+  "group": "recipes-rest",
+  "from": "neural-blocks.md, section 11",
+  "says": "Each hunter fixes on one of the shoal and runs to where that one is going, and is not drawn off by whichever comes nearer",
+  "unit": "prey caught of 24 in 1500 beats",
+  "gap": null,
+  "note": null,
+  "text": "\n    Mood\n      Chasing: Bond, lingers a while\n    see smaller creature → raise Chasing (quickly)\n    see my Chasing one → head off (strong)\n    touch smaller creature → bite\n    always → wander (weak)",
+  "written": true,
+  "notes": [],
+  "fits": true,
+  "over": [],
+  "lines": 4,
+  "moods": 1,
+  "with": 24,
+  "does": true,
+  "against": {
+   "approach the nearest": 24,
+   "approach a lone one": 24,
+   "lock on to one and approach it": 24,
+   "head off the nearest": 24
+  },
+  "pays": false,
+  "pass": false
+ }
+]
