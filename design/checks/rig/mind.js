@@ -25,7 +25,7 @@ const I = (when, act, o = {}) => { const verb = VERBS.find((v) => act === v || a
     only: (o.only || []).map(cond), not: (o.not || []).map(cond), more: (o.more || []).map(cond), less: (o.less || []).map(cond), habit: !!o.habit }; };
 
 // ---- a creature
-function spawn(w, sp, o = {}) { const br = sp.breed = Object.assign({}, BREED, sp.breed), rnd = w.rnd, a = o.heading ?? rnd() * TAU, form = o.form || null, F = form && sp.forms && sp.forms[form];
+function spawn(w, sp, o = {}) { const br = sp.breed = Object.assign({}, BREED, sp.breed); br.mating = br.way === 'one breeder with helpers' ? 'once and lay for life' : 'each time'; /* keeping what she was given is not a free choice: it belongs to the one breeder of a home. Everywhere else it was always the better setting */ const rnd = w.rnd, a = o.heading ?? rnd() * TAU, form = o.form || null, F = form && sp.forms && sp.forms[form];
   if (!sp.B) sp.B = bodyOf(sp.sheet); const B = F ? (F.B || (F.B = bodyOf(Object.assign({}, sp.sheet, F.sheet)))) : sp.B, brain = (F && F.brain) || sp.brain, grown = Math.round((sp.grown || 500) / B.tempo), old = Math.max(Math.round((sp.old || 8000) / B.tempo), grown * 4); /* however long it takes to grow up, it has a life after that */
   const c = { id: w.nextId++, kind: sp.kind, sp, brain, B, form, tag: o.tag || sp.kind, x: o.x ?? rnd() * w.size, y: o.y ?? rnd() * w.size, hx: Math.cos(a), hy: Math.sin(a), wx: Math.cos(a), wy: Math.sin(a), vx: 0, vy: 0, spd: 0, pace: 'normal', side: rnd() < 0.5 ? 1 : -1,
     age: o.age ?? grown, grown, old, sz: B.size, hp: B.hp, hpMax: B.hp, store: B.store, energy: (o.energy ?? 0.7) * B.store, stamina: 1, tired: false, heat: 0, alive: true,
@@ -222,7 +222,7 @@ function live(w, c) { const B = c.B, br = c.sp.breed, x = c.x, y = c.y, adult = 
   if (c.regrow && w.t > c.regrow) { c.shedDone = false; c.regrow = 0; } if (c.belly > 0) c.belly--; if (c.hiding > 0) c.hiding--; if (c.resting > 0) c.resting--; if (c.headDown > 0) c.headDown--; if (c.glowing > 0) c.glowing--;
   for (const k of ['biteCool', 'stingCool', 'inkCool', 'callCool', 'markCool']) if (c[k] > 0) c[k]--;
   const breeder = br.way !== 'one breeder with helpers' || c.form === (br.breeder || 'breeder') || c.breeder || c.sex === 'male';
-  c.fertile = adult && !c.asleep && !c.spent && breeder && c.energy > 0.5 * c.store && (c.nextMate || 0) <= w.t && c.nextLay <= w.t && !c.gravid && (!br.season || w.season === br.season);
+  c.fertile = adult && !c.asleep && !c.spent && breeder && c.energy > 0.5 * c.store && (c.nextMate || 0) <= w.t && c.nextLay <= w.t && !c.gravid && (!br.season || w.season === br.season) && !(br.mating === 'once and lay for life' && c.mated && c.sex !== 'male');      // one that keeps what she was given does not come into season again, and draws no more suitors or gifts
   if (c.gravid && br.where === 'kept inside until they hatch' && w.t >= c.gravid + 200 / B.tempo && !c.brain.instincts.some((i) => i.act === 'lay')) lay(w, c, null);
   if (c.hp <= 0) die(w, c, null); }
 

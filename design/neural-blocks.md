@@ -960,7 +960,7 @@ One fixed budget covers body and brain for each form, and it never grows.
 
 ## 21. What the mechanics pass changed
 
-Added 28 November. Every word of the vocabulary was tested alone in the stand-in world (`design/mechanics.md`, section 2), and every behaviour this document promises was then written out and run (section 3 there). The tests changed the rules below. Each is a rule of the game from now on. The vocabulary is now **352 words**: three added, one cut.
+Added 28 November. Every word of the vocabulary was tested alone in the stand-in world (`design/mechanics.md`, section 2), and every behaviour this document promises was then written out and run (section 3 there). The tests changed the rules below. Each is a rule of the game from now on. The vocabulary is now **350 words in 70 families**: three added, three cut.
 
 ### How a brain runs: additions to the rules of section 2
 
@@ -1001,6 +1001,7 @@ Added 28 November. Every word of the vocabulary was tested alone in the stand-in
 | a stranger's egg | **Added.** An egg of my kind that is neither |
 | tired, of another | **Added** to what another is doing: one that is spent, or stung |
 | medium, for wandering | **Cut.** It could not be told from tight |
+| each time; once and lay for life | **Cut** as a species setting (section 9). Mating once was always the better choice, so it is not chosen: the one breeder of a home keeps what she was given, and every other animal mates before each clutch |
 | stranger; of another home | A stranger is neither family nor of my home. One of another home may still be family. Family needs a family to belong to; a mother is family to her young |
 | low water; tide out | Low water is a river or a pool in a dry spell, and has nothing to do with the tide |
 | clinging | Holding on to the ground counts, as well as riding |
@@ -1031,4 +1032,4 @@ Added 28 November. Every word of the vocabulary was tested alone in the stand-in
 
 ### What is still open
 
-Mating each time has not been shown to gain anything over mating once. The second round of step 3.4 is settling the behaviours of sections 11 and 12 that failed; the rows it corrects or cuts will be changed here when it is done.
+The second round of step 3.4 is settling the behaviours of sections 11 and 12 that failed; the rows it corrects or cuts will be changed here when it is done.

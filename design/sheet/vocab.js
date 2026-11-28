@@ -100,7 +100,7 @@
   // ---- settings for the whole species ----
   add('species', 'way of breeding', ['alone', 'in pairs', 'one breeder with helpers', 'both sexes in one', 'splitting'], { sec: 9 });
   add('species', 'brood mix', ['share of each sex and form', 'a rule on the mix'], { sec: 9 });
-  add('species', 'mating', ['each time', 'once and lay for life'], { sec: 9 });
+  /* 'mating' (each time; once and lay for life) was cut by the mechanics pass: mating once was always the better choice, so it is no longer a setting. The one breeder of a home keeps what she was given; every other animal mates before each clutch */
   add('species', 'what breeding costs the parent', ['nothing', 'the mother dies after laying', 'the father dies after mating'], { sec: 9 });
   add('species', 'eggs', ['many small', 'a few large', 'laid', 'kept inside until they hatch', 'hatch at once', 'wait for a season'], { sec: 9 });
   add('species', 'lay once or again', ['once, with everything', 'repeatedly'], { sec: 9 });

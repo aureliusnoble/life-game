@@ -495,7 +495,7 @@ Decided, not changed: the settings of a whole species, the mix of a brood and th
 | **Two kinds in one notice:** "a young one of my home", "male bigger than me". It counts as one of the instinct's two conditions | Contests, Feeding young, Herd led by its elders |
 | **A bond with a state:** "my Ally one fighting" | Joining a friend's fight |
 
-**The vocabulary: 352 words,** three added and one cut.
+**The vocabulary: 350 words in 70 families,** three added and three cut.
 
 | Word | Change | Why |
 |---|---|---|
@@ -503,6 +503,7 @@ Decided, not changed: the settings of a whole species, the mix of a brood and th
 | a stranger's egg | Added | An egg of my kind that is neither. Wanted for throwing out a cuckoo's eggs and for raiding |
 | tired, of another | Added | "See smaller creature tired": one that is spent, or stung |
 | medium, for wandering | **Cut** | It could not be told from tight on 48 maps. The dial has two settings, tight and wide, and wandering with neither word is tight |
+| each time; once and lay for life | **Cut** as a setting | Mating once was always the better choice: 34 more of them against 8 where the male does not last, and 30 against 17 even where males bring a gift of food before each clutch. It is no longer chosen. The one breeder of a home keeps what she was given; every other animal mates before each clutch. This also leaves the tiny clinging mate with something to be for |
 
 **Tests changed,** each because a rule it leaned on was a fault.
 
@@ -512,14 +513,15 @@ Decided, not changed: the settings of a whole species, the mix of a brood and th
 | Gland | Passed on energy made from nothing. The food is now a walk from the young, and the gland pays because nothing is lost in the giving: 2.7 of 6 young alive against 1.8 |
 | Shed | Thirty maps, not ten: rolling also throws off locking jaws, and the two are closer than they were |
 | Wide, tight | Two settings. The far-food setting is shorter, 900 beats: ranging wide gets there sooner, 7.4 bites against 3.2 |
+| The father dies after mating | Run on thirty maps, with mating before each clutch: 4.8 eggs against 3.3 |
 | One breeder with helpers | A new setting: a home a walk from the feeding ground, where a hunter of small things waits; a queen that is mostly brood organ, helpers with a gland, young that stay at home and are fed. It passes on thirty maps, but the gain varies a great deal from map to map; the societies in the library are the fuller test |
 | Pointing (facing while showing) | The follower is given the mood the library's "Pointing the way" found: seeing the dance raises it, and while it lasts the follower ranges wide, which keeps the line. Food two and a half times as far off as they see; thirty maps: 13.1 bites against 4.8 |
 
-**Still open after this round:** mating each time (no advantage over mating once), and the behaviours that still fail, which go to a second round.
+**Still open after this round:** the behaviours that still fail, which go to a second round.
 
 ### The open findings from section 2
 
 - **Pointing** is settled: followers that watch a dance which points reach the food, 3.8 of 4 against 1.2 when it does not point ("Pointing the way").
 - **One breeder with helpers** passes its own test in a new setting (first round of 3.4, above), where the young are in danger at the feeding ground and the queen is mostly brood organ. Most of the societies built on it still fail; they go to the second round.
 - **Tight and medium wandering** is settled: the dial has two settings, tight and wide, and medium is cut.
-- **Mating each time** is still open.
+- **Mating each time** is settled by cutting the choice: mating once belongs to the one breeder of a home (first round of 3.4, above).

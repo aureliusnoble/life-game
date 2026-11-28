@@ -63,7 +63,7 @@ Set for the species in the life-cycle settings (`design/life-cycles.md`), and sh
 | Brood mix | What share of eggs become each sex and each caste, with up to two rules such as "more founders in autumn" or "more soldiers after an attack" | **New** |
 | Who may lay | An instinct with conditions. "Lay, not when I smell the Queen mark" keeps everyone but the queen from laying, for as long as she lives | Exists |
 | Mating | The mate act, which needs both to want it. What makes one willing is its own instincts: a display, a gift of food, a held territory, a Bond | Exists |
-| Keeps what it was given | Mates once and lays for life | **New** |
+| Keeps what it was given | Mates once and lays for life. Since the mechanics pass this is not chosen: it belongs to the one breeder of a home, and every other animal mates before each clutch | **New** |
 | What breeding costs the parent | Nothing; the mother dies after laying; the father dies after mating; the father is eaten | **New** as settings; the last is an instinct |
 | Young forms | A young body that differs from the adult's | Decided: in the first version |
 
@@ -230,7 +230,7 @@ Six additions, and forms (section 9). Section 10 lists further additions found b
 | Home scent: "of my home" | A thing to notice | Every society with more than one group |
 | For life | A mood function, able to carry body parts | Queens that are made, sex change, soldiers on demand, founders with their own bodies |
 | Brood mix, with up to two rules | A species setting | Castes in set shares, skewed sex ratios, raising what the home needs |
-| Keeps what it was given | A species setting | Mate once and lay for life |
+| Keeps what it was given | Part of "one breeder with helpers", not a setting of its own | The one breeder mates once and lays for life |
 | What breeding costs the parent | A species setting | One brood and die; short-lived males |
 | Older or younger, bigger or smaller than me, among my kind | Comparisons | Rank by age or size; elders that lead |
 
