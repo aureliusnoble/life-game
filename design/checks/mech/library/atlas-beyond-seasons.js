@@ -338,4 +338,490 @@ entry({ name: 'A raid on a signal', from: BEYOND, unit: 'eggs the six eat in 120
       see a nest → stay near (close)
       always → mark "Nest"`, { size: 1.25, mouth: 'jaws', eyes: 'stalk' }); spawn(w, guard, { x: 196, y: 200 }); spawn(w, guard, { x: 204, y: 200 });
     const kind = kindOf('Raider', text, { size: 0.8 }), cs = []; for (let i = 0; i < 6; i++) { const a = w.rnd() * TAU, d = 80 + w.rnd() * 60; cs.push(spawn(w, kind, { x: 200 + Math.cos(a) * d, y: 200 + Math.sin(a) * d, energy: 0.6 })); } run(w, 1200); return meals(cs); } });
+
+// ================ Seasons, journeys and societies: hunting, colonies and homes
+const ring = (w, n, x, y, r0, r1, put) => { for (let i = 0; i < n; i++) { const a = w.rnd() * TAU, d = r0 + w.rnd() * (r1 - r0); put(x + Math.cos(a) * d, y + Math.sin(a) * d, i); } };
+const young = (w, cs) => w.creatures.filter((c) => c.kind === cs[0].kind && !cs.includes(c)).length, eggsOf = (w, kind) => w.items.filter((x) => x.kind === 'egg' && x.of === kind).length;
+const EGGER = `
+    see egg → approach
+    touch egg → bite
+    always → wander (weak)`;
+
+entry({ name: 'Hunting from downwind', from: DRAFT5, unit: 'kills of 6 in 900 beats', atLeast: 2, seeds: 20,
+  says: 'On a dark, windy night it creeps up the scent of its prey. It can only smell what is upwind of it, so it always comes from the side its prey cannot smell, and its tongue reaches them before they know',
+  text: `
+    smell smaller creature → approach (creeping)
+    see smaller creature facing me → hold still
+    touch smaller creature → bite
+    always → wander (weak)`,
+  plainer: { 'goes by what it sees, from any side': `
+    see smaller creature → approach (creeping)
+    touch smaller creature → bite
+    always → wander (weak)` },
+  note: 'The plainer version is the same hunter led by its eyes, which see little on a dark night; so this shows a nose at night as much as it shows the wind. A hunter with another sense that works in the dark would be the fairer rival, and needs another body.',
+  // a dark night with a steady wind. Six small prey that bolt from the smell of anything big, which reaches them from upwind at 45 and from any side at 12. The hunter has a tongue, which strikes from farther than that, and swallows them whole
+  run: (text, s) => { const w = new World(260, s, { light: 0.15, torus: true }); w.windy = true; w.wind = [1, 0]; const prey = species('Prey', `
+      Mood
+        Fear: lingers a while
+      smell bigger creature → raise Fear (quickly)
+      smell bigger creature → move away (sprinting)
+      feel Fear → wander (sprinting)
+      always → wander (weak)`, { size: 0.7, length: -0.3 }), ps = []; ring(w, 6, 130, 130, 30, 110, (x, y) => ps.push(spawn(w, prey, { x, y })));
+    spawn(w, kindOf('Stalker', text, { size: 1.5, mouth: 'tongue', eyes: 'forward' }), { x: 130, y: 130, energy: 0.9 }); run(w, 900); return ps.filter((c) => !c.alive).length; } });
+
+entry({ name: 'A colony that lasts one year', from: DRAFT5, unit: 'eggs and young 800 beats into spring', atLeast: 6,
+  says: 'In autumn the brood changes to founders. They lie up through the winter while the food is gone, and in spring each of them digs in and lays',
+  text: `
+    # Species: breeds alone; brood mix: founder 0.1; brood mix: founder 0.9 when autumn
+    smell plant → approach                     only when hungry
+    touch plant → bite
+    always → wander (weak)
+    Founder
+      always → rest                            only when winter
+      always → dig                             only when spring
+      always → lay                             not when winter`,
+  plainer: { 'the same brood all year': `
+    # Species: breeds alone; brood mix: founder 0.1
+    smell plant → approach                     only when hungry
+    touch plant → bite
+    always → wander (weak)
+    Founder
+      always → rest                            only when winter
+      always → dig                             only when spring
+      always → lay                             not when winter`, 'founders that do not lie up': `
+    # Species: breeds alone; brood mix: founder 0.1; brood mix: founder 0.9 when autumn
+    smell plant → approach                     only when hungry
+    touch plant → bite
+    always → wander (weak)
+    Founder
+      always → dig                             only when spring
+      always → lay                             not when winter` },
+  note: 'The source has the founders rest "at my Home place" and the workers die of age. Here the year is cut to 3700 beats, nobody dies of age, and the founders rest where winter finds them. The rule on the brood mix is a species setting, which the notation cannot write.',
+  // a year cut short: 900 beats of autumn with food, 2000 of winter with none, 800 of spring. One founder and three workers at the start
+  run: (text, s) => { const w = new World(200, s, { light: 1 }); for (const season of ['autumn', 'spring']) w.patch('plant', 100, 100, 40, { cap: 16, rate: 0.3, wear: 0, season }); const kind = kindOf('Wasp', text, {}, { grown: 300, forms: { founder: { sheet: { fat: 0.5 } } } }), cs = [spawn(w, kind, { x: 100, y: 100, energy: 0.9, form: 'founder' })]; for (let i = 0; i < 3; i++) cs.push(spawn(w, kind, { x: 94 + i * 6, y: 106, energy: 0.9 }));
+    turn(w, 'autumn'); run(w, 900); turn(w, 'winter'); run(w, 2000); turn(w, 'spring'); const before = w.creatures.length + eggsOf(w, 'Wasp'); run(w, 800); return w.creatures.length + eggsOf(w, 'Wasp') - before; } });
+
+const HIVE = `
+    smell plant → approach                     only when hungry
+    touch plant → bite
+    always → wander (weak)`;
+// a home of one breeder and five workers about a patch of food. The breeder dies part of the way through. The count is what the home has gained at the end
+function hive(text, s, o) { const w = new World(160, s, { light: 1 }); w.patch('plant', 80, 80, 22, { cap: 16, rate: 0.3, wear: 0 }); const kind = kindOf('Hive', text, {}, { grown: 2500, forms: { breeder: { sheet: { brood: 0.6, scent: true } }, worker: { sheet: {} } } }), q = spawn(w, kind, { x: 80, y: 80, energy: 0.9, form: 'breeder', home: 1 }), cs = [q];
+  for (let i = 0; i < 5; i++) cs.push(spawn(w, kind, { x: 72 + i * 4, y: 86, energy: 0.9, form: 'worker', home: 1 })); run(w, o.dies); MIND.die(w, q, null); const before = w.creatures.length + eggsOf(w, 'Hive'); run(w, o.after); return w.creatures.length + eggsOf(w, 'Hive') - before; }
+entry({ name: 'A queen\'s mark', from: DRAFT5, unit: 'eggs and young gained in the 900 beats after the breeder dies', atLeast: 4,
+  says: 'The breeder marks the home, and while the workers can smell her mark they do not lay. When she dies the mark fades, and they begin',
+  text: `
+    # Species: breeds alone; brood mix: worker 1
+    Signals
+      Queen: a mark that fades soon${HIVE}
+    Breeder
+      always → mark "Queen"
+      always → lay
+    Worker
+      always → lay                             not when smell "Queen"`,
+  plainer: { 'workers that never lay': `
+    # Species: breeds alone; brood mix: worker 1
+    Signals
+      Queen: a mark that fades soon${HIVE}
+    Breeder
+      always → mark "Queen"
+      always → lay`, 'every one lays, mark or no mark': `
+    # Species: breeds alone; brood mix: worker 1${HIVE}
+    Breeder
+      always → lay
+    Worker
+      always → lay` },
+  run: (text, s) => hive(text, s, { dies: 600, after: 900 }) });
+
+entry({ name: 'A queen replaced', from: DRAFT5, unit: 'eggs and young gained in the 1500 beats after the breeder dies', atLeast: 6,
+  says: 'When the breeder dies her mark fades. A worker that smells no mark slowly changes, grows into a breeder, marks the home herself, and lays',
+  text: `
+    # Species: breeds alone; brood mix: worker 1
+    Mood
+      Heir: For life breeder, lingers until calmed
+    Signals
+      Queen: a mark that fades soon
+    smell no my kind's mark Queen → raise Heir (slowly)
+    smell "Queen" → calm Heir (quickly)
+    always → mark "Queen"                      only when Heir${HIVE}
+    Breeder
+      always → mark "Queen"
+      always → lay`,
+  plainer: { 'no heir': `
+    # Species: breeds alone; brood mix: worker 1
+    Signals
+      Queen: a mark that fades soon${HIVE}
+    Breeder
+      always → mark "Queen"
+      always → lay` },
+  note: 'The source writes smell no "Queen". The reader does not take "no" with a quoted mark; it has to be written smell no my kind\'s mark Queen. The row "mark Queen, only when Heir" is added so that the first worker to change stops the others; without it every worker changes, since a mood that is for life cannot be calmed once it is on.',
+  run: (text, s) => hive(text, s, { dies: 300, after: 1500 }) });
+
+entry({ name: 'Soldiers after an attack', from: DRAFT5, unit: 'eggs and young of the home after three raids', atLeast: 6,
+  says: 'When strangers come the adults mark the home with alarm. Young that smell it grow up as soldiers, with jaws, and the next raid is met',
+  text: `
+    # Species: breeds alone
+    Mood
+      Soldier: For life soldier, kicks in high
+    see creature → mark "Alarm" (strong)
+    smell my home's mark Alarm → raise Soldier (quickly)    only when young
+    always → lay${HIVE}
+    Soldier
+      see creature → approach (sprinting)
+      touch creature → bite (strong)`,
+  plainer: { 'no soldiers': `
+    # Species: breeds alone
+    always → lay${HIVE}` },
+  // three adults and four young at home, with food. An egg-eater comes at 100 beats, two more at 700 and two more at 1100
+  run: (text, s) => { const w = new World(200, s, { light: 1 }); w.patch('plant', 100, 100, 25, { cap: 16, rate: 0.3, wear: 0 }); const kind = kindOf('Home', text, {}, { grown: 400, forms: { soldier: { sheet: { mouth: 'jaws', muscle: 0.5 } } } }), cs = [];
+    for (let i = 0; i < 7; i++) cs.push(spawn(w, kind, { x: 92 + (i % 4) * 5, y: 96 + (i > 3 ? 8 : 0), energy: 0.9, home: 1, age: i < 3 ? undefined : 0 })); const egger = species('Egger', EGGER, { size: 0.75 });
+    run(w, 1600, (w, i) => { if (i === 100 || i === 700 || i === 1100) for (let k = 0; k < (i === 100 ? 1 : 2); k++) spawn(w, egger, { x: 40 + k * 120, y: 100, energy: 0.5 }); }); return young(w, cs) + eggsOf(w, 'Home'); } });
+
+entry({ name: 'Border wars', from: DRAFT5, unit: 'bites the three of the home eat in 1500 beats', atLeast: 8,
+  says: 'Those of another home that come onto its ground are gone for and bitten, the harder the nearer home, and the home keeps its food',
+  text: `
+    Mood
+      Home: Place, lingers until calmed
+    just hatched → raise Home (quickly)
+    see of another home → approach             more when near my Home place
+    touch of another home → bite               more when near my Home place
+    my Home place → stay near
+    smell plant → approach                     only when hungry
+    touch plant → bite                         only when hungry
+    always → wander (weak)`,
+  plainer: { 'does not fight': `
+    Mood
+      Home: Place, lingers until calmed
+    just hatched → raise Home (quickly)
+    my Home place → stay near
+    smell plant → approach                     only when hungry
+    touch plant → bite                         only when hungry
+    always → wander (weak)` },
+  note: '"More when near my Home place" was not tested apart from the fighting itself.',
+  // a home with a patch of food that grows slowly, and three hungry ones of another home of the same kind that come to eat it
+  run: (text, s) => { const w = new World(240, s, { light: 1 }); w.patch('plant', 100, 120, 20, { cap: 6, rate: 0.02, wear: 0 }); const kind = kindOf('Kin', text, {}, { grown: 50 }), cs = [0, 1, 2].map((i) => spawn(w, kind, { x: 96 + i * 4, y: 120, age: 0, energy: 0.45, home: 1 }));
+    const other = species('Kin', GRAZE.replace('only when hungry', ''), {}); for (let i = 0; i < 3; i++) spawn(w, other, { x: 170 + i * 5, y: 110 + i * 8, energy: 0.3, home: 2 }); run(w, 1500); return meals(cs); } });
+
+entry({ name: 'Raiders', from: DRAFT5, unit: 'young at the raiders\' home that carry its scent, after 1600 beats', atLeast: 3,
+  says: 'They follow another home\'s nest scent to its eggs, carry the eggs home, and the eggs hatch there as members of the raiders\' home',
+  text: `
+    Mood
+      Home: Place, lingers until calmed
+    just hatched → raise Home (quickly)
+    smell another home's mark Nest → approach  not when carrying
+    touch an egg to carry → grab               not when near my Home place
+    my Home place → approach (strong)          only when carrying
+    touch my Home place → drop                 only when carrying
+    always → wander`,
+  plainer: { 'does not raid': `
+    Mood
+      Home: Place, lingers until calmed
+    just hatched → raise Home (quickly)
+    always → wander` },
+  note: 'The raid itself can be written and run. What cannot happen in the rig is the last step: an egg keeps the home of the one that laid it, wherever it hatches and whoever tends it, so stolen eggs hatch as members of the home they were stolen from. The rule in neural-blocks.md section 8 (a creature carries the scent of the home where it hatched) is missing. "Egg" means an egg of another kind; for an egg of its own kind the word is "an egg to carry", which does not tell another home\'s eggs from its own.',
+  // another home of the same kind 120 away: two that sit on a nest of twelve eggs and mark it. Three raiders hatch at their own home
+  run: (text, s) => { const w = new World(300, s, { light: 1 }); const sitter = species('Ant', `
+      always → mark "Nest"
+      always → hold still`, {}); spawn(w, sitter, { x: 210, y: 150, home: 2 }); spawn(w, sitter, { x: 214, y: 150, home: 2 });
+    for (let i = 0; i < 12; i++) w.item('egg', 208 + w.rnd() * 8, 146 + w.rnd() * 8, { sp: sitter, of: 'Ant', home: 2, family: 2, sex: 'female', form: null, start: 0, energy: 0.5, left: 0.25, hatch: 1000 + i * 10 });
+    const kind = kindOf('Ant', text, {}, { grown: 50 }), cs = [0, 1, 2].map((i) => spawn(w, kind, { x: 88 + i * 4, y: 150, age: 0, energy: 0.9, home: 1 })); run(w, 1600); return w.creatures.filter((c) => c.home === 1 && !cs.includes(c)).length; } });
+
+entry({ name: 'Joining a friend\'s fight', from: DRAFT5, unit: 'beats the two friends live, of 500', atLeast: 450,
+  says: 'It has one friend. When it sees its friend fighting it goes for whatever its friend is facing, and bites it',
+  text: `
+    Mood
+      Ally: Bond, lingers until calmed
+    near my kind → raise Ally (quickly)        not when Ally
+    see my Ally one fighting → approach (facing)
+    see my Ally one fighting → bite (facing)${GRAZE}`,
+  plainer: { 'no friend': GRAZE },
+  note: 'Cannot be written, for two reasons. The rig cannot notice what a bonded one is doing: "my Ally one" is read only when nothing follows it. And "the one it is facing" in the rig is the one the actor itself is facing, not the one the noticed creature is facing, which is what rule 8 of neural-blocks.md section 2 says and what this behaviour needs.',
+  // two friends side by side, and an animal of their own size that goes for one of them
+  run: (text, s) => { const w = new World(200, s, { light: 1 }), kind = kindOf('Friend', text), cs = [spawn(w, kind, { x: 100, y: 100 }), spawn(w, kind, { x: 106, y: 100 })]; spawn(w, species('Bully', `
+      see creature about my size → approach
+      touch creature about my size → bite (strong)
+      always → wander (weak)`, { mouth: 'jaws' }), { x: 130, y: 100, energy: 0.9 }); return hunted(w, cs, 500); } });
+
+const SCOUT = `
+    Moods
+      Home: Place, lingers until calmed
+      Found: Place, lingers a long time
+    just hatched → raise Home (quickly)
+    just ate → raise Found (quickly)
+    my Found place → approach (strong)         only when hungry
+    smell plant → approach (strong)            only when a little hungry
+    touch plant → bite`;
+entry({ name: 'Telling where food is', from: DRAFT5, unit: 'bites the five at home eat in 1500 beats', atLeast: 15, seeds: 20,
+  says: 'One that has fed far off comes home and stands facing the place, showing. Those at home see it, set off the way it faces, and some of them come on the food',
+  text: `${SCOUT}
+    Mood
+      Sent: lingers until calmed
+    my Home place → approach                   only when Found, not when a little hungry
+    my Found place → face                      only when near my Home place, not when hungry
+    my Found place → show "Found"              only when near my Home place, not when hungry
+    see my kind showing "Found" → go the same way (strong)
+    see my kind showing "Found" → raise Sent (quickly)
+    just ate → calm Sent (quickly)
+    always → wander (wide)                     only when Sent
+    my Home place → stay near (close)          not when Sent, not when Found`,
+  plainer: { 'no showing: each hungry one searches for itself': `${SCOUT}
+    always → wander (wide)                     only when hungry
+    my Home place → stay near (close)          not when hungry, not when Found` },
+  note: 'This is the open finding on pointing from mechanics.md section 2d, written as a whole behaviour. A follower takes its heading from the one that shows and then keeps it by wandering wide while a mood lasts; nothing in the vocabulary holds a heading exactly.',
+  // six hatch at home, hungry. Food lies 170 away, in a direction that differs from map to map, out of sight and smell. One of the six is set down at the food
+  run: (text, s) => { const w = new World(600, s, { light: 1 }), a = (s % 8) / 8 * TAU + 0.3, fx = 300 + Math.cos(a) * 170, fy = 300 + Math.sin(a) * 170; w.patch('plant', fx, fy, 15, { cap: 12, rate: 0.3, wear: 0 });
+    const kind = kindOf('Bee', text, {}, { grown: 40 }), cs = [0, 1, 2, 3, 4, 5].map((i) => spawn(w, kind, { x: 296 + (i % 3) * 4, y: 298 + (i > 2 ? 4 : 0), age: 0, energy: 0.35 })); run(w, 45); cs[0].x = fx; cs[0].y = fy; run(w, 1500); return meals(cs.slice(1)); } });
+
+entry({ name: 'A garden', from: DRAFT5, unit: 'bites the gardener eats in 2500 beats', atLeast: 6,
+  says: 'It cannot crack the seeds that lie about. It carries them home and drops them, they sprout, it tends what comes up and eats it, and it drives off a stranger that comes to share',
+  text: `
+    Mood
+      Garden: Place, lingers until calmed
+    just hatched → raise Garden (quickly)
+    see fallen seed → approach                 not when carrying
+    touch fallen seed → grab                   not when near my Garden place
+    my Garden place → approach (strong)        only when carrying
+    touch my Garden place → drop               only when carrying
+    touch plant → tend                         only when near my Garden place, not when hungry
+    see plant → approach                       only when hungry
+    touch plant → bite                         only when hungry
+    see stranger → approach (sprinting)        only when near my Garden place
+    touch stranger → bite (strong)             only when near my Garden place
+    always → wander (weak)`,
+  plainer: { 'no garden': `
+    see fallen seed → approach
+    touch fallen seed → bite
+    see plant → approach                       only when hungry
+    touch plant → bite                         only when hungry
+    always → wander (weak)`, 'sows, and neither tends nor guards': `
+    Mood
+      Garden: Place, lingers until calmed
+    just hatched → raise Garden (quickly)
+    see fallen seed → approach                 not when carrying
+    touch fallen seed → grab                   not when near my Garden place
+    my Garden place → approach (strong)        only when carrying
+    touch my Garden place → drop               only when carrying
+    see plant → approach                       only when hungry
+    touch plant → bite                         only when hungry
+    always → wander (weak)` },
+  // sixteen hard seeds lie 30 to 70 from where it hatched, and nothing else to eat. After 800 beats a hungry stranger of its own kind arrives, which eats any plant it finds
+  run: (text, s) => { const w = new World(240, s, { light: 1 }); ring(w, 16, 120, 120, 30, 70, (x, y) => w.item('seed', x, y, { hard: true })); const c = spawn(w, kindOf('Gardener', text, {}, { grown: 40 }), { x: 120, y: 120, age: 0, energy: 0.8, home: 1, family: 1 });
+    const thief = species('Gardener', `
+      see plant → approach
+      touch plant → bite
+      always → wander (weak)`, {}); run(w, 2500, (w, i) => { if (i === 800) spawn(w, thief, { x: 150, y: 120, energy: 0.3, home: 2, family: 2 }); }); return c.meals; } });
+
+entry({ name: 'A larder that ripens', from: DRAFT5, unit: 'bites of food in the larder after 1500 beats', atLeast: 20,
+  says: 'It carries food home to the larder, and when there is no more to fetch it stands over its store and tends it, and the store grows',
+  text: `
+    see food to carry → approach (strong)      not when carrying
+    touch food to carry → grab
+    see a larder → approach                    only when carrying
+    touch a larder → drop                      only when carrying
+    touch plant → tend                         only when touch a larder, not when carrying
+    see a larder → stay near (close)           not when carrying
+    always → wander (weak)`,
+  plainer: { 'stores, and does not tend': `
+    see food to carry → approach (strong)      not when carrying
+    touch food to carry → grab
+    see a larder → approach                    only when carrying
+    touch a larder → drop                      only when carrying
+    see a larder → stay near (close)           not when carrying
+    always → wander (weak)`, 'no larder': `
+    see plant → approach                       only when hungry
+    touch plant → bite                         only when hungry
+    always → wander (weak)` },
+  note: 'The source writes "touch stored food → tend". The vocabulary has no word for stored food; it is written as a plant touched at a larder. In the rig a tended plant grows to twice a whole piece and gets no richer, and tended meat keeps; "ripens into richer food" has no rule.',
+  // sixteen half pieces of food lie within 60 of a larder
+  run: (text, s) => { const w = new World(200, s, { light: 1 }); w.region('made', 'a larder', 100, 100, 7); ring(w, 16, 100, 100, 15, 60, (x, y) => w.item('plant', x, y, { left: 0.5 })); spawn(w, kindOf('Keeper', text), { x: 100, y: 100, energy: 0.9 }); run(w, 1500); return w.items.filter((it) => it.kept).reduce((a, it) => a + it.left / 0.34, 0); } });
+
+const HOST = `
+    smell plant → approach
+    touch plant → bite
+    always → wander (weak)`;
+entry({ name: 'A parasite', from: DRAFT5, unit: 'beats lived of 2000, with nothing to eat but its host', atLeast: 1900,
+  says: 'It creeps up behind a bigger animal and takes hold. While it is hungry it feeds on it; when it is full it lets go',
+  text: `
+    see bigger creature facing away → approach (creeping)
+    touch bigger creature → cling              not when clinging
+    touch bigger creature → bite               only when clinging, only when hungry
+    always → let go                            only when clinging, not when hungry
+    always → wander (weak)`,
+  plainer: { 'bites, and does not take hold': `
+    see bigger creature facing away → approach (creeping)
+    touch bigger creature → bite               only when hungry
+    always → wander (weak)` },
+  note: 'In the rig a bite on a living animal wounds it and feeds the biter nothing, unless the animal is small enough to swallow. The rule in neural-blocks.md section 4 (a small, slow bite from a clinging creature feeds it) is missing. So the parasite is never less hungry, never lets go, and starves on its host.',
+  // one small animal with suckers, hungry, and two big grazers on a patch of food
+  run: (text, s) => { const w = new World(200, s, { light: 1 }); w.patch('plant', 100, 100, 30, { cap: 14, rate: 0.3, wear: 0 }); const host = species('Host', HOST, { size: 1.3 }); spawn(w, host, { x: 95, y: 100 }); spawn(w, host, { x: 110, y: 104 }); const c = spawn(w, kindOf('Tick', text, { size: 0.7, grip: 'suckers' }), { x: 130, y: 100, energy: 0.3 }); return hunted(w, [c], 2000); } });
+
+const RIDER = `
+    touch bigger creature → bite               only when clinging
+    touch bigger creature → cling              not when clinging
+    see bigger creature → approach
+    always → wander (weak)`;
+entry({ name: 'Throwing off a rider', from: DRAFT5, unit: 'beats lived of 600', atLeast: 500,
+  says: 'One with a rider on it rolls, and shows that it wants cleaning; another of its kind comes and picks the rider off',
+  text: `
+    feel clung to → roll
+    feel clung to → show "Clean"
+    see my kind showing "Clean" → approach
+    touch my kind showing "Clean" → tend${GRAZE}`,
+  plainer: { 'does nothing about them': GRAZE, 'rolls, and nobody cleans': `
+    feel clung to → roll${GRAZE}` },
+  note: 'The display is called "Clean": the reader does not take a name of two words after "showing".',
+  // three big grazers and three small riders with suckers that cling to them and feed
+  run: (text, s) => { const w = new World(200, s, { light: 1 }); w.patch('plant', 100, 100, 30, { cap: 14, rate: 0.3, wear: 0 }); const kind = kindOf('Host', text, { size: 1.2 }), cs = [0, 1, 2].map((i) => spawn(w, kind, { x: 90 + i * 10, y: 100, energy: 0.6 })); const rider = species('Rider', RIDER, { size: 0.7, grip: 'suckers' }); for (let i = 0; i < 3; i++) spawn(w, rider, { x: 92 + i * 10, y: 112 }); return hunted(w, cs, 600); } });
+
+entry({ name: 'A larder of living prey', from: DRAFT5, unit: 'young alive after 1500 beats', atLeast: 2,
+  says: 'It stings a smaller animal so that it cannot run, carries it home alive, and lays its egg on it',
+  text: `
+    # Species: breeds alone
+    Mood
+      Nest: Place, lingers until calmed
+    just hatched → raise Nest (quickly)
+    see smaller creature → approach            not when carrying
+    touch smaller creature → sting
+    touch tired creature → grab
+    my Nest place → approach (strong)          only when carrying
+    touch my Nest place → drop                 only when carrying
+    near tired creature → lay                  only when near my Nest place
+    always → wander (weak)`,
+  plainer: { 'lays at its nest, on the ground': `
+    # Species: breeds alone
+    Mood
+      Nest: Place, lingers until calmed
+    just hatched → raise Nest (quickly)
+    touch my Nest place → lay
+    always → wander (weak)` },
+  note: 'Cannot be written: there is no word for noticing that another creature is tired. Two more things are missing. The sheet has one sting, which in the rig wounds and tires at once; "built to wound or to tire" is not a choice. And in the rig any smaller animal can be grabbed and carried without being tired first, and goes on acting while it is carried.',
+  // one that hatches at its nest, with a sting, and five small animals wandering near. Nothing for its young to eat but what it brings
+  run: (text, s) => { const w = new World(200, s, { light: 1 }), c = spawn(w, kindOf('Wasp', text, { size: 1.2, sting: 'front' }, { grown: 40 }), { x: 100, y: 100, age: 0, energy: 0.9 }), prey = species('Grub', `
+      always → wander (weak)`, { size: 0.7 }); ring(w, 5, 100, 100, 15, 50, (x, y) => spawn(w, prey, { x, y })); run(w, 1500); return young(w, [c]); } });
+
+entry({ name: 'Young that eat their host', from: DRAFT5, unit: 'young alive after 1500 beats', atLeast: 3,
+  says: 'It creeps up behind a bigger animal and lays on it. The young hatch on the host already fed, hold on, bite, and when it dies they eat it',
+  text: `
+    # Species: breeds alone
+    see bigger creature facing away → approach (creeping)   not when young
+    touch bigger creature facing away → lay
+    see bigger creature → approach             only when young
+    touch bigger creature → cling              only when young, not when clinging
+    touch bigger creature → bite               only when clinging
+    see meat → approach
+    touch meat → bite
+    always → wander (weak)`,
+  plainer: { 'lays on the ground': `
+    # Species: breeds alone
+    always → lay
+    see bigger creature → approach             only when young
+    touch bigger creature → cling              only when young, not when clinging
+    touch bigger creature → bite               only when clinging
+    see meat → approach
+    touch meat → bite
+    always → wander (weak)` },
+  note: 'The source has the young "just hatched → cling". A moment points at nothing, so that clings to the ground or to nothing; it is written "touch bigger creature → cling, only when young". In the rig an egg laid on a host hatches with its young fully fed and the host wounded; a bite from the clinging young then feeds it nothing until the host is dead.',
+  // two small adults with suckers and three big grazers on a patch of food. Nothing for the young to eat but the grazers
+  run: (text, s) => { const w = new World(200, s, { light: 1 }); w.patch('plant', 100, 100, 30, { cap: 14, rate: 0.3, wear: 0 }); const host = species('Host', HOST, { size: 1.4 }); for (let i = 0; i < 3; i++) spawn(w, host, { x: 90 + i * 10, y: 100 });
+    const kind = kindOf('Fly', text, { size: 0.7, grip: 'suckers' }, { grown: 400 }), cs = [spawn(w, kind, { x: 130, y: 96, energy: 0.9 }), spawn(w, kind, { x: 130, y: 106, energy: 0.9 })]; run(w, 1500); return young(w, cs); } });
+
+// ================ Ways of living through the year (life-cycles.md, section 7)
+const LATE_AUTUMN = 3 * 4800, clearAt = (w, t) => { if (w.t === t) for (const it of w.items.slice()) if (it.kind === 'plant') w.take(it); };
+// four adults late in autumn, with food; a whole winter with none; then spring, and food again
+function overWinter(text, s, o) { const w = new World(200, s, { light: 1 }); w.t = LATE_AUTUMN - o.autumn; for (const season of ['autumn', 'spring']) w.patch('plant', 100, 100, 40, { cap: 20, rate: 0.3, wear: 0, season }); const kind = kindOf('Annual', text), cs = [0, 1, 2, 3].map((i) => spawn(w, kind, { x: 90 + (i % 2) * 20, y: 90 + (i > 1 ? 20 : 0), energy: 0.9 }));
+  run(w, o.autumn + 4800 + o.spring, (w) => clearAt(w, LATE_AUTUMN)); return o.count(w, cs); }
+entry({ name: 'One-season boom', from: YEAR, unit: 'young alive 700 beats into the next spring', atLeast: 8,
+  says: 'In autumn each lays everything it has and dies. The eggs lie through the winter, when there is nothing to eat, and hatch in spring',
+  text: `
+    # Species: breeds alone; once, with everything; the mother dies after laying; wait for a season
+    always → lay                               only when autumn${GRAZE}`,
+  plainer: { 'the eggs hatch at once': `
+    # Species: breeds alone; once, with everything; the mother dies after laying
+    always → lay                               only when autumn${GRAZE}`, 'lays again and again, and lives': `
+    # Species: breeds alone
+    always → lay                               only when autumn${GRAZE}` },
+  note: 'The winter here has no frost. In a frost the rig kills an egg that is not in a nest or under shelter, waiting or not, so in a hard winter this way of life needs a nest as well.',
+  run: (text, s) => overWinter(text, s, { autumn: 200, spring: 700, count: (w, cs) => w.creatures.filter((c) => !cs.includes(c)).length }) });
+
+const EATER = `
+    smell plant → approach
+    touch plant → bite
+    always → wander (weak)`;
+entry({ name: 'Sleep through it', from: YEAR, unit: 'alive at the end of the winter, of 4', atLeast: 3.5,
+  says: 'They feed up in autumn, sleep through the winter using almost nothing, and wake in spring',
+  text: `
+    # Species: breeds alone; adults sleep through a season
+    # Body: fat 0.6${EATER}`,
+  plainer: { 'awake all winter': `
+    # Species: breeds alone
+    # Body: fat 0.6${EATER}`, 'sleeps, with no more fat than most': `
+    # Species: breeds alone; adults sleep through a season${EATER}` },
+  note: 'Sleep in the rig costs about a ninth of being awake, so a body with ordinary fat sleeps through a whole winter on an eighth of what it holds. Stored fat adds nothing to a sleeper. world.md section 9 found the same from the other side: storing fat without sleeping is never best.',
+  run: (text, s) => overWinter(text, s, { autumn: 600, spring: 50, count: (w, cs) => alive(cs) }) });
+
+entry({ name: 'Stay and hoard', from: YEAR, unit: 'beats lived of 7600', atLeast: 7000,
+  says: 'When the fruit falls it eats, then carries what it can to its larder before the others clear the ground. It lives on the larder until the next fall, and bites any small thing it finds there',
+  text: `
+    touch plant → bite                         only when hungry
+    touch food to carry → grab                 not when hungry
+    see a larder → approach (strong)           only when carrying
+    touch a larder → drop                      only when carrying
+    see food to carry → approach               not when carrying
+    see a larder → approach                    only when hungry
+    near smaller creature → approach           only when near a larder
+    touch smaller creature → bite (strong)
+    always → wander (weak)`,
+  plainer: { 'eats under the tree and stores nothing': EATER },
+  note: 'In the rig fruit does not rot, so a hoard is only worth having where others clear the ground; the setting has two small fruit-eaters that eat whether hungry or not. Food carried off still counts toward what lies under the tree, so the next fall is smaller by whatever is still in the larder.',
+  // twenty fruits fall under one tree every 3600 beats, longer than a full belly lasts. Two small animals eat whatever lies there. A larder stands 50 away
+  run: (text, s) => { const w = new World(260, s, { light: 1 }); w.patch('plant', 100, 130, 14, { cap: 20, every: 3600, type: 'fruit', wear: 0 }); w.region('made', 'a larder', 150, 130, 6); const eater = species('Eater', EATER, { size: 0.75 }); spawn(w, eater, { x: 96, y: 126 }); spawn(w, eater, { x: 104, y: 134 });
+    const c = spawn(w, kindOf('Hoarder', text, { pouch: true }), { x: 110, y: 130, energy: 0.5 }); return hunted(w, [c], 7600); } });
+
+const POND = `
+    see still water → approach                 only when fertile
+    touch still water → lay
+    see shallower → approach (strong)          only when in water`;
+entry({ name: 'Two homes', from: YEAR, unit: 'young alive after 2000 beats', atLeast: 6,
+  says: 'The adults live on land and lay at the water\'s edge. The young hatch with fins and feed in the pond, where the adults cannot go; grown, they change, wade out and live on land',
+  text: `
+    # Species: breeds alone; brood mix: tadpole 1
+    Mood
+      Grown: For life adult
+    feel adult → raise Grown (quickly)${GRAZE}
+    Tadpole
+      see deeper → approach (weak)             not when Grown
+      see shallower → approach                 only when Grown
+    Adult${POND}`,
+  plainer: { 'young like small adults': `
+    # Species: breeds alone${GRAZE}${POND}` },
+  note: 'A young form is a species setting (the brood mix) and a For life mood that comes on when the animal is adult; the notation has no plainer way to say "young are this form".',
+  // a pond with weed in it, deep in the middle, and thin grazing on the land beside it. Two adults on the land
+  run: (text, s) => { const w = new World(260, s, { light: 1 }); w.region('water', 'still water', 160, 130, 40); w.patch('plant', 160, 130, 28, { cap: 14, rate: 0.2, wear: 0 }); w.patch('plant', 70, 130, 25, { cap: 4, rate: 0.03, wear: 0 });
+    const kind = kindOf('Newt', text, {}, { grown: 300, forms: { tadpole: { sheet: { mover: 'fins' } }, adult: { sheet: {} } } }), cs = [spawn(w, kind, { x: 70, y: 126, energy: 0.9, form: 'adult' }), spawn(w, kind, { x: 76, y: 134, energy: 0.9, form: 'adult' })]; run(w, 2000); return young(w, cs); } });
+
+const SLOW = `
+    # Species: breeds alone; a few large
+    # Body: size 1.4
+    always → lay                               not when hungry
+    see an egg to carry → stay near (close)
+    touch an egg to carry → tend
+    touch a young one → tend
+    near smaller creature → approach (sprinting)
+    touch smaller creature → bite (strong)${GRAZE}`, FAST = `
+    # Species: breeds alone; many small
+    # Body: size 0.7
+    always → lay${GRAZE}`;
+// two founders and a patch of food. o.eater: an animal that eats every egg it finds lives there too
+function settle(text, s, o) { const w = new World(160, s, { light: 1 }); w.patch('plant', 80, 80, 40, { cap: o.food, rate: 0.3, wear: 0 }); const kind = kindOf('Settler', text), cs = [spawn(w, kind, { x: 76, y: 80, energy: 0.9 }), spawn(w, kind, { x: 84, y: 80, energy: 0.9 })];
+  if (o.eater) spawn(w, species('Egger', EGGER, { size: 0.9 }), { x: 80, y: 60, energy: 0.6 }); run(w, o.beats); return o.eggs ? young(w, cs) + eggsOf(w, 'Settler') : young(w, cs); }
+entry({ name: 'Slow and steady', from: YEAR, unit: 'young alive after 2500 beats', atLeast: 3,
+  says: 'A large animal lays one big egg at a time, stays by it, tends it and the young one, and drives off the egg-eater',
+  text: SLOW, plainer: { 'small, with many eggs and no care': FAST },
+  // a place that does not change: steady food, and an egg-eater that is always there
+  run: (text, s) => settle(text, s, { food: 16, eater: true, beats: 2500 }) });
+entry({ name: 'Fast and many', from: YEAR, unit: 'young and eggs after 800 beats', atLeast: 15,
+  says: 'A small animal that lays many small eggs and leaves them is on its second generation while a large one is still raising its first young',
+  text: FAST, plainer: { 'large, with a few tended young': SLOW },
+  // an empty place with a flush of food, as after a fire or a flood, and nobody else there
+  run: (text, s) => settle(text, s, { food: 24, beats: 800, eggs: true }) });
 };

@@ -149,7 +149,7 @@
   "says": "A female ready to breed calls, and males that hear her come from far beyond where they could see her",
   "unit": "matings in 1200 beats, two females and two males scattered over wide country",
   "gap": null,
-  "note": "Written with the call. The atlas also offers a mark (\"call or mark; hear or smell it\"); that version was not run",
+  "note": "Written with the call. The atlas also offers a mark (\"call or mark; hear or smell it\"); that version was not run. They do find each other by the call (2.7 matings against 1.5 without it, on twenty maps), but short of the three asked for. A female calls only while she is fertile, and a male hears her from 165 at most, in country 500 across",
   "text": "\n    Signals\n      Here: a call heard far\n    smell plant → approach              only when a little hungry\n    touch plant → bite\n    always → wander (weak)\n    Female\n      feel fertile → call \"Here\"\n      touch male → mate\n      feel gravid → lay\n    Male\n      hear \"Here\" → approach\n      see female → approach\n      touch female → mate",
   "written": true,
   "notes": [],
@@ -160,9 +160,9 @@
   "with": 2.7,
   "does": false,
   "against": {
-   "no call": 1
+   "no call": 1.45
   },
-  "pays": false,
+  "pays": true,
   "pass": false
  },
  {
@@ -180,13 +180,13 @@
   "over": [],
   "lines": 11,
   "moods": 1,
-  "with": 77.33333333333334,
-  "does": false,
+  "with": 100,
+  "does": true,
   "against": {
-   "she takes any male": 54.329365079365076
+   "she takes any male": 52.02380952380952
   },
   "pays": true,
-  "pass": false
+  "pass": true
  },
  {
   "name": "Contests",
@@ -195,7 +195,7 @@
   "says": "A male that sees a bigger one of its kind gives way. A male that sees a smaller one goes at it and shows a threat. The bigger males end up with the females, and nobody is bitten",
   "unit": "matings that go to the bigger males, in a hundred (none if there are no matings)",
   "gap": null,
-  "note": "The atlas says \"see bigger male\" and \"see smaller male\". A notice takes one kind of thing, so \"bigger\" and \"male\" cannot both be said: written with \"bigger than me\" and \"smaller than me\" in the male's block, which also take in females and young. Here that is harmless, because the females are no bigger than the small males. Grown males of one species are all one size in the rig, so the bigger males are a second form of the species (size 1.3). The display itself does nothing: it is the smaller male's own rule that moves it away",
+  "note": "The atlas says \"see bigger male\" and \"see smaller male\". A notice takes one kind of thing, so \"bigger\" and \"male\" cannot both be said: written with \"bigger than me\" and \"smaller than me\" in the male's block, which also take in females and young. Here that is harmless, because the females are no bigger than the small males. Grown males of one species are all one size in the rig, so the bigger males are a second form of the species (size 1.3). The display itself does nothing: it is the smaller male's own rule that moves it away. Result: the big males get about three matings in four with the rule and without it, so the rule adds nothing here. Why the big males do so well without it was not looked into",
   "text": "\n    smell plant → approach              only when a little hungry\n    touch plant → bite\n    always → wander (weak)\n    Female\n      touch male → mate\n      feel gravid → lay\n    Male\n      see bigger than me → move away (strong)\n      see smaller than me → approach\n      see smaller than me → show \"threat\" (strong)\n      see female → approach\n      touch female → mate",
   "written": true,
   "notes": [],
@@ -203,10 +203,10 @@
   "over": [],
   "lines": 10,
   "moods": 0,
-  "with": 71.52777777777779,
+  "with": 76.57142857142858,
   "does": false,
   "against": {
-   "no contest": 82.83333333333334
+   "no contest": 77.44444444444444
   },
   "pays": false,
   "pass": false
@@ -218,7 +218,7 @@
   "says": "Males call, and go to where other males are calling, until they are displaying side by side. Females go to where several males are showing, and mate there",
   "unit": "matings in 1500 beats, four males and three females scattered over wide country",
   "gap": null,
-  "note": null,
+  "note": "Fails: 0.1 matings, against 5.4 when each male goes to any female he sees. The females are given only their eyes to find the gathering (45), and need three males in view at once; in country 400 across they almost never have that. Whether the males themselves gather was not measured",
   "text": "\n    Signals\n      Lek: a call heard far\n    smell plant → approach              only when a little hungry\n    touch plant → bite\n    always → wander (weak)\n    Male\n      feel fertile → call \"Lek\"\n      hear \"Lek\" → approach\n      feel fertile → show \"dance\"\n      touch female → mate\n    Female\n      see a few male showing → approach      only when fertile\n      touch male → mate\n      feel gravid → lay",
   "written": true,
   "notes": [],
@@ -226,10 +226,10 @@
   "over": [],
   "lines": 10,
   "moods": 0,
-  "with": 0.3,
+  "with": 0.1,
   "does": false,
   "against": {
-   "no gathering: each male shows where he is, and goes to any female he sees": 4.6
+   "no gathering: each male shows where he is, and goes to any female he sees": 5.4
   },
   "pays": false,
   "pass": false
@@ -241,7 +241,7 @@
   "says": "A male that does not display keeps close to one that does, and meets the females that come to him",
   "unit": "matings the two that do not display get in 1500 beats",
   "gap": null,
-  "note": "The program is the page of the male that does not display. The displaying male and the females are of the same kind, with pages of their own, given in the setting",
+  "note": "The program is the page of the male that does not display. The displaying male and the females are of the same kind, with pages of their own, given in the setting. Result: the ones that keep close to the displayer get no more matings than ones that wander (4 against 3.5). Why was not looked into",
   "text": "\n    see male showing → stay near (close)\n    see female → approach\n    touch female → mate\n    smell plant → approach              only when a little hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -249,10 +249,10 @@
   "over": [],
   "lines": 6,
   "moods": 0,
-  "with": 2.7,
+  "with": 4,
   "does": true,
   "against": {
-   "not hanging about": 2.5
+   "not hanging about": 3.5
   },
   "pays": false,
   "pass": false
@@ -264,7 +264,7 @@
   "says": "A male that has mated stays by that female and shows a threat at any male that comes near. The others keep off, and her later clutches are his too",
   "unit": "of her matings after the first, those with her first mate, in a hundred (none if she mates fewer than three times)",
   "gap": null,
-  "note": null,
+  "note": "Fails: her first mate gets about six in ten of her later matings whether he guards or not (60, against 60 with no guarding and 49 when he stays by her and shows no threat). Not looked into further. Two things in the rig bear on it. A female cannot mate again until she has laid, so there is nothing to guard between mating and laying. And the threat works only through the other males' own rule to move away from it",
   "text": "\n    Mood\n      Mate: Bond, lingers a long time\n    smell plant → approach              only when a little hungry\n    touch plant → bite\n    always → wander (weak)\n    Female\n      touch male → mate\n      feel gravid → lay\n    Male\n      see female → approach                      not when Mate\n      touch female → mate\n      just mated → raise Mate (quickly)\n      see my Mate one → raise Mate\n      see my Mate one → stay near (close)\n      see my Mate one → approach                 only when fertile\n      near male → show \"threat\"                  only when Mate\n      see male showing \"threat\" → move away (strong)",
   "written": true,
   "notes": [],
@@ -272,11 +272,11 @@
   "over": [],
   "lines": 13,
   "moods": 1,
-  "with": 51.07142857142857,
+  "with": 60.47619047619048,
   "does": false,
   "against": {
-   "no guarding": 61.904761904761905,
-   "staying by her, with no threat": 52.14285714285715
+   "no guarding": 59.52380952380952,
+   "staying by her, with no threat": 49.238095238095234
   },
   "pays": false,
   "pass": false
@@ -296,10 +296,10 @@
   "over": [],
   "lines": 8,
   "moods": 1,
-  "with": 12.9,
+  "with": 15,
   "does": true,
   "against": {
-   "no bond": 6.8
+   "no bond": 11
   },
   "pays": true,
   "pass": true
@@ -309,7 +309,7 @@
   "group": "atlas-year-breed-young",
   "from": "neural-blocks.md, section 12, Breeding",
   "says": "One that finds itself alone, and is ready, lays without a mate",
-  "unit": "more of them after 1500 beats, from one founder",
+  "unit": "more of them after 900 beats, from one founder",
   "gap": null,
   "note": "The atlas says \"if the body can clone\". Nothing on the species sheet is that. The nearest thing is the species setting \"Way of breeding: alone\", and under it nobody ever mates, so there is no mate to do without: \"only when alone\" then only holds laying back when its own young are in sight. What the row is for, a species that mates when it can and lays unfathered eggs when it cannot, is not a setting the rig has (the brood mix speaks of \"unfathered eggs\", but under \"in pairs\" an unmated female cannot lay). Run under \"alone\"",
   "text": "\n    feel alone → lay                    only when fertile\n    smell plant → approach              only when a little hungry\n    touch plant → bite\n    always → wander (weak)",
@@ -319,11 +319,11 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 120.3,
+  "with": 40.4,
   "does": true,
   "against": {
    "waiting for a mate": 0,
-   "laying whether it is alone or not": 420.5
+   "laying whether it is alone or not": 58.4
   },
   "pays": false,
   "pass": false
@@ -335,7 +335,7 @@
   "says": "In its prime it lays only when it is well fed. Once it is old it lays whenever it can, hungry or not, since it has little time left",
   "unit": "eggs laid in 1500 beats by three old ones and three in their prime, in poor country",
   "gap": null,
-  "note": "The atlas says \"even when hungry\". In the rig a creature is fertile only with more than half its store, and hungry only with less than half, so it is never both; written with \"a little hungry\" (less than three quarters), which leaves a band where the rule can act",
+  "note": "The atlas says \"even when hungry\". In the rig a creature is fertile only with more than half its store, and hungry only with less than half, so it is never both; written with \"a little hungry\" (less than three quarters), which leaves a band where the rule can act. Result: no gain (53 eggs, against 56 careful at every age and 61 laying whenever it can). Laying costs only the food in the eggs and never takes a layer below three tenths of its store, so holding back when a little hungry buys nothing, and the old have nothing to give up",
   "text": "\n    feel fertile → lay                  not when a little hungry\n    feel fertile → lay                  only when old\n    smell plant → approach              only when a little hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -351,5 +351,238 @@
   },
   "pays": false,
   "pass": false
+ },
+ {
+  "name": "Sitting on eggs",
+  "group": "atlas-year-breed-young",
+  "from": "neural-blocks.md, section 12, Raising young",
+  "says": "She stays with her eggs and tends them, and they hatch in a third of the time, before the frost has taken them",
+  "unit": "young hatched in 700 beats of frost, from three that lay",
+  "gap": null,
+  "note": "The atlas says \"my egg\". The vocabulary has no word for an egg of one's own: there is \"egg\" (in the rig, an egg of another kind, as food) and \"an egg to carry\" (any egg). Written with the second, so she would sit on any egg she found",
+  "text": "\n    feel fertile → lay\n    see an egg to carry → approach      not when hungry\n    touch an egg to carry → tend\n    smell plant → approach              only when hungry\n    touch plant → bite\n    always → wander (weak)",
+  "written": true,
+  "notes": [],
+  "fits": true,
+  "over": [],
+  "lines": 6,
+  "moods": 0,
+  "with": 14.8,
+  "does": true,
+  "against": {
+   "laying and leaving": 5
+  },
+  "pays": true,
+  "pass": true
+ },
+ {
+  "name": "Guarding eggs",
+  "group": "atlas-year-breed-young",
+  "from": "neural-blocks.md, section 12, Raising young",
+  "says": "For a while after she lays she stays by the eggs and goes for any small animal that comes near them",
+  "unit": "young hatched in 1000 beats, from four that lay, with an animal about that eats every egg it finds",
+  "gap": null,
+  "note": "\"Lingers a long time\" keeps Brooding on for about 115 beats after laying; an egg takes 160 to hatch. The reader cannot take two settings in one bracket, such as \"(strong, sprinting)\", which the vocabulary document itself writes: it takes the comma out before it splits on it. Written with \"(sprinting)\" alone",
+  "text": "\n    Mood\n      Brooding: lingers a long time\n    feel fertile → lay\n    just laid → raise Brooding (quickly)\n    see an egg to carry → stay near (close)              only when Brooding\n    see smaller creature → approach (sprinting)          only when Brooding\n    touch smaller creature → bite (strong)               only when Brooding\n    smell plant → approach              only when a little hungry\n    touch plant → bite\n    always → wander (weak)",
+  "written": true,
+  "notes": [],
+  "fits": true,
+  "over": [],
+  "lines": 8,
+  "moods": 1,
+  "with": 41.6,
+  "does": true,
+  "against": {
+   "laying and leaving": 25.6,
+   "staying by the eggs, without biting": 25.8
+  },
+  "pays": true,
+  "pass": true
+ },
+ {
+  "name": "Feeding young",
+  "group": "atlas-year-breed-young",
+  "from": "neural-blocks.md, section 12, Raising young",
+  "says": "The young wait at the nest. The parent picks up food, carries it to them and hands it over",
+  "unit": "young alive after 2000 beats, of six",
+  "gap": null,
+  "note": "The young hold still by a rule of their own, so the plainer animal's young starve by construction. Whether feeding pays against young that go and feed themselves needs a danger or a distance, and was not run. 2.5 of six live, short of the four asked for: the food goes to whichever young one is nearest, and by the rule for give one that is full takes the piece and holds it uneaten",
+  "text": "\n    always → hold still (strong)        only when young\n    touch plant → bite                  only when hungry\n    smell plant → approach              only when hungry\n    touch food to carry → grab          only when adult, not when carrying\n    see food to carry → approach        not when carrying\n    see a young one → approach          only when carrying\n    touch a young one → give            only when carrying\n    always → wander (weak)",
+  "written": true,
+  "notes": [],
+  "fits": true,
+  "over": [],
+  "lines": 8,
+  "moods": 0,
+  "with": 2.5,
+  "does": false,
+  "against": {
+   "the parent feeding only itself": 0
+  },
+  "pays": true,
+  "pass": false
+ },
+ {
+  "name": "Begging",
+  "group": "atlas-year-breed-young",
+  "from": "neural-blocks.md, section 12, Raising young",
+  "says": "A hungry young one shows that it is hungry, and the parent takes the food to one that is showing, not to whichever is nearest",
+  "unit": "young alive after 2000 beats, of six",
+  "gap": null,
+  "note": "It pays (3.6 of six live, against 2.5 fed nearest-first) but is short of the five asked for. A young one goes on begging until it is less than half empty, which takes two pieces",
+  "text": "\n    always → hold still (strong)        only when young\n    feel hungry → show \"beg\"            only when young\n    touch plant → bite                  only when hungry\n    smell plant → approach              only when hungry\n    touch food to carry → grab          only when adult, not when carrying\n    see food to carry → approach        not when carrying\n    see young showing \"beg\" → approach  only when carrying\n    touch young showing \"beg\" → give    only when carrying\n    always → wander (weak)",
+  "written": true,
+  "notes": [],
+  "fits": true,
+  "over": [],
+  "lines": 9,
+  "moods": 0,
+  "with": 3.6,
+  "does": false,
+  "against": {
+   "feeding whichever young is nearest": 2.5
+  },
+  "pays": true,
+  "pass": false
+ },
+ {
+  "name": "Carrying young",
+  "group": "atlas-year-breed-young",
+  "from": "neural-blocks.md, section 12, Raising young",
+  "says": "The parent picks its young up as it comes to them and carries them in its pouch, out of sight of a hunter that takes small things",
+  "unit": "young alive after 600 beats, of three",
+  "gap": null,
+  "note": "Written as the parent that grabs, on a body with a pouch (it carries three; without one it carries one, in plain sight). The other half of the row, young that cling to the adult, was not run. Fails for two reasons in the rig. The parent picks up only one: \"touch a young one\" goes on finding the one already in the pouch, which is the nearest, so the other two are never grabbed (10 of 30 in the pouch at beat 40, over ten maps). And a young one in the pouch can still be touched and bitten by a hunter that touches the parent (3 of the 20 that died, died in the pouch)",
+  "text": "\n    touch a young one → grab            only when adult\n    see a young one → approach          only when adult, not when very carrying\n    always → wander (weak)",
+  "written": true,
+  "notes": [],
+  "fits": true,
+  "over": [],
+  "lines": 3,
+  "moods": 0,
+  "with": 1,
+  "does": false,
+  "against": {
+   "not picking them up": 0.2
+  },
+  "pays": true,
+  "pass": false
+ },
+ {
+  "name": "Following the parent",
+  "group": "atlas-year-breed-young",
+  "from": "neural-blocks.md, section 12, Raising young",
+  "says": "A young one fixes on the adult it first sees and keeps near that one. When its parent walks to food it knows of, far off, the young one arrives with it",
+  "unit": "bites the young one eats in 900 beats",
+  "gap": null,
+  "note": null,
+  "text": "\n    Moods\n      Parent: Bond, lingers until calmed\n      Feast: Place, lingers until calmed\n    see adult → raise Parent (quickly)       only when young\n    see my Parent one → stay near (close)    only when young\n    see plant → approach                     only when hungry\n    touch plant → bite\n    touch plant → raise Feast (quickly)\n    my Feast place → approach                only when hungry, only when Feast\n    always → wander (weak)",
+  "written": true,
+  "notes": [],
+  "fits": true,
+  "over": [],
+  "lines": 7,
+  "moods": 2,
+  "with": 5.7,
+  "does": true,
+  "against": {
+   "not following": 0,
+   "following whichever adult is nearest": 0
+  },
+  "pays": true,
+  "pass": true
+ },
+ {
+  "name": "A nursery",
+  "group": "atlas-year-breed-young",
+  "from": "neural-blocks.md, section 12, Raising young",
+  "says": "Young go to where several young are, so a brood stays in a knot and keeps warm where one alone would freeze",
+  "unit": "young alive after 900 beats of a frosty night, of eight",
+  "gap": null,
+  "note": "The only thing the rig gives young for being together is warmth, so the setting is a frosty night, as for Huddling. \"A few\" is three or more, so young that are scattered never start a nursery; a brood that hatches together keeps one",
+  "text": "\n    see a few young → approach          only when young\n    always → wander (weak)",
+  "written": true,
+  "notes": [],
+  "fits": true,
+  "over": [],
+  "lines": 2,
+  "moods": 0,
+  "with": 7.8,
+  "does": true,
+  "against": {
+   "each wandering off": 0
+  },
+  "pays": true,
+  "pass": true
+ },
+ {
+  "name": "Helpers",
+  "group": "atlas-year-breed-young",
+  "from": "neural-blocks.md, section 12, Raising young",
+  "says": "Grown ones that are not breeding go to the young and feed them from what they have eaten, while the breeder goes on laying",
+  "unit": "young hatched in the first 700 beats that are alive at beat 2000",
+  "gap": null,
+  "note": "The atlas says \"family young\". A notice takes one kind of thing, so \"family\" and \"young\" cannot both be said; written with \"a young one\", which is any young of its kind. Run under \"one breeder with helpers\". The young hold still by a rule of their own, so without helping they starve by construction. The breeder is not fertile for 300 beats after each clutch, and in that time the row makes her a helper too. It pays (1.7 against 0) but is far short of the four asked for. Why so few are kept alive was not looked into",
+  "text": "\n    always → hold still (strong)        only when young\n    touch plant → bite                  only when adult, only when a little hungry\n    smell plant → approach (strong)     only when hungry\n    see my kind → approach              only when fertile\n    touch my kind → mate                only when fertile\n    feel gravid → lay\n    touch a young one → give            only when adult, not when fertile\n    see a young one → approach          only when adult, not when fertile\n    always → wander (weak)",
+  "written": true,
+  "notes": [],
+  "fits": true,
+  "over": [],
+  "lines": 9,
+  "moods": 0,
+  "with": 1.7,
+  "does": false,
+  "against": {
+   "no helping": 0
+  },
+  "pays": true,
+  "pass": false
+ },
+ {
+  "name": "Throwing out strangers' eggs",
+  "group": "atlas-year-breed-young",
+  "from": "neural-blocks.md, section 12, Raising young",
+  "says": "It picks up an egg of another kind that it finds at its nest, carries it away and drops it",
+  "unit": "of its first clutch, young alive at beat 300",
+  "gap": null,
+  "note": "A \"stranger's egg\" is read as an egg of another kind, the way the rig reads \"a stranger's mark\": that is the word \"egg\". An egg laid by a stranger of its own kind cannot be told from its own: no word does that. \"Near\" is 15, so the eggs are dropped 15 from the nest",
+  "text": "\n    Mood\n      Home: Place, lingers until calmed\n    feel fertile → lay\n    just laid → raise Home (quickly)\n    touch egg → grab                    only when near my Home place\n    my Home place → move away           only when carrying\n    feel carrying → drop                not when near my Home place\n    my Home place → approach            not when carrying\n    smell plant → approach (strong)     only when hungry\n    touch plant → bite\n    always → wander (weak)",
+  "written": true,
+  "notes": [],
+  "fits": true,
+  "over": [],
+  "lines": 9,
+  "moods": 1,
+  "with": 0,
+  "does": false,
+  "against": {
+   "leaving them where they lie": 0,
+   "eating them": 4
+  },
+  "pays": false,
+  "pass": false
+ },
+ {
+  "name": "Laying in another's nest",
+  "group": "atlas-year-breed-young",
+  "from": "neural-blocks.md, section 12, Raising young",
+  "says": "It follows the nest scent of another kind to the nest and lays there. The owner tends what it finds, and the eggs lie safe from the frost",
+  "unit": "its young hatched in 700 beats of frost, from two that lay",
+  "gap": "The reader takes smell \"Name\" as a mark of my own kind and cannot read whose mark it is: a stranger's \"Nest\", my home's \"Alarm\". The rig's own form says it: smell a stranger's mark Nest",
+  "note": "The atlas says \"approach, lay\". A scent does not say where the nest is closely enough to lay in it (with many marks it is at full strength 50 away), so the laying is tied to touching the nest, which is a word",
+  "text": "\n    smell a stranger's \"Nest\" → approach (strong)    only when fertile\n    touch a nest → lay\n    smell plant → approach              only when a little hungry\n    touch plant → bite\n    always → wander (weak)",
+  "written": true,
+  "notes": [],
+  "fits": true,
+  "over": [],
+  "lines": 5,
+  "moods": 0,
+  "with": 11,
+  "does": true,
+  "against": {
+   "laying where it stands": 3.5
+  },
+  "pays": true,
+  "pass": true
  }
 ]
