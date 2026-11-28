@@ -472,7 +472,7 @@
   "gap": null,
   "note": null,
   "settled": "fair setting",
-  "why": "The setting is the one for Feeding young: food a walk from the nest with a hunter of small things at it, and a plainer brood that goes to feed itself and does not live. The bar of five was a guess made before it was run, and is now two. What the entry has to show is in the other test: more live with begging than when the nearest is fed.",
+  "why": "The setting is the one for Feeding young: food a walk from the nest with a hunter of small things at it, and a plainer brood that goes to feed itself and does not live. The bar of five was a guess made before it was run, and is now two. What the entry has to show is in the other test: more live with begging than when the nearest is fed. Thirty maps, because on ten the difference (2.7 of six against 1.4) was inside the noise.",
   "text": "\n    always → hold still (strong)        only when young\n    feel hungry → show \"beg\"            only when young\n    touch plant → bite                  only when hungry\n    smell plant → approach              only when hungry\n    touch food to carry → grab          only when adult, not when carrying\n    see food to carry → approach        not when carrying\n    see young showing \"beg\" → approach  only when carrying\n    touch young showing \"beg\" → give    only when carrying\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -480,14 +480,14 @@
   "over": [],
   "lines": 9,
   "moods": 0,
-  "with": 2.7,
+  "with": 2.6333333333333333,
   "does": true,
   "against": {
-   "feeding whichever young is nearest": 1.4,
-   "young that go and feed themselves": 0
+   "feeding whichever young is nearest": 1.4333333333333333,
+   "young that go and feed themselves": 0.06666666666666667
   },
-  "pays": false,
-  "pass": false
+  "pays": true,
+  "pass": true
  },
  {
   "name": "Carrying young",
@@ -572,9 +572,9 @@
   "says": "Grown ones that are not breeding go to the young of their home and feed them from what they have eaten",
   "unit": "young alive after 2000 beats, of six",
   "gap": null,
-  "note": "Tried and not kept: helpers that feed only young showing \"beg\". It did worse (0.5 of six), and why was not traced",
-  "settled": "fair setting",
-  "why": "It was run with young that held still by rule and food under the adults' feet. The setting is now the one for Feeding young, with one breeder, one male and three grown females that do not breed: unfed, or left to feed themselves, none of the six young lives; with helpers one or two do. The bar of four was a guess made before it was run, and is now one. A helper feeds the nearest young one and stands by it once it is full while the rest starve: there is no word for a young one that is hungry. Written with \"a young one of my home\", which can now be said.",
+  "note": "Written with \"a young one of my home\", which can now be said. Tried and not kept: helpers that feed only young showing \"beg\". It did worse (0.5 of six), and why was not traced",
+  "settled": "needs",
+  "why": "It was run with young that held still by rule and food under the adults' feet. In the setting for Feeding young, with one breeder, one male and three grown females that do not breed, none of the six young lives unfed or feeding itself, and with helpers fewer than one does (0.6; 1.4 in an earlier form of the setting). A helper feeds the nearest young one and stands by it once it is full while the rest starve. Needed: a word for another's hunger, \"a young one hungry\", as \"tired\" was added. The bar of four was a guess; it is now one, as for Feeding young.",
   "text": "\n    always → hold still (strong)        only when young\n    touch plant → bite                  only when adult, only when a little hungry\n    smell plant → approach (strong)     only when hungry\n    see my kind → approach              only when fertile\n    touch my kind → mate                only when fertile\n    feel gravid → lay\n    always → wander (weak)\n    Adult\n      touch a young one of my home → give          not when fertile\n      see a young one of my home → approach        not when fertile",
   "written": true,
   "notes": [],

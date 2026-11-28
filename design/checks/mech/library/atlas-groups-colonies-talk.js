@@ -28,7 +28,7 @@ entry({ name: 'Spacing out', from: FROM + 'Living in groups', unit: 'bites eaten
 
 entry({ name: 'Neighbours and strangers', from: FROM + 'Living in groups', unit: 'eggs the two neighbours lay in 2000 beats', atLeast: 30,
   says: 'It knows the one that lives next door and lets it come and go, and bites any other stranger of its kind that comes to its home, so the food there stays its own',
-  settled: 'reworked', why: 'The rig has no rule for "a familiar one", and Learn knows kinds, never single animals. A Bond does know one animal: the first stranger it sees at home becomes its Known one, and the lines that drive strangers off stand down for that one. One mood knows one neighbour.',
+  settled: 'cut', why: 'It can be written: the rig has no rule for "a familiar one" and Learn knows kinds, but a Bond knows one animal, so the first stranger it sees at home becomes its Known one and is left alone. One mood knows one neighbour. Knowing the neighbour pays against driving off every stranger alike, because neighbours that fight kill each other. But in three settings, with three, eight and four homeless strangers about, defending the home never beat leaving it undefended: a holder that sits on its food gets it first, and what a passer-by takes is not worth a fight. That would hold in the game wherever food comes up where its owner sits.',
   text: `
     Moods
       Home: Place, lingers until calmed
@@ -290,8 +290,8 @@ entry({ name: 'Age roles', from: FROM + 'Living in groups', unit: 'alive after 2
       always → wander`, { size: 1.2, mouth: 'jaws' }), { x: 300, y: 150, energy: 0.9 }), 'Den', 300, 150); run(w, 2400); return cs.filter((c) => c.alive).length; } });
 
 entry({ name: 'Returning favours', from: FROM + 'Living in groups', unit: 'alive after 2400 beats, of four', atLeast: 3,
-  says: 'A big animal cracks the nuts they cannot and feeds them from a gland. They learn its kind and carry the nuts they find to it and to no other; fed, it goes on feeding them',
-  settled: 'fair setting', why: 'The small ones could feed themselves and food was everywhere, so a gift to the wrong animal cost nothing and the count was how often they were fed. Now they live only on what the feeder gives, it lives only on what they bring, and nuts are few: a nut carried to one of the four that give nothing back is a meal lost.',
+  says: 'A big animal cracks the nuts they cannot and feeds them from a gland. They know its kind, keep near it, and carry the nuts they find to it and to no other; fed, it goes on feeding them',
+  settled: 'fair setting', why: 'The small ones could feed themselves and food was everywhere, so a gift to the wrong animal cost nothing and the count was how often they were fed. Now they live only on what the feeder gives, it lives only on what they bring, and nuts are few: a nut carried to one of the four that give nothing back is a meal lost. They start knowing who has fed them and keep near it: one not yet fed, or one that has wandered out of its sight, has nobody to go back to.',
   text: `
     Mood
       Known: Learn
@@ -363,7 +363,7 @@ const LURKER = `
       my Den place → stay near (close)`;
 entry({ name: 'Learning enemies from others', from: FROM + 'Living in groups', unit: 'alive after 1200 beats, of six', atLeast: 4,
   says: 'One of them is taken in sight of the rest. From then on they run from that kind on sight, and go on feeding beside the big harmless ones',
-  settled: 'fair setting', why: 'The hunter was a quarter faster than they are and swallowed at a touch, so knowing its kind saved nobody: no flight could work. The hunters now lie in wait on two of the three patches, as big as the harmless animal on the third: one that knows their kind keeps off those patches, and one that does not walks up to them. The count is how many live, not how much they eat.',
+  settled: 'needs', why: 'Needs the lesson to reach those nearby: learning the kind from a kill of my kind anywhere within sight range, head down or not, or from finding the killer by the body. As the rule stands "one that hurt my kind" is learned only by an animal that has the victim in view at the very beat it is bitten, and one that is feeding sees fifteen. With hunters that lie in wait on two of the three patches, three or four were taken on each of five maps and at most one of the rest knew the kind afterwards. Tried before that with a hunter that gives chase, which is too fast for flight to save anyone, and with a slow one, where a fear long enough to get clear starved them.',
   text: `
     Mood
       Wary: Learn
@@ -391,7 +391,7 @@ entry({ name: 'Learning enemies from others', from: FROM + 'Living in groups', u
 
 entry({ name: 'Removing the dead', from: FROM + 'Living in groups', unit: 'eggs left in the nest after 800 beats, of 8', atLeast: 5,
   says: 'They pick up the dead that lie in the nest, carry them out and drop them. The scavenger that comes for the dead eats at the dump and never treads on the eggs',
-  settled: 'fair setting', why: 'The dead do harm in one way: their smell brings a scavenger to where they lie. In the first setting it ate the meat first and the run ended before it turned to the eggs under its feet. It now eats an egg it treads on before the meat, as an egg-eater would, and comes from farther off, so the dead are out of the nest before it arrives.',
+  settled: 'fair setting', why: 'The dead do harm in one way: their smell brings a scavenger to where they lie. In the first setting it ate the meat first and the run ended before it turned to the eggs under its feet. It now eats an egg it treads on before the meat, as an egg-eater would, and the country has no edge, where before it spent half the runs pressed against one. Left where they lie, the dead cost three or four of the eight eggs. It is a small harm, and the only one the dead do.',
   text: `
     Mood
       Home: Place, lingers until calmed
@@ -408,7 +408,7 @@ entry({ name: 'Removing the dead', from: FROM + 'Living in groups', unit: 'eggs 
     my Home place → stay near (close)
     always → wander (weak)` },
   gap: 'There is no way to say whose the dead are: "the dead of my kind" has to be written "the dead".',
-  // a nest with eight eggs and three dead of their kind in it, three workers, and a scavenger a long way off that goes to meat by smell and eats any egg it treads on
+  // a nest with eight eggs and three dead of their kind in it, three workers, and a scavenger some way off that goes to meat by smell and eats any egg it treads on
   run: (text, s) => { const w = new World(240, s, { light: 1, torus: true }), kind = species('Kin', text, {}); for (let i = 0; i < 8; i++) w.item('egg', 118 + w.rnd() * 4, 118 + w.rnd() * 4, { of: 'Kin' }); for (let i = 0; i < 3; i++) w.item('the dead', 116 + w.rnd() * 8, 116 + w.rnd() * 8, { type: 'meat', of: 'Kin' });
     for (let i = 0; i < 3; i++) knows(spawn(w, kind, { x: 112 + i * 8, y: 126 }), 'Home', 120, 120); const a = w.rnd() * TAU; spawn(w, species('Scavenger', `
       touch egg → bite
@@ -566,7 +566,7 @@ entry({ name: 'Building a mound', from: FROM + 'Colonies', unit: 'pieces in the 
 
 entry({ name: 'Living chains', from: FROM + 'Colonies', unit: 'of six, how many have fed on the far side after 800 beats', atLeast: 4,
   says: 'At the edge of fast water one takes hold, the next takes hold of it, and so on until the chain reaches across and the rest cross over it',
-  settled: 'cut', why: 'A chain has nothing to do. A body cannot be walked over, so a chain bridges nothing; one that clings to another sits on it and is carried, and cannot steer. They link up now that holding on to the ground counts as clinging, and no more of them cross for it. It would need bodies that can be walked over, which nothing else in the design asks for.',
+  settled: 'cut', why: 'A chain has nothing to do. A body cannot be walked over, so a chain bridges nothing; one that clings to another sits on it and is carried, and cannot steer. All six reach the food with the chain lines or without. It would need bodies that can be walked over, which nothing else in the design asks for.',
   text: `
     smell plant → approach
     touch plant → bite

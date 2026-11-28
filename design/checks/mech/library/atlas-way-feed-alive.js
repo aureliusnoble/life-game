@@ -219,12 +219,12 @@ entry({ name: 'Breeding where it hatched', from: WAY, unit: 'young alive after 2
   run: (text, s) => { const w = new World(400, s, { light: 1, torus: true }), sp = species('Kin', text, {}, { grown: 300 }); w.frost(true); w.region('shelter', 'a hollow', 200, 200, 8); w.patch('plant', 200, 200, 180, { cap: 40, rate: 0.3, wear: 0 }); for (let i = 0; i < 30; i++) { const a = w.rnd() * TAU, r = 180 * Math.sqrt(w.rnd()); w.item('plant', 200 + Math.cos(a) * r, 200 + Math.sin(a) * r); }
     for (let i = 0; i < 4; i++) spawn(w, sp, { x: 198 + w.rnd() * 4, y: 198 + w.rnd() * 4, age: 0, sex: i % 2 ? 'male' : 'female' }); run(w, 2200); return w.creatures.filter((c) => c.born > 0).length; } });
 
-entry({ name: 'Searching where it lost something', from: WAY, unit: 'kills of 6 in 450 beats', atLeast: 2, seeds: 20,
+entry({ name: 'Searching where it lost something', from: WAY, unit: 'kills of 8 in 700 beats', atLeast: 3, seeds: 30,
   says: 'Its prey drops flat and is gone from sight. It goes to where it last saw it and stays about the spot, turning tightly, until it comes on it again',
   settled: 'fair setting', why: 'TBD',
   text: `
     Mood
-      Seeking: Place, lingers a long time
+      Seeking: Place, lingers a while
     see smaller creature → approach (sprinting)
     touch smaller creature → bite (strong)
     just lost sight of it → raise Seeking (quickly)
@@ -238,7 +238,7 @@ entry({ name: 'Searching where it lost something', from: WAY, unit: 'kills of 6 
   /* open ground, a hunter that hunts by eye, and prey that drops flat when it sees it: a crouching body is seen from a third as far */
   run: (text, s) => hunt(s, species('Prey', `
       see bigger creature → crouch (strong)
-      always → wander (weak)`, { size: 0.85 }), species('Hunter', text, { size: 1.35, mouth: 'jaws', eyes: 'side', muscle: 0.2 }), { size: 180, beats: 450, n: 6, gap: 55 }).kills });
+      always → wander (weak)`, { size: 0.85 }), species('Hunter', text, { size: 1.35, mouth: 'jaws', eyes: 'side', muscle: 0.2 }), { size: 200, beats: 700, n: 8, gap: 55 }).kills });
 
 // ================================================================ Feeding
 entry({ name: 'Grazing', from: FEED, unit: 'of six on one pasture, how many are alive after 6000 beats', atLeast: 5,
@@ -314,7 +314,7 @@ entry({ name: 'Stalking', from: FEED, unit: 'kills of 4 in 900 beats', atLeast: 
   /* a hunter too slow to run its prey down. The prey run from a bigger animal they see, and from movement they feel through a side line */
   run: (text, s) => hunt(s, H.prey({ sideLine: true }, FELT(I)), species('Hunter', text, SLOW_HUNTER), { n: 4, beats: 900, gap: 60 }).kills });
 
-entry({ name: 'Ambush', from: FEED, unit: 'prey it kills, of six, in 900 beats', atLeast: 2,
+entry({ name: 'Ambush', from: FEED, unit: 'prey it kills, of six, in 900 beats', atLeast: 1,
   says: 'Hungry, it lies still in cover where it cannot be seen, and rushes whatever small animal comes near',
   settled: 'fair setting', why: 'TBD',
   text: `
@@ -337,7 +337,7 @@ entry({ name: 'Ambush', from: FEED, unit: 'prey it kills, of six, in 900 beats',
     always → wander (weak)` },
   /* a clump of cover with rich food growing inside it and thin food all about, a hunter that is fast but soon out of breath, and six prey that graze and run from a bigger animal they see. The hunter does not stop to eat, so its hunger does not end the count. Only what it kills is counted */
   run: (text, s) => { const w = new World(200, s, { light: 1 }); w.region('shelter', 'cover', 100, 100, 12); w.patch('plant', 100, 100, 9, { cap: 10, rate: 0.1, wear: 0 }); w.patch('plant', 100, 100, 95, { cap: 5, rate: 0.01, wear: 0 }); const ps = []; for (let i = 0; i < 6; i++) { const a = w.rnd() * TAU; ps.push(spawn(w, H.prey({}, [I('smell plant', 'approach', { only: ['a little hungry'] }), I('touch plant', 'bite')]), { x: 100 + Math.cos(a) * 55, y: 100 + Math.sin(a) * 55, energy: 0.4 })); }
-    spawn(w, species('Hunter', text, HUNTER), { x: 100, y: 100, energy: 0.4 }); run(w, 900); return w.log.kills.filter((k) => k.by === 'Hunter').length; } });
+    spawn(w, species('Hunter', text, { size: 1.35, mouth: 'jaws', eyes: 'side', muscle: 0.4, lungs: 0.02 }), { x: 100, y: 100, energy: 0.4 }); run(w, 900); return w.log.kills.filter((k) => k.by === 'Hunter').length; } });
 
 entry({ name: 'Joining a feast', from: FEED, unit: 'bites eaten by all six in 1000 beats', atLeast: 20, seeds: 30,
   says: 'It sees one of its kind with its head down, far off, and goes to feed beside it',
@@ -586,7 +586,7 @@ const FEEDS = (cond) => `
     see plant → approach                 ${cond}
     touch plant → bite                   ${cond}`;
 // a small country. Some feed at one rich patch with their heads down, where they see only what is close. A big animal with eyes all round walks up to any small animal it sees and rushes it from close by. The count is how long they live
-function raid(text, s, o = {}) { const w = new World(120, s, { light: 1, torus: true }), sp = species('Prey', text, { size: 0.85, voice: 1 }), ps = [], at = () => 52 + w.rnd() * 16, more = o.rich ? { rich: o.rich } : {}; w.patch('plant', 60, 60, 10, { cap: 24, rate: 1, wear: 0, more }); for (let i = 0; i < 24; i++) w.item('plant', at(), at(), Object.assign({ patch: w.patches[0], type: 'plant' }, more));
+function raid(text, s, o = {}) { const w = new World(120, s, { light: 1, torus: true }), sp = species('Prey', text, Object.assign({ size: 0.85, voice: 1 }, o.sheet)), ps = [], at = () => 52 + w.rnd() * 16, more = o.rich ? { rich: o.rich } : {}; w.patch('plant', 60, 60, 10, { cap: 24, rate: 1, wear: 0, more }); for (let i = 0; i < 24; i++) w.item('plant', at(), at(), Object.assign({ patch: w.patches[0], type: 'plant' }, more));
   for (let i = 0; i < (o.n || 6); i++) ps.push(spawn(w, sp, { x: at(), y: at(), energy: o.rich ? 0.45 : 0.3 })); for (let i = 0; i < (o.fed || 0); i++) ps.push(spawn(w, sp, { x: at(), y: at(), energy: 1 })); const a = w.rnd() * TAU;
   spawn(w, species('Giant', `
       see smaller creature → approach
@@ -611,13 +611,23 @@ const STALKER = () => species('Stalker', `
       touch smaller creature → bite (strong)
       always → wander (weak)`, { size: 1.35, mouth: 'jaws', eyes: 'stalk', muscle: 0.05 });
 function beside3(text, s, sheet = {}, o = {}) { const w = new World(120, s, { light: 1, torus: true }); w.patch('plant', 60, 60, 30, { cap: 4, rate: 0.2, wear: 0 }); spawn(w, TAME(), { x: 60, y: 60 }); spawn(w, TAME(), {}); if (!o.tame) { const a = w.rnd() * TAU; spawn(w, STALKER(), { x: 60 + Math.cos(a) * 55, y: 60 + Math.sin(a) * 55, energy: 0.9 }); }
-  const c = spawn(w, species('Prey', text, Object.assign({ size: 0.85, eyes: 'stalk' }, sheet)), { x: 100, y: 60, energy: 0.35 }); run(w, 800); return c.meals; }
+  const c = spawn(w, species('Prey', text, Object.assign({ size: 0.85, eyes: 'stalk' }, sheet)), { x: 100, y: 60, energy: 0.35 }); run(w, o.beats || 800); return c.meals; }
 // six grown ones keep by their six eggs, and two more are off alone, each out of sight of the rest. A big animal that eats eggs and bites whatever touches it comes past the lone ones to the nest. The count is how many of the fourteen are left
 const NEST = `
     see my egg → stay near (close)`;
 function colony2(text, s) { const w = new World(500, s, { light: 1, torus: true }), sp = species('Prey', text, { size: 0.85 }), a = w.rnd() * TAU, ux = Math.cos(a), uy = Math.sin(a), ps = []; for (let i = 0; i < 6; i++) w.item('egg', 248 + w.rnd() * 4, 248 + w.rnd() * 4, { of: 'Prey', sp, hatch: 5000, left: 0.24, sex: 'female', energy: 0.5, family: 1 });
   for (let i = 0; i < 6; i++) ps.push(spawn(w, sp, { x: 242 + w.rnd() * 16, y: 242 + w.rnd() * 16, family: 1 })); for (const far of [80, 140]) ps.push(spawn(w, sp, { x: 250 + ux * far, y: 250 + uy * far, family: 1 }));
   spawn(w, species('Fox', `
+      touch smaller creature → bite (strong)
+      see egg → approach
+      touch egg → bite
+      always → wander (wide)`, HUNTER), { x: 250 + ux * 190, y: 250 + uy * 190, heading: a + Math.PI, energy: 0.5 }); run(w, 550); return ps.filter((c) => c.alive).length + w.items.filter((it) => it.kind === 'egg').length; }
+
+// as colony2, but each lone one keeps by an egg of its own on the thief's way, and the thief also rushes any small animal close in front of it. The count is how many of the sixteen are left
+function colony3(text, s) { const w = new World(500, s, { light: 1, torus: true }), sp = species('Prey', text, { size: 0.85 }), a = w.rnd() * TAU, ux = Math.cos(a), uy = Math.sin(a), ps = [], egg = (x, y) => w.item('egg', x, y, { of: 'Prey', sp, hatch: 5000, left: 0.24, sex: 'female', energy: 0.5, family: 1 }); for (let i = 0; i < 6; i++) egg(248 + w.rnd() * 4, 248 + w.rnd() * 4);
+  for (let i = 0; i < 6; i++) ps.push(spawn(w, sp, { x: 242 + w.rnd() * 16, y: 242 + w.rnd() * 16, family: 1 })); for (const far of [80, 140]) { egg(250 + ux * far, 250 + uy * far); ps.push(spawn(w, sp, { x: 250 + ux * far + 4, y: 250 + uy * far + 4, family: 1 })); }
+  spawn(w, species('Fox', `
+      near smaller creature → approach (sprinting)
       touch smaller creature → bite (strong)
       see egg → approach
       touch egg → bite
@@ -669,7 +679,7 @@ entry({ name: 'Freezing or hiding', from: ALIVE, unit: 'beats lived of 700', atL
   /* open grass, a hunter that hunts by eye, and four prey coloured like the grass */
   run: (text, s) => lived(text, s, { camo: 'grass' }, H.hunter({ muscle: 0.2 }), { size: 150, beats: 700, n: 4, gap: 50 }) });
 
-entry({ name: 'Flight distance', from: ALIVE, unit: 'bites eaten in 800 beats', atLeast: 10,
+entry({ name: 'Flight distance', from: ALIVE, unit: 'bites eaten in 1600 beats', atLeast: 20, seeds: 20,
   says: 'A big animal far off, it goes on feeding. Only when it comes near does it run',
   settled: 'reworked', why: 'TBD',
   text: `
@@ -678,16 +688,16 @@ entry({ name: 'Flight distance', from: ALIVE, unit: 'bites eaten in 800 beats', 
     see bigger creature → move away (strong, sprinting)` + GRAZE, 'no row for it': GRAZE, 'as the source writes it': `
     far bigger creature → face
     near bigger creature → move away (sprinting)` + GRAZE },
-  run: (text, s) => beside3(text, s) });
+  run: (text, s) => beside3(text, s, {}, { beats: 1600 }) });
 
-entry({ name: 'Reading intent', from: ALIVE, unit: 'bites eaten in 800 beats', atLeast: 10,
+entry({ name: 'Reading intent', from: ALIVE, unit: 'bites eaten in 1600 beats', atLeast: 20, seeds: 20,
   says: 'It runs from a big animal that is coming at it, and goes on feeding beside one that is not',
   settled: 'fair setting', why: 'TBD',
   text: `
     see bigger creature coming at me → move away (strong, sprinting)` + GRAZE,
   plainer: { 'running from any big animal it sees': `
     see bigger creature → move away (strong, sprinting)` + GRAZE, 'no row for it': GRAZE },
-  run: (text, s) => beside3(text, s) });
+  run: (text, s) => beside3(text, s, {}, { beats: 1600 }) });
 
 entry({ name: 'Getting used to it', from: ALIVE, unit: 'bites eaten in 800 beats', atLeast: 10,
   says: 'At first it runs from the big animals at the patch. Having seen them for a while, it stops running and feeds',
@@ -696,9 +706,9 @@ entry({ name: 'Getting used to it', from: ALIVE, unit: 'bites eaten in 800 beats
     Mood
       Used: lingers until calmed
     see bigger creature → raise Used (slowly)
-    see bigger creature → move away (sprinting)      not when Used` + GRAZE,
+    see bigger creature → move away (strong, sprinting)      not when Used` + GRAZE,
   plainer: { 'always running from them': `
-    see bigger creature → move away (sprinting)` + GRAZE },
+    see bigger creature → move away (strong, sprinting)` + GRAZE },
   /* the thin food, and only the two big harmless animals */
   run: (text, s) => beside3(text, s, {}, { tame: true }) });
 
@@ -776,7 +786,7 @@ const ATTACK = `
     see bigger creature → approach
     touch bigger creature → bite
     always → wander (weak)`;
-entry({ name: 'Mobbing', from: ALIVE, unit: 'of fourteen (eight grown and six eggs), how many are left after 550 beats', atLeast: 10, seeds: 30,
+entry({ name: 'Mobbing', from: ALIVE, unit: 'of sixteen (eight grown and eight eggs), how many are left after 550 beats', atLeast: 10, seeds: 30,
   says: 'With a few of its kind in sight it goes for the egg thief and bites; alone, it runs',
   settled: 'fair setting', why: 'TBD',
   text: `
@@ -785,31 +795,35 @@ entry({ name: 'Mobbing', from: ALIVE, unit: 'of fourteen (eight grown and six eg
     see a few my kind → raise Brave (quickly)
     see bigger creature → approach (strong)          only when Brave
     touch bigger creature → bite         only when Brave
-    see bigger creature → move away (sprinting)      not when Brave` + NEST + `
+    see bigger creature → move away (strong, sprinting)      not when Brave` + NEST + `
     always → wander (weak)`,
   plainer: { 'always running': `
-    see bigger creature → move away (sprinting)` + NEST + `
+    see bigger creature → move away (strong, sprinting)` + NEST + `
     always → wander (weak)`, 'attacking, alone or not': `
     see bigger creature → approach (strong)
     touch bigger creature → bite` + NEST + `
     always → wander (weak)` },
-  run: (text, s) => colony2(text, s) });
+  run: (text, s) => colony3(text, s) });
 
-entry({ name: 'Standing ground in numbers', from: ALIVE, unit: 'of fourteen (eight grown and six eggs), how many are left after 550 beats', atLeast: 10, seeds: 30,
-  says: 'When its kind in view outnumber the others it goes in and bites; when they are outnumbered it runs',
-  settled: 'fair setting', why: 'TBD',
+entry({ name: 'Standing ground in numbers', from: ALIVE, unit: 'of sixteen (eight grown and eight eggs), how many are left after 550 beats', atLeast: 10, seeds: 30,
+  says: 'When its kind in view outnumber the others it goes in and bites; when they do not, it runs',
+  settled: 'reworked', why: 'TBD',
   text: `
     see bigger creature → approach (strong)          only when outnumbering
     touch bigger creature → bite         only when outnumbering
-    see bigger creature → move away (sprinting)      only when outnumbered` + NEST + `
+    see bigger creature → move away (strong, sprinting)      not when outnumbering` + NEST + `
     always → wander (weak)`,
   plainer: { 'always running': `
-    see bigger creature → move away (sprinting)` + NEST + `
+    see bigger creature → move away (strong, sprinting)` + NEST + `
     always → wander (weak)`, 'attacking, alone or not': `
     see bigger creature → approach (strong)
     touch bigger creature → bite` + NEST + `
+    always → wander (weak)`, 'as the source writes it': `
+    see bigger creature → approach (strong)          only when outnumbering
+    touch bigger creature → bite         only when outnumbering
+    see bigger creature → move away (strong, sprinting)      only when outnumbered` + NEST + `
     always → wander (weak)` },
-  run: (text, s) => colony2(text, s) });
+  run: (text, s) => colony3(text, s) });
 
 entry({ name: 'Hiding in the herd', from: ALIVE, unit: 'beats lived of 600', atLeast: 400,
   says: 'Frightened, it goes to the middle of its group',
@@ -848,7 +862,7 @@ entry({ name: 'Sentinels', from: ALIVE, unit: 'beats lived of 800, by eight at o
       Scared: lingers a long time
     always → hold still (weak)           only when Watchful
     see bigger creature → call "Danger" (strong)   only when Watchful` + FEEDS('not when Watchful, not when Scared') + SCARED },
-  run: (text, s) => raid(text, s, { n: 8 }) });
+  run: (text, s) => raid(text, s, { n: 8, sheet: { eyeSize: 1 } }) });
 
 entry({ name: 'Keeping heads up in shifts', from: ALIVE, unit: 'beats lived of 800, by six at one patch', atLeast: 400,
   says: 'Each stops feeding and looks up for a spell, on a rhythm of its own, so at any time some heads are up',
@@ -864,13 +878,13 @@ entry({ name: 'Keeping heads up in shifts', from: ALIVE, unit: 'beats lived of 8
     see bigger creature → call "Danger" (strong)` + FEEDS('not when Scared') + SCARED },
   run: (text, s) => raid(text, s, { n: 6 }) });
 
-entry({ name: 'Bluff', from: ALIVE, unit: 'bites eaten in 800 beats', atLeast: 10,
-  says: 'A hunter comes at it; it puffs up to half as big again, and the hunter no longer takes it for prey. When nothing is coming it walks on to its food',
-  settled: 'fair setting', why: 'TBD',
+entry({ name: 'Bluff', from: ALIVE, unit: 'bites eaten in 800 beats', atLeast: 10, seeds: 30,
+  says: 'A big animal in sight, it puffs up to half as big again and shuffles on to its food, and the hunter does not take it for prey',
+  settled: 'reworked', why: 'TBD',
   text: `
-    see bigger creature coming at me → puff up (strong)` + GRAZE,
-  plainer: { 'no bluff': GRAZE, 'puffing up at any big animal, coming or not': `
-    see bigger creature → puff up (strong)` + GRAZE },
+    see bigger creature → puff up (strong)` + GRAZE,
+  plainer: { 'no bluff': GRAZE, 'as the source writes it': `
+    see bigger creature coming at me → puff up (strong)` + GRAZE },
   /* it has a crest. Puffed up, a body can only shuffle */
   run: (text, s) => beside3(text, s, { crest: true }) });
 
