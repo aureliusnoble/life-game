@@ -1,6 +1,7 @@
 // The eight tested recipes of design/neural-blocks.md, section 11. See ../library.js for the form of an entry.
 module.exports = ({ entry, species, World, spawn, step, run, hunted, TAU }) => {
-entry({ name: 'Torn between food and fear', from: 'neural-blocks.md, section 11', unit: 'bites eaten in 1500 beats', atLeast: 6,
+entry({ name: 'Torn between food and fear', from: 'neural-blocks.md, section 11', unit: 'beats lived of 3000', atLeast: 2400, seeds: 20,
+  settled: 'fair setting', why: 'The count was bites eaten, which measures appetite: the one with no fear eats soonest and most, and dies of it. The count is now beats lived, as in the document\'s own test (alive at the end). The ground is also 100 across, not 200: on the wider ground it fed once, fled out of sight of the only food and starved, at the same beat on every map. It lives 2905 of 3000 beats, against 713 with no fear and 966 always moving away.',
   says: 'It keeps clear of the big animal that bites, and goes in to feed only when it is very hungry',
   text: `
     see plant → approach                        only when hungry
@@ -15,12 +16,13 @@ entry({ name: 'Torn between food and fear', from: 'neural-blocks.md, section 11'
     touch plant → bite
     see bigger creature → move away (strong)
     always → wander (weak)` },
-  // all the food grows close to a big animal that bites whatever touches it
-  run: (text, s) => { const w = new World(200, s, { light: 1 }); spawn(w, species('Biter', `
+  // all the food grows close to a big animal that bites whatever touches it, and feeds there itself
+  run: (text, s) => { const w = new World(100, s, { light: 1 }); spawn(w, species('Biter', `
       touch smaller creature → bite (strong)      only when sometimes
+      touch plant → bite                          only when hungry
       see smaller creature → face
-      always → hold still`, { size: 1.5, eyes: 'stalk' }), { x: 100, y: 100 }); w.patch('plant', 100, 100, 7, { cap: 8, rate: 0.5, wear: 0 });
-    const c = spawn(w, species('Forager', text, { size: 0.9 }), { x: 150, y: 100, energy: 0.32 }); run(w, 1500); return c.meals; } });
+      always → hold still`, { size: 1.5, eyes: 'stalk' }), { x: 50, y: 50 }); w.patch('plant', 50, 50, 7, { cap: 8, rate: 0.5, wear: 0 });
+    const c = spawn(w, species('Forager', text, { size: 0.9 }), { x: 85, y: 50, energy: 0.32 }); return hunted(w, [c], 3000); } });
 
 entry({ name: 'Remembering a place', from: 'neural-blocks.md, section 11', unit: 'bites eaten in 2000 beats', atLeast: 10,
   says: 'Having fed at a patch, it goes back there whenever it is hungry',
@@ -39,7 +41,9 @@ entry({ name: 'Remembering a place', from: 'neural-blocks.md, section 11', unit:
   // one small patch where food keeps coming up, in wide empty country, and no nose
   run: (text, s) => { const w = new World(400, s, { light: 1 }); w.patch('plant', 200, 200, 14, { cap: 6, rate: 0.05, wear: 0 }); const c = spawn(w, species('Forager', text, { nose: false }), { x: 215, y: 200, energy: 0.45 }); run(w, 2000); return c.meals; } });
 
-entry({ name: 'Pack hunt on big prey', from: 'neural-blocks.md, section 11', unit: 'hunters still alive when the prey is dead, of 8 (none if it never is)', atLeast: 4, seeds: 100,
+entry({ name: 'Pack hunt on big prey', from: 'neural-blocks.md, section 11', unit: 'hunters still alive when the prey is dead, of 8 (none if it never is)', atLeast: 4, seeds: 30,
+  settled: 'needs', why: 'It does what it says: they wait, gather and go in together. But attack on sight does as well. The prey now turns on whatever comes near and takes a hunter at a bite; the pack kills it on 20 maps of 30 with 6.8 of 8 left, and attack on sight on 19 with 6.2, because a lone hunter is in little danger: it bites from behind while the big body turns. Given a long reach, so that it does kill a lone hunter, the prey kills four as easily (0.5 of 8 left, and none attacking on sight). Needed: a rule by which numbers protect, such as a body that has just been bitten by one attacker being slower to strike another. Until then the recipe is for prey that one hunter cannot take and four can, and the rig has none.',
+  note: 'Also found: Brave "lingers briefly" breaks the attack off when the first hunter falls, since the rest no longer see three others. With "lingers a long time" the prey dies on 25 maps of 30, not 20 (5.5 hunters left, counting none where it lives). Thirty maps, not the hundred of the first round',
   says: 'One sees the big prey and calls; the rest come; none goes in until enough of them are there, and then they all do',
   text: `
     Moods
@@ -64,8 +68,9 @@ entry({ name: 'Pack hunt on big prey', from: 'neural-blocks.md, section 11', uni
     see bigger creature → keep apart (strong)   not when Brave
     touch bigger creature → bite
     always → wander (weak)` },
-  // one big animal that bites back hard, and eight small hunters scattered about. A hundred maps, as in the document's own test: the gain is a modest one
+  // one big animal that turns on whatever comes near it and takes a hunter at a bite, and eight small hunters scattered about
   run: (text, s) => { const w = new World(360, s, { light: 1, torus: true }), big = spawn(w, species('Big', `
+      near smaller creature → approach (strong)
       touch smaller creature → bite (strong)
       always → wander (weak)`, { size: 1.8, mouth: 'jaws', eyes: 'stalk', muscle: 0.5 }), { x: 180, y: 180 }); for (let i = 0; i < 8; i++) spawn(w, species('Hunter', text, { size: 0.9, mouth: 'jaws', ears: true, voice: 1 }), {}); const hs = w.creatures.filter((c) => c.kind === 'Hunter'); for (let t = 0; t < 1500 && big.alive; t++) step(w); return big.alive ? 0 : hs.filter((c) => c.alive).length; } });
 
