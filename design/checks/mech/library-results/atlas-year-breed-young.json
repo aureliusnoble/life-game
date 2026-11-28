@@ -545,7 +545,7 @@
   "says": "It picks up an egg of another kind that it finds at its nest, carries it away and drops it",
   "unit": "of its first clutch, young alive at beat 300",
   "gap": null,
-  "note": "A \"stranger's egg\" is read as an egg of another kind, the way the rig reads \"a stranger's mark\": that is the word \"egg\". An egg laid by a stranger of its own kind cannot be told from its own: no word does that. \"Near\" is 15, so the eggs are dropped 15 from the nest",
+  "note": "A \"stranger's egg\" is read as an egg of another kind, the way the rig reads \"a stranger's mark\": that is the word \"egg\". An egg laid by a stranger of its own kind cannot be told from its own: no word does that. \"Near\" is 15, so the eggs are dropped 15 from the nest. Fails: none of its first clutch lives, the same as when it leaves the strange eggs lying, and all four live when it simply eats them. It carries one egg at a time, and the strange eggs hatch at about beat 104. In a trace made before the wander row was added it had cleared 5 of 40 strange eggs from the nest by beat 100, over ten maps; it was not traced again afterwards",
   "text": "\n    Mood\n      Home: Place, lingers until calmed\n    feel fertile → lay\n    just laid → raise Home (quickly)\n    touch egg → grab                    only when near my Home place\n    my Home place → move away           only when carrying\n    feel carrying → drop                not when near my Home place\n    my Home place → approach            not when carrying\n    smell plant → approach (strong)     only when hungry\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
