@@ -86,6 +86,7 @@ entry({ name: 'Rank', from: FROM + 'Living in groups', unit: 'bites that land on
 
 entry({ name: 'Following a leader', from: FROM + 'Living in groups', unit: 'of the five young, how many have fed after 900 beats', atLeast: 3,
   says: 'The young fix on the biggest of their kind and go where it goes. It remembers food a long way off and walks there, and they arrive with it',
+  note: 'The young do fix on the adult and set off after it, and fewer than a third arrive. A young one moves at four fifths of an adult\'s speed and "stay near" is a walk, so over 250 they drop out of its sight and are lost; following whichever is nearest does about as well. As the atlas writes it the adult fixes on a leader too, the biggest it can see being one of the young; writing "biggest bigger than me" changed nothing (1.2 of 5).',
   text: `
     Moods
       Leader: Bond, lingers until calmed
@@ -121,6 +122,7 @@ entry({ name: 'Following a leader', from: FROM + 'Living in groups', unit: 'of t
 
 entry({ name: 'Deciding together', from: FROM + 'Living in groups', unit: 'the most under any one patch of cover after 1500 beats, of 8', atLeast: 6,
   says: 'Each looks into cover as it finds it. Where one finds a few of its kind already there it settles and calls, and the rest come to that patch and no other',
+  note: 'They do gather more than when nobody calls (5.1 against 2.9), but the group splits about as often as when the first to find cover calls at once (4.7), and seldom is it all eight. With three like patches there is nothing for a quorum to choose between. One line was added to every version, "see cover → approach", or no candidate site is ever looked into.',
   text: `
     Signals
       Here: a call heard far
@@ -191,6 +193,7 @@ const ROUSED = `
     always → wander (weak)`;
 entry({ name: 'Division of labour', from: FROM + 'Living in groups', unit: 'eggs on the ground after 900 beats', atLeast: 30,
   says: 'An egg-eater among them rouses them one at a time: the quickest to rouse goes for it at once while the rest go on laying, and more join only if it is still there',
+  note: 'Rousing at all pays (96.6 eggs against 50.1). Each animal having its own kick-in point does not show: 94.7 when all rouse at the same point. A mood raised slowly is a timer, so own kick-in points only spread out when each joins, by a few tens of beats.',
   text: ROUSED,
   brain: () => { const b = species('x', ROUSED).brain; b.moods.Roused.bornWith.ownKick = true; return b; },
   gap: 'A mood cannot be given a kick-in point that differs from one animal to the next. The rig has it (bornWith.ownKick); "Born with" in the notation takes only a share.',
@@ -212,6 +215,7 @@ entry({ name: 'Division of labour', from: FROM + 'Living in groups', unit: 'eggs
 
 entry({ name: 'Age roles', from: FROM + 'Living in groups', unit: 'alive after 1500 beats, of three adults and four young', atLeast: 5,
   says: 'The young keep to the home, where there is a little food and no danger. The adults range wide, find the rich food far off, and are too big for the hunter out there',
+  note: 'The young that keep to the home live. The adults told to range wide are the ones lost: with no nose they seldom come on the far patch, and starve. Here the home patch turned out to feed all seven, so keeping every one at home did best (7 of 7). The split would need a home too poor for the adults, which was not tried.',
   text: `
     Mood
       Home: Place, lingers until calmed
@@ -268,7 +272,7 @@ entry({ name: 'Returning favours', from: FROM + 'Living in groups', unit: 'times
     see bigger creature → approach (strong)   only when carrying
     touch bigger creature → give              only when carrying
     always → wander (weak)` },
-  note: 'Learn knows kinds, not single animals: "one that fed me" is every animal of the kind that fed it. So a favour can be returned to another kind, as here, and not to one of its own kind in particular.',
+  note: 'Returning the favour pays: they are fed 160 times against 28 when they take nothing back. Knowing whom to return it to does not: giving to anything bigger is fed more often still, though half of what it gives goes to the taker. Learn knows kinds, not single animals: "one that fed me" is every animal of the kind that fed it. So a favour can be returned to another kind, as here, and not to one of its own kind in particular.',
   // two big animals that stay put, a feeder with a gland that feeds whatever small animal touches it, and a taker of another kind that looks the same and gives nothing. Food comes up thinly all round
   run: (text, s) => { const w = new World(200, s, { light: 1 }), big = { size: 1.4, gland: true, gut: 0.6 }, cs = []; w.patch('plant', 100, 100, 60, { cap: 10, rate: 0.05, wear: 0 });
     spawn(w, species('Feeder', `
@@ -283,6 +287,7 @@ entry({ name: 'Returning favours', from: FROM + 'Living in groups', unit: 'times
 
 entry({ name: 'Grudges', from: FROM + 'Living in groups', unit: 'beats lived of 1200', atLeast: 900,
   says: 'Small animals nip at it. Bitten once, it knows their kind and goes for them wherever it sees them, and leaves the harmless spiny ones alone',
+  note: 'The grudge works: it lives the whole 1200 beats, against 403 with none. It is not shown to beat going for every smaller creature (1092): the spikes of the harmless ones cost the mouth too little to tell the two apart over ten maps. Spikes wound without teaching: a bite on spikes is not "one that hurt me".',
   text: `
     Mood
       Grudge: Learn
@@ -309,6 +314,7 @@ entry({ name: 'Grudges', from: FROM + 'Living in groups', unit: 'beats lived of 
 
 entry({ name: 'Learning enemies from others', from: FROM + 'Living in groups', unit: 'bites eaten by all six in 1200 beats', atLeast: 25,
   says: 'One of them is taken in sight of the rest. From then on they run from that kind on sight, and go on feeding beside the big harmless ones',
+  note: 'Not shown. The six eat 37.3 bites against 34.5 when they learn nothing, inside the noise. The hunter swallows a small one whole at the first touch and is a quarter faster, so knowing its kind and running at 45 does not save the next one. Running from everything bigger starves them beside the harmless ones, which is the half of the idea that does show. In a first setting, with the hunter starting far off, it took one of the six in either version.',
   text: `
     Mood
       Wary: Learn
@@ -339,6 +345,7 @@ entry({ name: 'Learning enemies from others', from: FROM + 'Living in groups', u
 
 entry({ name: 'Removing the dead', from: FROM + 'Living in groups', unit: 'eggs left in the nest after 800 beats, of 8', atLeast: 6,
   says: 'They pick up the dead that lie in the nest, carry them out and drop them. The scavenger that comes for the dead eats at the dump and never treads on the eggs',
+  note: 'They do carry the dead out and drop them some fifteen from the nest. It saved no eggs worth counting (7.9 left against 7.3): a scavenger that only eats the eggs it treads on seldom treads on any. The rig has no other harm from the dead: no sickness, and nothing drawn to a nest but by the smell of meat.',
   text: `
     Mood
       Home: Place, lingers until calmed
@@ -366,6 +373,7 @@ entry({ name: 'Removing the dead', from: FROM + 'Living in groups', unit: 'eggs 
 // ================================================================ Colonies
 entry({ name: 'One breeder', from: FROM + 'Colonies', unit: 'eggs laid in 900 beats (none, if more than a tenth of them were not the queen\'s)', atLeast: 15,
   says: 'One is born a queen. She lays and marks as she goes, and the others, who can smell her mark, do not lay',
+  note: 'The mark does not keep the others from laying. With scent glands a worker smells the queen\'s mark on 84 beats in 100, and the five still lay 31 eggs to her 16 (55 to 17 with a plain body): "not when smell" has no memory, so one that strays out of the scent lays the clutch it has ready at once. Six that all lay leave 92. As the atlas sketches it the workers do nothing for the queen, so even a mark that held would only take five layers away. This is the open finding on one breeder with helpers again.',
   text: `
     Mood
       Queen: Born with 0.15
@@ -413,6 +421,7 @@ entry({ name: 'Nurses and foragers', from: FROM + 'Colonies', unit: 'young hatch
 
 entry({ name: 'Recruiting to food', from: FROM + 'Colonies', unit: 'pieces in the larder after 1200 beats, of 30', atLeast: 12,
   says: 'One finds a pile of food and carries a piece home, marking as it goes. The others pick up the trail at the nest and follow it out to the pile',
+  note: 'A trail is laid and a few follow it, and little comes home either way (3.8 pieces of 30 against 1.9). "Go along" takes a trail the way the animal already faces, so at the nest end as many set off away from the food as toward it; and the carrier has no memory of the pile, so each trip depends on finding the trail again before it fades.',
   text: `
     Mood
       Home: Place, lingers until calmed
@@ -445,8 +454,8 @@ entry({ name: 'Building a mound', from: FROM + 'Colonies', unit: 'pieces in the 
     see building material → approach          not when carrying
     touch building material → grab            not when carrying
     smell "Build" → approach                  only when carrying
-    smell "Build" → mark "Build"              only when carrying
-    smell "Build" → drop                      only when carrying
+    smell "Build" → mark "Build" (strong)     only when carrying
+    smell "Build" → drop (strong)             only when carrying
     sometimes → mark "Build"                  only when carrying, not when smell "Build"
     always → wander`,
   plainer: { 'sets its load down anywhere': `
@@ -454,7 +463,7 @@ entry({ name: 'Building a mound', from: FROM + 'Colonies', unit: 'pieces in the 
     touch building material → grab            not when carrying
     sometimes → drop                          only when carrying
     always → wander` },
-  note: 'The atlas has no line for the first piece: with no scent yet, nothing is ever set down. One line was added, by which a carrier that smells none sometimes starts one. A heap is all this makes; the rig\'s own "build" turns material into a nest or a wall without any scent.',
+  note: 'The atlas has no line for the first piece: with no scent yet, nothing is ever set down. One line was added, by which a carrier that smells none sometimes starts one. The two acts set off by the scent are (strong): one mark smells at half strength at the most, even to an animal standing on it, and an act needs half, so at normal strength a single mark never set off an act (1.8 pieces in the biggest heap, and three marks made in a whole run). A heap is all this makes; the rig\'s own "build" turns material into a nest or a wall without any scent.',
   // twenty pieces of material scattered over open ground, and five builders with scent glands
   run: (text, s) => { const w = new World(240, s, { light: 1 }), kind = species('Builder', text, { scent: true }), ms = []; for (let i = 0; i < 20; i++) ms.push(w.item('material', 30 + w.rnd() * 180, 30 + w.rnd() * 180)); for (let i = 0; i < 5; i++) spawn(w, kind, {}); run(w, 1500);
     return Math.max(...ms.map((a) => ms.filter((b) => !b.held && w.off(a, b)[2] < 12).length)); } });
@@ -477,6 +486,7 @@ entry({ name: 'Living chains', from: FROM + 'Colonies', unit: 'the most holding 
 
 entry({ name: 'Founding a new nest', from: FROM + 'Colonies', unit: 'nests at the end: queens more than 60 apart, each with three workers or more by her', atLeast: 1.5,
   says: 'When the nest is crowded one queen walks off, calling. Some of the workers follow her, and where she stops there is a second nest',
+  note: 'No second nest. Where the call is heard every worker goes to it, so the old nest is left with none; and the queen that left is crowded by her own followers, so she never stops walking or calling. Nothing in the sketch sends some and keeps others, and nothing ends the march.',
   text: `
     Signals
       Follow: a call heard near
@@ -524,7 +534,7 @@ entry({ name: 'Raiding a rival nest', from: FROM + 'Colonies', unit: 'eggs taken
     touch egg → bite                          only when near my Home place
     always → wander` },
   gap: 'A named mark with an owner is read only without its quotation marks: smell a stranger\'s mark Nest. The atlas\'s smell a stranger\'s "Nest" is not read; smell "Nest" alone means a mark of my own kind.',
-  note: 'An egg set down at home, in a larder or not, is still an egg to fetch: nothing tells a stolen egg that is already home from one still to be taken. So they eat what they bring, as the atlas does not say; otherwise they stand over the first egg for ever.',
+  note: 'An egg set down at home, in a larder or not, is still an egg to fetch: nothing tells a stolen egg that is already home from one still to be taken. So they eat what they bring, which the atlas does not say; otherwise they stand over the first egg for ever. Few eggs are taken with the scent or without (1.8 of 10 against 1.3): a raider has no memory of where the nest was, so each trip is a fresh search, and the scent shortens it only a little. A first setting, with the nest 180 away, gave 1 against 0.8.',
   // a nest of another kind 120 from home, with ten eggs, and its scent laid over the ground round it. Three raiders set out from home
   run: (text, s) => { const w = new World(400, s, { light: 1 }), kind = species('Raider', text, {}), nest = { x: 200, y: 200 + (s % 5) * 20 - 40 }, layer = { id: -1, kind: 'Layer', home: null }; for (let i = 0; i < 10; i++) w.item('egg', nest.x + w.rnd() * 6 - 3, nest.y + w.rnd() * 6 - 3, { of: 'Layer', rival: true });
     for (let i = 0; i < 12; i++) { const a = w.rnd() * TAU, r = w.rnd() * 35; w.mark(Object.assign({ x: nest.x + Math.cos(a) * r, y: nest.y + Math.sin(a) * r }, layer), 'Nest', 9000, 60); } for (let i = 0; i < 3; i++) knows(spawn(w, kind, { x: 76 + i * 4, y: 200 }), 'Home', 80, 200); run(w, 1500);
@@ -611,6 +621,7 @@ entry({ name: 'No-entry marks', from: FROM + 'Talking', unit: 'bites eaten by al
 
 entry({ name: 'Pointing the way', from: FROM + 'Talking', unit: 'of the four that had never been there, how many have fed after 900 beats', atLeast: 2,
   says: 'One that has fed comes home, turns toward where the food is and dances. The others set off the way it points, and find the food',
+  note: 'This is the pointing left open in mechanics.md, section 2d. What holds the heading is a mood, Sent, raised by seeing the dance: while it lasts the follower wanders (wide), which carries on the way it is already going. The food is 110 from home, about two and a half times as far as they see. Farther was not tried.',
   text: `
     Moods
       Home: Place, lingers until calmed
@@ -668,6 +679,7 @@ entry({ name: 'Pointing the way', from: FROM + 'Talking', unit: 'of the four tha
 
 entry({ name: 'Passing a message on', from: FROM + 'Talking', unit: 'alive after 900 beats, of 6', atLeast: 4, seeds: 20,
   says: 'One sees the hunter and cries out. Each that hears the cry repeats it, so it runs down the whole line, and they are all underground before the hunter is among them',
+  note: 'The cry does run down the line, and more than twice as many live as when it is not passed on (3.3 against 1.5, and 0.1 with no cry). It falls short of the four asked because the two nearest the hunter are caught whatever they hear: home is 170 to 420 away and the hunter is a quarter faster. In a first setting, each with its own burrow 28 away, nobody was caught with or without a cry: an animal that sees the hunter at 45 is home in time.',
   text: `
     Moods
       Home: Place, lingers until calmed
@@ -713,6 +725,7 @@ entry({ name: 'Passing a message on', from: FROM + 'Talking', unit: 'alive after
 
 entry({ name: 'Overmarking', from: FROM + 'Talking', unit: 'bites eaten at the end of the trail by the two of its kind that come later', atLeast: 20,
   says: 'It comes on another kind\'s trail to food, follows it, rubs it out as it goes and leaves its own. Its kin follow its marks to the food; the others find their trail gone',
+  note: 'It leaves no mark of its own. "Wipe" removes every mark within 8, its own among them, and the instinct fires on every beat that the other kind\'s scent is within reach (40), so each mark it lays is rubbed out on the next beat: after 500 beats one mark of the other kind was left and one of its own. Its kin that come later find nothing to follow.',
   text: `
     smell a stranger's mark → go along
     smell a stranger's mark → wipe
