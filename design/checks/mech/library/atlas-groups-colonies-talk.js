@@ -446,7 +446,7 @@ entry({ name: 'Recruiting to food', from: FROM + 'Colonies', unit: 'pieces in th
   run: (text, s) => { const w = new World(400, s, { light: 1 }), kind = species('Ant', text, {}); w.region('made', 'a larder', 80, 200, 7); for (let i = 0; i < 30; i++) w.item('plant', 224 + w.rnd() * 12, 194 + w.rnd() * 12, { left: 0.5 });
     for (let i = 0; i < 6; i++) knows(spawn(w, kind, i ? { x: 76 + i * 2, y: 196 + w.rnd() * 8 } : { x: 215, y: 200, heading: 0 }), 'Home', 80, 200); run(w, 1200); return w.items.filter((it) => it.kept).length; } });
 
-entry({ name: 'Building a mound', from: FROM + 'Colonies', unit: 'pieces in the biggest heap after 1500 beats, of 20', atLeast: 8,
+entry({ name: 'Building a mound', from: FROM + 'Colonies', unit: 'pieces in the biggest heap after 900 beats, of 20', atLeast: 8,
   says: 'Each carries what it finds until it smells the building scent, sets its load down there and adds to the scent. The stronger a heap smells the more is brought to it',
   text: `
     Signals
@@ -463,9 +463,9 @@ entry({ name: 'Building a mound', from: FROM + 'Colonies', unit: 'pieces in the 
     touch building material → grab            not when carrying
     sometimes → drop                          only when carrying
     always → wander` },
-  note: 'The atlas has no line for the first piece: with no scent yet, nothing is ever set down. One line was added, by which a carrier that smells none sometimes starts one. The two acts set off by the scent are (strong): one mark smells at half strength at the most, even to an animal standing on it, and an act needs half, so at normal strength a single mark never set off an act (1.8 pieces in the biggest heap, and three marks made in a whole run). A heap is all this makes; the rig\'s own "build" turns material into a nest or a wall without any scent.',
+  note: 'The atlas has no line for the first piece: with no scent yet, nothing is ever set down. One line was added, by which a carrier that smells none sometimes starts one. No heap forms. At normal strength the two acts set off by the scent never fired: one mark smells at half strength at the most, even to an animal standing on it, and an act needs half (three marks were made in a whole run). Made (strong), as here, they fire wherever the scent is, every drop is marked, and the scent spreads over the ground instead of gathering; a piece set down is picked up again by the next to pass. Forbidding pick-up within the scent was tried first: then a few marks cover the ground and nothing is picked up at all. The rig\'s own "build" turns material into a nest or a wall without any scent.',
   // twenty pieces of material scattered over open ground, and five builders with scent glands
-  run: (text, s) => { const w = new World(240, s, { light: 1 }), kind = species('Builder', text, { scent: true }), ms = []; for (let i = 0; i < 20; i++) ms.push(w.item('material', 30 + w.rnd() * 180, 30 + w.rnd() * 180)); for (let i = 0; i < 5; i++) spawn(w, kind, {}); run(w, 1500);
+  run: (text, s) => { const w = new World(240, s, { light: 1 }), kind = species('Builder', text, { scent: true }), ms = []; for (let i = 0; i < 20; i++) ms.push(w.item('material', 30 + w.rnd() * 180, 30 + w.rnd() * 180)); for (let i = 0; i < 5; i++) spawn(w, kind, {}); run(w, 900);
     return Math.max(...ms.map((a) => ms.filter((b) => !b.held && w.off(a, b)[2] < 12).length)); } });
 
 entry({ name: 'Living chains', from: FROM + 'Colonies', unit: 'the most holding on to one another at any one time, of six', atLeast: 3,

@@ -646,7 +646,7 @@ entry({ name: 'Throwing out strangers\' eggs', from: YOUNG, unit: 'of its first 
     smell plant → approach (strong)     only when hungry
     touch plant → bite
     always → wander (weak)` },
-  note: 'A "stranger\'s egg" is read as an egg of another kind, the way the rig reads "a stranger\'s mark": that is the word "egg". An egg laid by a stranger of its own kind cannot be told from its own: no word does that. "Near" is 15, so the eggs are dropped 15 from the nest',
+  note: 'A "stranger\'s egg" is read as an egg of another kind, the way the rig reads "a stranger\'s mark": that is the word "egg". An egg laid by a stranger of its own kind cannot be told from its own: no word does that. "Near" is 15, so the eggs are dropped 15 from the nest. Fails: none of its first clutch lives, the same as when it leaves the strange eggs lying, and all four live when it simply eats them. It carries one egg at a time, and the strange eggs hatch at about beat 104. In a trace made before the wander row was added it had cleared 5 of 40 strange eggs from the nest by beat 100, over ten maps; it was not traced again afterwards',
   // one that lays at its nest. A small animal of another kind lays among its eggs and goes; those eggs hatch first, and the young eat any egg they touch
   run: (text, s) => { const w = new World(160, s, { light: 1 }), host = spawn(w, species('Host', text, {}, { breed: { way: 'alone' }, grown: 5000 }), { x: 80, y: 80, energy: 0.9 }); w.patch('plant', 80, 110, 12, { cap: 8, rate: 0.3, wear: 0 }); run(w, 4);
     const cu = spawn(w, species('Cuckoo', `
