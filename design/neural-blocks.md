@@ -1,6 +1,6 @@
 # Neural editor: instincts, moods and signals
 
-Draft 5, November 2026. Earlier drafts are in git history.
+Draft 5, November 2026, with the mechanics pass folded in as section 21. Where section 21 and an earlier section disagree, section 21 is the later thinking. Earlier drafts are in git history.
 
 Anything marked **tested** was run in `design/checks/moodsim.js` or `design/checks/verbaudit.js`, small stand-in worlds that implement the rules below. It is not the game, and its numbers show direction, not balance. Everything else is on paper.
 
@@ -257,7 +257,7 @@ A moment is something that just happened. It lasts a beat or two, so to act on i
 | go the same way | Match its heading | | Mid |
 | head off | Aim for where it is going | | Mid |
 | face | Stop and turn toward it | | Mid |
-| wander | Drift with a slowly changing heading | tight, medium, wide | Start |
+| wander | Drift with a slowly changing heading | tight, wide | Start |
 | hold still | Damp all movement | | Mid |
 
 Any moving instinct can also carry a **pace**: creeping (slow and hard to hear or feel), normal, or sprinting (fast, costly, loud).
@@ -957,3 +957,78 @@ One fixed budget covers body and brain for each form, and it never grows.
 2. Run the atlas through the stand-in world, starting with the pieces nothing has exercised yet: moments, what-it-is-doing, attention, and the Catching, Count, Born with and Learn functions.
 3. **Finish the verb audit.** Give rest, hide, grab, give, tend and the poses a mechanic in the stand-in world and run each against its neighbour (section 14).
 4. **Carry the body rules from section 14 into the prototype's simulation,** since the verbs are only distinct with them in place.
+
+## 21. What the mechanics pass changed
+
+Added 28 November. Every word of the vocabulary was tested alone in the stand-in world (`design/mechanics.md`, section 2), and every behaviour this document promises was then written out and run (section 3 there). The tests changed the rules below. Each is a rule of the game from now on. The vocabulary is now **352 words**: three added, one cut.
+
+### How a brain runs: additions to the rules of section 2
+
+| Rule | What it says |
+|---|---|
+| Arriving | An approach ends when it gets there, and the body stays, turned to the thing, unless something pulls harder. A place (cover, a nest, a larder) is reached when the animal is well inside it; a remembered spot or a scent when it stands on it; a body, a thing or an edge when it is beside it |
+| Holding still, and facing | They are pulls like any other. The animal holds still unless something pulls harder, so "hold still" on seeing prey far off does not stop a strong rush when it is near |
+| Acts at a distance | How strongly a sight pulls falls with distance, and an act needs half strength. A call or a pose meant for something seen far away has to be a **strong** instinct |
+| One act of the body a beat | Bite, sting, grab, drop, give, tend, cling, roll, lay, mate, wipe, dig and build share the beat: the strongest urge that can be done is done. What cannot be done this beat (a sting still refilling or out of its arc, a lay with nothing to lay) does not use it. Calls, marks, displays and poses do not use it |
+| An act on what it touches | Turns the body to the thing and holds it there for that beat, unless something pulls it away |
+| Bite, with nothing named | "Feel hungry → bite" bites what the animal rides, or eats what it carries |
+| A pose | Puffing up, crouching and playing dead last until their owner next acts, so that others have time to see them. A puffed-up body can only shuffle |
+| A moment | Says where the thing that did it is. "Just bitten → move away" moves away from the biter; "just lost sight of it → approach" goes to where it was last seen |
+| Moving away from what it stands on | It goes the way it faces |
+| Wandering | Drifts on from the way the body is already going, so a body's own turning caps how tightly it can wander. Two settings, tight and wide; with neither word it is tight |
+| Going along | A line is an edge, a bank, a wall or a trail of marks. A creature is not a line |
+| Circling | Does not lead to a bite, because a body moves the way it faces. It is for staying at the flank of something fast that is slow to turn |
+| Sprinting | Smells nothing, and is felt by the movement sense from twice as far |
+
+### Moods and their functions
+
+| Function | What the tests settled |
+|---|---|
+| Place | The place is where the thing was (the biter, the food, the nest), or where the animal stood if there was no thing. It is noticed from within reach; the way toward it is known from anywhere. It is remembered for as long as any of its mood is left: a memory meant for life is one that lasts until calmed |
+| Bond | Does not stay on the dead: the next one that raises the mood takes its place. A bond can carry a state: "my Ally one fighting" |
+| Count | Counts each new one that sets it off, so two callers are two. It needs a mood that fades between events, or single events add up over a lifetime |
+| Habit | Is rewarded for what was done (the pull that led, or the act carried out), not for what was merely noticed, and can weaken almost to nothing |
+| Catching | Rises in those who see it whatever their own "not when" says. To hold it down, calm it |
+| Born with | "Born with 0.2, each its own kick-in point" gives every animal its own point. Born guards pay; born watchers have not yet been shown to |
+| For life | The body follows, and the new form can be of the other sex |
+| Hurry (Rhythm) | Brings four into step. Six a little apart have not been brought into step by it |
+
+### Words
+
+| Word | Change |
+|---|---|
+| my egg | **Added.** An egg of my family or my home. "Egg" alone stays an egg of another kind |
+| a stranger's egg | **Added.** An egg of my kind that is neither |
+| tired, of another | **Added** to what another is doing: one that is spent, or stung |
+| medium, for wandering | **Cut.** It could not be told from tight |
+| stranger; of another home | A stranger is neither family nor of my home. One of another home may still be family. Family needs a family to belong to; a mother is family to her young |
+| low water; tide out | Low water is a river or a pool in a dry spell, and has nothing to do with the tide |
+| clinging | Holding on to the ground counts, as well as riding |
+| brighter, darker; my keeper | Light is told by eye. The keeper is noticed by eye or ear |
+| feel | A feeling of the animal's own when it is followed by a listed feeling, a mood, a ground or a form. Otherwise it is the movement sense: "feel movement" |
+| Whose mark it is | `smell a stranger's "Nest"`, `smell my home's "Alarm"`, `smell no "Queen"`. A stranger's mark is any that is neither mine nor my home's. One fresh mark underfoot is at full strength |
+| Two kinds in one notice | "A young one of my home", "male bigger than me". It counts as one of the instinct's two conditions |
+
+### Acts
+
+| Act | What the tests settled |
+|---|---|
+| bite, by one that rides | One that rides by a grip feeds as it rides: each bite is a small meal and a fifth of the wound. Locking jaws wound in full |
+| give | Nothing is made from nothing. A meal brought up again loses half on the way; a gland gives twice as fast and loses nothing. Nothing is given to one that is full |
+| lay | A nest the animal stands in or touches takes the eggs. One that digs or builds and then lays there has founded a home. An egg hatches into the home of the nest it lies in, and keeps its mother's family |
+| tend, build | A grown animal that tends or builds in a nest of its kind takes that nest's home |
+| mate | Where the other has chosen (a bond, or the one it faces), it has to be this one |
+| wipe | Rubs out the marks of others and leaves its own |
+| crouch | Seen from a third as far |
+| hide | In a shell, a twentieth of a bite gets through |
+| rest, sleep | Sleep costs a fifth of standing still. A cold body does not mend |
+
+### The notation
+
+- Two settings can share a pair of brackets: "(strong, sprinting)".
+- A block of instincts for one sex, stage of life or form is the lines indented under its heading: Female, Male, Young, Adult, Old, or the name of a form. Where a text does not indent, the block runs to the next heading, and "All" ends it. The heading is not one of an instinct's two conditions.
+- The settings of a whole species, the mix of a brood and the body of a form are not written in a brain. They are chosen in the designer.
+
+### What is still open
+
+Mating each time has not been shown to gain anything over mating once. The second round of step 3.4 is settling the behaviours of sections 11 and 12 that failed; the rows it corrects or cuts will be changed here when it is done.

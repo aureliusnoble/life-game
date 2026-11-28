@@ -516,6 +516,21 @@ Added 16 November. Every choice in section 16 that means something was tested al
 | Acts that cannot be done | A sting still refilling used up the beat | What cannot be done this beat does not use the beat, so the next instinct gets its turn | Section 7 |
 | Closing on prey | A hunter ran through prey that stood still | Approach stops on arrival, and a body turns to what it acts on | Section 9 |
 
+Writing out the promised behaviours (step 3.3) and settling their failures (step 3.4, 28 November) changed these as well:
+
+| Rule | Was | Is now | Amends |
+|---|---|---|---|
+| A rider's bite | A full wound, and no food for the rider | One that rides by a grip (suckers, hooks, arms) feeds as it rides: each bite is a small meal and a fifth of the wound. Locking jaws wound in full | Sections 6 and 7 |
+| A gland that gives | Gave four times what it cost | Nothing is made from nothing. A meal brought up again loses half on the way; a gland gives twice as fast and loses nothing | Section 10 |
+| Brood organ | More eggs at a time, each from less food | Also ready again sooner: the gap between clutches is shorter with a large organ and longer with a small one. A breeder that is mostly brood organ lays as fast as she is fed | Sections 5 and 10 |
+| Camouflage | Failed at a creep | Works still or creeping | Section 6 |
+| Crest | Puffing up was free | A puffed-up body can only shuffle | Section 10 |
+| Slime | Had no cost | Dries away from water, and faster in the heat | Section 6 |
+| A carried young one | Noticed, touched and bitten in the pouch; weighed as much as an adult | Out of sight and out of reach in a pouch, and it weighs what it is | Section 10 |
+| Sleep | Cost a ninth of standing still | Costs a fifth, and a cold body does not mend, so a sleeper needs a store and cover | Section 5 |
+| High ground | No farther sight | Up to half as far again | Section 8 |
+| A form | Any sex | Can be of one sex only, and a change of form can be a change of sex | Section 2 |
+
 Three parts pass only in a narrow setting, and are kept knowing that: a compass (the only food is out of sight to the north), false eyes (the hunter stalks), and jaws against a plain mouth (every meeting is a single bite). A body with no front is tested standing its ground, because it is too slow for its shape to matter in flight.
 
 What the pass does not show is in `design/mechanics.md`: that anything is balanced, that the settings are common, or that a watcher can name an organ from outside.
