@@ -19,7 +19,7 @@
   "with": 600,
   "does": true,
   "against": {
-   "the same brain on the plain body": 442.5333333333333
+   "the same brain on the plain body": 449.6
   },
   "pays": true,
   "pass": true
@@ -44,8 +44,8 @@
   "with": 600,
   "does": true,
   "against": {
-   "the same brain on the plain body": 324.4,
-   "the plain animal, which runs": 442.5333333333333
+   "the same brain on the plain body": 322.9,
+   "the plain animal, which runs": 449.6
   },
   "pays": true,
   "pass": true
@@ -70,8 +70,8 @@
   "with": 600,
   "does": true,
   "against": {
-   "the same brain on the plain body": 324.4,
-   "the plain animal, which runs": 442.5333333333333
+   "the same brain on the plain body": 322.9,
+   "the plain animal, which runs": 449.6
   },
   "pays": true,
   "pass": true
@@ -93,10 +93,10 @@
   "over": [],
   "lines": 7,
   "moods": 1,
-  "with": 567.0333333333333,
+  "with": 573.8666666666666,
   "does": true,
   "against": {
-   "the same brain on the plain body": 441.3333333333333
+   "the same brain on the plain body": 441.4333333333333
   },
   "pays": true,
   "pass": true
@@ -118,11 +118,11 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 610.025,
+  "with": 621.375,
   "does": true,
   "against": {
-   "the same brain on the plain body": 184.45,
-   "the plain animal, which runs": 477.9
+   "the same brain on the plain body": 185.7,
+   "the plain animal, which runs": 480.625
   },
   "pays": true,
   "pass": true
@@ -147,7 +147,7 @@
   "with": 600,
   "does": true,
   "against": {
-   "the same brain on the plain body": 445.7
+   "the same brain on the plain body": 445.75
   },
   "pays": true,
   "pass": true
@@ -172,8 +172,8 @@
   "with": 600,
   "does": true,
   "against": {
-   "the same brain on the plain body": 399.8,
-   "the plain animal, which runs": 415.725
+   "the same brain on the plain body": 398.275,
+   "the plain animal, which runs": 403.775
   },
   "pays": true,
   "pass": true
@@ -198,7 +198,7 @@
   "with": 600,
   "does": true,
   "against": {
-   "the same brain on the plain body": 567.5333333333334
+   "the same brain on the plain body": 577.4
   },
   "pays": true,
   "pass": true
@@ -220,11 +220,11 @@
   "over": [],
   "lines": 2,
   "moods": 0,
-  "with": 3.7,
+  "with": 4.6,
   "does": true,
   "against": {
    "the same brain on the plain body": 0,
-   "the plain animal as a hunter, which chases": 2
+   "the plain animal as a hunter, which chases": 1.6
   },
   "pays": true,
   "pass": true
@@ -249,8 +249,8 @@
   "with": 600,
   "does": true,
   "against": {
-   "the same brain on the plain body": 324.4,
-   "the plain animal, which runs": 442.5333333333333
+   "the same brain on the plain body": 322.9,
+   "the plain animal, which runs": 449.6
   },
   "pays": true,
   "pass": true
@@ -272,7 +272,7 @@
   "over": [],
   "lines": 3,
   "moods": 0,
-  "with": 1.4,
+  "with": 1.1,
   "does": true,
   "against": {
    "the same brain on the plain body": 0.1,
@@ -323,10 +323,10 @@
   "over": [],
   "lines": 6,
   "moods": 0,
-  "with": 77.1,
+  "with": 69.4,
   "does": true,
   "against": {
-   "the same brain on the plain body": 27.9
+   "the same brain on the plain body": 25.7
   },
   "pays": true,
   "pass": true
@@ -352,7 +352,7 @@
   "does": true,
   "against": {
    "the same brain on the plain body": 554.3,
-   "the same body with jaws that do not lock": 227.9
+   "the same body with jaws that do not lock": 228
   },
   "pays": true,
   "pass": true
@@ -424,13 +424,13 @@
   "over": [],
   "lines": 6,
   "moods": 0,
-  "with": 2.6,
-  "does": true,
+  "with": 1.9,
+  "does": false,
   "against": {
-   "the same brain on the plain body": 1
+   "the same brain on the plain body": 0.7
   },
   "pays": true,
-  "pass": true
+  "pass": false
  },
  {
   "name": "Night hunter",
@@ -449,7 +449,7 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 3.125,
+  "with": 2.875,
   "does": true,
   "against": {
    "the same brain on the plain body": 0.25,
@@ -504,7 +504,7 @@
   "does": true,
   "against": {
    "one form, with legs from the egg": 0,
-   "one form, with fins for life": 12.1
+   "one form, with fins for life": 12.9
   },
   "pays": true,
   "pass": true
@@ -552,10 +552,10 @@
   "over": [],
   "lines": 7,
   "moods": 1,
-  "with": 81.53333333333333,
+  "with": 82.4,
   "does": true,
   "against": {
-   "the same brain on the plain body": 68.06666666666666
+   "the same brain on the plain body": 65.66666666666667
   },
   "pays": true,
   "pass": true
@@ -577,11 +577,11 @@
   "over": [],
   "lines": 11,
   "moods": 0,
-  "with": 43,
+  "with": 40.4,
   "does": true,
   "against": {
-   "the same castes, each on the plain body": 14.6,
-   "the plain animal: six that each lay for themselves": 82.6
+   "the same castes, each on the plain body": 15.2,
+   "the plain animal: six that each lay for themselves": 81.7
   },
   "pays": false,
   "pass": false

@@ -60,7 +60,7 @@ fam('what', 'directions', null, null, { custom: () => { const mk = (build, o) =>
 // ---------------- what it is doing
 const doing = (props, after) => scene((w, me) => { const k = kin(w, me, 12, 0, props); if (after) after(w, me, k); });
 fam('state', 'what it is doing', (wd) => 'see my kind ' + wd.replace('[display]', 'threat'), { still: doing(), 'coming at me': doing({ vx: -0.5, vy: 0, spd: 0.5 }), 'going away': doing({ vx: 0.5, vy: 0, spd: 0.5, hx: 1, hy: 0 }), 'facing me': doing({ spd: 0.3, vx: 0, vy: 0.3 }), 'facing away': doing({ hx: 1, hy: 0, spd: 0.3, vx: 0, vy: 0.3 }),
-  eating: doing({ headDown: 4 }), resting: doing({ resting: 2 }), fighting: doing({}, (w, me, k) => { k.fought = w.t; }), carrying: doing({}, (w, me, k) => { k.carry = [{ kind: 'plant' }]; }), clinging: doing({}, (w, me, k) => { k.riding = me; }), hurt: doing({ hp: 1 }), tired: doing({ tired: true }), calling: doing({ called: 'x' }), 'showing [display]': doing({ shown: 'threat' }) });
+  eating: doing({ headDown: 4 }), resting: doing({ resting: 2 }), fighting: doing({}, (w, me, k) => { k.fought = w.t; }), carrying: doing({}, (w, me, k) => { k.carry = [{ kind: 'plant' }]; }), clinging: doing({}, (w, me, k) => { k.riding = me; }), hurt: doing({ hp: 1 }), tired: doing({ tired: true }), hungry: doing({ energy: 0.05 }), calling: doing({ called: 'x' }), 'showing [display]': doing({ shown: 'threat' }) });
 
 // ---------------- feelings
 const self = (set, o) => scene((w, me) => set(me, w), o), feel = (wd) => 'am ' + wd;

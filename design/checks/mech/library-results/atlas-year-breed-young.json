@@ -16,11 +16,11 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 1141.125,
+  "with": 1148.2416666666666,
   "does": true,
   "against": {
-   "feeding at any hour": 947.825,
-   "resting by day where it stands, with no cover": 959.475
+   "feeding at any hour": 820.5166666666667,
+   "resting by day where it stands, with no cover": 807.2166666666667
   },
   "pays": true,
   "pass": true
@@ -42,10 +42,10 @@
   "over": [],
   "lines": 7,
   "moods": 1,
-  "with": 6,
+  "with": 5.2,
   "does": true,
   "against": {
-   "each resting where the day finds it": 3.7
+   "each resting where the day finds it": 3.8
   },
   "pays": true,
   "pass": true
@@ -70,7 +70,7 @@
   "with": 4000,
   "does": true,
   "against": {
-   "no sleep": 1295.775,
+   "no sleep": 1412.55,
    "resting when cold, wherever it stands": 1407.225
   },
   "pays": true,
@@ -145,11 +145,11 @@
   "over": [],
   "lines": 7,
   "moods": 2,
-  "with": 3.1,
+  "with": 4.5,
   "does": false,
   "against": {
-   "as the source writes it": 2.2,
-   "each in its own time": 1.9
+   "as the source writes it": 3,
+   "each in its own time": 2.5
   },
   "pays": true,
   "pass": false
@@ -171,13 +171,13 @@
   "over": [],
   "lines": 9,
   "moods": 0,
-  "with": 2.85,
+  "with": 2.95,
   "does": true,
   "against": {
-   "no call": 1.25
+   "no call": 1.8
   },
-  "pays": true,
-  "pass": true
+  "pays": false,
+  "pass": false
  },
  {
   "name": "Gifts",
@@ -199,7 +199,7 @@
   "with": 100,
   "does": true,
   "against": {
-   "she takes any male": 19.952380952380953
+   "she takes any male": 37.37301587301587
   },
   "pays": true,
   "pass": true
@@ -221,11 +221,11 @@
   "over": [],
   "lines": 8,
   "moods": 0,
-  "with": 49.666666666666664,
-  "does": false,
+  "with": 52.22619047619048,
+  "does": true,
   "against": {
-   "as the source writes it": 21.333333333333336,
-   "no contest": 46.53174603174604
+   "as the source writes it": 43.69047619047619,
+   "no contest": 51.98412698412699
   },
   "pays": false,
   "pass": false
@@ -247,12 +247,12 @@
   "over": [],
   "lines": 11,
   "moods": 0,
-  "with": 6,
+  "with": 6.4,
   "does": true,
   "against": {
-   "as the source writes it": 0.1,
-   "no gathering: each male shows where he is, and goes to any female he sees": 4.9,
-   "males that call where they stand and do not go to each other": 6.5
+   "as the source writes it": 0.6,
+   "no gathering: each male shows where he is, and goes to any female he sees": 5.9,
+   "males that call where they stand and do not go to each other": 6.9
   },
   "pays": false,
   "pass": false
@@ -274,10 +274,10 @@
   "over": [],
   "lines": 6,
   "moods": 0,
-  "with": 4.7,
+  "with": 4.6,
   "does": true,
   "against": {
-   "not hanging about": 4.55
+   "not hanging about": 4.15
   },
   "pays": false,
   "pass": false
@@ -299,15 +299,15 @@
   "over": [],
   "lines": 13,
   "moods": 1,
-  "with": 100,
+  "with": 89.16666666666667,
   "does": true,
   "against": {
-   "as the source writes it": 20.952380952380953,
-   "no guarding": 45.142857142857146,
-   "staying by her, with no threat": 50.76190476190476
+   "as the source writes it": 83.85714285714286,
+   "no guarding": 42.14285714285714,
+   "staying by her, with no threat": 49.04761904761905
   },
-  "pays": true,
-  "pass": true
+  "pays": false,
+  "pass": false
  },
  {
   "name": "Pair bonds",
@@ -326,10 +326,10 @@
   "over": [],
   "lines": 8,
   "moods": 1,
-  "with": 15.8,
+  "with": 15.7,
   "does": true,
   "against": {
-   "no bond": 9.7
+   "no bond": 8.9
   },
   "pays": true,
   "pass": true
@@ -351,11 +351,11 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 38.6,
+  "with": 37.3,
   "does": true,
   "against": {
    "waiting for a mate": 0,
-   "laying whether it is alone or not": 57.6
+   "laying whether it is alone or not": 56.4
   },
   "pays": false,
   "pass": false
@@ -377,11 +377,11 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 59,
+  "with": 67,
   "does": true,
   "against": {
-   "careful at every age": 59.4,
-   "laying whenever it can at every age": 62.3
+   "careful at every age": 68.5,
+   "laying whenever it can at every age": 61.6
   },
   "pays": false,
   "pass": false
@@ -403,10 +403,10 @@
   "over": [],
   "lines": 6,
   "moods": 0,
-  "with": 14.4,
+  "with": 10.1,
   "does": true,
   "against": {
-   "laying and leaving": 5.4
+   "laying and leaving": 5.5
   },
   "pays": true,
   "pass": true
@@ -428,11 +428,11 @@
   "over": [],
   "lines": 8,
   "moods": 1,
-  "with": 42.2,
+  "with": 43,
   "does": true,
   "against": {
-   "laying and leaving": 27.2,
-   "staying by the eggs, without biting": 27.2
+   "laying and leaving": 26.9,
+   "staying by the eggs, without biting": 28.3
   },
   "pays": true,
   "pass": true
@@ -454,7 +454,7 @@
   "over": [],
   "lines": 8,
   "moods": 0,
-  "with": 1.4,
+  "with": 1.3,
   "does": true,
   "against": {
    "young that wait and are not fed": 0,
@@ -480,11 +480,11 @@
   "over": [],
   "lines": 9,
   "moods": 0,
-  "with": 2.6333333333333333,
+  "with": 2.8,
   "does": true,
   "against": {
-   "feeding whichever young is nearest": 1.4333333333333333,
-   "young that go and feed themselves": 0.06666666666666667
+   "feeding whichever young is nearest": 1.2,
+   "young that go and feed themselves": 0
   },
   "pays": true,
   "pass": true
@@ -509,7 +509,7 @@
   "with": 3,
   "does": true,
   "against": {
-   "not picking them up": 0.2
+   "not picking them up": 0.3
   },
   "pays": true,
   "pass": true
@@ -531,7 +531,7 @@
   "over": [],
   "lines": 7,
   "moods": 2,
-  "with": 4.2,
+  "with": 4.6,
   "does": true,
   "against": {
    "not following": 0,
@@ -582,7 +582,7 @@
   "over": [],
   "lines": 9,
   "moods": 0,
-  "with": 0.6,
+  "with": 0.9,
   "does": false,
   "against": {
    "young that wait and are not fed": 0,
@@ -634,10 +634,10 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 10.7,
+  "with": 12.1,
   "does": true,
   "against": {
-   "laying where it stands": 3.2
+   "laying where it stands": 3.4
   },
   "pays": true,
   "pass": true

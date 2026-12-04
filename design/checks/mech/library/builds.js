@@ -225,14 +225,15 @@ put({ name: 'Slime body', from: 'body.md, section 12', unit: 'beats lived of 500
   run: (text, s) => { const w = new World(200, s, { light: 1 }); w.region('water', 'still water', 100, 100, 24); const c = spawn(w, species('Grazer', text, built(text) ? SLIME : {}), { x: 100, y: 60 }); for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; w.item('plant', 100 + Math.cos(a) * 40, 100 + Math.sin(a) * 40); }
     [0, 1].forEach((i) => spawn(w, species('Rider', RIDES, RIDER), { x: 86 + i * 28, y: 48 })); return hunted(w, [c], 500); } });
 
-const CARRIER = { pouch: true }, CARRIES = `
+const CARRIER = { pouch: true, gland: true }, CARRIES = `
     # the build
     see a young one → approach             only when adult
     near a young one → grab                only when adult
-    touch no young → drop                  only when carrying${GRAZE}`;
+    feel a little carrying → give          not when hungry${GRAZE}`;
 put({ name: 'Carrier', from: 'body.md, section 12', unit: 'young grown up after 700 beats, of 3', atLeast: 2.5, sheet: CARRIER,
   says: 'She gathers her three young into her pouch, where nothing can see them, carries them until they are grown, and sets them down',
   text: CARRIES, plainer: { 'the same brain on the plain body': plainBody(CARRIES) },
+  settled: 'reworked', why: 'A young one now grows only as it is fed, and one in a pouch cannot feed itself. The build is a pouch and a gland: she feeds what she carries ("feel carrying → give"), which is what milk is. The row that set them down is gone: a young one that has grown up climbs down by itself.',
   note: 'Written with "near a young one → grab". A young one in the pouch is no longer noticed, so "touch a young one → grab" now fills the pouch too, but it gathers them later: 2.2 grown of 3 against 2.6.',
   // a mother, three newly hatched young, and a hunter of her own size that takes what is smaller than itself
   run: (text, s) => { const w = new World(160, s, { light: 1 }), kind = species('Roo', text, built(text) ? CARRIER : {}, { grown: 400 }); spawn(w, kind, { x: 80, y: 80, sex: 'female', energy: 0.9 }); const ys = [0, 1, 2].map((i) => spawn(w, kind, { x: 74 + i * 6, y: 86, age: 0, energy: 0.6 }));

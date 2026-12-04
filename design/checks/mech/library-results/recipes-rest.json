@@ -19,9 +19,9 @@
   "with": 100,
   "does": true,
   "against": {
-   "a female that accepts any male at once": 50.203744022277235,
-   "one charmed by any displaying male in sight": 85.28952516704653,
-   "one charmed only by a displaying male close by": 91.29451524434646
+   "a female that accepts any male at once": 49.764352904044685,
+   "one charmed by any displaying male in sight": 66.5327853702939,
+   "one charmed only by a displaying male close by": 71.17110662281854
   },
   "pays": true,
   "pass": true
@@ -46,7 +46,7 @@
   "with": 12,
   "does": true,
   "against": {
-   "no scent rows": 4
+   "no scent rows": 3.8
   },
   "pays": true,
   "pass": true
@@ -68,13 +68,13 @@
   "over": [],
   "lines": 4,
   "moods": 1,
-  "with": 3.7,
+  "with": 3.6,
   "does": true,
   "against": {
    "approach the nearest": 3.3,
    "approach a lone one": 1.1,
    "lock on to one and approach it": 3.2,
-   "head off the nearest": 4.1
+   "head off the nearest": 3.7
   },
   "pays": false,
   "pass": false

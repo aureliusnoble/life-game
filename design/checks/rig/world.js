@@ -12,7 +12,7 @@ const GROUND = {
 const WATERS = ['still water', 'shallows', 'deep water', 'running water', 'a pool left by tide or flood'], SHELTERS = ['cover', 'a crevice', 'a cave', 'a hollow', 'a burrow', 'shade'];
 
 class World {
-  constructor(size, seed, o = {}) { this.size = size; this.rnd = rng(seed); this.t = o.t0 || 0; this.torus = !!o.torus; this.base = o.ground || 'open grass';
+  constructor(size, seed, o = {}) { this.size = size; this.seed = seed; this.rnd = rng(seed); this.t = o.t0 || 0; this.torus = !!o.torus; this.base = o.ground || 'open grass';
     this.creatures = []; this.items = []; this.marks = []; this.regions = []; this.hills = []; this.clouds = []; this.calls = [];
     this.wind = [1, 0]; this.windy = false; this.raining = false; this.hot = false; this.freezing = false; this.snow = false; this.flood = false; this.tidal = false; this.fire = [];
     this.fixedLight = o.light; this.fixedSeason = o.season; this.log = { kills: [], meals: 0, events: [] }; this.moments = {}; this.nextId = 1; }

@@ -165,8 +165,7 @@ entry({ name: 'Breeding all at once', from: YEAR, unit: 'the most that lay withi
     let best = 0; for (const [t] of times) best = Math.max(best, new Set(times.filter(([u]) => u >= t && u < t + 40).map(([, j]) => j)).size); return best; } });
 
 // ---------------------------------------------------------------- Breeding
-entry({ name: 'Finding mates', from: BREED, unit: 'matings in 1200 beats, two females and two males scattered over wide country', atLeast: 2, seeds: 20,
-  settled: 'fair setting', why: 'Nothing is changed but the bar. Three matings was a guess made before it was run. With the call they have 2.9 matings and without it 1.3, in country three times as wide as a call carries; the bar is now two, which is more than chance meetings give.',
+entry({ name: 'Finding mates', seeds: 30, from: BREED, unit: 'matings in 1200 beats, two females and two males scattered over wide country', atLeast: 2,   settled: 'fair setting', why: 'Nothing is changed but the bar. Three matings was a guess made before it was run. With the call they have 2.9 matings and without it 1.3, in country three times as wide as a call carries; the bar is now two, which is more than chance meetings give.',
   says: 'A female ready to breed calls, and males that hear her come from far beyond where they could see her',
   sheet: { voice: 1 },
   text: `
@@ -371,7 +370,7 @@ entry({ name: 'Hanging about a displayer', from: BREED, unit: 'matings the two t
     return matings(w, fs, 1500).filter((m) => m.m && m.m.tag === 'quiet').length; } });
 
 entry({ name: 'Guarding a mate', from: BREED, unit: 'of her matings after the first, those with her first mate, in a hundred (none if she mates fewer than three times)', atLeast: 80,
-  settled: 'reworked', why: 'Two things were wrong. Every male gave way to a threat, the guard included, so two males that each had a mate drove each other off: 21 in a hundred of her later matings went to her first mate, against 45 with no guarding. And a threat shown at each male that came near turned the guard toward that male and walked him away from her (36 in a hundred with only the first fault mended). Corrected: he shows the threat all the time he has a mate, and a male with a mate of his own does not give way. All her later matings are then his.',
+  settled: 'reworked', why: 'On thirty maps the source row itself now guards (78 in a hundred against 37 with no guarding), since a display no longer walks its owner into the rival; with the row about who gives way it is 90. The source row is no longer set against it as a plainer version. Before the rule changed: Two things were wrong. Every male gave way to a threat, the guard included, so two males that each had a mate drove each other off: 21 in a hundred of her later matings went to her first mate, against 45 with no guarding. And a threat shown at each male that came near turned the guard toward that male and walked him away from her (36 in a hundred with only the first fault mended). Corrected: he shows the threat all the time he has a mate, and a male with a mate of his own does not give way. All her later matings are then his.',
   note: 'A female cannot mate again until she has laid, so what is guarded is her next coming into season. The atlas row says nothing of who gives way to the threat; the row for that is part of the behaviour and belongs in it',
   says: 'A male that has mated stays by that female and shows a threat at any male that comes near. The others keep off, and her later clutches are his too',
   text: `
@@ -392,24 +391,7 @@ entry({ name: 'Guarding a mate', from: BREED, unit: 'of her matings after the fi
       see my Mate one → approach                 only when fertile
       always → show "threat"                     only when Mate
       see male showing "threat" → move away (strong)     not when Mate`,
-  plainer: { 'as the source writes it': `
-    Mood
-      Mate: Bond, lingers a long time
-    smell plant → approach              only when a little hungry
-    touch plant → bite
-    always → wander (weak)
-    Female
-      touch male → mate
-      feel gravid → lay
-    Male
-      see female → approach                      not when Mate
-      touch female → mate
-      just mated → raise Mate (quickly)
-      see my Mate one → raise Mate
-      see my Mate one → stay near (close)
-      see my Mate one → approach                 only when fertile
-      near male → show "threat"                  only when Mate
-      see male showing "threat" → move away (strong)`, 'no guarding': `
+  plainer: { 'no guarding': `
     smell plant → approach              only when a little hungry
     touch plant → bite
     always → wander (weak)

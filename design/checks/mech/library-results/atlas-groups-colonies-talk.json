@@ -16,10 +16,10 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 18.5,
+  "with": 18.8,
   "does": true,
   "against": {
-   "marks, and takes no notice of them": 13.1
+   "marks, and takes no notice of them": 12.8
   },
   "pays": true,
   "pass": true
@@ -41,11 +41,11 @@
   "over": [],
   "lines": 9,
   "moods": 2,
-  "with": 34.6,
-  "does": true,
+  "with": 27.9,
+  "does": false,
   "against": {
-   "no defence of its home": 35.4,
-   "drives off every stranger alike, the one next door too": 17.1
+   "no defence of its home": 34.5,
+   "drives off every stranger alike, the one next door too": 13.8
   },
   "pays": false,
   "pass": false
@@ -67,11 +67,11 @@
   "over": [],
   "lines": 6,
   "moods": 1,
-  "with": 3.3,
+  "with": 2.5,
   "does": true,
   "against": {
-   "nobody gives way": 7.8,
-   "gives way to the bigger, whatever has happened": 3.4
+   "nobody gives way": 9,
+   "gives way to the bigger, whatever has happened": 2.8
   },
   "pays": false,
   "pass": false
@@ -98,7 +98,7 @@
   "against": {
    "no leader": 0,
    "follows whichever of its kind is nearest": 1.1,
-   "as the source writes it": 1.2
+   "as the source writes it": 1.5
   },
   "pays": true,
   "pass": true
@@ -120,11 +120,11 @@
   "over": [],
   "lines": 6,
   "moods": 1,
-  "with": 9.1,
+  "with": 9.3,
   "does": true,
   "against": {
    "each stops where it finds cover, and nobody calls": 4.8,
-   "the first to find cover calls": 6.2
+   "the first to find cover calls": 5.9
   },
   "pays": true,
   "pass": true
@@ -146,12 +146,12 @@
   "over": [],
   "lines": 6,
   "moods": 0,
-  "with": 105.1,
+  "with": 109.1,
   "does": true,
   "against": {
-   "no soldiers: six layers, and nobody guards": 56.9,
-   "no castes: six of one plain body, and every one guards and lays": 60.2,
-   "as the source writes it": 22.3
+   "no soldiers: six layers, and nobody guards": 51.5,
+   "no castes: six of one plain body, and every one guards and lays": 63.3,
+   "as the source writes it": 23.9
   },
   "pays": true,
   "pass": true
@@ -173,11 +173,11 @@
   "over": [],
   "lines": 7,
   "moods": 1,
-  "with": 142.2,
+  "with": 147.8,
   "does": true,
   "against": {
-   "all rouse at the same point": 138.3,
-   "none rouses: all of them lay": 86.2
+   "all rouse at the same point": 142.8,
+   "none rouses: all of them lay": 93
   },
   "pays": false,
   "pass": false
@@ -199,10 +199,10 @@
   "over": [],
   "lines": 7,
   "moods": 1,
-  "with": 5.6,
+  "with": 5.4,
   "does": true,
   "against": {
-   "all of them range wide": 3.5,
+   "all of them range wide": 2.6,
    "all of them keep to the home": 4
   },
   "pays": true,
@@ -225,10 +225,10 @@
   "over": [],
   "lines": 7,
   "moods": 1,
-  "with": 3.1,
+  "with": 3.2,
   "does": true,
   "against": {
-   "takes what it is given and brings nothing back": 0.1,
+   "takes what it is given and brings nothing back": 0,
    "gives to anything bigger than itself": 1
   },
   "pays": true,
@@ -251,14 +251,14 @@
   "over": [],
   "lines": 5,
   "moods": 1,
-  "with": 997.5,
-  "does": true,
+  "with": 852,
+  "does": false,
   "against": {
-   "bears no grudge": 248,
-   "goes for every smaller creature": 509.9
+   "bears no grudge": 266,
+   "goes for every smaller creature": 761.7
   },
-  "pays": true,
-  "pass": true
+  "pays": false,
+  "pass": false
  },
  {
   "name": "Learning enemies from others",
@@ -277,11 +277,11 @@
   "over": [],
   "lines": 4,
   "moods": 1,
-  "with": 2.5,
+  "with": 3.1,
   "does": false,
   "against": {
-   "learns nothing": 2.1,
-   "learns only from what hurts itself": 2.1,
+   "learns nothing": 2.4,
+   "learns only from what hurts itself": 2.4,
    "runs from everything bigger": 0
   },
   "pays": false,
@@ -304,10 +304,10 @@
   "over": [],
   "lines": 6,
   "moods": 1,
-  "with": 8,
+  "with": 7.9,
   "does": true,
   "against": {
-   "leaves the dead where they lie": 4.5
+   "leaves the dead where they lie": 4.3
   },
   "pays": true,
   "pass": true
@@ -329,10 +329,10 @@
   "over": [],
   "lines": 8,
   "moods": 2,
-  "with": 26,
+  "with": 25.8,
   "does": true,
   "against": {
-   "every one of them lays": 159.4,
+   "every one of them lays": 159.3,
    "as the source writes it, with nothing to keep them in her scent": 0
   },
   "pays": false,
@@ -355,11 +355,11 @@
   "over": [],
   "lines": 9,
   "moods": 1,
-  "with": 22.2,
+  "with": 20.8,
   "does": true,
   "against": {
-   "nobody tends: the young wander and feed": 14.7,
-   "the young keep to the nest and do not tend": 14
+   "nobody tends: the young wander and feed": 15.4,
+   "the young keep to the nest and do not tend": 15.3
   },
   "pays": true,
   "pass": true
@@ -381,11 +381,11 @@
   "over": [],
   "lines": 10,
   "moods": 1,
-  "with": 7,
+  "with": 6.6,
   "does": true,
   "against": {
    "no trail": 2,
-   "as the source writes it": 4.5
+   "as the source writes it": 4.3
   },
   "pays": true,
   "pass": true
@@ -407,11 +407,11 @@
   "over": [],
   "lines": 6,
   "moods": 0,
-  "with": 7.8,
+  "with": 7.5,
   "does": true,
   "against": {
-   "sets its load down anywhere": 2,
-   "as the source writes it": 2
+   "sets its load down anywhere": 2.2,
+   "as the source writes it": 2.6
   },
   "pays": true,
   "pass": true
@@ -484,7 +484,7 @@
   "over": [],
   "lines": 8,
   "moods": 1,
-  "with": 2.5,
+  "with": 2.6,
   "does": true,
   "against": {
    "finds nests by eye alone": 1.3
@@ -509,10 +509,10 @@
   "over": [],
   "lines": 8,
   "moods": 0,
-  "with": 24.8,
+  "with": 23,
   "does": true,
   "against": {
-   "no calls": 1.1
+   "no calls": 2.5
   },
   "pays": true,
   "pass": true
@@ -534,10 +534,10 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 44.3,
+  "with": 48.6,
   "does": true,
   "against": {
-   "no call": 9.9
+   "no call": 8.7
   },
   "pays": true,
   "pass": true
@@ -559,7 +559,7 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 23.2,
+  "with": 23.5,
   "does": true,
   "against": {
    "no call": 13
@@ -584,7 +584,7 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 37,
+  "with": 33.2,
   "does": true,
   "against": {
    "no marks": 0
@@ -609,10 +609,10 @@
   "over": [],
   "lines": 14,
   "moods": 4,
-  "with": 3.8,
+  "with": 4,
   "does": true,
   "against": {
-   "a dance that does not point": 1.4,
+   "a dance that does not point": 1.3,
    "no dance": 0
   },
   "pays": true,
@@ -635,11 +635,11 @@
   "over": [],
   "lines": 10,
   "moods": 3,
-  "with": 3.55,
+  "with": 3.4,
   "does": true,
   "against": {
-   "a cry that is not passed on": 1.6,
-   "no cry": 0.1
+   "a cry that is not passed on": 1.9,
+   "no cry": 0.35
   },
   "pays": true,
   "pass": true
@@ -661,13 +661,13 @@
   "over": [],
   "lines": 7,
   "moods": 0,
-  "with": 42.9,
+  "with": 38.1,
   "does": true,
   "against": {
-   "follows the trail and leaves it as it is": 28.9,
+   "follows the trail and leaves it as it is": 33.5,
    "rubs the trail out and leaves none of its own": 0
   },
-  "pays": true,
-  "pass": true
+  "pays": false,
+  "pass": false
  }
 ]

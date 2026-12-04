@@ -205,7 +205,7 @@ soc({ name: 'Harem', unit: 'eggs laid in 1000 beats by four females', atLeast: 1
 // ---------------- 4. Display ground
 const LEK = `
     # Species: in pairs; wait for a season`;
-soc({ name: 'Display ground', seeds: 20, unit: 'eggs laid in 2000 beats by four females', atLeast: 12,
+soc({ name: 'Display ground', seeds: 30, unit: 'eggs laid in 2000 beats by four females', atLeast: 12,
   note: "Twenty maps: on ten the gain is inside the noise. Choosing the biggest male buys nothing in the rig, where one male is as good as another; what pays is that a ready female knows where the males are.",
   says: 'The males come together where one of them calls, and show. A female that is ready goes to the ground, picks the biggest that is showing, mates and leaves',
   text: `${LEK}
@@ -368,7 +368,7 @@ soc({ name: 'Family with helpers', unit: 'young alive after 800 beats, from a pa
 // six hungry animals on rich food round a hill, and a hunter that starts a good way off: the setting of the sentinels and of the school
 const grazing = (s, text, n, sheet = {}) => { const w = new World(300, s, { light: 1, torus: true }), kind = make('Grazer', text, Object.assign({ size: 0.85, voice: 1 }, sheet)), cs = []; w.hills.push({ x: 150, y: 150, h: 1, r: 40 }); plenty(w, 150, 150);
   for (let i = 0; i < n; i++) cs.push(spawn(w, kind, { x: 125 + w.rnd() * 50, y: 125 + w.rnd() * 50, energy: 0.4 })); const a = w.rnd() * TAU; hunter(w, { x: 150 + Math.cos(a) * 120, y: 150 + Math.sin(a) * 120 }); return hunted(w, cs, 800); };
-soc({ name: 'Sentinel group', note: "The watcher pays by not feeding, which this count does not show. Since the first round a body on high ground sees up to half as far again.", unit: 'beats lived of 800, by six grazers', atLeast: 500,
+soc({ name: 'Sentinel group', seeds: 30, why: 'Not shown to pay on thirty maps: 745 beats against 733 each for itself and 735 where anyone that sees a hunter calls. It is the finding of Sentinels in the atlas: feeders look up between bites anyway, so a watcher adds nothing. Needs a hunter that a head start saves prey from.', settled: 'needs', note: "The watcher pays by not feeding, which this count does not show. Since the first round a body on high ground sees up to half as far again.", unit: 'beats lived of 800, by six grazers', atLeast: 500,
   says: 'One that sees nobody on watch goes on watch: it shows it, climbs, does not feed, and calls when it sees a hunter. The rest feed with their heads down and run at the call',
   text: `
     Moods
@@ -1009,7 +1009,7 @@ const APHID = `
     # Species: alone
     just tended → give
     always → lay                                      only when sometimes${FEED}`;
-soc({ name: 'Herder', note: "Since the first round a gland no longer makes energy from nothing: it gives twice as fast and loses nothing on the way. The herder still pays.", unit: 'young and eggs after 900 beats, from one pair', atLeast: 4,
+soc({ name: 'Herder', seeds: 30, note: "Since the first round a gland no longer makes energy from nothing: it gives twice as fast and loses nothing on the way. The herder still pays.", unit: 'young and eggs after 900 beats, from one pair', atLeast: 4,
   says: 'It cannot eat plants. It stays by a small kind that can, tends them when it is hungry and is fed by them in return, eats some of their eggs, and goes for the hunter that comes after them',
   text: `
     see smaller creature → stay near (close)

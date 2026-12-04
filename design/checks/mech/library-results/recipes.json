@@ -16,11 +16,11 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 2905.05,
+  "with": 3000,
   "does": true,
   "against": {
-   "no fear": 713.45,
-   "always moves away": 965.55
+   "no fear": 675.7,
+   "always moves away": 956.9
   },
   "pays": true,
   "pass": true
@@ -42,10 +42,10 @@
   "over": [],
   "lines": 5,
   "moods": 1,
-  "with": 11.6,
+  "with": 10.9,
   "does": true,
   "against": {
-   "no memory": 4.6
+   "no memory": 7.1
   },
   "pays": true,
   "pass": true
@@ -67,10 +67,10 @@
   "over": [],
   "lines": 8,
   "moods": 2,
-  "with": 4.533333333333333,
+  "with": 4.333333333333333,
   "does": true,
   "against": {
-   "attack on sight": 3.933333333333333,
+   "attack on sight": 4.133333333333334,
    "brave, but no call": 0
   },
   "pays": false,

@@ -40,7 +40,7 @@ test({ id: 'taper', option: 'heavy at the rear', neighbour: 'a long body', unit:
   ownSetting: 'with no food at all, the long body has more inside it and outlasts the one that is only heavy behind',
   run: (k, s) => chase(s, prey(pickOf(k, { taper: -0.8 }, { taper: 0 })), hunter({ muscle: 0.18 })).lived,
   own: (k, s) => famine(s, pickOf(k, { taper: -0.8 }, null, { taper: 0, length: 1 })) });
-test({ id: 'size', option: 'small', neighbour: 'brood', seeds: 16, unit: 'young and eggs after 900 beats', setting: 'Plenty of food and no enemies', seen: 'The small species is on its second generation while the large one is still growing up',
+test({ id: 'size', option: 'small', neighbour: 'brood', seeds: 40, unit: 'young and eggs after 900 beats', setting: 'Plenty of food and no enemies', seen: 'The small species is on its second generation while the large one is still growing up',
   run: (k, s) => brood(s, breeders(pickOf(k, { size: 0.7 }, { size: 1.4 }, { size: 1.4, brood: 0.6 }))) });
 test({ id: 'size', option: 'large', neighbour: 'spikes on the back', unit: 'beats lived of 600', setting: 'A hunter that takes what is smaller than itself', seen: 'The hunter passes the large one by',
   run: (k, s) => chase(s, prey(pickOf(k, { size: 1.5 }, { size: 0.85 }, { size: 0.85, skinBack: 'spikes' })), hunter()).lived });

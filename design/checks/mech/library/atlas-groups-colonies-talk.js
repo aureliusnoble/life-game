@@ -328,7 +328,7 @@ entry({ name: 'Returning favours', from: FROM + 'Living in groups', unit: 'alive
       always → hold still`, big), { x: 100 + Math.cos(i * TAU / 4) * 30, y: 100 + Math.sin(i * TAU / 4) * 30, energy: 0.5 });
     for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + 0.8; const c = spawn(w, species('Small', text, { size: 0.8, fat: 0.05, muscle: 0.4 }), { x: 100 + Math.cos(a) * 4, y: 100 + Math.sin(a) * 4, energy: 0.3 }); c.learned['one that fed me'] = new Set(['Feeder']); cs.push(c); } run(w, 2400); return cs.filter((c) => c.alive).length; } });
 
-entry({ name: 'Grudges', from: FROM + 'Living in groups', unit: 'beats lived of 1200', atLeast: 900,
+entry({ name: 'Grudges', seeds: 30, from: FROM + 'Living in groups', unit: 'beats lived of 1200', atLeast: 900,
   says: 'Small animals nip at it. Bitten once, it knows their kind and goes for them wherever it sees them, and leaves the harmless spiny ones alone',
   settled: 'fair setting', why: 'The harmless spiny ones were so small that one bite killed each, so going for everything cost almost nothing. They are now as big as a plain animal, and biting one to death costs a quarter of the biter\'s life: an animal that goes for every smaller creature dies of the spikes.',
   text: `
@@ -842,7 +842,7 @@ entry({ name: 'Passing a message on', from: FROM + 'Talking', unit: 'alive after
       touch smaller creature → bite (strong)
       always → wander (wide)`, { size: 1.35, mouth: 'jaws', eyes: 'forward', muscle: 0.4 }), { x: 620, y: 250, heading: Math.PI, energy: 0.9 }); run(w, 900); return cs.filter((c) => c.alive).length; } });
 
-entry({ name: 'Overmarking', from: FROM + 'Talking', unit: 'bites eaten at the end of the trail by the two of its kind that come later', atLeast: 20,
+entry({ name: 'Overmarking', seeds: 30, why: 'It does what it says, and gains nothing clear over simply following the trail: 39.7 bites against 34.5 on thirty maps.', settled: 'cut', from: FROM + 'Talking', unit: 'bites eaten at the end of the trail by the two of its kind that come later', atLeast: 20,
   says: 'It comes on another kind\'s trail to food, follows it, rubs it out as it goes and leaves its own. Its kin follow its marks to the food; the others find their trail gone',
   note: 'As first run it failed for a fault in the rig: wiping removed the wiper\'s own marks, so it left none. Wiping now leaves its own marks, and it passes as first written.',
   text: `

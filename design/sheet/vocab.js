@@ -40,7 +40,7 @@
   add('what', 'keeper', ['my keeper'], { sec: 3 });
 
   // ---- noticing: what it is doing ----
-  add('state', 'what it is doing', ['still', 'coming at me', 'going away', 'facing me', 'facing away', 'eating', 'resting', 'fighting', 'carrying', 'clinging', 'hurt', 'tired', 'calling', 'showing [display]'], { sec: 3 });
+  add('state', 'what it is doing', ['still', 'coming at me', 'going away', 'facing me', 'facing away', 'eating', 'resting', 'fighting', 'carrying', 'clinging', 'hurt', 'tired', 'hungry', 'calling', 'showing [display]'], { sec: 3 });
 
   // ---- feelings: what conditions test ----
   add('feeling', 'body', ['hungry', 'hurt', 'tired', 'cold', 'warm', 'carrying', 'covered', 'clung to', 'clinging'], { sec: 3 });

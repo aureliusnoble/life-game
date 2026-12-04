@@ -67,11 +67,11 @@
   "over": [],
   "lines": 5,
   "moods": 1,
-  "with": 45.2,
+  "with": 42.75,
   "does": true,
   "against": {
-   "ranging wide always": 42.725,
-   "turning tightly always": 44.625
+   "ranging wide always": 44.625,
+   "turning tightly always": 42.95
   },
   "pays": false,
   "pass": false
@@ -93,14 +93,14 @@
   "over": [],
   "lines": 5,
   "moods": 1,
-  "with": 2417.5,
+  "with": 2500,
   "does": true,
   "against": {
-   "no memory": 1165.8,
-   "flinching, but no memory": 1456.2
+   "no memory": 1061.8,
+   "flinching, but no memory": 1886
   },
-  "pays": true,
-  "pass": true
+  "pays": false,
+  "pass": false
  },
  {
   "name": "Following an edge",
@@ -122,8 +122,8 @@
   "with": 27,
   "does": true,
   "against": {
-   "wandering only": 10.2,
-   "staying near the water, not going along it": 15.3
+   "wandering only": 10.5,
+   "staying near the water, not going along it": 15
   },
   "pays": true,
   "pass": true
@@ -145,7 +145,7 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 14.1,
+  "with": 14.4,
   "does": true,
   "against": {
    "no row for the trail": 0,
@@ -222,14 +222,14 @@
   "over": [],
   "lines": 6,
   "moods": 1,
-  "with": 5.9,
+  "with": 5.3,
   "does": true,
   "against": {
-   "keeping by home all its life": 2.5,
-   "no tie to home": 4.9
+   "keeping by home all its life": 2.2,
+   "no tie to home": 4.4
   },
-  "pays": true,
-  "pass": true
+  "pays": false,
+  "pass": false
  },
  {
   "name": "Breeding where it hatched",
@@ -248,10 +248,10 @@
   "over": [],
   "lines": 8,
   "moods": 1,
-  "with": 28.1,
+  "with": 25.1,
   "does": true,
   "against": {
-   "breeding wherever it happens to be": 2.5
+   "breeding wherever it happens to be": 2.4
   },
   "pays": true,
   "pass": true
@@ -273,10 +273,10 @@
   "over": [],
   "lines": 6,
   "moods": 1,
-  "with": 5.166666666666667,
+  "with": 4.166666666666667,
   "does": true,
   "against": {
-   "wandering on when it loses sight": 4.2
+   "wandering on when it loses sight": 3.1666666666666665
   },
   "pays": true,
   "pass": true
@@ -302,7 +302,7 @@
   "does": true,
   "against": {
    "not going to food it sees": 3.6,
-   "eating whether hungry or not": 3.6
+   "eating whether hungry or not": 3.4
   },
   "pays": true,
   "pass": true
@@ -324,7 +324,7 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 13.5,
+  "with": 15.5,
   "does": true,
   "against": {
    "grazing only": 0,
@@ -402,12 +402,12 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 1.7,
+  "with": 2,
   "does": true,
   "against": {
-   "running at whatever it sees": 2,
+   "running at whatever it sees": 2.7,
    "lying in cover, with no rush": 0,
-   "as the source writes it": 1.2
+   "as the source writes it": 1.1
   },
   "pays": false,
   "pass": false
@@ -429,7 +429,7 @@
   "over": [],
   "lines": 3,
   "moods": 0,
-  "with": 45.96666666666667,
+  "with": 52.766666666666666,
   "does": true,
   "against": {
    "no row for others feeding": 26.866666666666667
@@ -454,7 +454,7 @@
   "over": [],
   "lines": 6,
   "moods": 0,
-  "with": 9,
+  "with": 8.4,
   "does": true,
   "against": {
    "finding its own food": 0
@@ -482,8 +482,8 @@
   "with": 8000,
   "does": true,
   "against": {
-   "eating when hungry, storing nothing": 3365.5,
-   "eating its fill, storing nothing": 3841.8
+   "eating when hungry, storing nothing": 3364.4,
+   "eating its fill, storing nothing": 3977.3
   },
   "pays": true,
   "pass": true
@@ -505,11 +505,11 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 32.6,
+  "with": 33.5,
   "does": true,
   "against": {
    "no defence": 18.9,
-   "biting, with no display": 21.9,
+   "biting, with no display": 30.2,
    "the display, with no bite": 23
   },
   "pays": true,
@@ -535,7 +535,7 @@
   "with": 7.9,
   "does": true,
   "against": {
-   "no trail": 3.6
+   "no trail": 3.8
   },
   "pays": true,
   "pass": true
@@ -557,10 +557,10 @@
   "over": [],
   "lines": 7,
   "moods": 0,
-  "with": 2.7,
+  "with": 2.1,
   "does": false,
   "against": {
-   "each eating what it finds, when hungry": 2.7
+   "each eating what it finds, when hungry": 3.1
   },
   "pays": false,
   "pass": false
@@ -585,7 +585,7 @@
   "with": 9.9,
   "does": true,
   "against": {
-   "holding on, facing any way": 1.7,
+   "holding on, facing any way": 9,
    "going after what it sees": 5
   },
   "pays": true,
@@ -608,11 +608,11 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 2104.3666666666663,
+  "with": 2175.1833333333334,
   "does": true,
   "against": {
-   "eating only when hungry": 1960.8833333333337,
-   "eating whenever it sees food": 1194.1333333333332
+   "eating only when hungry": 1871.75,
+   "eating whenever it sees food": 1153.7833333333333
   },
   "pays": true,
   "pass": true
@@ -637,8 +637,8 @@
   "with": 4000,
   "does": true,
   "against": {
-   "staying near, never tending": 1922.3,
-   "no rows for the other kind": 1833.7
+   "staying near, never tending": 1798.3,
+   "no rows for the other kind": 1833.4
   },
   "pays": true,
   "pass": true
@@ -663,9 +663,9 @@
   "with": 558.0666666666667,
   "does": true,
   "against": {
-   "no row for it": 286.83333333333337,
-   "as the source writes it": 379.8666666666667,
-   "the same, at a walk": 449.3
+   "no row for it": 287.6333333333333,
+   "as the source writes it": 379.73333333333335,
+   "the same, at a walk": 449.2333333333333
   },
   "pays": true,
   "pass": true
@@ -687,10 +687,10 @@
   "over": [],
   "lines": 6,
   "moods": 1,
-  "with": 469.4,
+  "with": 458.4,
   "does": false,
   "against": {
-   "no wariness": 419.4666666666667
+   "no wariness": 416.1
   },
   "pays": false,
   "pass": false
@@ -712,14 +712,14 @@
   "over": [],
   "lines": 2,
   "moods": 0,
-  "with": 385.875,
+  "with": 385.3,
   "does": true,
   "against": {
-   "no row for it": 258.55,
-   "running from it": 303.35
+   "no row for it": 258.625,
+   "running from it": 311.7
   },
-  "pays": true,
-  "pass": true
+  "pays": false,
+  "pass": false
  },
  {
   "name": "Flight distance",
@@ -738,12 +738,12 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 40.8,
+  "with": 33.2,
   "does": true,
   "against": {
-   "running at first sight": 31.65,
-   "no row for it": 24,
-   "as the source writes it": 5.35
+   "running at first sight": 34.25,
+   "no row for it": 17.4,
+   "as the source writes it": 20.9
   },
   "pays": false,
   "pass": false
@@ -765,11 +765,11 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 52.55,
+  "with": 51.45,
   "does": true,
   "against": {
-   "running from any big animal it sees": 31.65,
-   "no row for it": 24
+   "running from any big animal it sees": 34.25,
+   "no row for it": 17.4
   },
   "pays": true,
   "pass": true
@@ -791,10 +791,10 @@
   "over": [],
   "lines": 5,
   "moods": 1,
-  "with": 50.63333333333333,
+  "with": 48.266666666666666,
   "does": true,
   "against": {
-   "always running from them": 35.6
+   "always running from them": 37
   },
   "pays": true,
   "pass": true
@@ -816,10 +816,10 @@
   "over": [],
   "lines": 9,
   "moods": 1,
-  "with": 577.0125,
+  "with": 733.675,
   "does": true,
   "against": {
-   "never calling": 481.15
+   "never calling": 503.5375
   },
   "pays": true,
   "pass": true
@@ -841,14 +841,14 @@
   "over": [],
   "lines": 10,
   "moods": 2,
-  "with": 491.525,
+  "with": 491.325,
   "does": true,
   "against": {
-   "one call, and all run": 453.7375,
-   "one call, and all freeze": 420.5125
+   "one call, and all run": 500,
+   "one call, and all freeze": 420.25
   },
-  "pays": true,
-  "pass": true
+  "pays": false,
+  "pass": false
  },
  {
   "name": "Graded alarm",
@@ -867,10 +867,10 @@
   "over": [],
   "lines": 6,
   "moods": 1,
-  "with": 586.1333333333333,
+  "with": 586.1,
   "does": true,
   "against": {
-   "the same call, not graded": 589.2666666666667
+   "the same call, not graded": 586.1
   },
   "pays": false,
   "pass": false
@@ -895,7 +895,7 @@
   "with": 13.5,
   "does": true,
   "against": {
-   "always running": 10.433333333333334,
+   "always running": 9.033333333333333,
    "attacking, alone or not": 12.966666666666667
   },
   "pays": true,
@@ -918,10 +918,10 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 13.266666666666667,
+  "with": 13.366666666666667,
   "does": true,
   "against": {
-   "always running": 10.433333333333334,
+   "always running": 9.033333333333333,
    "attacking, alone or not": 12.966666666666667
   },
   "pays": false,
@@ -944,10 +944,10 @@
   "over": [],
   "lines": 4,
   "moods": 1,
-  "with": 385.2166666666667,
+  "with": 383.23333333333335,
   "does": false,
   "against": {
-   "running, each for itself": 440.2333333333334
+   "running, each for itself": 444.91666666666663
   },
   "pays": false,
   "pass": false
@@ -969,12 +969,12 @@
   "over": [],
   "lines": 10,
   "moods": 2,
-  "with": 737.175,
+  "with": 760.5625,
   "does": true,
   "against": {
-   "nobody born to watch, and no call": 656.55625,
-   "all call when they see it, and nobody is born to watch": 775.58125,
-   "as the source writes it": 637.98125
+   "nobody born to watch, and no call": 637.40625,
+   "all call when they see it, and nobody is born to watch": 789.6125,
+   "as the source writes it": 717.65625
   },
   "pays": false,
   "pass": false
@@ -996,10 +996,10 @@
   "over": [],
   "lines": 8,
   "moods": 2,
-  "with": 751.8833333333334,
+  "with": 762.3666666666667,
   "does": true,
   "against": {
-   "all feeding all the time": 606.9333333333333
+   "all feeding all the time": 638.6
   },
   "pays": true,
   "pass": true
@@ -1021,11 +1021,11 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 46.06666666666667,
+  "with": 43.8,
   "does": true,
   "against": {
-   "no bluff": 19.266666666666666,
-   "as the source writes it": 27.466666666666665
+   "no bluff": 17.7,
+   "as the source writes it": 28.366666666666667
   },
   "pays": true,
   "pass": true
@@ -1047,11 +1047,11 @@
   "over": [],
   "lines": 4,
   "moods": 1,
-  "with": 586.2,
+  "with": 587.6333333333334,
   "does": true,
   "against": {
-   "running only": 316.83333333333337,
-   "as the source writes it": 374.9999999999999
+   "running only": 318.0666666666667,
+   "as the source writes it": 373.4333333333333
   },
   "pays": true,
   "pass": true
@@ -1076,9 +1076,9 @@
   "with": 5.4,
   "does": true,
   "against": {
-   "keeping by the eggs, with no rows for the hunter": 0.1,
+   "keeping by the eggs, with no rows for the hunter": 0,
    "running off, with no display": 0.1,
-   "as the source writes it": 0.2
+   "as the source writes it": 0.3
   },
   "pays": true,
   "pass": true
@@ -1100,11 +1100,11 @@
   "over": [],
   "lines": 5,
   "moods": 1,
-  "with": 397.76666666666665,
+  "with": 275.73333333333335,
   "does": false,
   "against": {
-   "never fighting": 397.76666666666665,
-   "biting whenever it is touched": 397.76666666666665
+   "never fighting": 275.73333333333335,
+   "biting whenever it is touched": 374.0666666666667
   },
   "pays": false,
   "pass": false
@@ -1126,11 +1126,11 @@
   "over": [],
   "lines": 6,
   "moods": 2,
-  "with": 129.7,
+  "with": 157.3,
   "does": true,
   "against": {
-   "panic with nothing to end it": 118.1,
-   "fright that is not catching": 305.7
+   "panic with nothing to end it": 117.8,
+   "fright that is not catching": 343.2
   },
   "pays": false,
   "pass": false

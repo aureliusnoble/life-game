@@ -16,7 +16,7 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 11.4,
+  "with": 13.1,
   "does": true,
   "against": {
    "no journey": 0,
@@ -42,11 +42,11 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 12.7,
+  "with": 8.5,
   "does": true,
   "against": {
-   "stays high": 2,
-   "comes down, and stays down": 3.6
+   "stays high": 1.2,
+   "comes down, and stays down": 0.3
   },
   "pays": true,
   "pass": true
@@ -68,7 +68,7 @@
   "over": [],
   "lines": 7,
   "moods": 2,
-  "with": 16.6,
+  "with": 17.1,
   "does": true,
   "against": {
    "no memory of either ground": 3.3,
@@ -94,10 +94,10 @@
   "over": [],
   "lines": 5,
   "moods": 1,
-  "with": 103.6,
+  "with": 89.7,
   "does": true,
   "against": {
-   "never tamed": 2.8
+   "never tamed": 3.9
   },
   "pays": true,
   "pass": true
@@ -119,7 +119,7 @@
   "over": [],
   "lines": 3,
   "moods": 0,
-  "with": 351.95,
+  "with": 350.95,
   "does": true,
   "against": {
    "the same instincts, not marked as habits": 114.25
@@ -169,10 +169,10 @@
   "over": [],
   "lines": 9,
   "moods": 0,
-  "with": 17.3,
+  "with": 17,
   "does": true,
   "against": {
-   "lays where she is": 5.7
+   "lays where she is": 4.8
   },
   "pays": true,
   "pass": true
@@ -194,7 +194,7 @@
   "over": [],
   "lines": 8,
   "moods": 1,
-  "with": 3.3,
+  "with": 4,
   "does": true,
   "against": {
    "lays as soon as she is gravid": 0
@@ -219,10 +219,10 @@
   "over": [],
   "lines": 8,
   "moods": 2,
-  "with": 7.6,
+  "with": 7.9,
   "does": false,
   "against": {
-   "no decoys: all run": 8.6
+   "no decoys: all run": 8.3
   },
   "pays": false,
   "pass": false
@@ -244,10 +244,10 @@
   "over": [],
   "lines": 9,
   "moods": 1,
-  "with": 15.2,
+  "with": 16.7,
   "does": true,
   "against": {
-   "no beacons: they look for home by eye": 1.7
+   "no beacons: they look for home by eye": 2.4
   },
   "pays": true,
   "pass": true
@@ -269,10 +269,10 @@
   "over": [],
   "lines": 6,
   "moods": 1,
-  "with": 1101.6875,
+  "with": 1032.825,
   "does": true,
   "against": {
-   "each on its own clock": 1077.5375
+   "each on its own clock": 1075.6
   },
   "pays": false,
   "pass": false
@@ -294,11 +294,11 @@
   "over": [],
   "lines": 11,
   "moods": 3,
-  "with": 442.76000000000005,
+  "with": 360.52000000000004,
   "does": false,
   "against": {
-   "no sentinel: each looks out for itself": 397.44,
-   "as the source writes it: at the alarm they move away": 432.32
+   "no sentinel: each looks out for itself": 351.96,
+   "as the source writes it: at the alarm they move away": 350.26
   },
   "pays": false,
   "pass": false
@@ -320,10 +320,10 @@
   "over": [],
   "lines": 4,
   "moods": 1,
-  "with": 23.4,
+  "with": 28.8,
   "does": false,
   "against": {
-   "sits in the gap and never steps aside": 20
+   "sits in the gap and never steps aside": 20.7
   },
   "pays": false,
   "pass": false
@@ -345,10 +345,10 @@
   "over": [],
   "lines": 10,
   "moods": 1,
-  "with": 4.6,
+  "with": 0,
   "does": false,
   "against": {
-   "each goes in as it finds the nest": 10.7
+   "each goes in as it finds the nest": 7.8
   },
   "pays": false,
   "pass": false
@@ -370,7 +370,7 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 1.3,
+  "with": 1.5,
   "does": true,
   "against": {
    "goes by what it sees, from any side": 0.5
@@ -395,11 +395,11 @@
   "over": [],
   "lines": 6,
   "moods": 0,
-  "with": 35.6,
+  "with": 25.3,
   "does": true,
   "against": {
-   "the same brood all year": 3.1,
-   "founders that do not lie up": 10.5
+   "the same brood all year": 5.3,
+   "founders that do not lie up": 14
   },
   "pays": true,
   "pass": true
@@ -421,11 +421,11 @@
   "over": [],
   "lines": 6,
   "moods": 0,
-  "with": 13,
+  "with": 12.3,
   "does": true,
   "against": {
    "workers that never lay": 0,
-   "every one lays, mark or no mark": 11.1
+   "every one lays, mark or no mark": 11.4
   },
   "pays": false,
   "pass": false
@@ -447,7 +447,7 @@
   "over": [],
   "lines": 8,
   "moods": 1,
-  "with": 36.6,
+  "with": 40.4,
   "does": true,
   "against": {
    "no heir": 0
@@ -472,10 +472,10 @@
   "over": [],
   "lines": 8,
   "moods": 1,
-  "with": 34,
+  "with": 37.1,
   "does": true,
   "against": {
-   "no soldiers": 25.9
+   "no soldiers": 26.2
   },
   "pays": true,
   "pass": true
@@ -497,10 +497,10 @@
   "over": [],
   "lines": 7,
   "moods": 1,
-  "with": 2.5,
+  "with": 3.2,
   "does": true,
   "against": {
-   "does not fight": 70.1
+   "does not fight": 67.6
   },
   "pays": true,
   "pass": true
@@ -522,7 +522,7 @@
   "over": [],
   "lines": 6,
   "moods": 1,
-  "with": 9.4,
+  "with": 6.9,
   "does": true,
   "against": {
    "does not raid": 0
@@ -552,7 +552,7 @@
   "against": {
    "no friend: each fights when it is bitten itself": 116.55,
    "neither fights": 95.8,
-   "as the source writes it": 95.55
+   "as the source writes it": 95.4
   },
   "pays": true,
   "pass": true
@@ -574,10 +574,10 @@
   "over": [],
   "lines": 13,
   "moods": 3,
-  "with": 9.95,
+  "with": 9.55,
   "does": true,
   "against": {
-   "no showing: each hungry one searches for itself": 2.4
+   "no showing: each hungry one searches for itself": 4.5
   },
   "pays": true,
   "pass": true
@@ -599,11 +599,11 @@
   "over": [],
   "lines": 11,
   "moods": 1,
-  "with": 12.860000000000003,
+  "with": 12.595294117647057,
   "does": true,
   "against": {
    "no garden": 0,
-   "sows, and neither tends nor guards": 6.811764705882352
+   "sows, and neither tends nor guards": 6.523529411764704
   },
   "pays": true,
   "pass": true
@@ -625,10 +625,10 @@
   "over": [],
   "lines": 7,
   "moods": 0,
-  "with": 25.028235294117646,
+  "with": 24.396470588235292,
   "does": true,
   "against": {
-   "stores, and does not tend": 21.76470588235294,
+   "stores, and does not tend": 21.61764705882353,
    "no larder": 0
   },
   "pays": true,
@@ -651,10 +651,10 @@
   "over": [],
   "lines": 5,
   "moods": 0,
-  "with": 2000,
+  "with": 1954.3,
   "does": true,
   "against": {
-   "bites, and does not take hold": 1572.6
+   "bites, and does not take hold": 1573.5
   },
   "pays": true,
   "pass": true
@@ -679,7 +679,7 @@
   "with": 600,
   "does": true,
   "against": {
-   "does nothing about them": 219.9,
+   "does nothing about them": 221.26666666666665,
    "rolls, and nobody cleans": 600
   },
   "pays": false,
@@ -702,10 +702,10 @@
   "over": [],
   "lines": 10,
   "moods": 1,
-  "with": 4.3,
+  "with": 5.5,
   "does": true,
   "against": {
-   "lays at its nest, on the ground": 0
+   "lays at its nest, on the ground": 0.2
   },
   "pays": true,
   "pass": true
@@ -727,10 +727,10 @@
   "over": [],
   "lines": 8,
   "moods": 0,
-  "with": 6.7,
+  "with": 5.1,
   "does": true,
   "against": {
-   "lays on the ground": 99.1
+   "lays on the ground": 81
   },
   "pays": false,
   "pass": false
@@ -804,10 +804,10 @@
   "over": [],
   "lines": 10,
   "moods": 0,
-  "with": 6728.8,
+  "with": 7600,
   "does": true,
   "against": {
-   "eats under the tree and stores nothing": 3561.8
+   "eats under the tree and stores nothing": 3561
   },
   "pays": true,
   "pass": true
@@ -832,7 +832,7 @@
   "with": 49.4,
   "does": true,
   "against": {
-   "young like small adults": 1.9
+   "young like small adults": 1.8
   },
   "pays": true,
   "pass": true
@@ -857,7 +857,7 @@
   "with": 2,
   "does": false,
   "against": {
-   "small, with many eggs and no care": 161.4
+   "small, with many eggs and no care": 131.3
   },
   "pays": false,
   "pass": false
@@ -879,10 +879,10 @@
   "over": [],
   "lines": 4,
   "moods": 0,
-  "with": 128.6,
+  "with": 129.4,
   "does": true,
   "against": {
-   "large, with a few tended young": 5.7
+   "large, with a few tended young": 5.3
   },
   "pays": true,
   "pass": true

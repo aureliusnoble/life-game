@@ -530,6 +530,12 @@ Writing out the promised behaviours (step 3.3) and settling their failures (step
 | Sleep | Cost a ninth of standing still | Costs a fifth, and a cold body does not mend, so a sleeper needs a store and cover | Section 5 |
 | High ground | No farther sight | Up to half as far again | Section 8 |
 | A form | Any sex | Can be of one sex only, and a change of form can be a change of sex | Section 2 |
+| Cover | Hid an animal only from beyond fifteen steps | One that keeps still in cover is seen only from five | Section 6 |
+| Whiskers | Did not feel what is buried | Feel buried food within their reach | Section 8 |
+| The movement sense | Could tell a female from another mover | Cannot tell what it is that moved | Section 8 |
+| Growing up | By the clock | A young one grows only as it is fed: hungry, it grows at a quarter of the pace | Section 4 |
+| A life | 8,000 beats for a plain body, less than half a year | 24,000, a year and a quarter; shorter for a small body as before | Section 4 |
+| A pouch | The carrier had to set its young down | A young one that has grown up climbs down by itself, and a carrier with a gland feeds the ones it carries | Section 10 |
 
 Three parts pass only in a narrow setting, and are kept knowing that: a compass (the only food is out of sight to the north), false eyes (the hunter stalks), and jaws against a plain mouth (every meeting is a single bite). A body with no front is tested standing its ground, because it is too slow for its shape to matter in flight.
 

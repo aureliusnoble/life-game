@@ -67,7 +67,7 @@ const BITER = `
     touch smaller creature → bite (strong)
     see smaller creature → face
     always → hold still`;
-entry({ name: 'Avoiding where it was hurt', from: WAY, unit: 'beats lived of 2500', atLeast: 2000,
+entry({ name: 'Avoiding where it was hurt', seeds: 30, from: WAY, unit: 'beats lived of 2500', atLeast: 2000,
   says: 'Bitten once at the best patch, it keeps well away from that spot afterwards and feeds on the thin food elsewhere',
   settled: 'fair setting', why: `The biter had a plain mouth, six bites to kill, and one meal ended the visit, so an animal that only flinched lived as long (2418 = 2418). With jaws every animal died at the first meeting. With a beak (three bites, ten beats apart) the first bite is a warning: the one that remembers the place lives, 2418 of 2500, and the one that only flinches comes back when it is hungry and dies, 1456.`,
   text: `
@@ -168,7 +168,7 @@ entry({ name: 'Migration', from: WAY, unit: 'of eight, how many are alive, off t
   run: (text, s) => { const w = new World(400, s, { light: 1, season: 'winter', torus: true }); w.hills.push({ x: 200, y: 200, h: 2.4, r: 130 }); const cs = []; for (let i = 0; i < 8; i++) cs.push(spawn(w, species('Bird', text, { eyes: 'side' }), { x: 180 + w.rnd() * 40, y: 180 + w.rnd() * 40, energy: 0.9 })); run(w, 900);
     const ok = cs.filter((c) => c.alive && w.heightAt(c.x, c.y) < 0.8); if (!ok.length) return 0; const mid = { x: ok[0].x + mean(ok.map((c) => w.off(ok[0], c)[0])), y: ok[0].y + mean(ok.map((c) => w.off(ok[0], c)[1])) }; return ok.filter((c) => w.off(mid, c)[2] < 45).length; } });
 
-entry({ name: 'Leaving home', from: WAY, unit: 'of six hatched together, how many are alive after 3500 beats', atLeast: 4,
+entry({ name: 'Leaving home', seeds: 30, from: WAY, unit: 'of six hatched together, how many are alive after 3500 beats', atLeast: 4,
   says: 'Young, each keeps by the place where it hatched. Grown up, it keeps away from it, and so finds the food that lies farther off',
   settled: 'fair setting', why: `It was tested against plain wandering in a world with nothing to keep the young at home, so there was no home to leave, and a hungry wanderer left the poor patch anyway (5.6 against 5.8). Now the young keep by the hatching place in cover, hunters of small things range the open, and home cannot feed six adults: 5.9 of six alive, against 2.5 that keep by home all their lives and 4.9 with no tie to home. The row for the young is added to the source: "my Birth place → stay near (close), only when young".`,
   text: `
@@ -644,7 +644,7 @@ entry({ name: 'Staying wary', from: ALIVE, unit: 'beats lived of 800', atLeast: 
   /* open country with food, one clump of cover, and a hunter of middling speed with a plain mouth: it takes four bites to kill */
   run: (text, s) => lived(text, s, {}, H.hunter({ mouth: 'plain', muscle: 0.18 }), { beats: 800, setup: (w, mid) => { w.region('shelter', 'cover', mid + 40, mid, 25); w.patch('plant', mid, mid, 100, { cap: 16, rate: 0.1, wear: 0 }); } }) });
 
-entry({ name: 'Freezing or hiding', from: ALIVE, unit: 'beats lived of 700', atLeast: 330,
+entry({ name: 'Freezing or hiding', seeds: 30, from: ALIVE, unit: 'beats lived of 700', atLeast: 330,
   says: 'It sees the hunter and stops dead; matching the ground, it is walked past',
   note: 'Passes since the first round of step 3.4 (camouflage now works at a creep). As first run: beats doing nothing (366 beats against 259) but not running (303), inside the noise. Written as freezing; hiding in a shell is the same row with "hide", and was tested as the act.',
   text: `
@@ -709,10 +709,9 @@ entry({ name: 'Alarm calls', from: ALIVE, unit: 'beats lived of 800, by six that
   /* six thin ones feed head down on poor food and stay hungry; two that are fed stand about with their heads up */
   run: (text, s) => raid(text, s, { n: 6, fed: 2, rich: 0.004 }) });
 
-entry({ name: 'Different alarms', from: ALIVE, unit: 'beats lived of 500, the mean of a day with each hunter', atLeast: 250,
+entry({ name: 'Different alarms', seeds: 30, why: 'With Alarm calls. Now that a call is made as soon as the hunter is seen, one call that sends all running does as well as two calls with two answers: 496 against 500 of 500.', settled: 'merged', from: ALIVE, unit: 'beats lived of 500, the mean of a day with each hunter', atLeast: 250,
   says: 'One call for the fast hunter that feels what moves, and they freeze. Another for the slow one that finds them by their warmth, and they run',
-  settled: 'fair setting', why: `The fast hunter by eye caught what it had seen whether it froze or ran (431 of 500 against 411), so one call that made all run did as well. The two hunters are now one that feels what moves and one that feels warmth, met on different days: freezing is right for the first and running for the second. 492, against 454 when one call makes all run and 421 when it makes all freeze. The source gives no rows; these are the first agent's.`,
-  text: `
+    text: `
     Moods
       Still: lingers a while
       Flee: lingers a long time
