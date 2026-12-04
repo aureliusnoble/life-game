@@ -251,14 +251,14 @@
   "over": [],
   "lines": 5,
   "moods": 1,
-  "with": 852,
-  "does": false,
+  "with": 1051,
+  "does": true,
   "against": {
-   "bears no grudge": 266,
-   "goes for every smaller creature": 761.7
+   "bears no grudge": 373.7,
+   "goes for every smaller creature": 844.6
   },
-  "pays": false,
-  "pass": false
+  "pays": true,
+  "pass": true
  },
  {
   "name": "Learning enemies from others",
@@ -652,8 +652,8 @@
   "unit": "bites eaten at the end of the trail by the two of its kind that come later",
   "gap": null,
   "note": "As first run it failed for a fault in the rig: wiping removed the wiper's own marks, so it left none. Wiping now leaves its own marks, and it passes as first written.",
-  "settled": null,
-  "why": null,
+  "settled": "cut",
+  "why": "It does what it says, and gains nothing clear over simply following the trail: 39.7 bites against 34.5 on thirty maps.",
   "text": "\n    smell a stranger's mark → go along\n    smell a stranger's mark → wipe\n    smell a stranger's mark → mark \"Ours\"\n    smell \"Ours\" → go along\n    smell plant → approach (strong)\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -661,10 +661,10 @@
   "over": [],
   "lines": 7,
   "moods": 0,
-  "with": 38.1,
+  "with": 39.666666666666664,
   "does": true,
   "against": {
-   "follows the trail and leaves it as it is": 33.5,
+   "follows the trail and leaves it as it is": 34.46666666666667,
    "rubs the trail out and leaves none of its own": 0
   },
   "pays": false,

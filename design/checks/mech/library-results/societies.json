@@ -94,14 +94,14 @@
   "over": [],
   "lines": 12,
   "moods": 0,
-  "with": 43,
+  "with": 43.4,
   "does": true,
   "against": {
-   "they meet by chance": 37.4,
-   "each male calls from wherever he is": 39.15
+   "they meet by chance": 35.833333333333336,
+   "each male calls from wherever he is": 38.5
   },
-  "pays": false,
-  "pass": false
+  "pays": true,
+  "pass": true
  },
  {
   "name": "One female, many males",
@@ -215,8 +215,8 @@
   "unit": "beats lived of 800, by six grazers",
   "gap": null,
   "note": "The watcher pays by not feeding, which this count does not show. Since the first round a body on high ground sees up to half as far again.",
-  "settled": null,
-  "why": null,
+  "settled": "needs",
+  "why": "Not shown to pay on thirty maps: 745 beats against 733 each for itself and 735 where anyone that sees a hunter calls. It is the finding of Sentinels in the atlas: feeders look up between bites anyway, so a watcher adds nothing. Needs a hunter that a head start saves prey from.",
   "text": "\n    Moods\n      Fear: lingers a long time\n      Watch: lingers a while\n    Signal\n      Alarm: a call heard far\n    see no my kind showing \"Watch\" → raise Watch (quickly)\n    see my kind showing \"Watch\" → calm Watch (quickly)\n    always → show \"Watch\"                             only when Watch\n    see high ground → approach                        only when Watch\n    see bigger creature → call \"Alarm\" (strong)       only when Watch\n    hear \"Alarm\" → raise Fear (quickly)\n    hear \"Alarm\" → move away (strong, sprinting)\n    see bigger creature → raise Fear (quickly)\n    see bigger creature → move away (strong, sprinting)\n    feel Fear → wander (wide, sprinting)\n    smell plant → approach                            only when a little hungry, not when Watch\n    touch plant → bite                                not when Watch\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -224,11 +224,11 @@
   "over": [],
   "lines": 13,
   "moods": 2,
-  "with": 790.4833333333333,
+  "with": 744.7999999999998,
   "does": true,
   "against": {
-   "each for itself": 765.65,
-   "anyone that sees a hunter calls": 763.4666666666666
+   "each for itself": 733.0277777777778,
+   "anyone that sees a hunter calls": 734.6166666666666
   },
   "pays": false,
   "pass": false
@@ -891,13 +891,13 @@
   "over": [],
   "lines": 11,
   "moods": 0,
-  "with": 6,
+  "with": 6.633333333333334,
   "does": true,
   "against": {
-   "it hunts them": 4.3,
-   "it takes their eggs and does nothing for them": 4.6
+   "it hunts them": 4.733333333333333,
+   "it takes their eggs and does nothing for them": 5.266666666666667
   },
-  "pays": false,
-  "pass": false
+  "pays": true,
+  "pass": true
  }
 ]

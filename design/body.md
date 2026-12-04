@@ -252,11 +252,11 @@ A test of breadth. Each line is a distinct way to live, and the preset cast in `
 - **Clinging pack:** small hunters with locking jaws that take prey many times their size.
 - **Rider:** hooks or suckers; lives on a larger animal.
 - **Slime body:** nothing can ride it; has to stay wet.
-- **Carrier:** a pouch; the young ride until grown.
+- **Carrier:** *(recipe corrected)* a pouch; the young ride until grown.
 - **Night hunter:** no eyes, heat pits and a movement sense.
 - **Tail-dropper:** leaves its tail with whatever grabs it.
 - **Two-form species:** finned young in the water, legged adults on land.
-- **Caste species:** a guard with a sting and no gut to speak of, a forager with a pouch, a breeder that is mostly brood organ.
+- **Caste species:** *(merged)* a guard with a sting and no gut to speak of, a forager with a pouch, a breeder that is mostly brood organ.
 - **Wintering sleeper:** fat, slow, and absent for a season.
 - **Wader:** long legs and eyes on stalks, working the tide line.
 

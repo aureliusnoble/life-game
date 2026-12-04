@@ -171,13 +171,13 @@
   "over": [],
   "lines": 9,
   "moods": 0,
-  "with": 2.95,
+  "with": 2.9,
   "does": true,
   "against": {
-   "no call": 1.8
+   "no call": 1.9333333333333333
   },
-  "pays": false,
-  "pass": false
+  "pays": true,
+  "pass": true
  },
  {
   "name": "Gifts",
@@ -291,7 +291,7 @@
   "gap": null,
   "note": "A female cannot mate again until she has laid, so what is guarded is her next coming into season. The atlas row says nothing of who gives way to the threat; the row for that is part of the behaviour and belongs in it",
   "settled": "reworked",
-  "why": "Two things were wrong. Every male gave way to a threat, the guard included, so two males that each had a mate drove each other off: 21 in a hundred of her later matings went to her first mate, against 45 with no guarding. And a threat shown at each male that came near turned the guard toward that male and walked him away from her (36 in a hundred with only the first fault mended). Corrected: he shows the threat all the time he has a mate, and a male with a mate of his own does not give way. All her later matings are then his.",
+  "why": "On thirty maps the source row itself now guards (78 in a hundred against 37 with no guarding), since a display no longer walks its owner into the rival; with the row about who gives way it is 90. The source row is no longer set against it as a plainer version. Before the rule changed: Two things were wrong. Every male gave way to a threat, the guard included, so two males that each had a mate drove each other off: 21 in a hundred of her later matings went to her first mate, against 45 with no guarding. And a threat shown at each male that came near turned the guard toward that male and walked him away from her (36 in a hundred with only the first fault mended). Corrected: he shows the threat all the time he has a mate, and a male with a mate of his own does not give way. All her later matings are then his.",
   "text": "\n    Mood\n      Mate: Bond, lingers a long time\n    smell plant → approach              only when a little hungry\n    touch plant → bite\n    always → wander (weak)\n    Female\n      touch male → mate\n      feel gravid → lay\n    Male\n      see female → approach                      not when Mate\n      touch female → mate\n      just mated → raise Mate (quickly)\n      see my Mate one → raise Mate\n      see my Mate one → stay near (close)\n      see my Mate one → approach                 only when fertile\n      always → show \"threat\"                     only when Mate\n      see male showing \"threat\" → move away (strong)     not when Mate",
   "written": true,
   "notes": [],
@@ -302,12 +302,11 @@
   "with": 89.16666666666667,
   "does": true,
   "against": {
-   "as the source writes it": 83.85714285714286,
    "no guarding": 42.14285714285714,
    "staying by her, with no threat": 49.04761904761905
   },
-  "pays": false,
-  "pass": false
+  "pays": true,
+  "pass": true
  },
  {
   "name": "Pair bonds",

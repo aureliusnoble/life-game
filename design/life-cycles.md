@@ -87,9 +87,9 @@ Each of these should be buildable from the choices above and the behaviour vocab
 | One-season boom | Lay once and die; eggs wait for spring | Grassland, with the strongest seasons |
 | Sleep through it | Store fat; adults sleep in winter | Highlands and anywhere with a long winter |
 | Follow the seasons | Move between biomes as food comes and goes | Along the rivers; Grassland to Marsh or Tidal flats |
-| Stay and hoard | Carry and store food; hold a territory | Woodland, where fruiting comes in bursts |
+| Stay and hoard *(recipe corrected)* | Carry and store food; hold a territory | Woodland, where fruiting comes in bursts |
 | Two homes | A young form in water, adults on land | Lakeland and its shores |
-| Slow and steady | Large, long-lived, few well-tended young | Places that change little |
+| Slow and steady *(needs a rule)* | Large, long-lived, few well-tended young | Places that change little |
 | Fast and many | Small, quick generations, no care | After fires, floods and blooms: Heath, Marsh, Tidal flats |
 
 The stand-in world has run the first two and a fast breeder (`design/world.md`, section 9): sleeping led wherever there was a winter, waiting eggs came second everywhere, and the fast breeder led with no winter and died out in a long one.

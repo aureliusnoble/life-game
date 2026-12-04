@@ -415,22 +415,22 @@
   "unit": "young grown up after 700 beats, of 3",
   "gap": null,
   "note": "Written with \"near a young one → grab\". A young one in the pouch is no longer noticed, so \"touch a young one → grab\" now fills the pouch too, but it gathers them later: 2.2 grown of 3 against 2.6.",
-  "settled": null,
-  "why": null,
-  "text": "\n    # the build\n    see a young one → approach             only when adult\n    near a young one → grab                only when adult\n    touch no young → drop                  only when carrying\n    smell plant → approach\n    touch plant → bite\n    always → wander (weak)",
+  "settled": "reworked",
+  "why": "A young one now grows only as it is fed, and one in a pouch cannot feed itself. The build is a pouch and a gland: she feeds what she carries (\"feel carrying → give\"), which is what milk is. The row that set them down is gone: a young one that has grown up climbs down by itself.",
+  "text": "\n    # the build\n    see a young one → approach             only when adult\n    near a young one → grab                only when adult\n    feel a little carrying → give          not when hungry\n    smell plant → approach\n    touch plant → bite\n    always → wander (weak)",
   "written": true,
   "notes": [],
   "fits": true,
   "over": [],
   "lines": 6,
   "moods": 0,
-  "with": 1.9,
-  "does": false,
+  "with": 3,
+  "does": true,
   "against": {
-   "the same brain on the plain body": 0.7
+   "the same brain on the plain body": 0.8
   },
   "pays": true,
-  "pass": false
+  "pass": true
  },
  {
   "name": "Night hunter",

@@ -619,12 +619,12 @@ Short forms. None has been run unless marked. "Needs" names the latest piece req
 |---|---|---|
 | Following a gradient | see warmer → approach | Mid |
 | Gathering where it is comfortable | feel cold → wander wide; feel warm → hold still | Start |
-| Searching where food was | just ate → raise Searching; only when Searching → wander tight | Mid |
+| Searching where food was *(merged)* | just ate → raise Searching; only when Searching → wander tight | Mid |
 | Returning to a food patch | Tested above | Place |
 | Avoiding where it was hurt | Fright: Place, raised by just bitten; my Fright place → keep apart (far) | Place |
 | Following an edge | see edge → go along | Mid |
 | Following a trail | smell "Trail" → go along | Mid |
-| Patrolling a border | always → mark; smell the edge of my own marks → go along | Mid |
+| Patrolling a border *(recipe corrected)* | always → mark; smell the edge of my own marks → go along | Mid |
 | Migration | when cold → approach warmer, with flocking rows | Mid |
 | Leaving home | only when adult: my Birth place → keep apart (far) | Place |
 | Breeding where it hatched | Birth: Place, raised by just hatched; when fertile → approach my Birth place | Place |
@@ -637,17 +637,17 @@ Short forms. None has been run unless marked. "Needs" names the latest piece req
 | Grazing | see plant → approach, only when hungry; touch plant → bite | Start |
 | Scavenging | see meat → approach; touch meat → bite | Early |
 | Pursuit | see smaller creature → approach (strong, sprinting) | Start |
-| Stalking | Tested in section 14: see smaller creature facing me → circle, keep apart (far); far and facing away → approach; near → approach (creeping) | Mid |
-| Ambush | feel covered and hungry → hold still; near smaller creature → approach (sprinting), bite | Mid |
+| Stalking *(needs a rule)* | Tested in section 14: see smaller creature facing me → circle, keep apart (far); far and facing away → approach; near → approach (creeping) | Mid |
+| Ambush *(needs a rule)* | feel covered and hungry → hold still; near smaller creature → approach (sprinting), bite | Mid |
 | Cutting off | Tested above | Mid |
 | Fixing on one prey | Tested above | Bond |
-| Pack hunt on big prey | Tested above | Mid |
+| Pack hunt on big prey *(needs a rule)* | Tested above | Mid |
 | Joining a feast | see my kind eating → approach | Mid |
 | Stealing | see creature carrying → approach; touch it → grab | Mid |
 | Hoarding | carrying food → approach my Home place; there → drop | Place |
 | Defending a kill | near meat: see creature coming at me → show threat, bite | Mid |
 | Food trails | carrying food → approach my Home place and mark "Trail"; not carrying → go along "Trail", keep apart from home | Place |
-| Passing food along | carrying, near my kind not carrying → give | Mid |
+| Passing food along *(merged)* | carrying, near my kind not carrying → give | Mid |
 | Feeding in a current | hold still facing upstream; bite what touches | Mid |
 | Raiding when starving | Tested above | Start |
 | Fattening before winter | when cold → approach plant even when not hungry | Mid |
@@ -657,25 +657,25 @@ Short forms. None has been run unless marked. "Needs" names the latest piece req
 
 | Behaviour | Built from | Needs |
 |---|---|---|
-| Fleeing | see bigger creature → move away (sprinting) | Start |
-| Staying wary | Wary: raised by just bitten, lingers a long time; only when Wary → stay near cover | Early |
+| Fleeing *(recipe corrected)* | see bigger creature → move away (sprinting) | Start |
+| Staying wary *(cut)* | Wary: raised by just bitten, lingers a long time; only when Wary → stay near cover | Early |
 | Freezing or hiding | see bigger creature → hold still, or hide | Mid |
-| Flight distance | far bigger creature → face; near bigger creature → move away | Mid |
+| Flight distance *(merged)* | far bigger creature → face; near bigger creature → move away | Mid |
 | Reading intent | bigger creature coming at me → move away; facing away → carry on | Mid |
 | Getting used to it | Used: raised slowly by see bigger creature; move away, not when Used | Early |
 | Alarm calls | see bigger creature → call "Danger"; hear "Danger" → raise Scared | Early |
-| Different alarms | A different call for each kind of threat, each raising a different mood | Mid |
-| Graded alarm | call "Danger", more when Scared | Mid |
+| Different alarms *(merged)* | A different call for each kind of threat, each raising a different mood | Mid |
+| Graded alarm *(needs a rule)* | call "Danger", more when Scared | Mid |
 | Mobbing | see a few my kind → raise Brave; only when Brave → approach bigger creature, bite | Mid |
-| Standing ground in numbers | feel outnumbering → approach; feel outnumbered → move away | Mid |
-| Hiding in the herd | only when Scared → approach my group | Mid |
-| Sentinels | Watchful: Born with, one in eight; only when Watchful → hold still, never eat, and call on seeing a bigger creature | Born with |
+| Standing ground in numbers *(merged)* | feel outnumbering → approach; feel outnumbered → move away | Mid |
+| Hiding in the herd *(cut)* | only when Scared → approach my group | Mid |
+| Sentinels *(merged)* | Watchful: Born with, one in eight; only when Watchful → hold still, never eat, and call on seeing a bigger creature | Born with |
 | Keeping heads up in shifts | Alert: Rhythm starting at a random point; feeding rows not when Alert | Rhythm |
-| Bluff | see bigger creature coming at me → puff up | Mid |
-| Playing dead | just bitten → play dead | Mid |
-| Leading danger away | near my egg, see bigger creature → show "hurt", move away (creeping) | Mid |
-| Fighting when cornered | feel stuck, only when Scared → bite | Mid |
-| A wave of panic | Scared: Catching; Scared just ended → raise Spent; raise Scared, not when Spent | Catching |
+| Bluff *(recipe corrected)* | see bigger creature coming at me → puff up | Mid |
+| Playing dead *(recipe corrected)* | just bitten → play dead | Mid |
+| Leading danger away *(recipe corrected)* | near my egg, see bigger creature → show "hurt", move away (creeping) | Mid |
+| Fighting when cornered *(needs a rule)* | feel stuck, only when Scared → bite | Mid |
+| A wave of panic *(needs a rule)* | Scared: Catching; Scared just ended → raise Spent; raise Scared, not when Spent | Catching |
 
 ### Day and year
 
@@ -684,10 +684,10 @@ Short forms. None has been run unless marked. "Needs" names the latest piece req
 | Night habits | feeding rows only when dark; when light → approach cover, rest | Start |
 | Shared roosts | resting → mark "Roost"; when light → approach "Roost" | Early |
 | Winter sleep | when cold → approach cover, rest | Mid |
-| Basking | when cold → approach brighter, hold still | Mid |
+| Basking *(needs a rule)* | when cold → approach brighter, hold still | Mid |
 | Huddling | when cold → approach my group, hold still | Mid |
 | Flashing in time | Tested above | Rhythm |
-| Breeding all at once | Ready: Rhythm, hurried by see my kind showing; only when Ready → lay and show | Rhythm |
+| Breeding all at once *(needs a rule)* | Ready: Rhythm, hurried by see my kind showing; only when Ready → lay and show | Rhythm |
 
 ### Breeding
 
@@ -696,14 +696,14 @@ Short forms. None has been run unless marked. "Needs" names the latest piece req
 | Finding mates | feel fertile → call or mark; hear or smell it → approach | Early |
 | Choosy courtship | Tested above | Bond |
 | Gifts | male, carrying food, near female → give; female: just fed → raise Charmed | Mid |
-| Contests | see bigger male → move away; see smaller male → approach, show threat | Mid |
-| Gathering to display | males: hear male calling → approach, and call; females approach a few males showing | Mid |
-| Hanging about a displayer | see male showing → stay near; see female → approach | Mid |
+| Contests *(needs a rule)* | see bigger male → move away; see smaller male → approach, show threat | Mid |
+| Gathering to display *(needs a rule)* | males: hear male calling → approach, and call; females approach a few males showing | Mid |
+| Hanging about a displayer *(needs a rule)* | see male showing → stay near; see female → approach | Mid |
 | Cheating | Emerged unprompted in the courtship test | |
-| Guarding a mate | see my Mate one → stay near; near male → show threat | Bond |
+| Guarding a mate *(recipe corrected)* | see my Mate one → stay near; near male → show threat | Bond |
 | Pair bonds | Mate: Bond, lingers a long time; see my Mate one → stay near | Bond |
-| Breeding alone | feel alone and fertile → lay, if the body can clone | Early |
-| A last effort | only when old → lay whenever fertile, even when hungry | Early |
+| Breeding alone *(needs a rule)* | feel alone and fertile → lay, if the body can clone | Early |
+| A last effort *(needs a rule)* | only when old → lay whenever fertile, even when hungry | Early |
 
 ### Raising young
 
@@ -718,8 +718,8 @@ Short forms. None has been run unless marked. "Needs" names the latest piece req
 | Carrying young | touch young → grab; or young: touch adult → cling | Mid |
 | Following the parent | Parent: Bond, raised only when young by see adult; see my Parent one → stay near | Bond |
 | A nursery | only when young → approach a few young | Mid |
-| Helpers | adult, not fertile, near family young → give | Late |
-| Throwing out strangers' eggs | touch stranger's egg → grab; carrying it → move away from my Home place, drop | Late |
+| Helpers *(needs a rule)* | adult, not fertile, near family young → give | Late |
+| Throwing out strangers' eggs *(cut)* | touch stranger's egg → grab; carrying it → move away from my Home place, drop | Late |
 | Laying in another's nest | smell a stranger's "Nest" → approach, lay | Mid |
 
 ### Living in groups
@@ -728,28 +728,28 @@ Short forms. None has been run unless marked. "Needs" names the latest piece req
 |---|---|---|
 | Flocking | Tested above | Mid |
 | Spacing out | always → mark; smell a stranger's mark → move away | Early |
-| Neighbours and strangers | see a familiar one → carry on; see a stranger of my kind in my Home place → approach, bite | Learn |
-| Rank | just bit one of my kind → raise Confident; see bigger of my kind → keep apart, not when Confident | Mid |
-| Following a leader | Leader: Bond, raised by see biggest of my kind; see my Leader one → stay near, go the same way | Bond |
+| Neighbours and strangers *(cut)* | see a familiar one → carry on; see a stranger of my kind in my Home place → approach, bite | Learn |
+| Rank *(merged)* | just bit one of my kind → raise Confident; see bigger of my kind → keep apart, not when Confident | Mid |
+| Following a leader *(recipe corrected)* | Leader: Bond, raised by see biggest of my kind; see my Leader one → stay near, go the same way | Bond |
 | Deciding together | at a candidate site: see a few my kind → raise Settled; only when Settled → call "Here" | Mid |
-| Castes | Born with moods that switch on different instincts | Born with |
-| Division of labour | A Born with mood whose kick-in point varies between individuals | Born with |
+| Castes *(recipe corrected)* | Born with moods that switch on different instincts | Born with |
+| Division of labour *(merged)* | A Born with mood whose kick-in point varies between individuals | Born with |
 | Age roles | only when young → stay near my Home place; only when adult → wander wide | Place |
 | Returning favours | see one that fed me, while carrying → give | Learn |
 | Grudges | see one that hurt me → bite | Learn |
-| Learning enemies from others | see one that hurt my kind → move away | Learn |
+| Learning enemies from others *(needs a rule)* | see one that hurt my kind → move away | Learn |
 | Removing the dead | touch the dead of my kind → grab; carrying it → keep apart from my Home place, drop | Place |
 
 ### Colonies
 
 | Behaviour | Built from | Needs |
 |---|---|---|
-| One breeder | Queen: Born with, rare; only when Queen → lay, mark "Queen"; others: smell "Queen" → not lay | Born with |
+| One breeder *(merged)* | Queen: Born with, rare; only when Queen → lay, mark "Queen"; others: smell "Queen" → not lay | Born with |
 | Nurses and foragers | only when young → tend eggs near home; only when adult → forage | Place |
-| Recruiting to food | carrying food → mark "Trail"; smell "Trail" → go along | Place |
-| Building a mound | carrying material: smell "Build" → drop, mark "Build" | Late |
-| Living chains | at an edge: touch my kind clinging → cling | Mid |
-| Founding a new nest | feel crowded, only when Queen → wander wide, call "Follow"; hear "Follow" → approach | Born with |
+| Recruiting to food *(recipe corrected)* | carrying food → mark "Trail"; smell "Trail" → go along | Place |
+| Building a mound *(recipe corrected)* | carrying material: smell "Build" → drop, mark "Build" | Late |
+| Living chains *(cut)* | at an edge: touch my kind clinging → cling | Mid |
+| Founding a new nest *(recipe corrected)* | feel crowded, only when Queen → wander wide, call "Follow"; hear "Follow" → approach | Born with |
 | Raiding a rival nest | smell a stranger's "Nest" → approach; touch egg → grab; carrying egg → approach my Home place | Place |
 
 ### Talking
@@ -761,18 +761,18 @@ Short forms. None has been run unless marked. "Needs" names the latest piece req
 | Pointing the way | at home, only when Feast → face my Feast place, show "dance"; see my kind showing "dance" → go the same way | Place |
 | Passing a message on | hear "Danger" → call "Danger", not when Spent | Mid |
 | No-entry marks | at a dead end → mark "Keep out"; smell "Keep out" → move away | Mid |
-| Overmarking | smell a stranger's mark → wipe, mark | Mid |
+| Overmarking *(cut)* | smell a stranger's mark → wipe, mark | Mid |
 | A false alarm | near meat: see creature coming at me → call "Danger" | Mid |
 
 ### Beyond nature
 
 | Behaviour | Built from | Needs |
 |---|---|---|
-| Decoys | Decoy: Born with, one in ten; only when Decoy: see bigger creature → approach, call | Born with |
+| Decoys *(cut)* | Decoy: Born with, one in ten; only when Decoy: see bigger creature → approach, call | Born with |
 | Lighthouses | Beacon: Born with, rare; only when Beacon → hold still at my Home place, call "Home"; others, carrying → approach "Home" | Born with |
-| Toll gates | In a narrow gap → hold still; just fed → raise Paid (lingers briefly); only when Paid → move away | Mid |
-| A population on one clock | A shared Rhythm, hurried by each other, switching the whole species between feeding and hiding | Rhythm |
-| A raid on a signal | Ready: Count of "Muster" calls heard; only when Ready → call "Go"; hear "Go" → approach a stranger's "Nest" | Count |
+| Toll gates *(cut)* | In a narrow gap → hold still; just fed → raise Paid (lingers briefly); only when Paid → move away | Mid |
+| A population on one clock *(needs a rule)* | A shared Rhythm, hurried by each other, switching the whole species between feeding and hiding | Rhythm |
+| A raid on a signal *(needs a rule)* | Ready: Count of "Muster" calls heard; only when Ready → call "Go"; hear "Go" → approach a stranger's "Nest" | Count |
 | A flock that follows the player | Tame: raised only when young by see my keeper, lingers until calmed; only when Tame: see my keeper → stay near | Early |
 | Trained individuals | Habit on chosen instincts, with keeper's touch as the reward | Habit |
 
@@ -789,20 +789,20 @@ None of these has been run. "Needs" names the newest piece each relies on.
 | Hunting from downwind | smell smaller creature → approach, creeping; see it facing me → hold still. A hunter led by scent alone always arrives from downwind | Early |
 | A long journey with no landmark | only in autumn: south → approach; only in spring: north → approach | A compass organ |
 | A colony that lasts one year | Brood mix: more founders in autumn. Founders: only in winter → rest at my Home place; in spring → dig, lay | Forms |
-| One sentinel at a time | see no my kind showing "Watch" → show "Watch", hold still; showing "Watch", see bigger creature → call "Alarm"; hear "Alarm" → move away, sprinting | Mid |
-| A queen's mark | Breeder: always → mark "Queen" at my Home place. Workers: lay, not when smell "Queen" | Homes |
+| One sentinel at a time *(needs a rule)* | see no my kind showing "Watch" → show "Watch", hold still; showing "Watch", see bigger creature → call "Alarm"; hear "Alarm" → move away, sprinting | Mid |
+| A queen's mark *(merged)* | Breeder: always → mark "Queen" at my Home place. Workers: lay, not when smell "Queen" | Homes |
 | A queen replaced | Heir: For life, raised slowly by smell no "Queen", until calmed by smell "Queen"; once on, the worker grows into the breeder form | For life |
 | Soldiers after an attack | Young: smell my home's "Alarm" mark → raise Soldier (For life, kicks in high) | For life |
 | Border wars | see my kind of another home → approach, bite; more when near my Home place | Homes |
 | Raiders | smell another home's "Nest" → approach; touch egg → grab; carrying egg → approach my Home place, drop. The eggs hatch with the raiders' scent | Homes |
-| Joining a friend's fight | Ally: Bond. See my Ally one fighting → approach the one it is facing, bite | The one it is facing |
+| Joining a friend's fight *(recipe corrected)* | Ally: Bond. See my Ally one fighting → approach the one it is facing, bite | The one it is facing |
 | Telling where food is | Found: Place, raised by just ate. At my Home place, only when Found → face my Found place, show "Found"; see my kind showing "Found" → go the same way | Pointing at a place |
 | A garden | carrying seed → approach my Garden place, drop; touch plant, at my Garden place → tend; see stranger, at my Garden place → approach, bite | Seeds that sprout |
 | A larder that ripens | carrying food → approach my Larder place, drop; touch stored food → tend | Tended stores |
 | A parasite | see bigger creature facing away → approach, creeping; touch → cling; clinging, hungry → bite; clinging, not hungry → let go | Riders |
-| Throwing off a rider | feel clung to → roll; clung to, see my kind → show "Clean me"; see my kind showing "Clean me" → approach, tend | Riders |
-| A larder of living prey | touch smaller creature → sting, to tire; touch tired creature → grab; carrying → approach my Nest place, drop; at my Nest place, see tired creature → lay | A sting that tires |
-| Young that eat their host | touch bigger creature facing away → lay on it. Young: just hatched → cling; clinging → bite | Lay on a carrier |
+| Throwing off a rider *(merged)* | feel clung to → roll; clung to, see my kind → show "Clean me"; see my kind showing "Clean me" → approach, tend | Riders |
+| A larder of living prey *(recipe corrected)* | touch smaller creature → sting, to tire; touch tired creature → grab; carrying → approach my Nest place, drop; at my Nest place, see tired creature → lay | A sting that tires |
+| Young that eat their host *(cut)* | touch bigger creature facing away → lay on it. Young: just hatched → cling; clinging → bite | Lay on a carrier |
 
 ## 13. What the vocabulary still cannot say
 

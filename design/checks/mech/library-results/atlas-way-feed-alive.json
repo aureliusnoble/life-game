@@ -96,11 +96,11 @@
   "with": 2500,
   "does": true,
   "against": {
-   "no memory": 1061.8,
-   "flinching, but no memory": 1886
+   "no memory": 582,
+   "flinching, but no memory": 1730.6666666666667
   },
-  "pays": false,
-  "pass": false
+  "pays": true,
+  "pass": true
  },
  {
   "name": "Following an edge",
@@ -222,14 +222,14 @@
   "over": [],
   "lines": 6,
   "moods": 1,
-  "with": 5.3,
+  "with": 5.066666666666666,
   "does": true,
   "against": {
-   "keeping by home all its life": 2.2,
-   "no tie to home": 4.4
+   "keeping by home all its life": 2.6,
+   "no tie to home": 3.5
   },
-  "pays": false,
-  "pass": false
+  "pays": true,
+  "pass": true
  },
  {
   "name": "Breeding where it hatched",
@@ -712,14 +712,14 @@
   "over": [],
   "lines": 2,
   "moods": 0,
-  "with": 385.3,
+  "with": 393.31666666666666,
   "does": true,
   "against": {
-   "no row for it": 258.625,
-   "running from it": 311.7
+   "no row for it": 246.9,
+   "running from it": 319.15833333333336
   },
-  "pays": false,
-  "pass": false
+  "pays": true,
+  "pass": true
  },
  {
   "name": "Flight distance",
@@ -832,8 +832,8 @@
   "unit": "beats lived of 500, the mean of a day with each hunter",
   "gap": null,
   "note": null,
-  "settled": "fair setting",
-  "why": "The fast hunter by eye caught what it had seen whether it froze or ran (431 of 500 against 411), so one call that made all run did as well. The two hunters are now one that feels what moves and one that feels warmth, met on different days: freezing is right for the first and running for the second. 492, against 454 when one call makes all run and 421 when it makes all freeze. The source gives no rows; these are the first agent's.",
+  "settled": "merged",
+  "why": "With Alarm calls. Now that a call is made as soon as the hunter is seen, one call that sends all running does as well as two calls with two answers: 496 against 500 of 500.",
   "text": "\n    Moods\n      Still: lingers a while\n      Flee: lingers a long time\n    see species Lurker → call \"Lurker\" (strong)\n    see species Snake → call \"Snake\" (strong)\n    hear \"Lurker\" → raise Still (quickly)\n    see species Lurker → raise Still (quickly)\n    hear \"Snake\" → raise Flee (quickly)\n    see species Snake → raise Flee (quickly)\n    feel Still → hold still (strong)\n    feel Flee → wander (sprinting)\n    see species Snake → move away (sprinting)\n    always → wander (weak)",
   "written": true,
   "notes": [],
@@ -841,11 +841,11 @@
   "over": [],
   "lines": 10,
   "moods": 2,
-  "with": 491.325,
+  "with": 495.9125,
   "does": true,
   "against": {
    "one call, and all run": 500,
-   "one call, and all freeze": 420.25
+   "one call, and all freeze": 417.3541666666667
   },
   "pays": false,
   "pass": false

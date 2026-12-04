@@ -152,40 +152,40 @@ Each row needs its mechanism to exist in the world, or the society built on it i
 
 | Society | Built from | Needs |
 |---|---|---|
-| Loner with a territory | Marks at the edges; chase my kind; meet only to mate | Now |
+| Loner with a territory *(cut)* | Marks at the edges; chase my kind; meet only to mate | Now |
 | Pair for life, both parents tend | Bond to a mate; both guard and feed | Now |
-| Harem | A male keeps females near and drives off other males | Now |
+| Harem *(cut)* | A male keeps females near and drives off other males | Now |
 | Display ground | Males gather and show; females choose the best and leave | Now |
-| One female, many males | Males tend the eggs she leaves with each; she holds the territory | Now |
-| Mass spawning | A Rhythm mood hurried by the season; everyone lays on one night | Now |
+| One female, many males *(cut)* | Males tend the eggs she leaves with each; she holds the territory | Now |
+| Mass spawning *(cut)* | A Rhythm mood hurried by the season; everyone lays on one night | Now |
 | One brood and die | The mother dies after laying; eggs wait for spring | Settings |
-| Family with helpers | The young stay and feed the next brood instead of breeding | Now |
-| Sentinel group | One member at a time shows On Watch from high ground while the rest feed | Now |
+| Family with helpers *(merged)* | The young stay and feed the next brood instead of breeding | Now |
+| Sentinel group *(needs a rule)* | One member at a time shows On Watch from high ground while the rest feed | Now |
 | Herd led by its elders | Follow the oldest; the old remember water and routes | Older than me |
-| Bachelor band | Young males driven out travel together until one wins a harem | Now |
-| Pack | A breeding pair, their grown young as helpers, hunting roles by signal | Now |
-| Loose bands that split and merge | Stay near when scared or when food is rich; drift apart when it is thin | Now |
-| School or flock | Stay near, go the same way, Catching alarm | Now, tested |
-| Nesting colony | Many pairs nest side by side and mob intruders together | Now |
-| Shared nursery | Young are gathered and tended by a few while the rest feed | Now |
-| Shared larder | A group stores food at one Place and defends it | Now |
-| Hive with one queen | Queen mark stops others laying; workers and soldiers by birth | Brood mix |
-| Hive that replaces its queen | When the mark fades, a worker turns queen | For life |
+| Bachelor band *(merged)* | Young males driven out travel together until one wins a harem | Now |
+| Pack *(merged)* | A breeding pair, their grown young as helpers, hunting roles by signal | Now |
+| Loose bands that split and merge *(merged)* | Stay near when scared or when food is rich; drift apart when it is thin | Now |
+| School or flock *(needs a rule)* | Stay near, go the same way, Catching alarm | Now, tested |
+| Nesting colony *(cut)* | Many pairs nest side by side and mob intruders together | Now |
+| Shared nursery *(merged)* | Young are gathered and tended by a few while the rest feed | Now |
+| Shared larder *(recipe corrected)* | A group stores food at one Place and defends it | Now |
+| Hive with one queen *(recipe corrected)* | Queen mark stops others laying; workers and soldiers by birth | Brood mix |
+| Hive that replaces its queen *(recipe corrected)* | When the mark fades, a worker turns queen | For life |
 | Hive with several queens | Queens tolerate each other's mark | Brood mix |
-| Tasks by age | Nurse when young, forage when adult, guard when old | Now |
-| Soldiers on demand | More soldiers are raised after an attack | Brood mix |
-| Colonies at war | Not of my home: attack | Home scent |
-| One colony across many nests | Not of my home: treat as my own | Home scent |
-| Budding | A queen and some workers walk out and found a home nearby | Home scent |
+| Tasks by age *(merged)* | Nurse when young, forage when adult, guard when old | Now |
+| Soldiers on demand *(cut)* | More soldiers are raised after an attack | Brood mix |
+| Colonies at war *(cut)* | Not of my home: attack | Home scent |
+| One colony across many nests *(merged)* | Not of my home: treat as my own | Home scent |
+| Budding *(needs a rule)* | A queen and some workers walk out and found a home nearby | Home scent |
 | Swarming | The old queen leaves with half the colony when it is crowded | Home scent, Count |
-| Raiders | Steal another home's eggs; they hatch as members | Home scent |
-| Nomad army | No fixed home; camp, raid, move on | Now |
-| Nest parasite | Lay in another species' nest; the chick begs with their display | Now |
-| Tiny clinging mate | A small male finds a female, clings and never lets go | Brood mix |
-| Sex change | The biggest in a group turns female when the female dies | For life |
-| Sneaks | Some males are born small and look like females to slip past the guarding male | Brood mix |
-| Follower of another species | Stay near a hunter and eat what it leaves; or graze beside a watchful species and use its alarm | Now |
-| Farmer | Guard a food patch, graze it with restraint, drive others off | Now |
+| Raiders *(cut)* | Steal another home's eggs; they hatch as members | Home scent |
+| Nomad army *(cut)* | No fixed home; camp, raid, move on | Now |
+| Nest parasite *(needs a rule)* | Lay in another species' nest; the chick begs with their display | Now |
+| Tiny clinging mate *(cut)* | A small male finds a female, clings and never lets go | Brood mix |
+| Sex change *(recipe corrected)* | The biggest in a group turns female when the female dies | For life |
+| Sneaks *(needs a rule)* | Some males are born small and look like females to slip past the guarding male | Brood mix |
+| Follower of another species *(cut)* | Stay near a hunter and eat what it leaves; or graze beside a watchful species and use its alarm | Now |
+| Farmer *(recipe corrected)* | Guard a food patch, graze it with restraint, drive others off | Now |
 | Herder | Guard another species and take some of its eggs or what it gives | Now |
 
 ## 6. Mothers, fathers and others
@@ -483,3 +483,53 @@ Decided on 15 November:
 ## 15. Next
 
 The stand-in checks above, then area 4: the cast of preset species, and hunters and prey that last together.
+
+## What the mechanics pass settled
+
+Added 4 December. Each of the thirty-five societies of section 5 was written out in full in the vocabulary and run in the stand-in world against the same animals living more plainly (`design/checks/mech/library/societies.js`; the record is `design/mechanics.md`, section 3). All thirty-five can be written and fit the cap. **13 pay, 7 are merged into another, 11 are cut as things that pay, and 4 wait for a rule.** None of it is balanced.
+
+**What it showed.**
+
+- **A home pays when the young are kept in it.** The hive that works has a queen that is mostly brood organ, young that stay in a burrow the hunter does not fit and are fed there, and helpers with a gland. Helpers at the nest, tasks by age and a shared nursery are that same society.
+- **What is one animal's gain is not its kind's.** A territory held against its own kind, a harem, and war between homes of one kind do what they say and leave the species no better off, because every grown male of a species is one body. They are cut as things that pay. A player may still write them for their own sake.
+- **Storing pays outright; defending the store does not.** The same holds for a garden: guarding the ground pays, restraint does not.
+- **Two rules were settled for homes:** an egg hatches into the home of the nest it lies in, and a grown animal that tends or builds in a nest takes that nest's home. Mating once and laying for life is no longer a setting: it belongs to the one breeder of a home.
+- **Still wanted:** a way for one sex to look like the other (Sneaks; deferred with mimicry), and males that differ in a way that matters to their young, without which choosing a mate gains nothing.
+
+| Society | Verdict | Its count against the plainer versions | Why |
+|---|---|---|---|
+| Loner with a territory | **Cut** | 18.3 against 23.8 and 18.6 | It does what it says and loses by it. An owner tied to its ground and threatening its own kind meets a mate half as often, and a count over the whole kind cannot show what a holder gains from the others of its kind. |
+| Pair for life, both parents tend | Pays | 15.9 against 6.4 and 8.3 | The stock egg-eater found almost no eggs. The nesting ground now has egg-eaters with noses that range wide and keep to where they have found eggs, one more every 60 beats. |
+| Harem | **Cut** | 15.8 against 26.1 and 21.6 | A harem is the holder's gain, not his kind's. All grown males of a species are one body, so the females get nothing from the winner that they would not get from any male, and the beaten males still eat. |
+| Display ground | Pays | 43.4 against 35.8 and 38.5 | Twenty maps: on ten the gain is inside the noise. |
+| One female, many males | **Cut** | 5.8 against 7.7 and 7.2 | Run on the nesting ground beside two pairs in which both parents tend, which leave more young. A clutch hatches before she can lay the next, so one sitter is enough and the other males are idle: a second layer is worth more than a second sitter. |
+| Mass spawning | **Cut** | 18.1 against 14.4 and 14.5 | Level in three settings, the last with egg-eaters that fill up: laying together saves about as many eggs as waiting for the night costs in clutches, because a female that lays when she is ready lays four times to the spawner's three. It would pay where a female can lay only once in a season anyway, which was not run. |
+| One brood and die | Pays | 9.9 against 0 and 6 | It was given an autumn with food and time for a second clutch, where living on is better. It is for the end of the year: with 300 beats left and nothing more to eat, the mother that puts everything into one clutch leaves more than one that holds some back for a clutch she cannot lay. |
+| Family with helpers | **Merged** | 3.2 against 2.5 and 4.3 | Merged into Hive with one queen. Run in the walk with the young kept at home, helpers that hold off breeding raise no more than grown young that stay, feed the brood and breed as well, and no more than laying and leaving. |
+| Sentinel group | **Needs a rule** | 745 against 733 and 735 | Not shown to pay on thirty maps: 745 beats against 733 each for itself and 735 where anyone that sees a hunter calls. It is the finding of Sentinels in the atlas: feeders look up between bites anyway, so a watcher adds nothing. |
+| Herd led by its elders | Pays | 39.1 against 1.2 and 12 | The oldest is given its memory of the food by the setting. |
+| Bachelor band | **Merged** | 798 against 865 | It is a Harem whose beaten males keep a School. Keeping together with no shared alarm buys nothing against a hunter, and here it costs: the hunter finds four at once. |
+| Pack | **Merged** | 4.9 against 4 and 7.5 | It is two things, and neither pays here. The pair with helpers that do not breed is Family with helpers: three pairs that each breed leave more. |
+| Loose bands that split and merge | **Merged** | 36.1 against 18.7 and 33.8 | Its two halves are each something plainer. Spreading out on thin food is what animals living for themselves do anyway, and rich food gathers them without a rule. |
+| School or flock | **Needs a rule** | 695 against 685 and 680 | Needs: fear that is caught as quickly as it is seen. 05 a beat, ten beats to kick in; seeing the hunter kicks in in two, and a call reaches all at once. |
+| Nesting colony | **Cut** | 8.7 against 8.7 and 8.7 | Not shown to pay in three settings, the last with egg-eaters too big for a pair to stop: side by side with mobbing, alone, and side by side with no mobbing end level. A colony gathers the clutches for the raider as it gathers the guards. |
+| Shared nursery | **Merged** | 5.8 against 2.7 and 10.5 | Tending the young pays; leaving it to born nurses does not, because every adult has time to tend between clutches and a nurse is a layer lost. A nurse by birth pays only when her body is a nurse's body, and that is the worker of Hive with one queen. |
+| Shared larder | Pays | 6 against 0 | Storing is what the larder is for, and it pays outright: all six live through a winter that kills every one that did not store. The source's defence of the larder is left out, because it adds nothing: in three settings, the last with four rivals at the larder as winter begins, six that store and do not defend all live as well. |
+| Hive with one queen | Pays | 15.3 against 5.8 | As first written the young went to feed for themselves and a helper was a layer lost. The recipe is now the one the mechanics test found: the queen is mostly brood organ and lays as fast as she is fed, the workers have a gland, and the young keep at home and are fed there. |
+| Hive that replaces its queen | Pays | 22.9 against 11.1 | In the hives' shared setting the new queens were seldom mated: hungry, they walked off to feed, and the male was at the feeding ground. Now a queen lies still and the male keeps near the home unless he is hungry. |
+| Hive with several queens | Pays | 24 against 13.5 and 12.2 | In a lean world a second queen is a worker lost. What two queens are for is the loss of one: at beat 150 a queen is lost, and the hive with two goes on where the hive with one stops and the hive whose queens fought has none left. |
+| Tasks by age | **Merged** | 10.2 against 13.5 and 10.2 | Merged into Hive with one queen. In the walk, sorting tasks by age is well ahead of doing every task at every age, because the young are kept from the feeding ground, and is not ahead of animals that each live for themselves. |
+| Soldiers on demand | **Cut** | 15.8 against 15.8 and 12.8 | Run with egg-eaters that have noses and with the same share of soldiers on demand as always: no soldiers, soldiers always and soldiers on demand end level. A soldier settles the raid it sees and none it does not, and a brood takes 160 beats to hatch, by when the raid is over. |
+| Colonies at war | **Cut** | 2.7 against 6.7 and 6.2 | Between homes of one kind, war costs the kind what the fights cost: level where food is enough (27 eggs against 28 on the first run), and far behind where it is too little for all, the setting kept here. md section 13 found the same. |
+| One colony across many nests | **Merged** | 6.7 against 2.7 and 6.2 | It is the plain case: an animal with no rule about homes. It beats war outright and is level with keeping apart. |
+| Budding | **Needs a rule** | 7.1 against 9 | Needs: young that grow only as they are fed. 9 on an earlier run). |
+| Swarming | Pays | 8.5 against 0 | In a world of one home there is nothing for a second home to do. The setting loses the first home at beat 800: the swarm that left lives on, and the hive whose old queen stayed is gone. |
+| Raiders | **Cut** | 11.7 against 12.2 | A stolen egg now hatches as a member of the raiders' home, and it happens: about one egg in two runs. It cannot pay: a raid brings one egg for a long walk, a layer makes four in the time, and an egg lies only 160 beats. |
+| Nomad army | **Cut** | 24 against 17.9 and 5.6 | Keeping together and moving on beats a band tied to one ground every time, and never beats six that hunt alone: with small prey six paths find more than one, and with prey of twice a hunter's size that bites back all round a hunter with jaws still takes it alone. Three settings. |
+| Nest parasite | **Needs a rule** | 1.9 against 5.7 and 2.9 | Needs: young that grow only as they are fed. The chick's begging is the point, and in the rig a chick grows up on what its egg held, so being fed buys nothing. |
+| Tiny clinging mate | **Cut** | 14.5 against 12.8 and 5.4 | 3 eggs against 12), and never clear of the noise. Animals that wander slowly stay near a mate once met, so holding on saves little; it would pay where the two are pulled apart. |
+| Sex change | Pays | 9 against 0 and 1.1 | The rule it needed was added in the first round: a form can carry a sex. The source's recipe was also wrong: "no female in sight and nobody bigger in sight" is true of every male whenever the others are out of sight, so in time all turn and none is left to mate. |
+| Sneaks | Pays | 7.6 against 5.1 | Looking like the other sex: a word or a choice of looks by which a male is taken for a female by his own kind. It is deferred with mimicry. |
+| Follower of another species | **Cut** | 2.8 against 2.7 and 4.7 | A body lies for 1500 beats and anything with a nose finds it, so keeping near a hunter brings no more than looking alone, even with three other scavengers about. A second writing, which keeps closer and goes to where the hunter was last seen, does no better. |
+| Farmer | Pays | 43.2 against 16.3 | Guarding the ground is what pays: two pairs that guard lay more than twice what pairs that do not guard lay. 5 for eating all that grows, and no more bites on a ground that wears easily. |
+| Herder | Pays | 6.6 against 4.7 and 5.3 | Since the first round a gland no longer makes energy from nothing: it gives twice as fast and loses nothing on the way. |

@@ -2,7 +2,19 @@
 
 Record of the pass set out in `design/plan.md` section 3: does every part matter, and can what the design promises be programmed. It runs on the rig (`design/checks/rig.js`), a stand-in for the simulation, and sets no costs and tunes no numbers. A part passes when there is one setting in which it is the right choice.
 
-Status on 16 November 2026: bodies done; 350 of the 350 words of a brain done; the promised behaviours not yet begun.
+Status on 4 December 2026: **the pass is done.** Bodies: 73 of 73 tests pass, covering all 41 choices. Brains: every one of the 351 words has been through its tests and passes. Behaviours: all 216 that the documents promise have been written out and run; 153 pass, and each of the other 63 is settled as merged, cut or waiting for a named rule. What it changed is in section 3, and has been carried into `design/body.md` section 17, `design/neural-blocks.md` section 21, `design/social.md` and `design/presets.md`. Nothing here is balanced.
+
+**What is kept, and how to run it again** (step 3.5).
+
+| Kept | Where | Run again with |
+|---|---|---|
+| A verdict for each choice about a body | Section 1 here | `node design/checks/mechaudit.js body`, then `node design/checks/mech/record.js` |
+| A verdict for each word a brain is written in | Section 2 here | `mechaudit.js words`, `acts`, `moods`, `species`, then `record.js` |
+| Every promised behaviour, written in the notation, with its setting and the plainer versions it has to beat | `design/checks/mech/library/`, one file for each source | `mechaudit.js library [group or name]` |
+| A verdict for each behaviour, and how each failure was settled | `design/checks/mech/library-results/verdicts.md` | `node design/checks/mech/verdicts.js` |
+| The reports of the agents that wrote and settled them | `design/checks/mech/library-results/report-*.md` | |
+
+A change to a rule in the rig can move tests in every suite and in the library, so all of them are run before one is committed.
 
 ## 1. Bodies: every choice on the species sheet that means something
 
@@ -21,16 +33,16 @@ Run with `node design/checks/mechaudit.js body`. The tests are in `design/checks
 |---|---|---|---|---|
 | Plan: no front | A hunter comes from any side at an animal that stands its ground, with shell on its sides only | 77 against 42 beats lived of 400 | false eyes: 42 in the same setting | Every bite on the body with no front lands on shell; the one with a front is bitten on its bare face or back |
 | Length: long | A hunter of middling speed in open country | 571 against 533 beats lived of 600 | a narrow body: 2562 against 1624 beats lived of 4000 | The long body keeps ahead; the short one is run down |
-| Width: wide | No food at all | 2247 against 1624 beats lived of 4000 | fat: 527 against 423 beats lived of 600 | The wide body, with more room inside, starves later |
-| Taper: heavy at the front | A hunter works at an animal in a shell that stands its ground | 71 against 86 beats a shelled animal lasts, of 400 | muscle: 1.3 against 2.6 kills of jinking prey, of 5 | With its weight behind its jaws it breaks in sooner |
+| Width: wide | No food at all | 2247 against 1624 beats lived of 4000 | fat: 527 against 421 beats lived of 600 | The wide body, with more room inside, starves later |
+| Taper: heavy at the front | A hunter works at an animal in a shell that stands its ground | 71 against 86 beats a shelled animal lasts, of 400 | muscle: 1.3 against 2.8 kills of jinking prey, of 5 | With its weight behind its jaws it breaks in sooner |
 | Taper: heavy at the rear | A hunter of middling speed in open country | 600 against 567 beats lived of 600 | a long body: 2151 against 2562 beats lived of 4000 | Slow to get going, then it draws away |
-| Size: small | Plenty of food and no enemies | 48.6 against 13.9 young and eggs after 900 beats | brood: 25.6 in the same setting | The small species is on its second generation while the large one is still growing up |
-| Size: large | A hunter that takes what is smaller than itself | 600 against 460 beats lived of 600 | spikes on the back: 441 in the same setting | The hunter passes the large one by |
-| Gut | Only coarse, bulky food | 22.5 against 0 bites eaten in 500 beats | fat: 0 in the same setting | The one with a big gut grazes; the other walks over the same food and starves |
+| Size: small | Plenty of food and no enemies | 50.8 against 13.7 young and eggs after 900 beats | brood: 27.4 in the same setting | The small species is on its second generation while the large one is still growing up |
+| Size: large | A hunter that takes what is smaller than itself | 600 against 458 beats lived of 600 | spikes on the back: 441 in the same setting | The hunter passes the large one by |
+| Gut | Only coarse, bulky food | 22.7 against 0 bites eaten in 500 beats | fat: 0 in the same setting | The one with a big gut grazes; the other walks over the same food and starves |
 | Fat | A feast and then nothing | 5000 against 2464 beats lived of 5000 | gut: 2470 in the same setting | The fat one is still walking long after the lean one has died |
 | Muscle | A hunter and five prey in open country, for a short while | 0.9 against 0 kills of 5 in 250 beats | lungs: 0 in the same setting | The muscled hunter closes the gap and kills in fewer bites |
-| Lungs | A hunter no faster than its prey, which does not give up | 894 against 745 beats lived of 900 | muscle: 513 in the same setting | Both sprint; the one with small lungs is the first to slow to a walk, and that is when it is caught |
-| Brood | Plenty of food and no enemies | 61.5 against 2.4 young and eggs after 900 beats | fat: 0 in the same setting | Bigger clutches |
+| Lungs | A hunter no faster than its prey, which does not give up | 894 against 745 beats lived of 900 | muscle: 514 in the same setting | Both sprint; the one with small lungs is the first to slow to a walk, and that is when it is caught |
+| Brood | Plenty of food and no enemies | 52.3 against 2.7 young and eggs after 900 beats | fat: 0 in the same setting | Bigger clutches |
 | Skin on its front: shell | A hunter comes at its front | 57 against 27 beats lived of 400 | shell on another side: 27 in the same setting | Bite after bite lands on shell and does little |
 | Skin on its front: spikes | A hunter that backs off when hurt comes at its front | 373 against 27 beats lived of 400 | bristles there: 32 in the same setting | The hunter bites once, flinches and leaves it alone |
 | Skin on its front: bristles | Two small riders with suckers come at its front to cling on and feed | 0 against 37 bites its riders get in 400 beats | shell there: 37 in the same setting | Suckers find nothing flat to hold on bristle; on bare skin or shell they stick and feed |
@@ -44,54 +56,54 @@ Run with `node design/checks/mechaudit.js body`. The tests are in `design/checks
 | Skin on its back: bristles | Two small riders with suckers come at its back to cling on and feed | 0 against 37 bites its riders get in 400 beats | shell there: 37 in the same setting | Suckers find nothing flat to hold on bristle; on bare skin or shell they stick and feed |
 | Skin on its back: slime | Two small riders with hooks come at its back to cling on and feed | 0 against 37 bites its riders get in 400 beats | bristles there: 37 in the same setting | They slide off and cannot get a hold; on bristle they hook on and feed as they ride |
 | Skin on its back: bristles, for warmth | A night of hard frost that does not end, with food about | 3000 against 562 beats lived of 3000 | fat: 562 in the same setting | The bristled one keeps feeding; the bare one slows, stops and dies of cold |
-| Camouflage: grass | A hunter that hunts by eye, on open grass, and prey that freezes when it sees it | 643 against 214 beats lived of 700 | the wrong camouflage: 214 in the same setting | The hunter walks past the one that matches the ground and finds the others |
-| Camouflage: reed | A hunter that hunts by eye, on thicket, and prey that freezes when it sees it | 687 against 439 beats lived of 700 | the wrong camouflage: 439 in the same setting | The hunter walks past the one that matches the ground and finds the others |
+| Camouflage: grass | A hunter that hunts by eye, on open grass, and prey that freezes when it sees it | 634 against 223 beats lived of 700 | the wrong camouflage: 223 in the same setting | The hunter walks past the one that matches the ground and finds the others |
+| Camouflage: reed | A hunter that hunts by eye, on thicket, and prey that freezes when it sees it | 687 against 430 beats lived of 700 | the wrong camouflage: 430 in the same setting | The hunter walks past the one that matches the ground and finds the others |
 | Camouflage: sand | A hunter that hunts by eye, on sand, and prey that freezes when it sees it | 665 against 249 beats lived of 700 | the wrong camouflage: 249 in the same setting | The hunter walks past the one that matches the ground and finds the others |
-| Camouflage: rock | A hunter that hunts by eye, on rock, and prey that freezes when it sees it | 643 against 214 beats lived of 700 | the wrong camouflage: 214 in the same setting | The hunter walks past the one that matches the ground and finds the others |
-| Camouflage: mud | A hunter that hunts by eye, on mud, and prey that freezes when it sees it | 677 against 295 beats lived of 700 | the wrong camouflage: 295 in the same setting | The hunter walks past the one that matches the ground and finds the others |
-| Camouflage: litter | A hunter that hunts by eye, on scrub, and prey that freezes when it sees it | 643 against 214 beats lived of 700 | the wrong camouflage: 214 in the same setting | The hunter walks past the one that matches the ground and finds the others |
-| False eyes | A stalker that only goes for what is facing away from it | 700 against 649 beats lived of 700 | no front: 558 against 343 beats lived of 600 | The stalker comes up behind, meets two eyes, and turns away |
+| Camouflage: rock | A hunter that hunts by eye, on rock, and prey that freezes when it sees it | 634 against 223 beats lived of 700 | the wrong camouflage: 223 in the same setting | The hunter walks past the one that matches the ground and finds the others |
+| Camouflage: mud | A hunter that hunts by eye, on mud, and prey that freezes when it sees it | 676 against 294 beats lived of 700 | the wrong camouflage: 294 in the same setting | The hunter walks past the one that matches the ground and finds the others |
+| Camouflage: litter | A hunter that hunts by eye, on scrub, and prey that freezes when it sees it | 634 against 223 beats lived of 700 | the wrong camouflage: 223 in the same setting | The hunter walks past the one that matches the ground and finds the others |
+| False eyes | A stalker that only goes for what is facing away from it | 700 against 649 beats lived of 700 | no front: 558 against 339 beats lived of 600 | The stalker comes up behind, meets two eyes, and turns away |
 | A tail that sheds | A hunter with locking jaws | 475 against 410 beats lived of 500 | ink: 427 in the same setting | It is seized, drops its tail, and the hunter is left holding the tail |
-| Ink | A hunter a little faster than its prey | 480 against 423 beats lived of 600 | a tail that sheds: 423 in the same setting | A cloud goes up between them, the hunter loses sight of it and casts about |
+| Ink | A hunter a little faster than its prey | 480 against 425 beats lived of 600 | a tail that sheds: 425 in the same setting | A cloud goes up between them, the hunter loses sight of it and casts about |
 | Eyes: facing forward | A hunter, and six prey that graze with their heads down and do not look up | 1.8 against 0.1 kills of 6 in 700 beats | eyes on the sides: 1.1 in the same setting | It picks out prey from twice as far off and goes straight for it |
 | Eyes: on the sides | A hunter comes from behind and to one side | 538 against 163 beats lived of 600 | eyes facing forward: 166 in the same setting | It sees the hunter without turning its head, and is gone |
 | Eyes: on stalks | A hunter comes from straight behind, where eyes on the sides of a head cannot see | 600 against 479 beats lived of 600 | false eyes: 479 in the same setting | It sees all round, and runs while the hunter is still far off |
 | Eye size: large | A hunter of middling speed in open country | 600 against 551 beats lived of 600 | eyes facing forward: 396 in the same setting | It sees the hunter sooner and has a longer start |
-| Nose | A dark night, with food scattered about | 22.7 against 5.4 bites eaten in 500 beats | large eyes: 6 in the same setting | It walks straight to food it cannot see |
-| Touch | A dark night, with food thick on the ground | 34.4 against 20 bites eaten in 500 beats | a nose: 54.7 in the same setting | It feels its way from one piece to the next |
-| Ears | A hunter comes up from behind. A big animal of another kind, which it passes on the way, calls when it sees one | 575 against 536 beats lived of 600 | a side line: 536 in the same setting | The ones with ears run at the call, long before they could see anything; the others never look round |
+| Nose | A dark night, with food scattered about | 22.7 against 5.7 bites eaten in 500 beats | large eyes: 6 in the same setting | It walks straight to food it cannot see |
+| Touch | A dark night, with food thick on the ground | 34.2 against 20.3 bites eaten in 500 beats | a nose: 55 in the same setting | It feels its way from one piece to the next |
+| Ears | A hunter comes up from behind. A big animal of another kind, which it passes on the way, calls when it sees one | 589 against 536 beats lived of 600 | a side line: 536 in the same setting | The ones with ears run at the call, long before they could see anything; the others never look round |
 | Side line | A dark night, and a hunter that finds warm bodies | 600 against 392 beats lived of 600 | ears: 392 in the same setting | It feels the rush coming through the dark and bolts |
-| Heat pits | A dark night | 2.8 against 0.6 kills of 5 in 600 beats | a nose: 1.3 against 0 kills of 5 that feel it coming | It turns toward warm bodies it cannot see and runs them down |
-| Echo | A dark night | 4.6 against 0.6 kills of 5 in 600 beats | heat pits: 0.6 against 2.8 kills of 5 that have ears | It calls, and for a moment knows where everything near it is |
-| Compass | The only food is far to the north, out of sight and out of smell | 31.2 against 0 bites eaten in 1500 beats | large eyes: 0 in the same setting | It sets off north across empty ground and arrives; the other wanders where it is |
+| Heat pits | A dark night | 3.2 against 0.7 kills of 5 in 600 beats | a nose: 1.3 against 0 kills of 5 that feel it coming | It turns toward warm bodies it cannot see and runs them down |
+| Echo | A dark night | 4.6 against 0.7 kills of 5 in 600 beats | heat pits: 0.6 against 3.2 kills of 5 that have ears | It calls, and for a moment knows where everything near it is |
+| Compass | The only food is far to the north, out of sight and out of smell | 33.2 against 0 bites eaten in 1500 beats | large eyes: 0 in the same setting | It sets off north across empty ground and arrives; the other wanders where it is |
 | Moves on: legs | A hunter on bare rock | 558 against 367 beats lived of 600 | paddles: 442 in the same setting | Legs grip the rock and it keeps its lead |
-| Moves on: stilts | A hunter in the shallows | 600 against 474 beats lived of 600 | webbed feet: 534 in the same setting | It wades at a run while the hunter flounders |
+| Moves on: stilts | A hunter in the shallows | 600 against 476 beats lived of 600 | webbed feet: 534 in the same setting | It wades at a run while the hunter flounders |
 | Moves on: webbed feet | A hunter on sand | 600 against 516 beats lived of 600 | stilts: 544 in the same setting | It runs on top of the sand and the hunter sinks in |
-| Moves on: fins | A hunter that swims, in deep water | 600 against 123 beats lived of 600 | paddles: 479 in the same setting | It swims away from it; anything with legs out here tires and goes under |
+| Moves on: fins | A hunter that swims, in deep water | 600 against 123 beats lived of 600 | paddles: 478 in the same setting | It swims away from it; anything with legs out here tires and goes under |
 | Moves on: paddles | Half the food is out in a pond and half is on the land round it | 30 against 9 bites eaten in 700 beats | fins: 27 in the same setting | It feeds in the water, walks out and feeds on land; legs tire and go under in the pond, and fins are stranded on the bank |
-| Moves on: a skirt of cilia | A dark night, and a hunter that feels for movement | 587 against 415 beats lived of 600 | one broad foot: 428 in the same setting | It glides past without a sound and the hunter never turns |
-| Moves on: one broad foot | Food on the bed of a fast stream | 28.7 against 3.3 bites eaten in 500 beats | a skirt of cilia: 3.6 in the same setting | It holds to the bed and feeds while the current carries the others off |
+| Moves on: a skirt of cilia | A dark night, and a hunter that feels for movement | 587 against 420 beats lived of 600 | one broad foot: 431 in the same setting | It glides past without a sound and the hunter never turns |
+| Moves on: one broad foot | Food on the bed of a fast stream | 28.8 against 3.3 bites eaten in 500 beats | a skirt of cilia: 3.6 in the same setting | It holds to the bed and feeds while the current carries the others off |
 | Moves on: body waves | A hunter that swims, in deep water | 600 against 123 beats lived of 600 | fins: 20.6 against 7.2 bites eaten in a thicket | It swims well enough to keep ahead for a long while |
-| Tail fin | A fast hunter with fins, in deep water | 509 against 444 beats lived of 600 | wings: 444 in the same setting | A flick of the tail and it shoots clear |
-| Wings | A fast hunter in open country | 540 against 460 beats lived of 600 | a tail fin: 460 in the same setting | It takes off in a skimming burst and leaves the hunter behind |
-| Mouth: jaws | A slow hunter among fast prey that bolt at the first bite, so that every meeting is one bite | 5.4 against 1.9 kills of 6 in 800 beats | a tongue: 4.7 in the same setting | Two meetings and the prey is dead; a plain mouth needs four and rarely gets them |
+| Tail fin | A fast hunter with fins, in deep water | 509 against 448 beats lived of 600 | wings: 448 in the same setting | A flick of the tail and it shoots clear |
+| Wings | A fast hunter in open country | 540 against 458 beats lived of 600 | a tail fin: 458 in the same setting | It takes off in a skimming burst and leaves the hunter behind |
+| Mouth: jaws | A slow hunter among fast prey that bolt at the first bite, so that every meeting is one bite | 5.4 against 1.5 kills of 6 in 800 beats | a tongue: 4.7 in the same setting | Two meetings and the prey is dead; a plain mouth needs four and rarely gets them |
 | Mouth: locking jaws | Fast prey that bolts at the first bite | 3.9 against 0.8 kills of 5 in 600 beats | jaws: 2.4 in the same setting | It is carried off hanging on, still biting, where plain jaws are left behind after one bite |
 | Mouth: tongue | A slow hunter, and prey that keeps just out of its reach | 4.6 against 0.1 kills of 5 in 600 beats | jaws: 0.3 in the same setting | The tongue flicks out across the gap |
-| Mouth: beak | Only hard-shelled food | 20.3 against 0 bites eaten in 500 beats | jaws: 0 in the same setting | It cracks them; the others turn them over and give up |
-| Sting: rear | A hunter of middling speed runs it down from behind | 539 against 423 beats lived of 600 | a club tail: 422 in the same setting | It is caught, stings, and the hunter can only crawl after it |
-| Sting: front | Fast prey that bolts at the first touch | 3.8 against 2.4 kills of 5 in 600 beats | locking jaws: 3.3 against 1.4 kills of 5 slimy prey | One sting and the prey can only crawl; it is caught again at a walk |
-| Horns | Two animals of a size at one small pile of food; the rival is in a shell and cannot be bitten away | 9 against 3.6 bites eaten of about 12 | a beak: 222 against 41 beats a shelled animal lasts, of 400 | The horned one shoves its rival off the pile, tips it on its back, and eats |
-| Digging claws | All the food is buried | 33.4 against 22.7 bites eaten in 500 beats | muscle: 23.7 in the same setting | It smells food, digs and eats; the other scrabbles and mostly goes without |
-| Club tail | A hunter that backs off when hurt runs it down from behind | 600 against 423 beats lived of 600 | a sting at the rear: 423 in the same setting | The club swings back, the hunter is knocked away and thinks better of it |
+| Mouth: beak | Only hard-shelled food | 20.2 against 0 bites eaten in 500 beats | jaws: 0 in the same setting | It cracks them; the others turn them over and give up |
+| Sting: rear | A hunter of middling speed runs it down from behind | 539 against 425 beats lived of 600 | a club tail: 421 in the same setting | It is caught, stings, and the hunter can only crawl after it |
+| Sting: front | Fast prey that bolts at the first touch | 3.7 against 2.4 kills of 5 in 600 beats | locking jaws: 3.3 against 1.4 kills of 5 slimy prey | One sting and the prey can only crawl; it is caught again at a walk |
+| Horns | Two animals of a size at one small pile of food; the rival is in a shell and cannot be bitten away | 9 against 3.4 bites eaten of about 12 | a beak: 222 against 41 beats a shelled animal lasts, of 400 | The horned one shoves its rival off the pile, tips it on its back, and eats |
+| Digging claws | All the food is buried | 33.6 against 22.7 bites eaten in 500 beats | muscle: 23.9 in the same setting | It smells food, digs and eats; the other scrabbles and mostly goes without |
+| Club tail | A hunter that backs off when hurt runs it down from behind | 600 against 425 beats lived of 600 | a sting at the rear: 425 in the same setting | The club swings back, the hunter is knocked away and thinks better of it |
 | Grip: suckers | A small animal that feeds on a host in a shell, which runs when bitten | 47 against 0 bites it gets in 500 beats | hooks: 0 in the same setting | It takes hold, is carried along, and feeds as it rides |
 | Grip: hooks | A small animal that feeds on a host covered in bristles, which runs when bitten | 38 against 0 bites it gets in 500 beats | suckers: 0 in the same setting | It takes hold, is carried along, and feeds as it rides |
 | Grip: arms | Food lying about, and a larder to fill | 8 against 4 pieces in the larder after 600 beats | a pouch: 11.4 in the same setting | It carries two at a time |
 | Pouch | Food lying about, and a larder to fill | 11.4 against 4 pieces in the larder after 600 beats | arms: 8 in the same setting | It fills its pouch before it turns for home |
-| Gland that gives | Six newborn that cannot feed themselves, one parent, and the food a walk away | 2.7 against 1.8 young alive after 3000 beats, of 6 | a pouch: 1.8 in the same setting | It feeds, comes back and gives them all it has, quickly and with nothing lost; without the gland half of each meal is lost in the passing and they starve one by one |
-| Voice: loud | A hunter comes up behind its kin, who are a long way off. It sees the hunter and calls | 592 against 547 beats its kin live, of 600 | scent glands: 547 in the same setting | They hear it from far off and run |
-| Scent glands | One of its kind walks to distant food, marking as it goes. Another comes to the start of the trail much later | 32.8 against 0 bites eaten by one that follows the trail later | a loud voice: 0 in the same setting | The trail is still there to follow, long after the marker has gone |
-| Glow | A night that does not end | 25.7 against 1.5 young and eggs after 900 beats | large eyes: 3.4 in the same setting | They find each other by their lights and breed; the dark ones pass within a few steps and never meet |
-| Crest | A hunter that takes what is smaller than itself | 492 against 312 beats lived of 600 | false eyes: 312 in the same setting | It stands, puffs up to half as big again, and the hunter thinks better of it |
+| Gland that gives | Six newborn that cannot feed themselves, one parent, and the food a walk away | 3.3 against 2.1 young alive after 3000 beats, of 6 | a pouch: 2.1 in the same setting | It feeds, comes back and gives them all it has, quickly and with nothing lost; without the gland half of each meal is lost in the passing and they starve one by one |
+| Voice: loud | A hunter comes up behind its kin, who are a long way off. It sees the hunter and calls | 591 against 553 beats its kin live, of 600 | scent glands: 553 in the same setting | They hear it from far off and run |
+| Scent glands | One of its kind walks to distant food, marking as it goes. Another comes to the start of the trail much later | 35.8 against 0 bites eaten by one that follows the trail later | a loud voice: 0 in the same setting | The trail is still there to follow, long after the marker has gone |
+| Glow | A night that does not end | 21.1 against 4.7 young and eggs after 900 beats | large eyes: 6.6 in the same setting | They find each other by their lights and breed; the dark ones pass within a few steps and never meet |
+| Crest | A hunter that takes what is smaller than itself | 546 against 299 beats lived of 600 | false eyes: 299 in the same setting | It stands, puffs up to half as big again, and the hunter thinks better of it |
 
 ### What the tests found, and what was changed
 
@@ -152,61 +164,61 @@ Run with `node design/checks/mechaudit.js acts`; the tests are in `design/checks
 | Word | Verdict | Setting | With it against without | Told from its neighbour | What a watcher sees |
 |---|---|---|---|---|---|
 | approach | Passes | Food it can smell | 20.1 against 2.7 bites eaten in 400 beats | stay near: 3.3 in the same setting | It walks up to the food and eats; told only to stay near, it stops short and never touches it |
-| move away | Passes | A hunter in open country | 558 against 287 beats lived of 600 | keep apart: 0 against 42 bites eaten beside a big animal that only bites what touches it | It runs and keeps running |
+| move away | Passes | A hunter in open country | 558 against 288 beats lived of 600 | keep apart: 0 against 42 bites eaten beside a big animal that only bites what touches it | It runs and keeps running |
 | keep apart | Passes | A hunter that rushes anything it sees within its short sight | 600 against 465 beats lived of 600 | move away: 42 against 0 bites eaten beside a big harmless animal | It keeps its distance, and the hunter never sees it |
 | stay near | Passes | A parent that walks steadily on | 365 against 92.9 beats within 40 of its parent, of 400 | approach: 30.2 against 9.1 mean distance from its parent | It trails after its parent at a little distance |
 | go the same way | Passes | A leader that walks steadily on | 400 against 92.9 beats within 40 of its leader, of 400 | head off: 11.8 against 1.3 mean distance from a leader that stands still, facing east | It turns to the leader's heading and travels beside it |
-| head off | Passes | Prey faster than the hunter runs across its front | 2.4 against 0 kills of 4 in 300 beats | go the same way: 0 in the same setting | It runs to where the prey will be and meets it; told only to approach, it falls in behind and is left |
+| head off | Passes | Prey faster than the hunter runs across its front | 2.5 against 0 kills of 4 in 300 beats | go the same way: 0 in the same setting | It runs to where the prey will be and meets it; told only to approach, it falls in behind and is left |
 | circle | Passes | A hunter that is fast in a straight line and slow to turn. The prey runs, and when the hunter is on it, it circles | 530 against 414 beats lived of 600 | go along: 414 in the same setting | It runs round the hunter, always at its side or behind, and the hunter cannot bring its jaws to bear; running straight, it is caught |
-| go along | Passes | A trail of its kind's marks leads to food far off | 14.1 against 0 bites eaten in 560 beats | circle: 11.6 in the same setting | It follows the line of marks to the food; told to circle, it goes round the first marks it finds |
+| go along | Passes | A trail of its kind's marks leads to food far off | 14.4 against 0 bites eaten in 560 beats | circle: 12.7 in the same setting | It follows the line of marks to the food; told to circle, it goes round the first marks it finds |
 | face | Passes | A hunter comes from any side at an animal with a shell on its front only | 76 against 31 beats lived of 400 | hold still: 31 in the same setting | It turns its shell to the hunter; holding still, it is bitten wherever the hunter arrives |
 | wander | Passes | Food scattered beyond where it can see, and no nose to find it | 25.8 against 0 bites eaten in 600 beats | hold still: 0 in the same setting | It drifts about and comes on food by chance; standing where it is, it sees none |
-| hold still | Passes | A hunter that hunts by eye, and prey that matches the ground | 386 against 259 beats lived of 700 | rest: 483 against 286 beats lived when the hunter has seen it | It freezes and the hunter walks past; one that keeps moving is seen |
-| sprinting | Passes | A hunter in open country | 558 against 449 beats lived of 600 | creeping: 367 in the same setting | It runs flat out and gets away |
-| creeping | Passes | A dark night; prey that feels movement and bolts | 2.2 against 0 kills of 5 in 600 beats | sprinting: 0.1 in the same setting | It creeps up unfelt and takes them; at any other pace they feel it coming |
-| normal pace | Passes | A dark night, food to be found, and a hunter that feels for movement | 497 against 361 beats lived of 600 | creeping: 22.1 against 17.3 bites eaten in 500 beats | At a walk it is felt only from close by; at a sprint the hunter feels it from twice as far and comes |
+| hold still | Passes | A hunter that hunts by eye, and prey that matches the ground | 385 against 259 beats lived of 700 | rest: 483 against 288 beats lived when the hunter has seen it | It freezes and the hunter walks past; one that keeps moving is seen |
+| sprinting | Passes | A hunter in open country | 558 against 449 beats lived of 600 | creeping: 370 in the same setting | It runs flat out and gets away |
+| creeping | Passes | A dark night; prey that feels movement and bolts | 2.1 against 0 kills of 5 in 600 beats | sprinting: 0.1 in the same setting | It creeps up unfelt and takes them; at any other pace they feel it coming |
+| normal pace | Passes | A dark night, food to be found, and a hunter that feels for movement | 485 against 344 beats lived of 600 | creeping: 22.1 against 17.3 bites eaten in 500 beats | At a walk it is felt only from close by; at a sprint the hunter feels it from twice as far and comes |
 | bite | Passes | Food it can smell | 20.1 against 0 bites eaten in 400 beats | grab: 0 in the same setting | It eats; told to grab, it picks the food up and carries it about hungry |
 | rest | Passes | No food at all | 5070 against 2901 beats lived of 6000 | hold still: 2901 in the same setting | It lies down, uses little, and lasts far longer |
-| lay | Passes | Pairs, with plenty of food | 23.9 against 0 young and eggs after 900 beats | drop: 0 in the same setting | Eggs appear, and then young |
-| mate | Passes | Pairs, with plenty of food | 23.9 against 0 young and eggs after 900 beats | tend: 0 in the same setting | Two meet, and one of them goes off to lay |
+| lay | Passes | Pairs, with plenty of food | 24.2 against 0 young and eggs after 900 beats | drop: 0 in the same setting | Eggs appear, and then young |
+| mate | Passes | Pairs, with plenty of food | 24.2 against 0 young and eggs after 900 beats | tend: 0 in the same setting | Two meet, and one of them goes off to lay |
 | grab | Passes | Food lying about, and a larder to fill | 4 against 0 pieces in the larder after 600 beats | bite: 0 in the same setting | It picks food up and carries it home; told to bite, it eats where it stands and the larder stays empty |
 | drop | Passes | Food lying about, and a larder to fill | 4 against 0 pieces in the larder after 600 beats | give: 0 in the same setting | It sets its load down in the larder and goes back for more; without the word it carries the first piece for ever |
-| give | Passes | Six newborn that cannot feed themselves, and one parent | 5.5 against 0 young alive after 3000 beats, of 6 | tend: 0 in the same setting | It feeds them and they live; tended but not fed, they starve |
+| give | Passes | Six newborn that cannot feed themselves, and one parent | 5.8 against 0 young alive after 3000 beats, of 6 | tend: 0 in the same setting | It feeds them and they live; tended but not fed, they starve |
 | tend | Passes | Six newborn with enough inside them to last, and one parent | 2 against 0 young grown up after 500 beats, of 6 | give: 0 in the same setting | Tended, they are grown in a third of the time |
 | roll | Passes | Two small riders cling to its back and feed on it | 4.9 against 47 bites its riders get in 600 beats | shed: 47 in the same setting | It rolls, and they are thrown off and crushed |
 | cling | Passes | A big animal that runs when bitten, and small ones that feed on it | 50 against 5 bites the riders get in 600 beats | grab: 5 in the same setting | They take hold and ride, feeding as they go; without a hold they get one bite and are left behind |
 | let go | Passes | It rides a bigger animal that walks past food far from where it started | 35.7 against 0 bites eaten in 700 beats | drop: 0 in the same setting | It lets go as it passes the food, and eats; without the word it is carried on past |
 | hide | Passes | A hunter, and an animal with a shell on its back | 168 against 41.3 beats lived of 500 | hold still: 37.5 in the same setting | It pulls in under its shell and the hunter can do little to it |
 | shed | Passes | A hunter with locking jaws, and prey with a tail that sheds | 479 against 420 beats lived of 500 | roll: 453 in the same setting | It is seized, drops its tail and runs |
-| sting | Passes | A hunter runs it down from behind; it has a sting at its rear | 539 against 423 beats lived of 600 | bite: 423 in the same setting | It stings, and the hunter can only crawl after it |
-| spray | Passes | A hunter a little faster than its prey, which carries ink | 480 against 423 beats lived of 600 | glow: 423 in the same setting | A cloud goes up between them and the hunter loses it |
-| glow | Passes | A night that does not end; they have lights | 25.7 against 1.5 young and eggs after 900 beats | show: 1.5 in the same setting | They light up, find each other and breed; a display without a light is not seen in the dark |
-| puff up | Passes | A hunter that takes what is smaller than itself; it has a crest | 460 against 307 beats lived of 600 | crouch: 342 in the same setting | It stands and puffs up, and the hunter leaves it |
-| play dead | Passes | A hunter that wants live prey | 471 against 307 beats lived of 600 | crouch: 342 in the same setting | It drops and lies still, and the hunter walks over it |
-| crouch | Passes | A hunter that hunts by eye, on open ground | 364 against 263 beats lived of 700 | hold still: 265 in the same setting | It flattens itself and is seen only from a third as far |
-| mark | Passes | One of its kind walks to distant food. Another comes to the same starting place afterwards | 32.8 against 0 bites eaten by one that comes later | call: 0 in the same setting | The first leaves a line of marks and the second follows it; a call is gone by the time the second arrives |
-| wipe | Passes | A trail of its kind's marks leads to food. A thief of another kind follows such trails. It walks home along the trail | 5.4 against 36 bites a thief gets, of the food at the end of the trail | mark: 36 in the same setting | It rubs the marks out behind it; the thief comes to where the trail stops and casts about |
-| dig | Passes | Open ground with nowhere to hide. A hunter arrives after a while | 800 against 687 beats lived of 800 | build: 687 in the same setting | It digs a hollow, and is down it when the hunter comes |
+| sting | Passes | A hunter runs it down from behind; it has a sting at its rear | 539 against 425 beats lived of 600 | bite: 425 in the same setting | It stings, and the hunter can only crawl after it |
+| spray | Passes | A hunter a little faster than its prey, which carries ink | 480 against 425 beats lived of 600 | glow: 425 in the same setting | A cloud goes up between them and the hunter loses it |
+| glow | Passes | A night that does not end; they have lights | 21.1 against 4.7 young and eggs after 900 beats | show: 4.7 in the same setting | They light up, find each other and breed; a display without a light is not seen in the dark |
+| puff up | Passes | A hunter that takes what is smaller than itself; it has a crest | 507 against 287 beats lived of 600 | crouch: 387 in the same setting | It stands and puffs up, and the hunter leaves it |
+| play dead | Passes | A hunter that wants live prey | 546 against 287 beats lived of 600 | crouch: 387 in the same setting | It drops and lies still, and the hunter walks over it |
+| crouch | Passes | A hunter that hunts by eye, on open ground | 429 against 275 beats lived of 700 | hold still: 261 in the same setting | It flattens itself and is seen only from a third as far |
+| mark | Passes | One of its kind walks to distant food. Another comes to the same starting place afterwards | 35.8 against 0 bites eaten by one that comes later | call: 0 in the same setting | The first leaves a line of marks and the second follows it; a call is gone by the time the second arrives |
+| wipe | Passes | A trail of its kind's marks leads to food. A thief of another kind follows such trails. It walks home along the trail | 5.7 against 36 bites a thief gets, of the food at the end of the trail | mark: 36 in the same setting | It rubs the marks out behind it; the thief comes to where the trail stops and casts about |
+| dig | Passes | Open ground with nowhere to hide. A hunter arrives after a while | 800 against 516 beats lived of 800 | build: 516 in the same setting | It digs a hollow, and is down it when the hunter comes |
 | build | Passes | A hard frost, material lying about, and eggs to lay at nightfall | 5 against 0.8 young hatched after a frosty 700 beats | drop: 0 in the same setting | It carries material together, builds a nest and lays in it; eggs laid on bare ground freeze |
-| call | Passes | A hunter comes up behind its kin, who are far off and looking the other way. It sees the hunter | 592 against 547 beats its kin live, of 600 | show: 547 in the same setting | It calls and they run; a display behind their backs is not seen |
+| call | Passes | A hunter comes up behind its kin, who are far off and looking the other way. It sees the hunter | 591 against 553 beats its kin live, of 600 | show: 553 in the same setting | It calls and they run; a display behind their backs is not seen |
 | show | Passes | Two of a size at one small pile of food. The other backs off from a threat it can see | 12 against 6.3 bites eaten of about 12 | call: 6.3 in the same setting | It shows a threat, the rival draws back, and it eats |
 | raise | Passes | A hunter of middling speed in open country | 558 against 398 beats lived of 600 | calm: 398 in the same setting | Its fear outlasts the sight of the hunter, and it keeps running after the hunter has dropped behind where it cannot see |
 | calm | Passes | A big harmless animal passes by once. Its fear does not fade by itself | 36 against 0 bites eaten in 900 beats | raise: 0 in the same setting | When the big one has gone it calms down and goes back to feeding; without the word it cowers for the rest of its life |
 | hurry | Passes | Four of a kind, each lit for half of a slow rhythm of its own | 89.7 against 26.9 beats on which all four are lit together, of the last 300 | raise: 26.9 in the same setting | Each sees another light up and hurries its own; after a while they pulse together |
-| ping | Passes | A dark night; it can make a call that comes back | 4.6 against 0.6 kills of 5 in 600 beats | call: 0.6 in the same setting | It calls, and for a moment knows where everything near it is |
+| ping | Passes | A dark night; it can make a call that comes back | 4.6 against 0.7 kills of 5 in 600 beats | call: 0.7 in the same setting | It calls, and for a moment knows where everything near it is |
 | the one it is facing | Passes | A hunter that backs off when hurt. It has a sting at its front, turns to face what frightens it, and stings when afraid | 500 against 274 beats lived of 500 |  | Afraid, it stings whatever is in front of it. Without the aim, being afraid points at nothing and the sting never goes in |
-| only when | Passes | Food found by eye, through days and nights | 51.3 against 0.3 bites eaten in four days | not when: 6.8 in the same setting | It rests only at night and feeds by day; resting whenever it can, it starves, and resting only by day it blunders about in the dark |
-| not when | Passes | Food found by eye, through days and nights | 42 against 0.3 bites eaten in four days | only when: 13 in the same setting | It rests except by day, and feeds by day |
+| only when | Passes | Food found by eye, through days and nights | 52.8 against 0.3 bites eaten in four days | not when: 5.7 in the same setting | It rests only at night and feeds by day; resting whenever it can, it starves, and resting only by day it blunders about in the dark |
+| not when | Passes | Food found by eye, through days and nights | 40.5 against 0.3 bites eaten in four days | only when: 15.3 in the same setting | It rests except by day, and feeds by day |
 | more when | Passes | Food lies round a big animal it is afraid of, which is in fact harmless | 2.8 against 0 bites eaten in 500 beats | less when: 0 in the same setting | When it is hungry enough its hunger wins and it goes in to feed |
 | less when | Passes | Food lies round a big animal it is afraid of, which is in fact harmless | 2.8 against 0 bites eaten in 500 beats | more when: 0 in the same setting | When it is hungry its fear counts for less and it goes in to feed |
-| strong | Passes | A hunter, in country full of food it would like to stop for | 528 against 342 beats lived of 600 | normal strength: 404 in the same setting | Its fear is stronger than its appetite and it does not stop |
-| weak | Passes | Food lies round a big animal it is afraid of, which is in fact harmless | 37.6 against 0 bites eaten in 500 beats | normal strength: 0 in the same setting | Its fear is slight and it feeds under the big one's nose |
-| normal strength | Passes | A hunter, in country full of food that tempts it a little | 528 against 383 beats lived of 600 | strong: 37.7 against 0 bites eaten beside a big harmless animal | An ordinary fear outweighs a slight appetite and it runs; a slight fear only matches it, and it dithers |
-| close | Passes | Food round a big animal that bites whatever touches it | 35 against 0 bites eaten in 500 beats | mid: 0 in the same setting | It keeps just out of reach and can still get at the food |
+| strong | Passes | A hunter, in country full of food it would like to stop for | 513 against 344 beats lived of 600 | normal strength: 369 in the same setting | Its fear is stronger than its appetite and it does not stop |
+| weak | Passes | Food lies round a big animal it is afraid of, which is in fact harmless | 37.8 against 0 bites eaten in 500 beats | normal strength: 0 in the same setting | Its fear is slight and it feeds under the big one's nose |
+| normal strength | Passes | A hunter, in country full of food that tempts it a little | 531 against 354 beats lived of 600 | strong: 37.6 against 0 bites eaten beside a big harmless animal | An ordinary fear outweighs a slight appetite and it runs; a slight fear only matches it, and it dithers |
+| close | Passes | Food round a big animal that bites whatever touches it | 37.8 against 0 bites eaten in 500 beats | mid: 0 in the same setting | It keeps just out of reach and can still get at the food |
 | mid | Passes | A hunter that lunges at whatever comes near it | 600 against 561 beats lived of 600 | far apart: 522 against 600 beats lived of 600 | It keeps beyond the lunge; keeping only a little apart, it is inside it |
 | far apart | Passes | A hunter that rushes anything it sees within its short sight | 600 against 460 beats lived of 600 | mid: 509 in the same setting | It keeps so far off that the hunter never sees it |
-| wide | Passes | The food is all far away, there is not long to find it, and it has no nose | 7.4 against 3.2 bites eaten in 900 beats | tight: 27.9 against 49.8 bites eaten on one small patch | It strikes out in long straight runs and comes on the food; turning tightly, it never leaves where it began |
-| tight | Passes | One small patch where food keeps coming up, and it has no nose | 49.8 against 27.9 bites eaten in 2500 beats | wide: 3.2 against 7.4 bites eaten when the food is far away | It turns and turns about the patch and is there when food comes up; ranging wide, it leaves and does not find its way back |
+| wide | Passes | The food is all far away, there is not long to find it, and it has no nose | 6.9 against 3.5 bites eaten in 900 beats | tight: 31.5 against 52 bites eaten on one small patch | It strikes out in long straight runs and comes on the food; turning tightly, it never leaves where it began |
+| tight | Passes | One small patch where food keeps coming up, and it has no nose | 52 against 31.5 bites eaten in 2500 beats | wide: 3.5 against 6.9 bites eaten when the food is far away | It turns and turns about the patch and is there when food comes up; ranging wide, it leaves and does not find its way back |
 
 What the tests found:
 
@@ -231,26 +243,26 @@ Run with `node design/checks/mechaudit.js moods`; the tests are in `design/check
 
 | Word | Verdict | Setting | With it against without | Told from its neighbour | What a watcher sees |
 |---|---|---|---|---|---|
-| quickly | Passes | Deep dusk. A hunter that finds warm bodies is seen only when it is nearly on them | 414 against 327 beats lived of 600 | normally: 339 in the same setting | It is afraid at the first glimpse and gone; a fear that takes longer to rise is still rising when the jaws close |
-| normally | Passes | Broad day. A hunter is seen from far off | 483 against 287 beats lived of 600 | quickly: 130 against 76.4 bites eaten in 800 beats | Its fear has risen long before the hunter arrives; a fear that rises slowly has not |
-| slowly | Passes | A harmless neighbour that calls now and then | 130 against 76.4 bites eaten in 800 beats | normally: 287 against 483 beats lived of 600 | One call does not frighten it and it goes on feeding; a fear that rises quickly stops it every time |
-| briefly | Passes | A harmless neighbour that calls now and then, and a fear that rises quickly | 124 against 0.2 bites eaten in 800 beats | a while: 75.7 in the same setting | It starts at each call and is feeding again at once |
-| a while | Passes | A harmless neighbour that calls now and then, and a fear that rises quickly | 75.7 against 0.2 bites eaten in 800 beats | a long time: 0.2 in the same setting | It stops for a few moments at each call and then feeds again; a fear that lingers a long time never lets it feed |
-| a long time | Passes | A hunter of middling speed in open country, which drops behind where the prey cannot see it | 558 against 376 beats lived of 600 | until calmed: 36 against 0 bites eaten in 900 beats | Its fear outlasts the sight of the hunter and it keeps running; a fear that is gone at once lets it stop while the hunter is still behind it |
+| quickly | Passes | Deep dusk. A hunter that finds warm bodies is seen only when it is nearly on them | 413 against 324 beats lived of 600 | normally: 337 in the same setting | It is afraid at the first glimpse and gone; a fear that takes longer to rise is still rising when the jaws close |
+| normally | Passes | Broad day. A hunter is seen from far off | 483 against 289 beats lived of 600 | quickly: 130 against 76.1 bites eaten in 800 beats | Its fear has risen long before the hunter arrives; a fear that rises slowly has not |
+| slowly | Passes | A harmless neighbour that calls now and then | 130 against 76.1 bites eaten in 800 beats | normally: 289 against 483 beats lived of 600 | One call does not frighten it and it goes on feeding; a fear that rises quickly stops it every time |
+| briefly | Passes | A harmless neighbour that calls now and then, and a fear that rises quickly | 127 against 0.2 bites eaten in 800 beats | a while: 74.2 in the same setting | It starts at each call and is feeding again at once |
+| a while | Passes | A harmless neighbour that calls now and then, and a fear that rises quickly | 74.2 against 0.2 bites eaten in 800 beats | a long time: 0.2 in the same setting | It stops for a few moments at each call and then feeds again; a fear that lingers a long time never lets it feed |
+| a long time | Passes | A hunter of middling speed in open country, which drops behind where the prey cannot see it | 558 against 377 beats lived of 600 | until calmed: 36 against 0 bites eaten in 900 beats | Its fear outlasts the sight of the hunter and it keeps running; a fear that is gone at once lets it stop while the hunter is still behind it |
 | until calmed | Passes | It hatches in a burrow, wanders far off, and long afterwards a hard frost comes. The burrow is the only shelter | 1500 against 573 beats lived through a frost, of 1500 | a long time: 573 in the same setting | It still knows the way home, and goes; a memory that only lingers a long time has faded, and it dies in the open |
-| kicks in low | Passes | Deep dusk. A hunter that finds warm bodies is seen only when it is nearly on them, and fear rises at the ordinary rate | 390 against 331 beats lived of 600 | kicks in at half: 339 in the same setting | A little fear is enough to make it run, and it runs in time |
-| kicks in at half | Passes | A harmless neighbour that calls now and then, and a fear that rises quickly | 75.7 against 12.6 bites eaten in 800 beats | kicks in high: 109 in the same setting | It stops at each call, but not for long; a fear that kicks in low keeps it frozen most of the time, and one that kicks in high barely stops it at all |
-| kicks in high | Passes | A harmless neighbour that calls now and then, and a fear that rises quickly | 109 against 12.6 bites eaten in 800 beats | kicks in at half: 75.7 in the same setting | It takes a great deal to frighten it, and it barely pauses in its feeding |
+| kicks in low | Passes | Deep dusk. A hunter that finds warm bodies is seen only when it is nearly on them, and fear rises at the ordinary rate | 389 against 335 beats lived of 600 | kicks in at half: 337 in the same setting | A little fear is enough to make it run, and it runs in time |
+| kicks in at half | Passes | A harmless neighbour that calls now and then, and a fear that rises quickly | 74.2 against 12.5 bites eaten in 800 beats | kicks in high: 107 in the same setting | It stops at each call, but not for long; a fear that kicks in low keeps it frozen most of the time, and one that kicks in high barely stops it at all |
+| kicks in high | Passes | A harmless neighbour that calls now and then, and a fear that rises quickly | 107 against 12.5 bites eaten in 800 beats | kicks in at half: 74.2 in the same setting | It takes a great deal to frighten it, and it barely pauses in its feeding |
 | Bond | Passes | A young one, its parent that walks steadily on, and three other adults milling about | 500 against 369 beats within 30 of its own parent, of 500 | Place: 369 in the same setting | It follows the one it first knew, through the others; without the bond it follows whichever is nearest and is soon with a stranger |
 | Place | Passes | It hatches in a burrow, wanders far off, and then a hard frost comes. The burrow is the only shelter | 1500 against 573 beats lived through a frost, of 1500 | Bond: 573 in the same setting | It knows where it was born and goes back there |
-| Rhythm | Passes | A dark night. A family keeps together by calling, and a hunter that listens for calls prowls not far off | 564 against 131 beats lived of 600 | Count: 122 against 0 bites its kin eat in 600 beats | They call in a slow pulse, enough to keep together and too little for the hunter to home on; calling without pause, they bring it straight to them |
-| Count | Passes | A harmless neighbour that calls now and then. Its fear rises quickly | 130 against 75.7 bites eaten in 800 beats | Rhythm: 61.5 in the same setting | It takes three calls close together to frighten it, and one call at a time never does; without the count every call stops its feeding |
-| Born with | Passes | Six that lay, and a small animal that eats every egg it finds | 198 against 152 young hatched in 1500 beats | For life: 152 in the same setting | A third of them are born guards: they go for the egg-eater and kill it, and the eggs hatch |
+| Rhythm | Passes | A dark night. A family keeps together by calling, and a hunter that listens for calls prowls not far off | 564 against 124 beats lived of 600 | Count: 123 against 0 bites its kin eat in 600 beats | They call in a slow pulse, enough to keep together and too little for the hunter to home on; calling without pause, they bring it straight to them |
+| Count | Passes | A harmless neighbour that calls now and then. Its fear rises quickly | 132 against 74.2 bites eaten in 800 beats | Rhythm: 60.7 in the same setting | It takes three calls close together to frighten it, and one call at a time never does; without the count every call stops its feeding |
+| Born with | Passes | Six that lay, and a small animal that eats every egg it finds | 203 against 153 young hatched in 1500 beats | For life: 153 in the same setting | A third of them are born guards: they go for the egg-eater and kill it, and the eggs hatch |
 | Catching | Passes | Three with their backs to a hunter. One of their kind, in front of them, sees it | 500 against 256 beats lived of 500 | Learn: 256 in the same setting | They see fear on the one that faces them, take fright themselves and run, without ever seeing the hunter |
 | Learn | Passes | Food all about, and big animals of another kind that bite whatever touches them | 900 against 115 beats lived of 900 | Catching: 115 in the same setting | Bitten once, it knows that kind and keeps clear of it; without the lesson it walks into them again and again |
-| Takes over | Passes | A hunter, in country full of food that it wants badly | 556 against 389 beats lived of 600 | Habit: 360 in the same setting | Once afraid it has no thought for food and runs; without that, appetite outweighs fear and it stops to eat |
-| Habit | Passes | It is drawn alike to rocks and to scrub. There is food by the rocks. In the scrub there is only a small animal that bites | 18.9 against 0 bites eaten in 2000 beats | Takes over: 0 in the same setting | Each bite it takes in the scrub makes the scrub draw it less, until it wanders off and finds the rocks. Without the habit it goes back to the scrub for as long as it lives |
-| For life | Passes | A colony of helpers whose one breeder has died. Only a breeder lays | 106 against 0 young hatched in 1500 beats | Born with: 0 in the same setting | With no breeder in sight, one of them slowly changes, grows into a breeder and begins to lay. Without that the colony dies out |
+| Takes over | Passes | A hunter, in country full of food that it wants badly | 556 against 364 beats lived of 600 | Habit: 358 in the same setting | Once afraid it has no thought for food and runs; without that, appetite outweighs fear and it stops to eat |
+| Habit | Passes | It is drawn alike to rocks and to scrub. There is food by the rocks. In the scrub there is only a small animal that bites | 18.4 against 0 bites eaten in 2000 beats | Takes over: 0 in the same setting | Each bite it takes in the scrub makes the scrub draw it less, until it wanders off and finds the rocks. Without the habit it goes back to the scrub for as long as it lives |
+| For life | Passes | A colony of helpers whose one breeder has died. Only a breeder lays | 110 against 0 young hatched in 1500 beats | Born with: 0 in the same setting | With no breeder in sight, one of them slowly changes, grows into a breeder and begins to lay. Without that the colony dies out |
 
 "Raised by" and "calmed by" are the acts raise and calm seen from the mood's side, and are covered by those two tests in 2b.
 
@@ -273,32 +285,32 @@ Run with `node design/checks/mechaudit.js species`; the tests are in `design/che
 
 | Word | Verdict | Setting | With it against without | Told from its neighbour | What a watcher sees |
 |---|---|---|---|---|---|
-| a call heard far | Passes | It finds food and calls. Three of its kind are a long way off, hungry, with no way to find the food themselves | 97.8 against 0 bites its kin eat in 400 beats | a call heard near: 0 in the same setting | The call carries to them and they come; an ordinary call does not reach |
-| a call heard near | Passes | A dark night. A family keeps together by calling, and a hunter that listens for calls is prowling not far off | 551 against 131 beats lived of 600 | a call heard far: 131 in the same setting | Their calls reach each other and no farther; an ordinary call brings the hunter |
-| a mark that lasts | Passes | One of its kind walks to distant food, marking as it goes. Another comes to the start a good while afterwards | 17.6 against 0 bites eaten by one that follows the trail later | a mark that fades soon: 0 in the same setting | The trail is still there to follow; an ordinary mark has faded |
+| a call heard far | Passes | It finds food and calls. Three of its kind are a long way off, hungry, with no way to find the food themselves | 96 against 0 bites its kin eat in 400 beats | a call heard near: 0 in the same setting | The call carries to them and they come; an ordinary call does not reach |
+| a call heard near | Passes | A dark night. A family keeps together by calling, and a hunter that listens for calls is prowling not far off | 553 against 124 beats lived of 600 | a call heard far: 124 in the same setting | Their calls reach each other and no farther; an ordinary call brings the hunter |
+| a mark that lasts | Passes | One of its kind walks to distant food, marking as it goes. Another comes to the start a good while afterwards | 16.4 against 0 bites eaten by one that follows the trail later | a mark that fades soon: 0 in the same setting | The trail is still there to follow; an ordinary mark has faded |
 | a mark that fades soon | Passes | The food at the end of a trail has all been eaten, and there is new food near the start. Another of its kind comes to the start | 14.2 against 0 bites eaten in 500 beats | a mark that lasts: 0 in the same setting | The stale trail has gone, and it finds the new food; a trail that is still there leads it a long way to nothing |
 | a display | Passes | Two of a size at one small pile of food. The other backs off from a threat it can see | 12 against 6.3 bites eaten of about 12 | a call heard near: 6.3 in the same setting | It shows a threat, the rival draws back, and it eats |
 | facing while showing | Passes | A scout that remembers where it found food, two and a half times as far off as they can see. A follower beside it has never been there | 13.1 against 4.8 bites the follower eats in 700 beats |  | The scout turns toward the place as it shows, and the follower sets off the way it points, keeps to that line for as long as the dance stays with it, and finds the food. A scout that shows without turning sends the follower anywhere |
-| alone | Passes | One founder on its own, with plenty of food | 12 against 0 more of them after 900 beats | splitting: 5.2 in the same setting | It lays without a mate and founds a population; one that needs a mate leaves nothing |
-| splitting | Passes | Plenty of food, and an animal that eats every egg it finds | 42.6 against 5.4 more of them after 1200 beats | alone: 24.7 in the same setting | It divides in two with no egg for anything to eat; the ones that lay feed the egg-eater |
-| both sexes in one | Passes | Two founders, whatever sex chance gives them | 368 against 34.7 more of them after 1200 beats | in pairs: 34.7 in the same setting | Any two can breed, and both lay; of two that are each one sex, half the time they are the same sex and leave nothing |
-| in pairs | Passes | Four founders, two of each sex, with plenty of food | 78.8 against 0 more of them after 1200 beats | alone: 428 in the same setting | They pair and breed |
-| one breeder with helpers | Passes | A home a walk from the feeding ground, where a hunter of small things waits. One breeder that is mostly brood organ, one male and four helpers with a gland; only the breeder lays | 23.2 against 12.5 young alive after 1500 beats, from six | in pairs: 12.5 in the same setting | She stays at home and lays. The young stay there too; the helpers feed, come home and give her and the young what they have. In pairs, the young have to go to the feeding ground themselves, and the hunter takes them |
-| share of each sex and form | Passes | Pairs with plenty of food, over several generations | 245 against 143 more of them after 1800 beats | a rule on the mix: 89.6 in the same setting | Most of each brood are daughters, and the numbers climb faster than with as many sons as daughters |
-| a rule on the mix | Passes | Layers, with an animal of another kind in sight. Guards are a second form | 20.8 against 0 guards among the brood after 700 beats | share of each sex and form: 11.4 in the same setting | When one of another kind is in sight the brood is all guards; with a fixed share most of the brood are still layers |
-| the mother dies after laying | Passes | No food for the young but what their mother leaves | 8 against 1.8 young alive after 1900 beats | nothing: 1.8 in the same setting | She dies at the nest and her brood feed on her; where she lives, they starve round her |
-| the father dies after mating | Passes | Pairs with nothing else to eat | 4.8 against 3.3 eggs laid in 800 beats | nothing: 3.3 in the same setting | He dies when they have mated, she eats him, and lays the more for it |
-| nothing | Passes | Plenty of food, and time for many clutches | 37.2 against 6 more of them after 1500 beats | the mother dies after laying: 6 in the same setting | She lives to lay again and again |
-| many small | Passes | Plenty of food and no enemies | 23 against 5.8 more of them after 900 beats | a few large: 5.8 in the same setting | Clutches of many, and most of them make it |
+| alone | Passes | One founder on its own, with plenty of food | 12 against 0 more of them after 900 beats | splitting: 6 in the same setting | It lays without a mate and founds a population; one that needs a mate leaves nothing |
+| splitting | Passes | Plenty of food, and an animal that eats every egg it finds | 43.6 against 2.6 more of them after 1200 beats | alone: 30.4 in the same setting | It divides in two with no egg for anything to eat; the ones that lay feed the egg-eater |
+| both sexes in one | Passes | Two founders, whatever sex chance gives them | 310 against 25 more of them after 1200 beats | in pairs: 25 in the same setting | Any two can breed, and both lay; of two that are each one sex, half the time they are the same sex and leave nothing |
+| in pairs | Passes | Four founders, two of each sex, with plenty of food | 75 against 0 more of them after 1200 beats | alone: 468 in the same setting | They pair and breed |
+| one breeder with helpers | Passes | A home in a burrow, a walk from the feeding ground, where a hunter of small things waits and is too big for the burrow. One breeder that is mostly brood organ, one male and four helpers with a gland; only the breeder lays | 13 against 3.1 young raised to full size in 1500 beats, from six | in pairs: 3.1 in the same setting | She stays at home and lays. The young stay there too; the helpers feed, come home and give her and the young what they have. In pairs, the young have to go to the feeding ground themselves, and the hunter takes them |
+| share of each sex and form | Passes | Pairs with plenty of food, over several generations | 241 against 134 more of them after 1800 beats | a rule on the mix: 103 in the same setting | Most of each brood are daughters, and the numbers climb faster than with as many sons as daughters |
+| a rule on the mix | Passes | Layers, with an animal of another kind in sight. Guards are a second form | 20.8 against 0 guards among the brood after 700 beats | share of each sex and form: 10.7 in the same setting | When one of another kind is in sight the brood is all guards; with a fixed share most of the brood are still layers |
+| the mother dies after laying | Passes | No food for the young but what their mother leaves | 8 against 1.9 young alive after 1900 beats | nothing: 1.9 in the same setting | She dies at the nest and her brood feed on her; where she lives, they starve round her |
+| the father dies after mating | Passes | Pairs with nothing else to eat | 4.7 against 3.3 eggs laid in 800 beats | nothing: 3.3 in the same setting | He dies when they have mated, she eats him, and lays the more for it |
+| nothing | Passes | Plenty of food, and time for many clutches | 39.9 against 6 more of them after 1500 beats | the mother dies after laying: 6 in the same setting | She lives to lay again and again |
+| many small | Passes | Plenty of food and no enemies | 23.9 against 6 more of them after 900 beats | a few large: 6 in the same setting | Clutches of many, and most of them make it |
 | a few large | Passes | Nothing for the young to eat for a long while | 3 against 0 young alive after 1700 beats | many small: 0 in the same setting | Each hatches big, with enough inside it to reach the next meal; the small ones hatch hungry and die |
-| kept inside until they hatch | Passes | Plenty of food, and an animal that eats every egg it finds | 58 against 35.8 more of them after 1200 beats | laid: 35.8 in the same setting | There is never an egg on the ground to be eaten; the young are born alive |
-| laid | Passes | A hunter of middling speed, and mothers carrying a brood | 600 against 488 beats the mothers live, of 600 | kept inside until they hatch: 488 in the same setting | She has laid and runs light; one that carries her brood inside her is slow, and is caught |
+| kept inside until they hatch | Passes | Plenty of food, and an animal that eats every egg it finds | 60.4 against 33.7 more of them after 1200 beats | laid: 33.7 in the same setting | There is never an egg on the ground to be eaten; the young are born alive |
+| laid | Passes | A hunter of middling speed, and mothers carrying a brood | 600 against 487 beats the mothers live, of 600 | kept inside until they hatch: 487 in the same setting | She has laid and runs light; one that carries her brood inside her is slow, and is caught |
 | wait for a season | Passes | Eggs laid in a burrow in autumn, and a winter of hard frost | 8 against 0 young alive in the spring | hatch at once: 0 in the same setting | The eggs lie in the burrow all winter and hatch in spring; hatched at once, the young meet the frost |
-| hatch at once | Passes | A good season with plenty of food | 22.8 against 0 young out of the egg after 900 beats | wait for a season: 0 in the same setting | The young are out and feeding while the eggs of the others are still waiting |
+| hatch at once | Passes | A good season with plenty of food | 23.9 against 0 young out of the egg after 900 beats | wait for a season: 0 in the same setting | The young are out and feeding while the eggs of the others are still waiting |
 | once, with everything | Passes | A season too short for more than one clutch | 18 against 12 eggs and young after 250 beats | repeatedly: 12 in the same setting | She puts everything she has into one great clutch |
-| repeatedly | Passes | Plenty of food, and time for many clutches | 37.2 against 12 more of them after 1500 beats | once, with everything: 12 in the same setting | She lays, feeds and lays again |
+| repeatedly | Passes | Plenty of food, and time for many clutches | 39.9 against 12 more of them after 1500 beats | once, with everything: 12 in the same setting | She lays, feeds and lays again |
 | adults sleep through a season | Passes | A winter with nothing to eat | 4 against 0 alive at the end of a winter with no food, of 4 | no sleep: 0 in the same setting | They sleep through it, using almost nothing, and wake thin in spring; the ones that stay awake starve |
-| no sleep | Passes | A mild winter with food about | 426 against 255 more of them after a mild winter | adults sleep through a season: 255 in the same setting | They feed and breed all winter while the sleepers lie still |
+| no sleep | Passes | A mild winter with food about | 454 against 367 more of them after a mild winter | adults sleep through a season: 367 in the same setting | They feed and breed all winter while the sleepers lie still |
 
 The six words for what attention costs are rules, not choices. Each is checked in `mechaudit.js words`: a notice that is true without the rule is false with it (6 of 6). Four of them also decide a test above: creeping, a walk against a sprint, resting against holding still, and hiding.
 
@@ -316,7 +328,7 @@ What the tests found:
 
 ## 3. The promised behaviours
 
-Status on 28 November: step 3.3 is done. Every behaviour the documents promise has been written out in full and run: **216 behaviours, of which 85 pass all four tests.** Three cannot be written, 66 do not do what they say and 62 do what they say but do not pay. None was rewritten to pass. Settling the failures is step 3.4, and what it has to settle is listed below.
+This section is in the order the work was done. Step 3.3, on 28 November: every behaviour the documents promise was written out in full and run, **216 behaviours, of which 85 passed all four tests** as first written. Three could not be written, 66 did not do what they say and 62 did what they say but did not pay. None was rewritten to pass. Step 3.4 then settled the failures in three rounds, recorded further down: after it **153 pass**, and the table of counts just below is the first one, kept as it was.
 
 **How it is done.** Each behaviour is written in full in the notation of `design/neural-blocks.md`, as a player would read it. `design/checks/rig/script.js` reads that notation into the rig, so what is tested is the text itself. The entries are in `design/checks/mech/library/`, one file for each source, each entry with a body the species sheet allows, a setting, and the plainer versions of the same animal that it has to beat. Run with `node design/checks/mechaudit.js library [group or name]`. `node design/checks/mech/verdicts.js` makes one table of verdicts, `design/checks/mech/library-results/verdicts.md`, from the kept results.
 
@@ -515,6 +527,83 @@ Decided, not changed: the settings of a whole species, the mix of a brood and th
 | Pointing (facing while showing) | The follower is given the mood the library's "Pointing the way" found: seeing the dance raises it, and while it lasts the follower ranges wide, which keeps the line. Food two and a half times as far off as they see; thirty maps: 13.1 bites against 4.8 |
 
 **Still open after this round:** the behaviours that still fail, which go to a second round.
+
+### Step 3.4, second round: each failure settled
+
+Done between 28 November and 4 December. Six fresh agents took one source each, with the corrected rules, and settled every entry that still failed in one of five ways, written into the entry as `settled` with a `why`:
+
+| Settled as | Meaning |
+|---|---|
+| Fair setting | It had been tested where it had nothing to do. The setting is now the one the idea is for, the same for its plainer versions, and the count is what the idea is for |
+| Recipe corrected | The source's recipe was wrong, and the idea can be written another way. The entry's text is the corrected program; the source's own is kept beside it as "as the source writes it" where it differs in substance |
+| Merged | It is the same thing as another entry, which is named |
+| Cut | It is beaten by something plainer for a reason that would hold in the game too |
+| Needs a rule | A rule or a word is missing, and is named. It stays failing |
+
+Each agent's report is kept as `design/checks/mech/library-results/report-round2-*.md`. The societies agent was stopped by a usage limit after settling its last entry and before reporting; its entries carry their reasons, and the account below is taken from them. The main thread then made a third round of rule fixes (below) and ran everything again. The counts are from that run.
+
+| Source | Behaviours | Pass | Given a fair setting | Recipe corrected | Merged | Cut | Need a rule | Fail, not settled |
+|---|---|---|---|---|---|---|---|---|
+| Recipes | 8 | 6 | 2 | 0 | 0 | 1 | 1 | 0 |
+| Atlas: finding the way, feeding, staying alive | 44 | 31 | 13 | 5 | 6 | 2 | 5 | 0 |
+| Atlas: day and year, breeding, raising young | 25 | 16 | 6 | 1 | 0 | 1 | 8 | 0 |
+| Atlas: living in groups, colonies, talking | 26 | 19 | 9 | 5 | 3 | 3 | 1 | 0 |
+| Atlas: beyond nature, seasons, ways through the year | 35 | 26 | 10 | 3 | 2 | 3 | 4 | 0 |
+| Societies | 35 | 13 | 4 | 5 | 7 | 11 | 5 | 0 |
+| Builds | 23 | 22 | 4 | 1 | 1 | 0 | 0 | 0 |
+| Presets | 20 | 20 | 0 | 4 | 0 | 0 | 0 | 0 |
+| **All** | 216 | 153 | 48 | 24 | 19 | 21 | 24 | 0 |
+
+**Recipe corrected (24):** Joining a friend's fight; A larder of living prey; Stay and hoard; Following a leader; Castes; Recruiting to food; Building a mound; Founding a new nest; Patrolling a border; Fleeing; Bluff; Playing dead; Leading danger away; Guarding a mate; Carrier; Hobbins; Snickets; Galumphs; Grumbles; Shared larder; Hive with one queen; Hive that replaces its queen; Sex change; Farmer.
+
+**Merged (19):** A queen's mark; Throwing off a rider; Rank; Division of labour; One breeder; Searching where food was; Passing food along; Flight distance; Different alarms; Standing ground in numbers; Sentinels; Caste species; Family with helpers; Bachelor band; Pack; Loose bands that split and merge; Shared nursery; Tasks by age; One colony across many nests.
+
+**Cut (21):** Decoys; Toll gates; Young that eat their host; Neighbours and strangers; Living chains; Overmarking; Staying wary; Hiding in the herd; Throwing out strangers' eggs; Choosing a target; Loner with a territory; Harem; One female, many males; Mass spawning; Nesting colony; Soldiers on demand; Colonies at war; Raiders; Nomad army; Tiny clinging mate; Follower of another species.
+
+**Need a rule (24):** A population on one clock; One sentinel at a time; A raid on a signal; Slow and steady; Learning enemies from others; Stalking; Ambush; Graded alarm; Fighting when cornered; A wave of panic; Basking; Breeding all at once; Contests; Gathering to display; Hanging about a displayer; Breeding alone; A last effort; Helpers; Pack hunt on big prey; Sentinel group; School or flock; Budding; Nest parasite; Sneaks.
+
+**Fail and not settled as merged, cut or needing a rule (0):** .
+
+**Marked merged, cut or needing a rule, yet passing now (1):** Sneaks [needs].
+
+**What the second round found.**
+
+1. **A fair setting has three things the first settings lacked.** An enemy that matters: the stock egg-eater ate nothing in a traced run, because eggs hatch within 160 beats and it wanders without a nose. Food that has to be fetched: a walk from home, or thin and not regrowing. And a count of what the idea is for: a count of bites is capped by appetite, since one plant fills a plain animal, and a feeding head sees only fifteen steps.
+2. **Many of the atlas's one-line recipes need a mood to work.** Fleeing stops the moment the animal turns its back unless a fear lingers. Playing dead lasts four beats unless a mood holds it. Leading danger away needs a mood to keep the act going. A bluff aimed at "coming at me" drops as soon as the hunter stands beside it. The corrected programs are in the library, and the rows are marked in the documents.
+3. **Castes are forms, not moods.** Written as a mood that switches instincts on one body, a caste is a layer lost. Written as forms, each with its own body, castes pay: 105 against 57.
+4. **A hive pays when the young are kept at home.** The recipe that works is the one the species test found: the queen is mostly brood organ, the young stay at home and are fed, the helpers have a gland, and a hunter of small things waits at the feeding ground. Helpers at the nest, tasks by age and a shared nursery merge into it.
+5. **What is one animal's gain is not its kind's.** A harem, a territory held against its own kind, a place in the middle of the herd, and war between homes of one kind all do what they say and leave the species no better off, because every grown male of a species is the same body and what one animal wins another of its kind loses. They are cut as things that pay. A player may still write them.
+6. **Where nothing differs between one male and another, choosing gains nothing.** Contests, gathering to display and hanging about a displayer are left needing a rule. This is a question for the owner: either males can differ in a way that matters to their young, or courtship is kept for its own sake.
+
+**The third round of rule fixes,** by the main thread, from the second-round reports. Each has to be carried into the documents.
+
+| Rule | Was | Is now |
+|---|---|---|
+| Turning to what it acts on | Only after the act had succeeded, so a mouth turned away never came round | It turns to what it means to bite, sting or seize as soon as that is in reach |
+| Walking and facing | A display aimed at something turned the body, and the body then walked that way | A body that is walking goes where it is pulled. It turns to what it shows or acts on only while it stands |
+| Having arrived | A plain wander pulled just hard enough to carry the animal off again | Its own wandering does not carry it off from where it has arrived |
+| "The one it is facing" | Meant the one the actor itself faced | Means the one the noticed creature is facing, as section 2 of the vocabulary says. With no creature noticed, it is the one the actor faces |
+| A count | One caller calling again was counted again | Each one is counted once for as long as any of the count is left: a count of callers is a quorum |
+| A habit | Not credited once the animal had arrived | Credited on arriving too |
+| A signal or a pose | Needed half strength, so a watcher that saw at 45 steps called at 22 | A call, a mark, a display or a pose is made as soon as its notice holds. An act of the body still needs the thing close |
+| A hurried rhythm | Ran ahead and out of step again | Catches up to its next peak and no farther, so those that hurry each other fall into step |
+| Catching | Rose a twentieth a beat, and whatever the brain said | Rises as fast as if the cause had been seen, and not while the mood is being calmed |
+| Cover | Hid an animal only from beyond fifteen steps | One that keeps still in cover is seen only from five |
+| Learning from others | Only by one looking at the victim at the instant of the bite | By any of its kind near enough to notice the commotion, whatever they were doing |
+| Growing up | By the clock | A young one grows only as it is fed: hungry, it grows at a quarter of the pace |
+| The edge of the world | A wanderer stayed pressed against it | It turns back |
+| A scent | Led to the middle of all the marks in reach | Leads to the nearest of them |
+| The movement sense | Could tell a female from another mover | Cannot tell what it is that moved |
+| Whiskers | Did not feel buried food | Feel it within their reach |
+| Giving | Food was handed to one that was full | It is kept |
+| A display's name | "Hurt", "still" or "tired" as a name was read as a state | The name is read first |
+| A life | 8,000 beats, less than half a year | 24,000, a year and a quarter, shorter for small bodies as before |
+
+One word was added: **hungry, of another** ("a young one hungry"), so that a parent or a helper can feed the one that needs it. The vocabulary is 351 words in 70 families.
+
+Tests changed: the wander dial's patch is in wide country, because an animal now turns back at the edge of the world; the small-size test runs on forty maps.
+
+**After the third round: body 73 of 73, acts 56 of 56, moods 20 of 20, species 26 of 26, and every noticing word told apart. The library stands at 153 of 216.** Of the 63 that do not pass, 19 are merged into another entry, 21 are cut, and 23 wait for a rule that is named in the entry.
 
 ### The open findings from section 2
 
