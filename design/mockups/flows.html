@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow wireframes</title>
+<style>
+  /* Plain on purpose: greys, and one colour for what can be tapped. Nothing here is a layout or a look. */
+  :root { --bg: #f1f1f1; --paper: #ffffff; --ink: #1b1b1b; --muted: #5a5a5a; --rule: #b9b9b9; --tap: #0b57c2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #131313; --paper: #1d1d1d; --ink: #ededed; --muted: #a9a9a9; --rule: #585858; --tap: #8ab4f8; color-scheme: dark; } }
+  :root[data-theme="dark"] { --bg: #131313; --paper: #1d1d1d; --ink: #ededed; --muted: #a9a9a9; --rule: #585858; --tap: #8ab4f8; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 16px 16px 48px; display: flex; flex-direction: column; gap: 16px; }
+  h1 { font-size: 20px; margin: 0; } h2 { font-size: 18px; margin: 0; } h3 { font-size: 15px; margin: 0 0 6px; } p { margin: 0; }
+  .lede, .key { color: var(--muted); max-width: 70ch; }
+  button { font: inherit; color: var(--tap); background: transparent; border: 1.5px solid var(--tap); border-radius: 6px; padding: 8px 12px; min-height: 44px; cursor: pointer; text-align: left; }
+  button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  button[aria-pressed="true"], button[aria-current="true"] { font-weight: 700; border-width: 3px; }
+  button[disabled] { opacity: 0.4; cursor: default; }
+  .pick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .stepper { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .stepper ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .count { font-weight: 700; }
+  .stage { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+  .phonecol { margin: 0 -16px; min-width: 0; }
+  @media (min-width: 800px) { .stage { grid-template-columns: 360px minmax(0, 1fr); } .phonecol { margin: 0; } }
+  .notes { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .notes dl { margin: 0; display: grid; gap: 10px; } .notes dt { color: var(--muted); font-size: 14px; } .notes dd { margin: 0; max-width: 64ch; }
+  .notes ul { margin: 0; padding-left: 18px; }
+  .all { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; border-top: 1px solid var(--rule); padding-top: 16px; }
+  .all div { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+
+  /* The phone: 360 by 740 at most. Inside it, only a list in reading order. */
+  .phone { width: 100%; max-width: 360px; height: 740px; margin: 0 auto; border: 2px solid var(--ink); background: var(--paper); display: flex; flex-direction: column; overflow: hidden; }
+  .view { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+  .body { height: 100%; overflow: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .body.dim { position: absolute; inset: 0; overflow: hidden; opacity: 0.32; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 92%; overflow: auto; background: var(--paper); border-top: 2px solid var(--ink); }
+  .sheet .body { height: auto; overflow: visible; }
+  .phone .h { font-size: 17px; font-weight: 700; }
+  .phone .see { color: var(--muted); border: 1px dashed var(--rule); padding: 6px 8px; }
+  .phone .field { border: 1.5px solid var(--muted); border-width: 0 0 1.5px 0; background: var(--bg); color: var(--muted); min-height: 44px; padding: 10px 12px; }
+  .phone .reply { border-left: 3px solid var(--ink); padding-left: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .phone .callout { width: 100%; border: 1.5px dashed var(--ink); padding: 8px 10px; font-weight: 700; }
+  .phone .callout::after { content: " \2193"; }
+  .ctls { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+  .ctl { display: inline-flex; align-items: center; min-height: 46px; max-width: 100%; border: 1.5px solid var(--tap); color: var(--tap); border-radius: 6px; padding: 8px 12px; }
+  .bar { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--ink); }
+  .bar button { border: 0; border-radius: 0; min-height: 52px; text-align: center; padding: 4px 2px; font-size: 14px; }
+  .bar button[aria-current="true"] { box-shadow: inset 0 4px 0 var(--tap); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>The flows, as plain frames</h1>
+    <p class="lede">Every screen of <code>design/screens.md</code> at phone size, with its real words, joined up. It is for reading words and order only: nothing here is a layout or a look.</p>
+  </header>
+  <section aria-label="The four loops">
+    <div class="pick" id="walkpick"></div>
+    <div class="stepper" id="stepper" hidden></div>
+  </section>
+  <div class="stage">
+    <div class="phonecol"><div class="phone" id="phone"></div></div>
+    <aside class="notes" id="notes" aria-live="polite"></aside>
+  </div>
+  <section class="all" id="all" aria-label="All screens"></section>
+  <p class="key">In a frame: plain text is what the player reads. A dashed box says what is seen, with no words on it. A grey box is a box to type in. A box outlined in the one colour can be tapped. A line with a rule at its left is what the screen answers. A dashed box in bold, with an arrow, is a callout of the first hour, and sits above the thing it is about.</p>
+</main>
+
+<script>
+(() => {
+/* ------------------------------------------------------------------------------------------------
+   THE TABLE. Everything on the page is drawn from SCREENS and WALKS. To change the flows, change these.
+
+   A screen:  id, place (World, Species, Bench, Friends, Edges), kind ('screen' takes over the phone, 'sheet' rises
+              over another), title, for (what it is for), first (when a player first meets it), says, controls.
+   says:      lines in reading order. Plain = words the player reads.  "# " = a heading.
+              "~" = what is seen, with no words on it.  "_" = a box to type in.
+   controls:  [label, to, more]. to is an id, or id#state, or '@under' (close a sheet, back to what is below).
+              more is a string or a list of lines: what the screen answers when the control keeps you there;
+              or { set: {...}, when: {...} }: values to carry along, and when the control is shown.
+   states:    the same screen at another moment: { name, says | more, controls | extra, vars, callout, ... }.
+              says and controls replace; more adds lines; extra adds controls in front.
+   always:    controls shown in every state, after the others.
+   lens:      lines shown under each lens of the map.   vars: values a screen starts with ({where}, {design} ...).
+   callout:   { by, text }: a callout of the first hour, beside control number by (from 0) or a "_" box.
+   root, parent, nobar, noback, over, close: where Back goes, whether the bar is drawn, what a sheet rises from.
+   ------------------------------------------------------------------------------------------------ */
+const PLACES = [
+  { id: 'World', name: 'World', root: 'place' }, { id: 'Species', name: 'Species', root: 'line' },
+  { id: 'Bench', name: 'Bench', root: 'bench' }, { id: 'Friends', name: 'Friends', root: 'board' },
+];
+const PLACE_NAMES = { World: 'World', Species: 'Species', Bench: 'Bench', Friends: 'Friends', Edges: 'Around the edges' };
+const LENS = { mine: 'my kind', food: 'food', deaths: 'deaths', who: 'who else is here', time: 'through time' };
+const VARS0 = { lens: 'mine', where: 'the Marsh', design: 'A new design', share: 'fleeing', rows: 'see a bigger creature → move away.',
+  mut: 'Longer legs', does: 'Faster, and hungrier.', friend: "Ana's Yips", fstat: 'Generation 5. 12 alive.' };
+const COPY = { set: { design: 'A copy of the Pips' } };
+const DEATHS = { set: { lens: 'deaths' } };
+const SAM = { set: { friend: "Sam's Glumps", fstat: 'Generation 3. 40 alive.' } };
+
+const SCREENS = [
+  /* ---------------- World ---------------- */
+  { id: 'place', place: 'World', kind: 'screen', root: true, title: 'The place',
+    for: 'Home. The named one in its surroundings, alive.',
+    first: 'First return. In the first hour it is seen once, at dusk, behind "come back in".',
+    says: ['Reed bed, Marsh. Dusk, late summer.', "~The reed bed from above. Pips feeding along the water's edge. A mark over the named one."],
+    lens: { mine: ["12 of yours in this reed bed, most of them at the water's edge."],
+      food: ['Reed seed: nearly all eaten.', 'Weed: half eaten.', 'Buried food in the mud: going uneaten.'],
+      deaths: ["Since yesterday, 5 of yours died in this reed bed, all at the water's edge. The day before, 2."],
+      who: ["Yips, 2, at the water's edge. Frizzles, 9, in the reeds."],
+      time: ['Drag along the line to run this place back through the last day.'] },
+    controls: [['Pip the Fourth', 'card'], ['Tend', 'tending'], ['Another Pip', 'card#torn'], ['A Yip', 'card#other'], ['Out to the Marsh', 'biome'],
+      ['Lenses: {lens}', 'lenses'], ["The keeper's tools", 'tools'], ['Since yesterday', 'since'], ['Settings', 'settings']],
+    states: {
+      night: { name: 'the first night', lens: null, says: ['~{Where}, close in, at dusk. Pip beside the rest of the clutch.', 'The rest will hatch through the night.'],
+        controls: [['Pip', 'tending#first'], ['Puzzles in the tank', 'puzzles'], ['Keep my link', 'comeback#first']] },
+      eggs: { name: 'after a release', lens: null, says: ['~{Where}, close in on a new clutch of eggs.', 'The first will hatch within the hour.', 'The Pips are retired: their eggs have stopped hatching, and the living ones grow old.'],
+        controls: [['Out to the Marsh', 'biome'], ['The line', 'line']] },
+      none: { name: 'with none living', lens: null, says: ['Reed bed, Marsh. Morning, autumn.', "~The reed bed from above. Other people's creatures, and none of yours.", 'None of yours are living. A release from the bench starts the next.'],
+        controls: [['The bench', 'bench#after'], ['A Yip', 'card#other'], ['Out to the Marsh', 'biome'], ['Lenses: {lens}', 'lenses']] },
+      last: { name: 'the last one', lens: null, says: ['Reed bed, Marsh. Dawn, autumn.', "~Frost on the reeds. One Pip left, at the water's edge. It lies down."],
+        controls: [['The last Pip', 'end']] },
+    } },
+  { id: 'since', place: 'World', kind: 'screen', title: 'Since yesterday',
+    for: 'The first thing on a return: what happened while away, as the map run through that time.',
+    first: 'First return.',
+    says: ['# Since yesterday', '~The Marsh, run through the night in ten seconds. The line draws itself along the bottom. It stops once, on the headline.', '14 hatched, 9 died.', 'The name passed to Pip the Fourth.'],
+    controls: [['Play that moment', 'moment'], ['Six of the nine were caught while feeding', 'tally#turned'], ['Play it again', 'since', '~It runs again, from yesterday at this hour.'], ['Skip', 'place']],
+    states: { ended: { name: 'when the species has ended', says: ['# Since yesterday', '~The Marsh, run through the night. The Pips thin, patch by patch. The line falls to nothing.', '2 hatched, 11 died.', 'The last Pip died at dawn, of cold.'],
+      controls: [['See its end', 'end']] } } },
+  { id: 'moment', place: 'World', kind: 'screen', title: 'A recorded moment',
+    for: 'The few seconds around a headline, played back.',
+    first: 'First return, when the recap stops on its headline. Section 5 does not name it.',
+    says: ['# Yesterday at dusk', "Pip the Third was caught at the water's edge.", '~The few seconds around it, played back: Pip the Third feeding, a Yip coming out of the reeds behind it.'],
+    controls: [['Play it again', 'moment', '~It plays again, from a little before.'], ['Pip the Third', 'card#gone'], ['Watch it think', 'think#moment'], ['Go to where it happened', 'place', DEATHS]] },
+  { id: 'tending', place: 'World', kind: 'screen', parent: 'place', title: 'Tending',
+    for: 'Time with the named one, close and front-on.',
+    first: 'First open: the first hour ends on it. The things to say come later.',
+    says: ['~Pip the Fourth, close and front-on. It looks up at the finger.'],
+    controls: [['Stroke', 'tending', '~It flinches, then leans in.'], ['Feed a treat', 'tending', '~It eats the seed and looks for more.'],
+      ['Call it', 'tending', '~It lifts its head, comes two steps, and goes back to the seed.'], ['Groom', 'tending', '~It holds still. A burr comes off its back.'],
+      ['How are you?', 'tending', '"Tired. We ran all night."'], ['What happened?', 'tending', '"The third one went to the water and did not come back."'],
+      ['Where is the danger?', 'tending', "~It turns to face the water's edge, and the view follows."], ['Come with me', 'tending', '"No." It is scared, and stays in the reeds.'],
+      ['Keep its portrait', 'tending', '~It looks up. Its portrait goes into the album, with the named line.'], ['Follow', 'place'], ['The named line', 'named']],
+    states: { first: { name: 'the first hour', nobar: true, noback: true, says: ['~The egg, close in. It hatches and looks about. Pip, front-on, looking at the finger.'],
+      controls: [['Stroke', 'tending#first', '~It flinches, then leans in.'], ['Feed a treat', 'tending#first', '~It eats the seed and looks for more.'],
+        ['Say hello', 'tending#first', '~It turns one eye to you and makes a small sound.'], ['Back to the place', 'comeback#first']] } } },
+  { id: 'card', place: 'World', kind: 'sheet', over: 'place', title: 'The creature card',
+    for: 'One creature: what it is doing and why. It opens short, so the creature and what it has noticed stay in sight.',
+    first: 'First return. The first tap on a creature.',
+    says: ['# Pip the Fourth', 'Pip, grown. Day 2 of about 5.', 'Moving away from a bigger creature.', 'Scared.', 'Hungry.', 'What is pulling it:', 'see a bigger creature → move away', 'see a plant → approach'],
+    controls: [['Watch it think', 'think'], ['Its day and its family', 'card#up'], ['Try a change', 'editor', COPY]],
+    states: {
+      up: { name: 'pulled up', more: ['Its day so far: fleeing 38%, eating 31%, wandering 22%, resting 9%.', 'Parent: Pip the Third. Young: 2, both alive.'],
+        controls: [['Watch it think', 'think'], ['Pip the Third, its parent', 'card#gone'], ['One of its young', 'card#young'], ['Try a change', 'editor', COPY], ['Less', 'card']] },
+      torn: { name: 'when the pulls are close', says: ['# A Pip', 'Pip, grown. Day 3 of about 5.', 'Torn between a plant and a bigger creature.', 'Scared.', 'Hungry.', 'What is pulling it:', 'see a bigger creature → move away', 'see a plant → approach'] },
+      young: { name: 'one of its young', says: ['# A Pip', 'Pip, young. Day 1 of about 5.', 'Approaching a plant.', 'Calm.', 'Hungry.', 'What is pulling it:', 'see a plant → approach'],
+        controls: [['Watch it think', 'think'], ['Pip the Fourth, its parent', 'card'], ['Try a change', 'editor', COPY]] },
+      other: { name: "another player's creature", says: ['# A Yip', "Ana's Yip, grown. Day 3 of about 6.", 'Wandering.', 'Calm.'], controls: [["Ana's Yips", 'friend']] },
+      gone: { name: 'remains', says: ['# Pip the Third', 'Pip, grown. Lived 2 days.', "Caught by a Yip at the water's edge, yesterday at dusk.", 'It was feeding.'], controls: [['Play its last moments', 'moment']] },
+    } },
+  { id: 'think', place: 'World', kind: 'screen', title: 'Watch it think',
+    for: 'The page of instincts lit by what is pulling, and what the creature has noticed.',
+    first: 'First return.',
+    says: ['~Above: Pip the Fourth in the reed bed. The reach of its eyes is drawn. Rings on a Yip and on a plant: it has noticed both.', "# The Pips' page",
+      'see a bigger creature → move away, strong. Lit: pulling hardest.', 'see a plant → approach. Lit: pulling.', 'touch a plant → bite. Not lit.', 'smell a plant → approach. Not lit.', 'Scared: on.'],
+    controls: [['Open this page on the bench', 'editor', COPY]],
+    states: {
+      moment: { name: 'on a recorded moment', says: ["~Above: yesterday at dusk, stopped. Pip the Third at the water's edge. A ring on a plant. No ring on the Yip: it is behind, outside the reach of its eyes.", "# The Pips' page, at that moment",
+        'see a plant → approach. Lit: pulling hardest.', 'see a bigger creature → move away, strong. Not lit.', 'touch a plant → bite. Not lit.', 'Scared: off.'],
+        extra: [['Step on', 'think#moment', '~The Yip comes into the reach of its eyes. "see a bigger creature → move away" lights. It is too late.']] },
+      tank: { name: 'in the tank', says: ['~Above: the tank, with the design live. The reach of its eyes is drawn. A ring on a plant.', '# Its page', 'see a plant → approach. Lit: pulling hardest.', 'touch a plant → bite. Not lit.'],
+        controls: [['Pause', 'think#tank', '~Stopped. What is lit stays lit.'], ['Step', 'think#tank', '~One moment on. It touches the plant, and "touch a plant → bite" lights.'], ['Open this page in the editor', 'editor']] },
+    } },
+  { id: 'biome', place: 'World', kind: 'screen', parent: 'place', title: 'The biome',
+    for: 'One kind of place opened up: its patches, who is in it.',
+    first: 'First return, on the way out from the place. Section 5 does not name it.',
+    says: ['# Marsh', '31 of yours. Two hunters. Seeds going uneaten.'],
+    lens: { mine: ['Reed bed, 12 of yours. Mud banks, 10. Open water, 9.'],
+      food: ['Reed seed in the reed bed: nearly all eaten.', 'Seed on the floating mats: going uneaten.', 'Weed: half eaten.', 'Buried food in the mud: going uneaten.'],
+      deaths: ['Since yesterday, 9 of yours: 5 in the reed bed, 3 on the mud banks, 1 in open water. The day before, 5.'],
+      who: ["Yips, 2 (Ana's). They hunt yours: 6 since yesterday.", "Frizzles, 22 (Mara's). They eat the same seed."],
+      time: ['Drag along the line to run the Marsh through the last day.'] },
+    controls: [['Seeds going uneaten', 'opening', { when: { lens: 'food' }, set: { otitle: 'Seeds going uneaten in the Marsh', otext: 'They are on the floating mats. A seed-eater that swims could reach them.', where: 'the Marsh' } }],
+      ['Go into the reed bed', 'place'], ['Out to the basin', 'basin'], ['Lenses: {lens}', 'lenses']],
+    states: {
+      found: { name: 'found mine', more: ['Most of yours are here. The fullest patch, the reed bed, is ringed.'],
+        extra: [['Find mine again', 'biome#found', 'All of yours are in the Marsh. There is no next place to go to.']] },
+      dunes: { name: 'the Dunes', vars: { lens: 'who' }, says: ['# Dunes', 'None of yours. One other species.'],
+        lens: { mine: ['None of yours here.'], food: ['Seeds: half eaten.', 'Plants in the hollows: half eaten.', 'What the sea leaves on the driftline: going uneaten.'],
+          deaths: ['None of yours have died here.'], who: ["Glumps, 14 (Sam's). They eat seeds and the plants in the hollows.", 'Nobody hunts here.'], time: ['Drag along the line to run the Dunes through the last day.'] },
+        controls: [['Nobody hunts here', 'opening', { when: { lens: 'who' } }], ['Out to the basin', 'basin'], ['Lenses: {lens}', 'lenses']] },
+      heath: { name: 'the Heath', vars: { lens: 'food' }, says: ['# Heath', 'None of yours. Two other species.'],
+        lens: { mine: ['None of yours here.'], food: ['Seeds: going uneaten.', 'Shoots on burnt ground: nearly all eaten.', 'Insects: half eaten.'],
+          deaths: ['None of yours have died here.'], who: ['Mooches, 30 (a preset). They eat shoots.', "Yips, 3 (Ana's). They hunt the Mooches."], time: ['Drag along the line to run the Heath through the last day.'] },
+        controls: [['Seeds going uneaten', 'opening', { when: { lens: 'food' }, set: { otitle: 'Seeds going uneaten in the Heath', otext: 'A seed-eater that needs little water would find more than it could eat.', where: 'the Heath' } }],
+          ['Out to the basin', 'basin'], ['Lenses: {lens}', 'lenses']] },
+    } },
+  { id: 'basin', place: 'World', kind: 'screen', parent: 'biome', title: 'The basin',
+    for: 'The whole world: eight places along the river.',
+    first: 'First open, with two or three places lit.',
+    says: ['# The basin', '~Eight places along the river, from the Highlands down to the sea. A small mark on each place that has an opening.'],
+    lens: { mine: ['Marsh: 31 of yours.', 'Highlands, Woodland, Heath, Grassland, Lakeland, Dunes, Tidal flats: none of yours.'],
+      food: ['Marsh: seed going uneaten.', 'Heath: seeds going uneaten.', 'Dunes: the driftline going uneaten.', 'Grassland: grass nearly all eaten.'],
+      deaths: ['Since yesterday, 9 of yours died, all in the Marsh. The day before, 5.'],
+      who: ['Marsh: 2 other species. Heaviest: Frizzles, Yips.', 'Dunes: 1, Glumps. Nobody hunts there.', 'Heath: 2. Heaviest: Mooches, Yips.', 'Lakeland: 2. Heaviest: Glumps, Mooches.', 'The rest are in the list under the map.'],
+      time: ['Drag along the line to run the whole basin through the last day.'] },
+    controls: [['Marsh: 31 of yours', 'biome'], ['Dunes, with a mark', 'biome#dunes'], ['Heath, with a mark', 'biome#heath'], ['Find mine', 'biome#found'], ['Lenses: {lens}', 'lenses']],
+    states: { first: { name: 'the first hour', nobar: true, noback: true, lens: null, says: ['~The basin. Three places are lit.'], callout: { by: 0, text: 'These places have food and room.' },
+      controls: [['Marsh. The best cover, for hiding and for nests. Nothing can see far.', 'release#first', { set: { where: 'the Marsh' } }],
+        ['Grassland. The most food, and room to run. Hard winters.', 'release#first', { set: { where: 'the Grassland' } }],
+        ['Lakeland. Water to escape into. Each pond is small.', 'release#first', { set: { where: 'the Lakeland' } }]] } } },
+  { id: 'opening', place: 'World', kind: 'sheet', over: 'biome#dunes', title: 'An opening',
+    for: 'Room for something new, said plainly, under the lens that shows why.',
+    first: 'First design session, with where there is room. Section 5 does not name it.',
+    vars: { otitle: 'Nobody hunts in the Dunes', otext: 'A hunter that can cross sand would have them to itself.', where: 'the Dunes' },
+    says: ['# {otitle}', '{otext}'],
+    controls: [['Design for {where}', 'body#place']] },
+  { id: 'lenses', place: 'World', kind: 'sheet', over: 'biome', title: 'Lenses',
+    for: 'The same map seen another way.',
+    first: 'One lens at a time, as each has something to show. "Who else is here" comes with the first meeting with another species.',
+    says: [],
+    controls: [['My kind', '@under', { set: { lens: 'mine' } }], ['Food', '@under', { set: { lens: 'food' } }], ['Deaths', '@under', { set: { lens: 'deaths' } }],
+      ['Who else is here', '@under', { set: { lens: 'who' } }], ['Through time', '@under', { set: { lens: 'time' } }]] },
+  { id: 'tools', place: 'World', kind: 'sheet', over: 'place', title: "The keeper's tools",
+    for: 'The few things a keeper can do to the living species.',
+    first: 'First return, with the place. Section 5 names only the stronger tools, which come later, each with a kit and its puzzle.',
+    says: [],
+    controls: [['Drop a scent', 'tools', '~Tap the ground to drop it. The Pips that smell it turn toward it.'], ['Call', 'tools', '~The Pips that hear it lift their heads. Some come.'],
+      ['Stir a mood', 'tools', '~"Scared" rises in the Pips nearby, and fades as it would by itself.'], ['Hold to gather them', 'tools', '~While the finger is down, they come to it if their instincts allow. A tap sets the same for a short while.'],
+      ['Back to the place', 'place']] },
+
+  /* ---------------- Species ---------------- */
+  { id: 'line', place: 'Species', kind: 'screen', root: true, title: 'The line',
+    for: 'The species at a glance: its living weight over time, which is the score.',
+    first: 'First deaths.',
+    says: ['# Pips', 'Generation 9. 31 alive. About 3 days left at this rate.', "~Its living weight over four days, with pins on it. Yesterday's line dashed behind today's.", 'Total life so far: 2,310. Yesterday at this hour: 1,840.'],
+    controls: [['Pin, yesterday at dusk: the name passed on', 'moment'], ['Pin, this morning: 8 hatched in the reed bed', 'place'], ['The tally', 'tally'], ['The day', 'day'], ['The page, used', 'used'], ['The web', 'web'],
+      ['Change', 'change'], ['The named line', 'named'], ['Energy', 'energy'], ['Lay another line over it', 'line#over']],
+    states: { over: { name: 'another line laid over it', more: ["Ana's Yips are laid over it. Their line rises each time yours falls."],
+      controls: [['Take it off', 'line'], ["Ana's Yips", 'friend'], ['The tally', 'tally'], ['The web', 'web']] } } },
+  { id: 'tally', place: 'Species', kind: 'screen', parent: 'line', title: 'The tally',
+    for: 'How they died, as counts that can be turned.',
+    first: 'First deaths.',
+    says: ['# How they died', 'Since yesterday, 9. The day before, 5.'],
+    controls: [['6 caught. Two of them had seen the hunter. The day before, 3', 'place', DEATHS], ['2 starved. The day before, 2', 'place', DEATHS], ['1 of cold. The day before, none', 'place', DEATHS]],
+    always: [['By cause', 'tally'],
+      ['Doing what', 'tally#turned', { set: { turn: 'what they were doing', r1: '6 while feeding. The day before, 2', r2: '2 while wandering. The day before, 2', r3: '1 while resting. The day before, 1' } }],
+      ['Where', 'tally#turned', { set: { turn: 'where', r1: '5 in the reed bed. The day before, 2', r2: '3 on the mud banks. The day before, 2', r3: '1 in open water. The day before, 1' } }],
+      ['When', 'tally#turned', { set: { turn: 'when', r1: '5 at dusk. The day before, 1', r2: '3 in the night. The day before, 3', r3: '1 at dawn. The day before, 1' } }],
+      ['Which of them', 'tally#turned', { set: { turn: 'which of them', r1: '7 grown. The day before, 3', r2: '2 young. The day before, 2', r3: 'No eggs. The day before, none' } }],
+      ['The page, used', 'used'], ['With longer legs, and without', 'before']],
+    states: { turned: { name: 'turned', vars: { turn: 'what they were doing', r1: '6 while feeding. The day before, 2', r2: '2 while wandering. The day before, 2', r3: '1 while resting. The day before, 1' },
+      says: ['# How they died, by {turn}', 'Since yesterday, 9. The day before, 5.'], controls: [['{r1}', 'place', DEATHS], ['{r2}', 'place', DEATHS], ['{r3}', 'place', DEATHS]] } } },
+  { id: 'day', place: 'Species', kind: 'screen', parent: 'line', title: 'The day',
+    for: 'How the species spends its time.',
+    first: 'First deaths, with the tally.',
+    says: ['# How the Pips spend the day', "~Each share drawn over yesterday's."],
+    controls: [['Eating 41%. Yesterday 48%', 'used#lit', { set: { share: 'eating', rows: 'see a plant → approach. touch a plant → bite.' } }],
+      ['Wandering 30%. Yesterday 31%', 'used#lit', { set: { share: 'wandering', rows: 'no row. It wanders when nothing pulls it.' } }],
+      ['Fleeing 12%. Yesterday 6%', 'used#lit', { set: { share: 'fleeing', rows: 'see a bigger creature → move away.' } }],
+      ['Resting 11%. Yesterday 10%', 'used#lit', { set: { share: 'resting', rows: 'no row. It rests when it is tired.' } }],
+      ['Courting 6%. Yesterday 5%', 'used#lit', { set: { share: 'courting', rows: 'no row. Courting comes with breeding in pairs.' } }]] },
+  { id: 'used', place: 'Species', kind: 'screen', parent: 'line', title: 'The page, used',
+    for: 'Each instinct with how often its condition held and how often it won.',
+    first: 'First design session.',
+    says: ["# The Pips' page, used", 'Since yesterday.', 'see a plant → approach: held 62% of the time, won 44%.', 'touch a plant → bite: held 9% of the time, won 9%.',
+      'see a bigger creature → move away: held 12% of the time, won 11%.', 'smell a plant → approach: never won.', 'Scared: on for 14% of the day. Yesterday 9%.'],
+    controls: [['Try a change', 'editor', COPY]],
+    states: { lit: { name: 'with rows lit', more: ['Lit, the rows behind {share}: {rows}'] } } },
+  { id: 'web', place: 'Species', kind: 'screen', parent: 'line', title: 'The web',
+    for: 'Who eats the species, what it eats, who eats the same.',
+    first: 'First meeting with another species.',
+    says: ['# Pips, in the middle'],
+    controls: [['Above: Yips took 6', 'web#face', { set: { face: 'Yips', above: 'Above: nothing eats them.', below: 'Below: Pips, 6 since yesterday. Frizzles, 3.', beside: 'Beside: nobody eats the same.' } }],
+      ['Below: reed seed, 80% of meals. Weed, 20%', 'biome', { set: { lens: 'food' } }],
+      ['Beside: Frizzles eat the same seed', 'web#face', { set: { face: 'Frizzles', above: 'Above: Yips took 3.', below: 'Below: reed seed, 95% of meals.', beside: 'Beside: Pips eat the same seed.' } }]],
+    states: { face: { name: 'another face in the middle', vars: { face: 'Yips', above: 'Above: nothing eats them.', below: 'Below: Pips, 6 since yesterday. Frizzles, 3.', beside: 'Beside: nobody eats the same.' },
+      says: ['# {face}, in the middle', '{above}', '{below}', '{beside}'], controls: [['Pips', 'web'], ['See the {face} in the world', 'biome', { set: { lens: 'who' } }]] } } },
+  { id: 'change', place: 'Species', kind: 'screen', parent: 'line', title: 'Change',
+    for: 'Three small mutations offered, one a day at most.',
+    first: 'First mutation.',
+    says: ['# Three changes on offer', 'One a day at most. It goes to those hatched from now on.'],
+    controls: [['Longer legs', 'change#one', { set: { mut: 'Longer legs', does: 'Faster, and hungrier.' } }],
+      ['"Scared" lasts longer', 'change#one', { set: { mut: '"Scared" lasts longer', does: 'They keep away from a hunter for longer, and eat less.' } }],
+      ['Lay fewer, larger eggs', 'change#one', { set: { mut: 'Lay fewer, larger eggs', does: 'Fewer young, and each starts stronger.' } }], ['None today', 'line']],
+    states: {
+      one: { name: 'one change', says: ['# {mut}', '{does}', 'It goes to those hatched from now on.'], controls: [['Try it in the tank', 'tank#change'], ['Pick this one', 'change#picked'], ['See all three', 'change']] },
+      picked: { name: 'picked', says: ['# {mut}', 'Picked. It goes to those hatched from now on.', 'Three more changes are offered tomorrow.'], controls: [['Before and after', 'before'], ['The line', 'line']] },
+    } },
+  { id: 'named', place: 'Species', kind: 'screen', parent: 'line', title: 'The named line',
+    for: 'The family from the first named one to now.',
+    first: 'When the name first passes on. Section 5 does not name it.',
+    says: ['# The named line', 'Pip. Lived 1 day. Caught by a Yip.', 'Pip the Second. Lived 2 days. Starved.', "Pip the Third. Lived 2 days. Caught by a Yip at the water's edge.", 'Pip the Fourth. Day 2. Alive.'],
+    controls: [['Pip the Fourth: tend', 'tending'], ['Pip the Third: its last moments', 'moment']] },
+  { id: 'energy', place: 'Species', kind: 'screen', parent: 'line', title: 'Energy',
+    for: 'What came in and where it went. Late.',
+    first: 'Later, with the inside of the body, by a kit and its puzzle.',
+    says: ['# Energy, for one Pip over a day', 'In: 80 from seed. Yesterday 86.', 'Out: 34 moving, 21 keeping warm, 25 eggs.'],
+    controls: [['Open the inside of the body', 'body#inside', COPY]] },
+  { id: 'before', place: 'Species', kind: 'screen', parent: 'tally', title: 'Before and after',
+    for: 'Any instrument split by those hatched with a change and those without.',
+    first: 'First mutation.',
+    says: ['# With longer legs, and without', 'The tally, since the change.', 'With longer legs: 2 of 14 caught.', 'Without: 6 of 17.'],
+    controls: [['The tally, whole', 'tally']] },
+  { id: 'end', place: 'Species', kind: 'screen', parent: 'line', title: 'The end', name0: '1, the last one',
+    for: "A species' last screens, in order: the last one, its life, what is kept, what next.",
+    first: 'First species ended.',
+    says: ['~The reed bed at dawn, close in on the last Pip.', 'The last Pip died at dawn on day 6, of cold.'],
+    controls: [['Its life', 'end#life']],
+    states: {
+      life: { name: '2, its life', says: ['# Its life', '6 days, 14 generations, a total of 2,310.', "Second on the board. Ana's Yips: 3,100.", '~Its line from release to the end, with fading as a band rising above it.',
+        'Day 1, hatched in the Marsh. Day 2, Yips found them. Day 5, the first frost. Day 6, the last one died of cold.', 'The named line: Pip to Pip the Sixth.'],
+        controls: [['Share', 'end#life', 'A link with a picture is copied. For a friend it opens on this ending.'], ['The named line', 'named'], ['What is kept', 'end#kept']] },
+      kept: { name: '3, what is kept', says: ['# Kept', 'The design, and what it unlocked.', 'Unlocked: a nose, "Scared", "only when".', 'Your friends can now open this design.'], controls: [['What next', 'end#next']] },
+      next: { name: '4, what next', says: ['# What next', '~The basin as it stands, with a mark on each place that has an opening.', 'Winter in two days.'],
+        controls: [['The openings', 'room'], ['The bench', 'bench#after'], ['Later', 'place#none']] },
+    } },
+
+  /* ---------------- Bench ---------------- */
+  { id: 'bench', place: 'Bench', kind: 'screen', root: true, title: 'The bench',
+    for: 'Every design the player has: alive, held, ended; and presets to start from.',
+    first: 'First species ended, with more than one design. Before that it holds one design and the puzzles.',
+    says: ['# Your designs'],
+    controls: [['Pips, alive, day 4', 'body', COPY], ['Marsh hunter, held', 'body', { set: { design: 'Marsh hunter' } }], ['Dabblers, ended after 6 days', 'body', { set: { design: 'A copy of the Dabblers' } }],
+      ['A new design', 'room'], ['Start from a preset: Mooches', 'body', { set: { design: 'A copy of the Mooches' } }], ['Puzzles and unlocks', 'puzzles']],
+    states: { after: { name: 'after the end', says: ['# Your designs', 'None of yours are living. A release starts the next.'],
+      controls: [['Pips, ended after 6 days', 'body', COPY], ['Marsh hunter, held', 'body', { set: { design: 'Marsh hunter' } }], ['Dabblers, ended after 6 days', 'body', { set: { design: 'A copy of the Dabblers' } }],
+        ['A new design', 'room'], ['Start from a preset: Mooches', 'body', { set: { design: 'A copy of the Mooches' } }], ['Puzzles and unlocks', 'puzzles']] } } },
+  { id: 'room', place: 'Bench', kind: 'screen', parent: 'bench', title: 'Where there is room',
+    for: 'The basin with its openings and the season ahead, before designing.',
+    first: 'First design session.',
+    says: ['# Where there is room', '~The basin, with a mark on each place that has an opening.', 'Winter in two days.'],
+    controls: [['Seeds going uneaten in the Heath', 'body#place', { set: { where: 'the Heath' } }], ['Nobody hunts in the Dunes', 'body#place', { set: { where: 'the Dunes' } }], ['Look over the basin', 'basin'], ['No place in mind', 'body']] },
+  { id: 'body', place: 'Bench', kind: 'screen', parent: 'bench', nobar: true, title: 'The body designer',
+    for: 'Shape and paint one body.',
+    first: 'First open, with three choices. The whole designer and the budget at the first design session.',
+    says: ['# {design}', 'Budget: 14 of 20 used.'],
+    controls: [['Its shape', 'body', 'Length, width, taper and size. Inside: gut, fat, muscle, lungs, brood.'], ['Its skin', 'body', 'Front, sides and back, each smooth, bristles, slime, spikes or shell. And camouflage.'],
+      ['Head and senses', 'body', 'Eyes: none, facing forward, on the sides or on stalks. A nose, ears, feelers.'], ['How it moves', 'body', 'Legs, stilts, webbed feet, fins, paddles, one broad foot or body waves.'],
+      ['What it carries', 'body', 'A pouch, for food, seed or young.'], ['Its colours', 'body', 'Any colours. They cost nothing.'],
+      ['Its instincts', 'editor'], ['Try it in the tank', 'tank'], ['Add a form', 'forms'], ['How it breeds', 'breeding']],
+    states: {
+      first1: { name: 'first hour, choice 1', noback: true, says: ['~A plain body on the table. It turns to show itself.'], callout: { by: 0, text: 'Where should its eyes look?' },
+        controls: [['Facing forward: it sees far, and narrow', 'body#first2'], ['On the sides: it sees wide, and not so far', 'body#first2']] },
+      first2: { name: 'first hour, choice 2', noback: true, says: ['~The same body, with its eyes.'], callout: { by: 0, text: 'Legs, or fins?' }, controls: [['Legs', 'body#first3'], ['Fins', 'body#first3']] },
+      first3: { name: 'first hour, choice 3', noback: true, says: ['~The same body, with its eyes and its limbs.'], callout: { by: 0, text: 'Its colours are yours.' },
+        controls: [['Its body colour', 'body#first3', '~A wheel of colours. The body takes the one under the finger.'], ['Its markings', 'body#first3', '~Spots, bands or plain, in a second colour.'], ['Done', 'editor#first1']] },
+      place: { name: 'with a place in mind', says: ['# {design}', 'For {where}.', 'Budget: none of 20 used.'] },
+      form: { name: 'a second form', says: ['# {design}: a second form', 'A second body. It starts as a copy of the first.', 'Budget: 14 of 20 used.'] },
+      inside: { name: 'the inside', says: ['# {design}: the inside', 'Gut, fat, muscle, lungs, brood. What each takes, and what it gives back.', 'Budget: 14 of 20 used.'] },
+    } },
+  { id: 'forms', place: 'Bench', kind: 'screen', parent: 'body', title: 'Forms',
+    for: 'A second body for a caste, a sex or a stage of life. Late.',
+    first: 'Later, by a kit and its puzzle.',
+    says: ['# Pips', 'One form: grown.'],
+    controls: [['Add a form', 'body#form', COPY], ['Grown', 'body', COPY]] },
+  { id: 'editor', place: 'Bench', kind: 'screen', parent: 'bench', nobar: true, title: 'The behaviour editor',
+    for: 'The page of instincts and its moods.',
+    first: 'First open, with two rows.',
+    says: ['# {design}', 'Its instincts'],
+    controls: [['see a plant → approach', 'slot'], ['touch a plant → bite', 'slot'], ['see a bigger creature → move away, strong', 'slot'], ['smell a plant → ...', 'slot'], ['Scared', 'mood'], ['Its body', 'body'], ['Try it in the tank', 'tank']],
+    states: {
+      first1: { name: 'first hour, the first row', noback: true, says: ['~In the tank: it walks right past a plant.'], callout: { by: 0, text: 'It walked right past. Finish the row: see a plant → ...' }, controls: [['see a plant → ...', 'slot#first1']] },
+      first2: { name: 'first hour, the second row', noback: true, says: ['~In the tank: it turns and walks to the plant. It stops against it.', 'see a plant → approach'], callout: { by: 0, text: 'Now it finds food. One more: touch a plant → ...' }, controls: [['touch a plant → ...', 'slot#first2']] },
+      first3: { name: 'first hour, a row for the hunter', noback: true, says: ['see a plant → approach', 'touch a plant → bite'], controls: [['see a bigger creature → ...', 'slot#first3']] },
+      first4: { name: 'first hour, strength', noback: true, says: ['~In the tank: the bigger creature comes back. Yours turns and walks away. It is caught.', 'see a plant → approach', 'touch a plant → bite', 'see a bigger creature → move away'],
+        callout: { by: 0, text: 'It ran too late. Make this one strong.' }, controls: [['Strong', 'tank#first2'], ['Normal', 'editor#first4', '~In the tank: it walks away again, and is caught again.']] },
+    } },
+  { id: 'slot', place: 'Bench', kind: 'sheet', over: 'editor', title: "A slot's sheet",
+    for: 'Choosing a word for one slot.',
+    first: 'First open, with the first row. Section 5 does not name it.',
+    says: ['Notice with'],
+    controls: [['see', '@under'], ['smell', '@under'], ['touch', '@under']],
+    states: {
+      first1: { name: 'first hour, what to do about a plant', over: 'editor#first1', says: ['see a plant →'],
+        controls: [['approach', 'editor#first2'], ['move away', 'slot#first1', '~In the tank: it turns its back on the plant.'], ['wander', 'slot#first1', '~In the tank: it walks about, as before.']] },
+      first2: { name: 'first hour, what to do on touching it', over: 'editor#first2', says: ['touch a plant →'],
+        controls: [['bite', 'tank#first1'], ['approach', 'slot#first2', '~In the tank: it stands against the plant and does not eat.'], ['move away', 'slot#first2', '~In the tank: it reaches the plant and backs off.']] },
+      first3: { name: 'first hour, what to do about a hunter', over: 'editor#first3', says: ['see a bigger creature →'],
+        controls: [['move away', 'editor#first4'], ['approach', 'slot#first3', '~In the tank: it walks up to the bigger creature, and is caught.'], ['wander', 'slot#first3', '~In the tank: it takes no notice, and is caught.']] },
+    } },
+  { id: 'mood', place: 'Bench', kind: 'sheet', over: 'editor', close: 'Back to the page', title: "A mood's card",
+    for: 'One mood: what raises and calms it, how long it lasts, what it switches on.',
+    first: 'First return: "Scared" is offered as the fix for a night of running back to the hunter.',
+    says: ['# Scared', 'Raised by: see a bigger creature.', 'Calmed by: nothing. It fades by itself.', 'Lasts a long time.', 'While scared: see a plant → approach is off.'],
+    controls: [['Lasts: a long time', 'mood', 'A short time, a while or a long time.']] },
+  { id: 'breeding', place: 'Bench', kind: 'screen', parent: 'body', title: 'Species settings',
+    for: 'How the species breeds. Late.',
+    first: 'Later, by a kit and its puzzle.',
+    says: ['# How it breeds', 'In pairs. Many small eggs, laid and left.'],
+    controls: [['In pairs', 'breeding', 'Alone, both sexes in one, in pairs, or one breeder with helpers.'], ['Many small eggs', 'breeding', 'Many small eggs, or fewer and larger.'],
+      ['Laid and left', 'breeding', 'Laid and left, guarded, fed, or carried.'], ['Back to the bench', 'bench']] },
+  { id: 'tank', place: 'Bench', kind: 'screen', parent: 'editor', title: 'The test tank',
+    for: 'The creature live, with things to drop in.',
+    first: 'First open.',
+    says: ['~{design}, live in the tank.'],
+    controls: [['Drop food', 'tank', '~It turns and walks to the seed. It eats.'], ['Add a bigger creature', 'tank', '~It sees the bigger creature and moves away. It gets clear.'],
+      ['Add ten of its kind', 'tank', '~They spread out along the plants.'], ['Night', 'tank', '~It walks past the plant in the dark. It cannot see it.'],
+      ['Bring in what lives there', 'tank#there'], ['Watch it think', 'think#tank'], ['Its body', 'body'], ['Its instincts', 'editor'], ['Release', 'release']],
+    states: {
+      there: { name: 'with what lives there', says: ['~{design}, in the tank as {where} is now: its ground, its food and the creatures that live there.'] },
+      change: { name: 'trying a change', says: ['~Two Pips in the tank: one with the change, one without.', '{mut}. {does}'],
+        controls: [['Drop food', 'tank#change', '~Both walk to the seed. The one with the change gets there first.'], ['Add a bigger creature', 'tank#change', '~Both move away. The one with the change gets clear.'],
+          ['Pick this one', 'change#picked'], ['See all three', 'change']] },
+      puzzle: { name: 'a puzzle', says: ['A plant-eater that eats too much. Make it stop when it is full.', '~It eats until it can hardly move. A bigger creature takes it.', 'see a plant → approach'],
+        controls: [['Add "only when" to the row', 'tank#puzzle', ['see a plant → approach, only when hungry', '~It eats, stops and walks off. The bigger creature misses it.', 'Solved. "only when" is yours.']], ['Back to the puzzles', 'puzzles']] },
+      first1: { name: 'first hour, it eats and is caught', nobar: true, noback: true, says: ['~It walks to the plant and eats.', '~A bigger creature comes in. It catches yours.', '~Yours hatches again.'],
+        callout: { by: 0, text: 'That one eats yours. Give it a reason to run.' }, controls: [['Its instincts', 'editor#first3']] },
+      first2: { name: 'first hour, it gets away', nobar: true, noback: true, says: ['~The bigger creature comes in. Yours runs, and gets clear.'], controls: [['Find it a place to live', 'basin#first']] },
+    } },
+  { id: 'release', place: 'Bench', kind: 'screen', parent: 'tank', title: 'Release, or hold',
+    for: 'Choosing where and when.',
+    first: 'First open.',
+    says: ['Release into {where} now, or hold it.', 'Releasing retires the Pips: their eggs stop hatching and the living ones grow old.', 'Winter in two days.', 'The first to hatch will carry a name. What is it?', '_Its name'],
+    controls: [['Release now', 'place#eggs'], ['Hold it', 'bench'], ['Choose another place', 'room']],
+    states: { first: { name: 'the first hour', nobar: true, noback: true, says: ['~A clutch of eggs in {where}.', '_Its name'], callout: { by: '_Its name', text: 'The first to hatch will carry a name. What is it?' }, controls: [['Release', 'tending#first']] } } },
+  { id: 'puzzles', place: 'Bench', kind: 'screen', parent: 'bench', title: 'Puzzles and unlocks',
+    for: 'A ladder of small tank puzzles, each teaching one word or part and unlocking it.',
+    first: 'After the first hour, for a player who stays. Section 5 does not name it.',
+    says: ['# New: "only when"', 'A plant-eater that eats too much. Make it stop when it is full.', 'The ladder: 3 solved of 12.'],
+    controls: [['Try it in the tank', 'tank#puzzle'], ['Later', 'bench']] },
+
+  /* ---------------- Friends ---------------- */
+  { id: 'board', place: 'Friends', kind: 'screen', root: true, title: 'The board',
+    for: "Everyone's species by total life, and one notable thing.",
+    first: 'First return, with the bar. Section 5 does not name it.',
+    says: ['# Living now, by total life', "Sam's Glumps crossed into the Lakeland."],
+    controls: [["1. Ana's Yips, 3,100", 'friend'], ['2. Your Pips, 2,310', 'line'], ["3. Sam's Glumps, 1,480", 'friend', SAM], ["4. Mara's Frizzles, 990", 'friend', { set: { friend: "Mara's Frizzles", fstat: 'Generation 4. 22 alive.' } }],
+      ["Jon's Glimmerfish, ended after 5 days", 'friend#ended'],
+      ['This year', 'board', "This year: 1. Ana's Yips, 3,100. 2. Your Pips, 2,310. 3. Jon's Glimmerfish, 1,900."], ['All time', 'board', "All time: 1. Mara's Fidgets, 4,420. 2. Ana's Yips, 3,100. 3. Your Dabblers, 2,650."],
+      ["The basin's history", 'history'], ['Records', 'records'], ['Invite', 'invite']] },
+  { id: 'friend', place: 'Friends', kind: 'screen', parent: 'board', title: "A friend's species",
+    for: 'Their creatures in the world, their line and their web.',
+    first: 'First meeting with another species, from its creature or its face in the web. Section 5 does not name it.',
+    vars: { friend: "Ana's Yips", fstat: 'Generation 5. 12 alive.' },
+    says: ['# {friend}', '{fstat}', '~Its line, with yours dashed behind it.', '~Its web, with it in the middle.'],
+    controls: [['See them in the world', 'biome', { set: { lens: 'who' } }]],
+    states: { ended: { name: 'an ended species', says: ["# Jon's Glimmerfish", 'Ended after 5 days. 11 generations. A total of 1,900.', '~Its line from release to the end.'], controls: [['Open its design', 'ended']] } } },
+  { id: 'ended', place: 'Friends', kind: 'screen', parent: 'board', title: 'An ended design',
+    for: 'The design of a species that is over, open to read.',
+    first: 'First species ended.',
+    says: ["# Jon's Glimmerfish", '~Its body, as Jon shaped it: long, with fins, eyes on the sides and a tail fin.', 'Its page, as Jon wrote it:', 'see a plant → approach', 'see a bigger creature → move away, strong', 'see my kind → approach'],
+    controls: [['Run it in the tank', 'tank', { set: { design: "Jon's Glimmerfish" } }], ['Take a copy to the bench', 'body', { set: { design: "After Jon's Glimmerfish" } }]] },
+  { id: 'history', place: 'Friends', kind: 'screen', parent: 'board', title: "The basin's history",
+    for: 'What has happened in this world since it began.',
+    first: 'From the board. Section 5 does not name it.',
+    says: ["# The basin's history", '~The living weight of every species through time, as bands, one for each. Entries are pinned along it.'],
+    controls: [['The age of the Lollops ended in the second winter', 'basin', { set: { lens: 'time' } }], ["Sam's Glumps crossed into the Lakeland", 'basin', { set: { lens: 'time' } }],
+      ["First to winter in the Highlands: Ana's Yips", 'basin', { set: { lens: 'time' } }], ['Records', 'records']] },
+  { id: 'records', place: 'Friends', kind: 'screen', parent: 'board', title: 'Records',
+    for: 'Firsts and bests.',
+    first: 'From the board. Section 5 does not name it.',
+    says: ['# Records', 'Firsts are kept for good. Titles change hands.'],
+    controls: [["First to winter in the Highlands: Ana's Yips", 'friend'], ['The Old Line, the longest named line: your Pips, 4 names', 'named'], ["The Multitude, the highest head count: Sam's Glumps, 212", 'friend', SAM]] },
+  { id: 'invite', place: 'Friends', kind: 'sheet', over: 'board', title: 'Invite',
+    for: 'Letting a friend in.',
+    first: 'From the board. Section 5 does not name it.',
+    says: ['Send this link. They type a name and they are in.'],
+    controls: [['Copy the link', 'invite', 'Copied.']] },
+
+  /* ---------------- Around the edges ---------------- */
+  { id: 'arrive', place: 'Edges', kind: 'screen', nobar: true, noback: true, title: 'Arrive',
+    for: "The first open, from a friend's link.",
+    first: 'First open.',
+    says: ['~The basin, close in on a quiet corner. A few creatures are feeding.', '_Your name'],
+    callout: { by: '_Your name', text: 'Everything here was made by someone. What shall we call you?' },
+    controls: [['Come in', 'body#first1']] },
+  { id: 'comeback', place: 'Edges', kind: 'sheet', over: 'settings', title: 'Come back in',
+    for: 'Keeping a species across devices.',
+    first: 'First open, as the first hour ends. After that, from the settings.',
+    says: ['Keep this link, or this code, to come back in on another phone.', 'Your code: tern moss 41.'],
+    controls: [['Copy my link', 'comeback', 'Copied.'], ['Not now', '@under']],
+    states: { first: { name: 'until tomorrow', over: 'place#night', says: [], callout: { by: 0, text: 'They will hatch through the night. Keep this link to come back.' },
+      controls: [['Copy my link', 'comeback#first', 'Copied. It opens this basin on any phone.'], ['Not now', 'place#night'], ['Stay and play: puzzles in the tank', 'puzzles']] } } },
+  { id: 'notify', place: 'Edges', kind: 'sheet', over: 'place', title: 'One notification',
+    for: 'Asked once, after the player has a reason.',
+    first: 'Once, after the player has a reason. Section 5 does not say when.',
+    says: ['Tell me once a day when something has happened? You can turn it off.'],
+    controls: [['Yes, once a day', '@under'], ['No', '@under']] },
+  { id: 'settings', place: 'Edges', kind: 'screen', parent: 'place', title: 'Settings',
+    for: 'The few switches.',
+    first: 'Section 5 does not say. Here it is reached from the place.',
+    says: ['# Settings'],
+    controls: [['Text size: medium', 'settings', 'Small, medium or large.'], ['Sound: on', 'settings', 'On or off.'], ['Less motion: off', 'settings', 'On or off.'], ['Left hand: off', 'settings', 'On or off.'],
+      ['Notifications: off', 'notify'], ['Come back in', 'comeback']] },
+];
+
+/* The four loops as walks. at is a screen or a state of one; or marks a step that stands in place of the one before. */
+const DUNES = { where: 'the Dunes' };
+const WALKS = [
+  { id: 'first', title: 'The first hour', note: 'The bar with the four places appears when tending ends.', steps: [
+    { at: 'arrive', name: 'Arrive' }, { at: 'body#first1', name: 'A body, 1' }, { at: 'body#first2', name: 'A body, 2' }, { at: 'body#first3', name: 'A body, 3' },
+    { at: 'editor#first1', name: 'First instinct' }, { at: 'slot#first1', name: 'First instinct: the word' }, { at: 'editor#first2', name: 'It eats' }, { at: 'slot#first2', name: 'It eats: the word' },
+    { at: 'tank#first1', name: 'A hunter' }, { at: 'editor#first3', name: 'A hunter: a row for it' }, { at: 'slot#first3', name: 'A hunter: the word' }, { at: 'editor#first4', name: 'Strength' },
+    { at: 'tank#first2', name: 'It gets away' }, { at: 'basin#first', name: 'Where to live' }, { at: 'release#first', name: 'Release' }, { at: 'tending#first', name: 'Meet it' }, { at: 'comeback#first', name: 'Until tomorrow' } ] },
+  { id: 'daily', title: 'The daily visit', note: 'Only the first three are suggested. The rest is there to be found.', steps: [
+    { at: 'place', name: 'Open' }, { at: 'since', name: 'Since yesterday' }, { at: 'tending', name: 'Tend' }, { at: 'card', name: 'Watch: the creature card' }, { at: 'think', name: 'Watch it think' },
+    { at: 'tools', name: "The keeper's tools" }, { at: 'line', name: 'Species: the line' }, { at: 'tally#turned', name: 'What the pointer lit' }, { at: 'change', name: 'Change' },
+    { at: 'puzzles', name: 'Bench: puzzles and unlocks' }, { at: 'board', name: 'Friends: the board' }, { at: 'place', name: 'The place' } ] },
+  { id: 'design', title: 'The design session', note: 'For a species that is ending. The player chooses when.', steps: [
+    { at: 'line', name: 'What happened: the line' }, { at: 'tally', name: 'The tally' }, { at: 'used', name: 'The page, used' }, { at: 'room', name: 'Where there is room' },
+    { at: 'body#place', name: 'The body designer', set: DUNES }, { at: 'editor', name: 'The behaviour editor', set: DUNES }, { at: 'tank#there', name: 'The test tank, with what lives there', set: DUNES }, { at: 'release', name: 'Release, or hold', set: DUNES } ] },
+  { id: 'end', title: 'The end', note: 'It begins on since yesterday if the player was away, or on the place if they are watching.', steps: [
+    { at: 'since#ended', name: 'If the player was away' }, { at: 'place#last', name: 'Or, if they are watching', or: true }, { at: 'end', name: 'The last one' }, { at: 'end#life', name: 'Its life' },
+    { at: 'end#kept', name: 'What is kept' }, { at: 'end#next', name: 'What next' }, { at: 'bench#after', name: 'The bench, now or later' } ] },
+];
+
+/* ------------------------------------------------------------------------------------------------ the page */
+const byId = Object.fromEntries(SCREENS.map((s) => [s.id, s]));
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const parse = (key) => { const [id, state = ''] = key.split('#'); return { id, state }; };
+const keyOf = (loc) => loc.id + (loc.state ? '#' + loc.state : '');
+const exists = (key) => { const l = parse(key), s = byId[l.id]; return !!s && (!l.state || !!(s.states && s.states[l.state])); };
+const isAnswer = (m) => typeof m === 'string' || Array.isArray(m);
+
+let cur = null, under = null, hist = [], vars = { ...VARS0 }, reply = null, walk = null, step = 0;
+
+function fmt(t) {
+  return String(t).replace(/\{(\w+)\}/g, (m, k) => {
+    const key = k[0].toLowerCase() + k.slice(1), cap = k[0] !== key[0];
+    const v = key === 'lens' ? LENS[vars.lens] : vars[key];
+    return v == null ? m : cap ? v[0].toUpperCase() + v.slice(1) : v;
+  });
+}
+function titleOf(key) { const l = parse(key), s = byId[l.id]; return s.title + (l.state ? ': ' + s.states[l.state].name : s.name0 ? ': ' + s.name0 : ''); }
+function varsFor(loc) { const s = byId[loc.id], st = loc.state ? s.states[loc.state] : null; return { ...(s.vars || {}), ...((st && st.vars) || {}) }; }
+function overOf(loc) { const s = byId[loc.id], st = loc.state ? s.states[loc.state] : null; return parse((st && st.over) || s.over || 'place'); }
+
+function view(loc) {
+  const s = byId[loc.id], st = loc.state ? s.states[loc.state] : null;
+  let controls = st && st.controls ? st.controls : s.controls || [];
+  if (st && st.extra) controls = st.extra.concat(controls);
+  return { s, st, key: keyOf(loc), sheet: s.kind === 'sheet', says: (st && st.says) || s.says || [], more: (st && st.more) || [],
+    controls: controls.concat(s.always || []), lens: st && st.lens !== undefined ? st.lens : s.lens,
+    bar: !s.nobar && !(st && st.nobar), back: s.kind === 'screen' && !s.root && !s.noback && !(st && st.noback),
+    close: (st && st.close) || s.close || 'Close', callout: st ? st.callout : s.callout };
+}
+const shown = (c) => !(c[2] && c[2].when) || Object.entries(c[2].when).every(([k, val]) => vars[k] === val);
+
+function lineHTML(t, v) {
+  const co = v && v.callout && v.callout.by === t ? `<p class="callout">${esc(v.callout.text)}</p>` : '';
+  t = fmt(t);
+  if (t.startsWith('# ')) return `<p class="h">${esc(t.slice(2))}</p>`;
+  if (t[0] === '~') return `<p class="see">${esc(t.slice(1))}</p>`;
+  if (t[0] === '_') return `${co}<div class="field">${esc(t.slice(1))}</div>`;
+  return `<p>${esc(t)}</p>`;
+}
+function bodyHTML(v, live) {
+  const tag = live ? 'button type="button"' : 'span', end = live ? 'button' : 'span';
+  let h = '';
+  if (v.sheet) h += `<div class="ctls"><${tag} class="ctl" data-nav="close">${esc(v.close)}</${end}></div>`;
+  else if (v.back) h += `<div class="ctls"><${tag} class="ctl" data-nav="back">Back</${end}></div>`;
+  for (const t of v.says.concat(v.more, (v.lens && v.lens[vars.lens]) || [])) h += lineHTML(t, v);
+  if (live && reply) h += `<div class="reply">${[].concat(reply).map((t) => lineHTML(t)).join('')}</div>`;
+  let c = '';
+  v.controls.forEach((x, i) => {
+    if (!shown(x)) return;
+    if (v.callout && v.callout.by === i) c += `<p class="callout">${esc(v.callout.text)}</p>`;
+    c += `<${tag} class="ctl" data-c="${i}">${esc(fmt(x[0]))}</${end}>`;
+  });
+  return h + (c ? `<div class="ctls">${c}</div>` : '');
+}
+function barShown() { const v = view(cur); return v.sheet ? view(under).bar && !(v.st && v.st.nobar) : v.bar; }
+function drawPhone() {
+  const v = view(cur);
+  let h = v.sheet
+    ? `<div class="view"><div class="body dim" aria-hidden="true">${bodyHTML(view(under), false)}</div><div class="sheet"><div class="body live">${bodyHTML(v, true)}</div></div></div>`
+    : `<div class="view"><div class="body live">${bodyHTML(v, true)}</div></div>`;
+  if (barShown()) {
+    const here = byId[(v.sheet ? under : cur).id].place;
+    h += `<nav class="bar" aria-label="The four places">${PLACES.map((p) => `<button type="button" data-bar="${p.root}" aria-current="${p.id === here}">${p.name}</button>`).join('')}</nav>`;
+  }
+  $('phone').innerHTML = h;
+}
+
+/* moving about */
+function enter(loc, set, fresh) {
+  const s = byId[loc.id], st = loc.state ? s.states[loc.state] : null;
+  let base = fresh ? { ...VARS0 } : vars;
+  if (s.kind === 'sheet') {
+    if (st && st.over) under = parse(st.over);
+    else if (fresh || !cur) under = overOf(loc);
+    else if (byId[cur.id].kind !== 'sheet') under = cur;
+    if (fresh) base = { ...base, ...varsFor(under) };
+  } else under = null;
+  cur = loc; vars = { ...base, ...varsFor(loc), ...(set || {}) }; reply = null;
+}
+function go(to, more) {
+  const set = more && !isAnswer(more) ? more.set : null;
+  if (to === '@under') { while (hist.length && byId[hist[hist.length - 1].cur.id].kind === 'sheet') hist.pop(); if (hist.length) hist.pop(); cur = under; under = null; reply = null; if (set) vars = { ...vars, ...set }; return; }
+  const loc = parse(to);
+  if (isAnswer(more) && loc.id === cur.id && (!to.includes('#') || loc.state === cur.state)) { reply = more; return; }
+  hist.push({ cur, under, vars });
+  enter(loc, set, false);
+}
+function back() {
+  if (hist.length) { const h = hist.pop(); cur = h.cur; under = h.under; vars = h.vars; reply = null; return; }
+  const s = byId[cur.id];
+  enter(parse(s.kind === 'sheet' ? keyOf(under) : s.parent || (PLACES.find((p) => p.id === s.place) || PLACES[0]).root), null, true);
+}
+function jump(key, set) { hist = []; enter(parse(key), set, true); render(); }
+
+/* the walks */
+const steps = () => WALKS[walk].steps;
+const nextOf = (i) => { const n = steps()[i + 1]; return n && n.or && !steps()[i].or ? i + 2 : steps()[i].or ? i + 1 : i + 1; };
+function toStep(i) { step = i; const s = steps()[i]; jump(s.at, s.set); }
+function edges(key) {
+  const loc = parse(key), v = view(loc), out = [];
+  v.controls.forEach((c, i) => {
+    if (c[1][0] === '@') return;
+    if (isAnswer(c[2]) && parse(c[1]).id === loc.id && (!c[1].includes('#') || c[1] === key)) return;
+    out.push({ how: '"' + fmt(c[0]) + '"', key: c[1], c: i });
+  });
+  const bar = v.sheet ? view(overOf(loc)).bar && !(v.st && v.st.nobar) : v.bar;
+  if (bar) for (const p of PLACES) out.push({ how: p.name + ' in the bar', key: p.root, bar: p.root });
+  return out;
+}
+function route(a, b) {
+  const first = edges(a);
+  for (const e of first) if (e.key === b) return [e];
+  for (const e of first) for (const f of edges(e.key)) if (f.key === b) return [e, f];
+  return null;
+}
+function afterTap(before) {
+  if (walk === null) return;
+  const now = keyOf(cur), n = nextOf(step);
+  if (now === before) return;
+  if (steps()[n] && steps()[n].at === now) step = n;
+}
+
+/* around the phone */
+function drawNotes() {
+  const v = view(cur), s = v.s, key = keyOf(cur);
+  const kind = v.sheet ? 'A sheet, over ' + titleOf(keyOf(under)) : 'A whole screen';
+  const leads = v.controls.filter(shown).map((c) => {
+    const where = c[1] === '@under' ? 'closes, back to ' + titleOf(keyOf(under)) : isAnswer(c[2]) && parse(c[1]).id === cur.id ? 'stays, and the screen answers' : titleOf(c[1]);
+    return `<li>${esc(fmt(c[0]))} → ${esc(where)}</li>`;
+  });
+  if (v.sheet) leads.push(`<li>${esc(v.close)} → closes, back to ${esc(titleOf(keyOf(under)))}</li>`); else if (v.back) leads.push('<li>Back → the screen before</li>');
+  const others = [''].concat(Object.keys(s.states || {})).filter((k) => k !== cur.state);
+  $('notes').innerHTML = `<h2 id="name">${esc(titleOf(key))}</h2>
+    <dl><div><dt>Place</dt><dd>${esc(PLACE_NAMES[s.place])}</dd></div>
+    <div><dt>Whole screen or sheet</dt><dd>${esc(kind)}. ${barShown() ? 'The bar is shown.' : 'No bar here.'}</dd></div>
+    <div><dt>What it is for</dt><dd>${esc(s.for)}</dd></div>
+    <div><dt>When a player first meets it</dt><dd>${esc(s.first)}</dd></div>
+    <div><dt>Leads to</dt><dd><ul>${leads.join('')}</ul></dd></div></dl>
+    ${s.states ? `<div><h3>This screen at other moments</h3><div class="pick">${others.map((k) => `<button type="button" data-jump="${s.id}${k ? '#' + k : ''}">${esc(k ? s.states[k].name : s.name0 || 'as first drawn')}</button>`).join('')}</div></div>` : ''}`;
+}
+function drawWalks() {
+  $('walkpick').innerHTML = WALKS.map((w, i) => `<button type="button" data-walk="${i}" aria-pressed="${walk === i}">${esc(w.title)}</button>`).join('')
+    + `<button type="button" data-walk="" aria-pressed="${walk === null}">No walk</button>`;
+  const box = $('stepper');
+  box.hidden = walk === null;
+  if (walk === null) { box.innerHTML = ''; return; }
+  const list = steps(), s = list[step], on = keyOf(cur) === s.at, n = nextOf(step), r = list[n] ? route(s.at, list[n].at) : null;
+  const how = !list[n] ? 'This is the last step.' : r ? 'To the next step: ' + r.map((e) => e.how).join(', then ') + '.' : 'The next step is not joined to this one within two taps.';
+  box.innerHTML = `<div class="pick"><button type="button" id="prev" ${step === 0 ? 'disabled' : ''}>Step back</button>
+      <span class="count" id="count">Step ${step + 1} of ${list.length}</span><button type="button" id="next" ${step === list.length - 1 ? 'disabled' : ''}>Step on</button></div>
+    <p><b>${esc(s.name)}.</b> ${on ? esc(how) : 'You have left the path. Step on or step back to return to it.'}</p>
+    <p class="lede">${esc(WALKS[walk].note)}</p>
+    <ol>${list.map((x, i) => `<li><button type="button" data-step="${i}" aria-current="${i === step}">${i + 1}. ${esc(x.name)}</button></li>`).join('')}</ol>`;
+}
+function drawList() {
+  $('all').innerHTML = Object.keys(PLACE_NAMES).map((p) => `<div><h3>${PLACE_NAMES[p]}</h3>${SCREENS.filter((s) => s.place === p)
+    .map((s) => `<button type="button" data-jump="${s.id}" aria-current="${s.id === cur.id}">${esc(s.title)}</button>`).join('')}</div>`).join('');
+}
+function render() {
+  drawPhone(); drawNotes(); drawWalks(); drawList();
+  try { history.replaceState(null, '', '#' + keyOf(cur)); } catch (e) { /* a page opened from a file may refuse */ }
+}
+
+$('phone').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const before = keyOf(cur);
+  if (b.dataset.nav === 'back') back();
+  else if (b.dataset.nav === 'close') go('@under');
+  else if (b.dataset.bar) { hist.push({ cur, under, vars }); enter(parse(b.dataset.bar), null, false); }
+  else { const c = view(cur).controls[+b.dataset.c]; go(c[1], c[2]); }
+  afterTap(before); render();
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || $('phone').contains(b)) return;
+  if (b.dataset.jump) { walk = null; jump(b.dataset.jump); }
+  else if (b.dataset.walk !== undefined) { if (b.dataset.walk === '') { walk = null; render(); } else { walk = +b.dataset.walk; toStep(0); } }
+  else if (b.dataset.step) toStep(+b.dataset.step);
+  else if (b.id === 'next') toStep(Math.min(step + 1, steps().length - 1));
+  else if (b.id === 'prev') toStep(Math.max(step - 1, 0));
+});
+
+/* checks on the table, and a way in for tests */
+function faults() {
+  const out = [];
+  for (const s of SCREENS) for (const k of [''].concat(Object.keys(s.states || {}))) {
+    const loc = { id: s.id, state: k }, v = view(loc), key = keyOf(loc);
+    for (const c of v.controls) if (c[1] !== '@under' && !exists(c[1])) out.push(key + ': "' + c[0] + '" leads to ' + c[1] + ', which is not a screen');
+    if (v.sheet && !exists(keyOf(overOf(loc)))) out.push(key + ': rises from something that is not a screen');
+    if (!v.sheet && !v.back && !v.bar && !v.controls.length) out.push(key + ': no way out');
+  }
+  for (const w of WALKS) for (const x of w.steps) if (!exists(x.at)) out.push(w.title + ': step at ' + x.at + ' is not a screen');
+  return out;
+}
+function frames(withLenses) {
+  const out = [];
+  for (const s of SCREENS) for (const k of [''].concat(Object.keys(s.states || {}))) {
+    const loc = { id: s.id, state: k }, key = keyOf(loc), v = view(loc);
+    out.push({ key, label: titleOf(key) });
+    if (withLenses && v.lens) { const d = varsFor(loc).lens || 'mine'; for (const l of Object.keys(v.lens)) if (l !== d) out.push({ key, set: { lens: l }, label: titleOf(key) + ' (lens: ' + LENS[l] + ')' }); }
+  }
+  return out;
+}
+function text() {
+  const out = [], keep = vars, line = (t) => { t = fmt(t); return t.startsWith('# ') ? 'HEADING  ' + t.slice(2) : t[0] === '~' ? 'SEEN     ' + t.slice(1) : t[0] === '_' ? 'BOX      ' + t.slice(1) : 'SAYS     ' + t; };
+  const dest = (c, loc) => c[1] === '@under' ? 'closes the sheet' : isAnswer(c[2]) && parse(c[1]).id === loc.id ? 'stays; the screen answers: ' + [].concat(c[2]).map((t) => t.replace(/^~/, '')).join(' / ') : titleOf(c[1]) + '  [' + c[1] + ']';
+  for (const s of SCREENS) for (const k of [''].concat(Object.keys(s.states || {}))) {
+    const loc = { id: s.id, state: k }, key = keyOf(loc), v = view(loc), u = v.sheet ? overOf(loc) : null;
+    vars = { ...VARS0, ...(u ? varsFor(u) : {}), ...varsFor(loc) };
+    const bar = v.sheet ? view(u).bar && !(v.st && v.st.nobar) : v.bar;
+    out.push('', '=== ' + titleOf(key) + '  [' + key + ']', PLACE_NAMES[s.place] + '. ' + (v.sheet ? 'A sheet, over ' + titleOf(keyOf(u)) : 'A whole screen') + '. ' + (bar ? 'Bar shown.' : 'No bar.'));
+    if (!k) out.push('For: ' + s.for, 'First met: ' + s.first);
+    for (const t of v.says.concat(v.more)) { if (v.callout && v.callout.by === t) out.push('  CALLOUT  ' + v.callout.text); out.push('  ' + line(t)); }
+    for (const l of Object.keys(v.lens || {})) out.push('  UNDER THE LENS "' + LENS[l] + '":  ' + v.lens[l].join(' '));
+    if (v.sheet) out.push('  CONTROL  ' + v.close + '  ->  closes the sheet'); else if (v.back) out.push('  CONTROL  Back  ->  the screen before');
+    v.controls.forEach((c, i) => {
+      if (v.callout && v.callout.by === i) out.push('  CALLOUT  ' + v.callout.text);
+      out.push('  CONTROL  ' + fmt(c[0]) + (c[2] && c[2].when ? '  (only under the lens "' + LENS[c[2].when.lens] + '")' : '') + '  ->  ' + dest(c, loc));
+    });
+  }
+  out.push('', '', '######## THE FOUR LOOPS AS WALKS');
+  WALKS.forEach((w, wi) => { walk = wi; out.push('', '=== ' + w.title + '. ' + w.note);
+    w.steps.forEach((x, i) => { vars = { ...VARS0 }; const n = nextOf(i), r = w.steps[n] ? route(x.at, w.steps[n].at) : null;
+      out.push('  ' + (i + 1) + '. ' + x.name + ': ' + titleOf(x.at) + '  [' + x.at + ']' + (w.steps[n] ? '   then ' + (r ? r.map((e) => e.how).join(', then ') : 'NOT JOINED within two taps') : '')); }); });
+  walk = null; vars = keep;
+  return out.join('\n') + '\n';
+}
+const counts = () => { let c = 0, st = 0; for (const s of SCREENS) { c += (s.controls || []).length + (s.always || []).length; for (const k of Object.keys(s.states || {})) { st++; c += (s.states[k].controls || []).length + (s.states[k].extra || []).length; } }
+  return { screens: SCREENS.length, sheets: SCREENS.filter((s) => s.kind === 'sheet').length, states: st, controls: c }; };
+window.FLOWS = { SCREENS, WALKS, jump, frames, text, faults, exists, counts, route, key: () => keyOf(cur), walkState: () => ({ walk, step }),
+  routes: () => WALKS.map((w, wi) => { walk = wi; const r = w.steps.map((x, i) => { const n = nextOf(i); return w.steps[n] ? { from: x.at, to: w.steps[n].at, n, hops: route(x.at, w.steps[n].at) } : null; }); walk = null; return r; }) };
+
+for (const f of faults()) console.error(f);
+const start = location.hash.slice(1);
+jump(exists(decodeURIComponent(start)) && start ? decodeURIComponent(start) : 'place');
+})();
+</script>
+</body>
+</html>

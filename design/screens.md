@@ -103,7 +103,21 @@ A screen here is anything that takes over the phone or rises over it as a sheet.
 | **One notification** | Asked once, after the player has a reason | "Tell me once a day when something has happened? You can turn it off" | |
 | **Settings** | The few switches | "Text size. Sound. Less motion. Left hand. Notifications" | |
 
-That is forty-two screens.
+That is forty-two screens. The end is one of them, in four states.
+
+**Found when the flows were built** (`design/mockups/flows.html`, 4 December), and settled here:
+
+| Gap | Settled as |
+|---|---|
+| Nothing led to Settings, One notification, Come back in, Invite, Records, The basin's history, Forms, Species settings, or Before and after | Settings opens from The place. One notification and Come back in open from Settings. Invite, Records and The basin's history open from The board. Forms and Species settings open from The body designer. Before and after opens from The tally and from a change that has been picked |
+| Nothing on The place said how tending opens, as distinct from the card | The named one carries its own control, "Tend". A tap on its body opens its card, like any creature |
+| "Naming the first to hatch" was sent to as if it were a screen | It is a box on Release, or hold |
+| "Try a change" and "the Bench, with this place chosen" were sent to as if they were screens | Try a change opens The behaviour editor on a copy of the living design. An opening opens The body designer with that place in mind |
+| The place had no state for a player with none living, or just after a release | Both are states of The place: "None of yours are living. A release from the bench starts the next", and a new clutch with "The first will hatch within the hour" |
+| The first hour's callouts assume the tank is in sight from the editor, but they were two screens | In the first hour the editor and the tank are one screen: the tank above, the rows below. This is also how "watch it think" is laid out |
+| The bench offers "presets to start from", and a player never picks a type of creature | A preset is an example design, opened like any old design and changed freely. The bench words it as "Start from an example" |
+| Section 5 did not say when a player first meets fourteen of the screens | Added to section 5 |
+| Instinct rows were written both "see bigger creature" and "see a plant" | With the article, as a player would say it: "see a bigger creature", "see a plant" |
 
 ## 4. The four loops as paths
 
@@ -130,6 +144,12 @@ Every screen exists from the start, but a player meets them in an order, and a s
 | First design session | The page, used; where there is room; the whole body designer; the budget | A species near its end |
 | First mutation | Change; before and after | Three changes on offer |
 | First species ended | The end; the bench with more than one design; an ended design | What next |
+| First open, after tending | Come back in; settings | A link or a code, offered once |
+| First return, as well | A recorded moment; the biome and the basin; the keeper's first tool (hold to gather them); the board, a friend's species and invite; puzzles and unlocks | The recap's headline; a look around |
+| First name passed on | The named line | "The name passed to Pip the Second" |
+| First place with room | An opening | A mark on the basin under a lens |
+| First reason to want it | One notification | Asked once, after the second visit |
+| First week | The basin's history; records | An entry about the player's own species |
 | Later, each by doing something new | Signals, forms, species settings, the inside of the body, energy, the keeper's stronger tools | A kit and its puzzle |
 
 ## 6. The words of the first hour
