@@ -1,0 +1,570 @@
+<title>Creature card test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&family=Patrick+Hand&display=swap">
+<style>
+  /* Layout: the first screen is the phone (a pond edge from above, with the card coming up from the bottom); the notes on the test come after it, or beside it on a wide screen. */
+  :root {
+    --bg: #eef2ef; --ink: #17282b; --muted: #55686a; --line: #d2dcd7; --accent: #b8355b;
+    --paper: #fbf5e6; --slip: #fffdf6; --p-ink: #2b2a26; --p-muted: #6b6555; --p-line: #e0d5b8; --p-shadow: rgba(60, 48, 20, 0.28); --tape: rgba(232, 208, 132, 0.9);
+    --mine: #ef8a68; --rival: #5f8fc4; --hunter: #6a4a72;
+    --flee: #d0457a; --fed: #2f6b3f; --hurt: #a8322d; --cold: #2f5f9a; --carry: #7a5a1e;
+    --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif; --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --hand: "Patrick Hand", "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0f1a1c; --ink: #e7efec; --muted: #9cb0ad; --line: #2b3f42; --accent: #ff8fab; color-scheme: dark; } }
+  :root[data-theme="dark"] { --bg: #0f1a1c; --ink: #e7efec; --muted: #9cb0ad; --line: #2b3f42; --accent: #ff8fab; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; overflow-x: hidden; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; max-width: 1000px; margin: 0 auto; }
+  @media (min-width: 880px) { .stage { grid-template-columns: 400px minmax(0, 1fr); gap: 32px; padding: 0 16px; } }
+
+  .phone { position: relative; width: 100%; height: 100vh; height: min(740px, 100svh); min-height: 480px; background: var(--paper); color: var(--p-ink); display: flex; flex-direction: column; overflow: hidden; }
+  @media (min-width: 520px) { .phone { max-width: 400px; margin: 20px auto; height: min(740px, calc(100svh - 40px)); border-radius: 26px; box-shadow: 0 10px 30px var(--p-shadow); } }
+  .phone button { font: 600 15px var(--body); color: var(--p-ink); min-height: 44px; min-width: 44px; border: 1.5px solid var(--p-line); background: var(--paper); border-radius: 10px; cursor: pointer; padding: 6px 12px; -webkit-tap-highlight-color: transparent; }
+  .phone button:focus-visible, .notes button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 8px 4px 16px; min-height: 52px; border-bottom: 1.5px solid var(--p-line); }
+  .top b { font: 700 19px/1.1 var(--display); display: block; } .top span { font-size: 14px; color: var(--p-muted); line-height: 1.2; display: block; }
+  .world { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #c6db96; }
+  #world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; cursor: pointer; }
+  .hint { position: absolute; left: 16px; right: 16px; bottom: 16px; pointer-events: none; background: var(--slip); padding: 14px 14px 10px; transform: rotate(-0.6deg); box-shadow: 0 3px 10px var(--p-shadow); font: 400 19px/1.25 var(--hand); transition: opacity 0.2s; }
+  .hint::before, .card .tape { content: ""; position: absolute; top: -8px; left: 50%; width: 84px; height: 20px; margin-left: -42px; background: var(--tape); transform: rotate(-2deg); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15); }
+  .hint .who3 { display: flex; flex-wrap: wrap; gap: 2px 14px; font: 500 14px/1.5 var(--body); color: var(--p-muted); margin-top: 4px; } .who3 i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; }
+  .hint.off { opacity: 0; }
+
+  /* the card: a torn slip taped to the bottom of the screen */
+  .card { position: absolute; left: 0; right: 0; bottom: 0; max-height: 80%; display: flex; flex-direction: column; transform: translateY(108%); transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); filter: drop-shadow(0 -4px 9px var(--p-shadow)); }
+  .card.open { transform: none; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+  .sheet { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; background: var(--slip); padding: 18px 16px 12px; clip-path: polygon(0 5px, 3% 1px, 7% 4px, 12% 0, 17% 5px, 22% 2px, 28% 6px, 33% 1px, 39% 4px, 45% 0, 51% 5px, 57% 2px, 63% 6px, 69% 1px, 75% 4px, 81% 0, 87% 5px, 93% 2px, 97% 5px, 100% 1px, 100% 100%, 0 100%); }
+  .head { display: grid; grid-template-columns: 56px minmax(0, 1fr) 44px; gap: 10px; align-items: start; }
+  .who { display: flex; flex-direction: column; align-items: center; } .face { width: 52px; height: 52px; display: block; } .moodname { font: 600 14px/1.2 var(--body); text-align: center; }
+  .name { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 15px; line-height: 1.3; } .name b { font: 700 20px/1.15 var(--display); }
+  .stamp { display: inline-block; font: 600 14px/1 var(--body); padding: 4px 6px 3px; border: 1.5px solid currentColor; border-radius: 3px; transform: rotate(-2deg); letter-spacing: 0.02em; }
+  .stamp.owner { color: var(--p-muted); transform: rotate(1.5deg); } .stamp.yours { color: #b0492e; }
+  .age { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.3; color: var(--p-muted); margin-top: 4px; white-space: nowrap; }
+  .age .bar { flex: 1; height: 8px; background: var(--p-line); border-radius: 4px; overflow: hidden; } .age .bar i { display: block; height: 100%; width: 0; background: var(--p-ink); border-radius: 4px; }
+  .marks { display: flex; flex-wrap: wrap; gap: 6px 7px; min-height: 25px; margin-top: 7px; }
+  .marks .fed { color: var(--fed); } .marks .hurt { color: var(--hurt); } .marks .cold { color: var(--cold); } .marks .carry { color: var(--carry); }
+  .x { padding: 0 !important; font-size: 18px !important; border-radius: 50% !important; }
+  .doing { font: 400 24px/1.12 var(--hand); margin: 8px 0 0; min-height: 27px; } .how { font-size: 14px; line-height: 1.4; color: var(--p-muted); margin: 0; min-height: 20px; }
+  .sheet h3 { font: 400 17px/1.2 var(--hand); color: var(--p-muted); margin: 8px 0 3px; }
+  .pulls { display: flex; flex-direction: column; gap: 3px; min-height: 93px; }
+  .pull { display: block; height: 29px; } .pull .t { display: block; font: 500 14px/20px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pull .cond { color: var(--p-muted); font-weight: 400; }
+  .pull .bar { display: block; height: 6px; background: var(--p-line); border-radius: 3px; overflow: hidden; } .pull .bar i { display: block; height: 100%; width: 0; background: var(--c, #888); border-radius: 3px; transition: width 0.16s linear; }
+  #cDay { width: 100%; height: 16px; display: block; border-radius: 3px; }
+  .key { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 14px; line-height: 1.5; color: var(--p-muted); margin-top: 3px; } .key span { white-space: nowrap; } .key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+  .fam { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 14px; margin-top: 6px; } .fam h3 { margin: 0 0 2px; } .fam .faces { display: flex; gap: 4px; min-height: 44px; align-items: center; }
+  .phone button.kin { width: 44px; height: 44px; padding: 3px; border-radius: 50%; } .fam .none { font-size: 14px; color: var(--p-muted); }
+  .phone button.watch { margin-left: auto; background: var(--p-ink); color: var(--slip); border-color: var(--p-ink); padding: 8px 14px; }
+  .theirs { font: 400 19px/1.3 var(--hand); color: var(--p-muted); border-top: 1.5px dashed var(--p-line); padding-top: 10px; margin: 10px 0 2px; }
+  /* the page of instincts */
+  .phead { display: grid; grid-template-columns: auto minmax(0, 1fr) 44px; align-items: center; gap: 8px; } .phead b { font: 700 17px/1.15 var(--display); }
+  .moodrow { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; margin-top: 6px; font-size: 14px; } .moodrow .face { width: 44px; height: 44px; } .moodrow .ml { display: block; font-weight: 600; margin-bottom: 4px; }
+  .meter { position: relative; height: 10px; background: var(--p-line); border-radius: 5px; } .meter i { display: block; height: 100%; width: 0; background: var(--flee); border-radius: 5px; } .meter::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: var(--p-ink); }
+  .slip { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; padding: 5px 8px 5px 14px; min-height: 44px; border: 1.5px solid var(--p-line); border-radius: 4px; background: var(--paper); margin-top: 5px; overflow: hidden; font-size: 14px; line-height: 1.3; }
+  .slip::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--c); opacity: 0.35; }
+  .slip .glow { position: absolute; inset: 0; background: var(--c); opacity: 0; transform-origin: left; transform: scaleX(0); transition: transform 0.16s linear, opacity 0.16s linear; }
+  .slip.on { border-color: var(--p-ink); } .slip.on::before { opacity: 1; }
+  .slip .n { position: relative; font-weight: 500; } .slip .cond { display: block; color: var(--p-muted); font-weight: 400; } .slip .why { position: relative; color: var(--p-muted); text-align: right; max-width: 92px; }
+
+  .notes { padding: 4px 16px 56px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  @media (min-width: 880px) { .notes { padding: 28px 0 56px; } }
+  .kicker { font: 600 14px/1.2 var(--body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  .notes h1 { font: 700 clamp(28px, 6vw, 40px)/1.05 var(--display); margin: 4px 0 8px; } .notes h2 { font: 700 19px/1.2 var(--display); margin: 0 0 6px; } .notes p { margin: 0; max-width: 62ch; }
+  .lede { color: var(--muted); } .notes ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; max-width: 62ch; }
+  .notes button { font: 600 15px var(--body); min-height: 44px; padding: 8px 14px; margin-top: 10px; color: var(--ink); background: transparent; border: 1.5px solid var(--line); border-radius: 999px; cursor: pointer; }
+</style>
+
+<main class="stage">
+  <div class="phone">
+    <div class="top">
+      <div><b>Pond edge</b><span id="clock">Day 31</span></div>
+      <button id="pause" aria-pressed="false">Pause</button>
+    </div>
+    <div class="world" id="box">
+      <canvas id="world" aria-label="A pond edge seen from above, with ten creatures. Tap one to open its card."></canvas>
+      <div class="hint" id="hint">Tap a creature to see what it is doing.
+        <div class="who3"><span><i style="background: var(--mine)"></i>Yours</span><span><i style="background: var(--rival)"></i>Juno's</span><span><i style="background: var(--hunter)"></i>Sam's hunter</span></div>
+      </div>
+      <section class="card" id="card" aria-label="Creature card" inert>
+        <div class="tape"></div>
+        <div class="sheet">
+          <div id="vCard">
+            <div class="head">
+              <div class="who"><span class="face" id="cFace"></span><span class="moodname" id="cMood">Calm</span></div>
+              <div>
+                <div class="name"><b id="cName">Reedback</b><span id="cForm">grown</span></div>
+                <div class="age"><span class="bar"><i id="cAge"></i></span><span id="cAgeT">Day 9 of 20</span></div>
+                <div class="marks"><span class="stamp owner" id="cOwner">Yours</span><span class="stamp fed" id="mFed" hidden>Fed</span><span class="stamp hurt" id="mHurt" hidden>Hurt</span><span class="stamp cold" id="mCold" hidden>Cold</span><span class="stamp carry" id="mCarry" hidden>Carrying</span></div>
+              </div>
+              <button class="x" id="cClose" aria-label="Close the card">✕</button>
+            </div>
+            <p class="doing" id="cDoing">Wandering</p>
+            <p class="how" id="cHow">walking</p>
+            <div id="cOwn">
+              <h3>What is pulling it, strongest first</h3>
+              <div class="pulls" id="cPulls"></div>
+              <h3>Its day so far</h3>
+              <canvas id="cDay" aria-label="A strip of what it has done since dawn"></canvas>
+              <div class="key" id="cKey"></div>
+              <div class="fam">
+                <div><h3>Parent</h3><div class="faces" id="cParent"></div></div>
+                <div><h3>Young</h3><div class="faces" id="cYoung"></div></div>
+                <button class="watch" id="cWatch">Watch it think</button>
+              </div>
+            </div>
+            <p class="theirs" id="cTheirs" hidden></p>
+          </div>
+          <div id="vPage" hidden>
+            <div class="phead"><button id="pBack">Back</button><b>Its page of instincts</b><button class="x" id="pClose" aria-label="Close the card">✕</button></div>
+            <div class="moodrow"><span class="face" id="pFace"></span><div><span class="ml">Fear, its one mood</span><div class="meter"><i id="pMood"></i></div></div><span id="pOn">off</span></div>
+            <div id="pRows"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="notes">
+    <section>
+      <p class="kicker">Concept test</p>
+      <h1>The creature card</h1>
+      <p class="lede">The question: on a phone, can someone who taps a creature tell what it is doing, and why, within a few seconds?</p>
+    </section>
+    <section>
+      <h2>Try it</h2>
+      <ul>
+        <li>Tap a coral creature. Those are yours, so the card also shows what is pulling it, its day so far and its family.</li>
+        <li>Tap a blue one, or the hunter. They belong to other players, so the card shows only what anyone watching could see.</li>
+        <li>Keep one of yours open and wait for the hunter to come near. The top row and the face should change.</li>
+        <li>Open "Watch it think" to see its whole page, with the rows that are pulling lit.</li>
+      </ul>
+      <button id="hungry">Make the hunter hungry now</button>
+    </section>
+    <section>
+      <h2>What is real</h2>
+      <ul>
+        <li>Every creature runs a short brain twenty times a second. Each instinct whose condition holds adds a pull, the pulls add as arrows, and the body moves along the sum at the pace of the strongest.</li>
+        <li>The rows on the card are those pulls, averaged over about a fifth of a second so they can be read. The arrows on the creature are the same pulls.</li>
+        <li>What it is doing is the act of the strongest pull. Fear rises while a bigger creature is in view and fades afterwards.</li>
+        <li>Fed, hurt, cold and carrying are states the toy keeps: food eaten, a bite from the hunter, time in the water or the chill at dawn, and a plant picked up.</li>
+        <li>The day strip is the strongest pull of every beat since dawn.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>What is made up</h2>
+      <ul>
+        <li>Nobody is born and nobody dies. A bite only hurts, and the families were set at the start.</li>
+        <li>A day lasts two minutes and has no night. The first part of today was run fast before the page opened.</li>
+        <li>The bodies and faces are stand-ins for the kit's drawing.</li>
+        <li>The reach of each sense is a plain circle, with no facing.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  const TAU = Math.PI * 2, W = 360, DAY = 2400, INK = '#2b2a26';
+  const $ = (id) => document.getElementById(id);
+  const cv = $('world'), ctx = cv.getContext('2d'), box = $('box'), card = $('card'), bg = document.createElement('canvas');
+  const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const fr = (i) => { const v = Math.sin(i * 127.1 + 3.3) * 43758.5453; return v - Math.floor(v); };
+  let k = 1, dpr = 1, cssW = 360, cssH = 640, camY = 0;
+  { const b = box.getBoundingClientRect(); if (b.width > 100) { cssW = b.width; cssH = b.height; } }
+  const H = clamp(Math.round(cssH / (cssW / W)), 540, 760);
+
+  // ---------- the words a brain is written in ----------
+  const STR = { weak: 0.4, normal: 0.75, strong: 1.25 }, PACE = { creeping: 0.35, walking: 0.62, sprinting: 1 };
+  const MOVING = new Set(['approach', 'move away', 'stay near', 'wander']);
+  const KINDS = { eat: [1, 'Eating', '#4f9a66'], flee: [2, 'Fleeing', '#d0457a'], kind: [3, 'With its kind', '#2f8f9a'], wander: [4, 'Wandering', '#d9b24a'], rest: [5], carry: [6], hunt: [7], mood: [0] };
+  const row = (reach, what, act, o) => Object.assign({ reach, what, act, str: 'normal', pace: 'walking', conds: [], kind: 'wander', color: '#8a8272' }, o);
+  const noticeText = (r) => (r.reach === 'always' ? 'always' : r.reach + ' ' + r.what);
+  const condText = (r) => r.conds.map((c) => c[0] + ' ' + c[1]).join(', ');
+  const fullText = (r) => { const a = []; if (r.rate) a.push(r.rate); else if (r.str !== 'normal') a.push(r.str); if (MOVING.has(r.act) && r.pace !== 'walking') a.push(r.pace); return `${noticeText(r)} → ${r.act}` + (a.length ? ` (${a.join(', ')})` : ''); };   // settings left at their default are not written
+  const SPECIES = {
+    reed: { name: 'Reedback', mine: true, owner: 'Yours', life: 20, grownAt: 4, size: 1, r: 11, speed: 0.85, see: 130, smell: 150, burn: 0.0006, paper: '#ef8a68', head: '#f39a78', dark: '#c9553a', pale: '#f9cdb2', sh: [13, 9.5],
+      brain: [
+        row('see', 'bigger creature', 'raise Fear', { str: 'strong', rate: 'quickly', kind: 'mood' }),
+        row('see', 'bigger creature', 'move away', { str: 'strong', pace: 'sprinting', kind: 'flee', color: '#d0457a' }),
+        row('see', 'cover', 'approach', { pace: 'sprinting', conds: [['only when', 'Fear']], kind: 'flee', color: '#a54a9c' }),
+        row('smell', 'plant', 'approach', { conds: [['only when', 'hungry']], kind: 'eat', color: '#4f9a66' }),
+        row('touch', 'plant', 'bite', { kind: 'eat', color: '#2f7d4a' }),
+        row('see', 'my kind', 'stay near', { kind: 'kind', color: '#2f8f9a' }),
+        row('always', '', 'wander', { str: 'weak', kind: 'wander', color: '#c99a2e' }),
+      ] },
+    dab: { name: 'Dabbler', owner: "Juno's", who: 'Juno', life: 24, grownAt: 4, size: 0.95, r: 11, speed: 0.8, see: 130, smell: 150, burn: 0.0006, paper: '#5f8fc4', head: '#6f9bcc', dark: '#3d6a9c', pale: '#bcd4ec', sh: [12.5, 10.5],
+      brain: [
+        row('see', 'bigger creature', 'raise Fear', { str: 'strong', rate: 'quickly', kind: 'mood' }),
+        row('see', 'bigger creature', 'move away', { str: 'strong', pace: 'sprinting', kind: 'flee' }),
+        row('smell', 'plant', 'approach', { conds: [['only when', 'hungry']], kind: 'eat' }),
+        row('touch', 'plant', 'bite', { conds: [['only when', 'hungry']], kind: 'eat' }),
+        row('smell', 'plant', 'approach', { str: 'weak', conds: [['not when', 'hungry'], ['not when', 'carrying']], kind: 'carry' }),
+        row('touch', 'plant', 'pick up', { conds: [['not when', 'hungry'], ['not when', 'carrying']], kind: 'carry' }),
+        row('see', 'nest', 'approach', { conds: [['only when', 'carrying']], kind: 'carry' }),
+        row('touch', 'nest', 'drop', { conds: [['only when', 'carrying']], kind: 'carry' }),
+        row('always', '', 'wander', { str: 'weak', kind: 'wander' }),
+      ] },
+    jaw: { name: 'Greyjaw', owner: "Sam's", who: 'Sam', life: 40, grownAt: 6, size: 1.9, r: 10, speed: 0.76, see: 170, smell: 170, burn: 0.0009, paper: '#6a4a72', head: '#775780', dark: '#4a2f52', pale: '#cdb9d1', sh: [16, 7.5],
+      brain: [
+        row('see', 'smaller creature', 'approach', { str: 'strong', pace: 'sprinting', conds: [['only when', 'hungry'], ['not when', 'tired']], kind: 'hunt' }),
+        row('touch', 'smaller creature', 'bite', { conds: [['only when', 'hungry']], kind: 'hunt' }),
+        row('feel', 'tired', 'hold still', { str: 'strong', kind: 'rest' }),
+        row('always', '', 'wander', { kind: 'wander' }),
+      ] },
+  };
+
+  // ---------- the toy world ----------
+  const shore = (x) => 128 + 12 * Math.sin(x / 38) + 6 * Math.sin(x / 17 + 1);
+  const COVER = [{ x: 62, y: shore(62) + 8, r: 34 }, { x: 250, y: shore(250) + 10, r: 36 }, { x: 80, y: H - 118, r: 32 }];
+  const NEST = { x: 300, y: Math.round(H * 0.63), store: 0 };
+  const plants = [], things = [];
+  let uid = 1, tick = 0, dayBeat = 0, dayNo = 31, paused = false, sel = null, view = 'card';
+  function plant() {
+    for (let n = 0; n < 8; n++) {
+      const wet = Math.random() < 0.25, x = rnd(18, W - 18), y = wet ? shore(x) - rnd(8, 36) : rnd(shore(x) + 26, H - 22);
+      if (Math.hypot(x - NEST.x, y - NEST.y) < 30 || plants.some((p) => Math.hypot(p.x - x, p.y - y) < 22)) continue;
+      plants.push({ x, y, wet }); return;
+    }
+  }
+  const size = (c) => c.S.size * (c.age < c.S.grownAt ? 0.62 + 0.38 * c.age / c.S.grownAt : 1);
+  const rad = (c) => c.S.r * size(c);
+  const form = (c) => (c.age < c.S.grownAt ? 'young' : 'grown');
+  function spawn(sp, age, x, y) {
+    const S = SPECIES[sp], a = rnd(0, TAU);
+    const c = { id: uid++, sp, S, age, x, y, hx: Math.cos(a), hy: Math.sin(a), wa: a, energy: rnd(0.45, 0.9), mood: 0, moodOn: false, warmth: 1, cold: false, hurt: 0, carry: false, breath: 1, tired: false, hidden: false,
+      acting: null, think: null, disp: new Float32Array(S.brain.length), day: new Uint8Array(DAY), parent: null, young: [], pace: 'walking', spd: 0 };
+    things.push(c); return c;
+  }
+  const kin = (p, y) => { y.parent = p; p.young.push(y); };
+  for (let i = 0; i < 15; i++) plant();
+  { const m = H * 0.55;
+    const e = spawn('reed', 17.3, 150, m), b = spawn('reed', 9.2, 190, m + 40), c = spawn('reed', 8.1, 120, m + 70), y1 = spawn('reed', 2.2, 205, m + 60), y2 = spawn('reed', 1.1, 130, m + 95);
+    kin(e, b); kin(e, c); kin(b, y1); kin(c, y2);
+    spawn('dab', 12.4, 290, NEST.y - 60); spawn('dab', 6.7, 250, NEST.y + 30); spawn('dab', 5.2, 320, NEST.y + 50); spawn('dab', 1.6, 280, NEST.y + 70);
+    spawn('jaw', 21, 40, H - 40).energy = 0.8; }
+
+  const holds = (c, f) => (f === 'hungry' ? c.energy < 0.5 : f === 'Fear' ? c.moodOn : f === 'carrying' ? c.carry : f === 'tired' ? c.tired : false);
+  function near(c, what, reach) {
+    let best = null, bd = reach;
+    const test = (o, pad) => { const d = Math.hypot(o.x - c.x, o.y - c.y) - pad; if (d < bd) { bd = d; best = o; } };
+    if (what === 'plant') for (const p of plants) test(p, 4);
+    else if (what === 'cover') for (const v of COVER) test(v, 0);
+    else if (what === 'nest') test(NEST, 12);
+    else { const sc = size(c);
+      for (const o of things) { if (o === c) continue; const same = o.sp === c.sp, so = size(o);
+        if (what === 'my kind' ? same : what === 'bigger creature' ? !same && so > sc * 1.6 : what === 'smaller creature' ? !same && so * 1.6 < sc && !o.hidden : false) test(o, rad(o)); } }
+    return best ? { o: best, d: Math.max(bd, 0) } : null;
+  }
+  function notice(c, r) {
+    if (r.reach === 'always') return { s: 1 };
+    if (r.reach === 'feel') return { s: holds(c, r.what) ? 1 : 0 };
+    const reach = r.reach === 'see' ? c.S.see : r.reach === 'smell' ? c.S.smell : rad(c) + 4, n = near(c, r.what, reach);
+    if (!n) return { s: 0 };
+    const dc = Math.hypot(n.o.x - c.x, n.o.y - c.y) || 1;
+    return { s: r.reach === 'touch' ? 1 : Math.max(0.2, 1 - n.d / reach), dx: (n.o.x - c.x) / dc, dy: (n.o.y - c.y) / dc, d: n.d, o: n.o };
+  }
+  // One beat of thinking. Every row whose conditions hold makes its contribution; movement adds as arrows.
+  function think(c) {
+    const rows = c.S.brain, out = [];
+    let sx = 0, sy = 0, damp = 0, raised = false, top = 0, pace = 'walking', best = -1, bestS = 0;
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i], t = { s: 0, why: '', o: null }; out.push(t);
+      if (c.acting && c.acting.i === i) { t.s = 1; t.o = c.acting.o; best = i; bestS = 2; continue; }
+      const off = r.conds.find((q) => (q[0] === 'only when') !== holds(c, q[1]));
+      if (off) { t.why = 'off: ' + (off[0] === 'only when' ? (off[1] === 'Fear' ? 'no ' : 'not ') : '') + off[1]; continue; }
+      const n = notice(c, r);
+      if (n.s <= 0) { t.why = r.reach === 'feel' ? 'not ' + r.what : r.reach === 'touch' ? 'not touching' : 'none in reach'; continue; }
+      const w = STR[r.str] * n.s; let vx = 0, vy = 0; t.o = n.o || null;
+      if (r.act === 'approach') { if (r.what === 'cover' && n.d < n.o.r * 0.45) t.why = 'in cover'; else { vx = n.dx * w; vy = n.dy * w; } }
+      else if (r.act === 'move away') { vx = -n.dx * w; vy = -n.dy * w; }
+      else if (r.act === 'stay near') { if (n.d > 40) { vx = n.dx * w; vy = n.dy * w; } else t.why = 'close enough'; }
+      else if (r.act === 'wander') { vx = Math.cos(c.wa) * w; vy = Math.sin(c.wa) * w; }
+      else if (r.act === 'hold still') { damp += w; t.s = Math.min(1, w); }
+      else if (r.act === 'bite') {
+        if (r.what === 'plant') { if (c.energy < 0.9) { plants.splice(plants.indexOf(n.o), 1); c.energy = Math.min(1, c.energy + 0.25); c.acting = { i, t: 22, o: null }; t.s = 1; t.o = null; } else t.why = 'full'; }
+        else { n.o.hurt = 1; n.o.mood = 1; n.o.moodOn = true; c.energy = Math.min(1, c.energy + 0.6); c.acting = { i, t: 34, o: n.o }; t.s = 1; }
+      }
+      else if (r.act === 'pick up') { plants.splice(plants.indexOf(n.o), 1); c.carry = true; c.acting = { i, t: 14, o: null }; t.s = 1; t.o = null; }
+      else if (r.act === 'drop') { c.carry = false; NEST.store++; c.acting = { i, t: 14, o: NEST }; t.s = 1; }
+      else if (r.act === 'raise Fear') { c.mood = Math.min(1, c.mood + 0.07 * w); raised = true; t.s = Math.min(1, w); }
+      const m = Math.hypot(vx, vy);
+      if (m > 0) { sx += vx; sy += vy; t.s = Math.min(1, m); t.vx = vx; t.vy = vy; if (m > top) { top = m; pace = r.pace; } }
+      if (r.kind !== 'mood' && t.s > bestS) { bestS = t.s; best = i; }
+    }
+    if (!raised) c.mood = Math.max(0, c.mood - 0.0035);
+    if (c.mood > 0.5) c.moodOn = true; else if (c.mood < 0.38) c.moodOn = false;
+    return { out, sx, sy, damp, pace, best };
+  }
+  function beat() {
+    if (++dayBeat >= DAY) { dayBeat = 0; dayNo++; for (const c of things) c.day.fill(0); }
+    if (plants.length < 15 && Math.random() < 0.035) plant();
+    const dawn = dayBeat / DAY < 0.1;
+    for (const c of things) {
+      c.age += 1 / DAY; c.wa += rnd(-0.14, 0.14);
+      const sprint = c.pace === 'sprinting' && c.spd > 0.3;
+      c.energy = Math.max(0.05, c.energy - c.S.burn * (sprint ? 2.5 : 1));
+      c.hidden = COVER.some((v) => Math.hypot(v.x - c.x, v.y - c.y) < v.r * 0.8);
+      c.warmth = clamp(c.warmth + (c.y < shore(c.x) ? -0.005 : dawn && !c.hidden ? -0.0035 : 0.0016), 0, 1);
+      if (c.warmth < 0.3) c.cold = true; else if (c.warmth > 0.55) c.cold = false;
+      c.hurt = Math.max(0, c.hurt - 0.0013);
+      c.breath = clamp(c.breath + (sprint ? -1 / 110 : 1 / 140), 0, 1); if (c.breath <= 0) c.tired = true; else if (c.breath >= 1) c.tired = false;
+      if (c.acting && --c.acting.t <= 0) c.acting = null;
+      const t = c.think = think(c);
+      for (let i = 0; i < t.out.length; i++) c.disp[i] += (t.out[i].s - c.disp[i]) * 0.3;
+      c.day[dayBeat] = t.best >= 0 ? KINDS[c.S.brain[t.best].kind][0] : 0;
+    }
+  }
+  function move(c) {
+    const t = c.think; if (!t) return;
+    const m = Math.hypot(t.sx, t.sy);
+    if (m > 0.02) { c.hx += (t.sx / m - c.hx) * 0.1; c.hy += (t.sy / m - c.hy) * 0.1; const h = Math.hypot(c.hx, c.hy) || 1; c.hx /= h; c.hy /= h; }
+    const sp = c.S.speed * (0.7 + 0.3 * size(c) / c.S.size) * PACE[t.pace] * Math.min(1, m) * Math.max(0, 1 - t.damp) * (c.acting ? 0.12 : 1) * (c.cold ? 0.75 : 1) * (c.hurt > 0.15 ? 0.72 : 1);
+    c.spd = sp; c.pace = t.pace; c.x += c.hx * sp; c.y += c.hy * sp;
+    const top = shore(c.x) - 42;
+    if (c.x < 14 || c.x > W - 14) { c.wa = Math.PI - c.wa; c.x = clamp(c.x, 14, W - 14); }
+    if (c.y < top || c.y > H - 16) { c.wa = -c.wa; c.y = clamp(c.y, top, H - 16); }
+  }
+  function step() {
+    if (tick++ % 3 === 0) beat();
+    for (const c of things) move(c);
+    for (let i = 0; i < things.length; i++) for (let j = i + 1; j < things.length; j++) {   // bodies do not pass through each other
+      const a = things[i], b = things[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01, need = (rad(a) + rad(b)) * 0.8;
+      if (d < need) { const p = (need - d) / 2 / d; a.x -= dx * p; a.y -= dy * p; b.x += dx * p; b.y += dy * p; }
+    }
+  }
+  for (let i = 0; i < 1250 * 3; i++) step();   // the first part of today, run before the page opens
+
+  // ---------- drawing the world ----------
+  const ell = (g, x, y, rx, ry, col, rot) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, rot || 0, 0, TAU); g.fill(); };
+  function layer(g, f, col) {
+    g.save(); g.shadowColor = 'rgba(40,50,30,0.3)'; g.shadowBlur = 5 * k * dpr; g.shadowOffsetY = -2 * k * dpr; g.fillStyle = col;
+    g.beginPath(); g.moveTo(-10, H + 120); g.lineTo(-10, f(-10)); for (let x = -10; x <= W + 10; x += 5) g.lineTo(x, f(x)); g.lineTo(W + 10, H + 120); g.closePath(); g.fill(); g.restore();
+  }
+  function paintBg() {
+    bg.width = Math.round(cssW * dpr); bg.height = Math.round((H * k + 100) * dpr);
+    const g = bg.getContext('2d'); g.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
+    g.fillStyle = '#5fa8bd'; g.fillRect(0, 0, W, H + 120);
+    for (let i = 0; i < 6; i++) { const x = 20 + fr(i) * 320, y = 14 + fr(i + 9) * 40; ell(g, x, y + 1.5, 9, 7, 'rgba(30,60,70,0.25)'); ell(g, x, y, 9, 7, '#8fc48a'); }
+    layer(g, (x) => shore(x) - 50, '#a3d2d4');
+    g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 1.4; g.lineCap = 'round';
+    for (let i = 0; i < 9; i++) { const x = 16 + fr(i + 20) * 328, y = shore(x) - 12 - fr(i + 40) * 30; g.beginPath(); g.moveTo(x - 7, y); g.quadraticCurveTo(x, y - 3, x + 7, y); g.stroke(); }
+    layer(g, shore, '#ecdcae');
+    layer(g, (x) => shore(x) + 14 + 3 * Math.sin(x / 9), '#c6db96');
+    for (let i = 0; i < 70; i++) { const x = 8 + fr(i + 60) * 344, y = shore(x) + 30 + fr(i + 140) * (H - shore(x) - 20); ell(g, x, y, 5 + fr(i) * 5, 2.2, '#b9d088', fr(i + 7) * 3); }
+    for (const v of COVER) { ell(g, v.x, v.y + 2, v.r, v.r * 0.82, 'rgba(60,80,30,0.2)'); ell(g, v.x, v.y, v.r, v.r * 0.82, '#a8c47a'); }
+  }
+  function drawCover(v, n) {
+    for (let i = 0; i < 11; i++) {
+      const a = fr(n * 31 + i) * TAU, d = Math.sqrt(fr(n * 17 + i + 5)) * v.r * 0.8, x = v.x + Math.cos(a) * d, y = v.y + Math.sin(a) * d * 0.8, h = 20 + fr(i + n) * 12, lean = (fr(i * 3 + n) - 0.5) * 9;
+      ctx.fillStyle = i % 2 ? '#6f9a4e' : '#86ad5c'; ctx.beginPath(); ctx.moveTo(x - 2.6, y + 4); ctx.lineTo(x + 2.6, y + 4); ctx.lineTo(x + lean, y - h); ctx.closePath(); ctx.fill();
+      if (i % 3 === 0) ell(ctx, x + lean * 0.9, y - h + 3, 2.2, 5, '#8a6a3c', lean * 0.05);
+    }
+  }
+  function drawPlant(p) {
+    const col = p.wet ? '#3f9d8c' : '#5c9c54';
+    for (let i = 0; i < 3; i++) { const a = i * TAU / 3 - 0.5; ell(ctx, p.x + Math.cos(a) * 3.2, p.y + Math.sin(a) * 3.2 + 1.3, 3.4, 3.4, 'rgba(40,60,30,0.28)'); }
+    for (let i = 0; i < 3; i++) { const a = i * TAU / 3 - 0.5; ell(ctx, p.x + Math.cos(a) * 3.2, p.y + Math.sin(a) * 3.2, 3.4, 3.4, col); }
+    ell(ctx, p.x, p.y, 1.4, 1.4, p.wet ? '#2c7466' : '#3f7a3a');
+  }
+  function eyes(c, x, off, r) {
+    for (const s of [-1, 1]) {
+      if (c.sp === 'jaw') { ell(ctx, x, s * off, r + 0.3, r + 0.3, '#f1dc8a'); ell(ctx, x + 0.3, s * off, r * 0.5, r * 0.5, INK); }
+      else if (c.moodOn) { ell(ctx, x, s * off, r + 1.4, r + 1.4, '#fffdf6'); ell(ctx, x + 0.5, s * off, r - 0.3, r - 0.3, INK); }
+      else ell(ctx, x, s * off, r, r, INK);
+    }
+  }
+  function drawCreature(c) {
+    const S = c.S, s = size(c), a = Math.atan2(c.hy, c.hx), R = rad(c);
+    ctx.save(); ctx.translate(c.x, c.y + 2.6); ctx.rotate(a); ctx.scale(s, s); ell(ctx, 0, 0, S.sh[0], S.sh[1], 'rgba(50,45,20,0.24)'); ctx.restore();
+    ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(a); ctx.scale(s, s);
+    if (c.sp === 'reed') { ell(ctx, -13, 0, 3, 3, S.pale); ell(ctx, 0, 0, 12, 8.5, S.paper); ell(ctx, -1.5, 0, 7, 2.4, S.pale); ell(ctx, 6.5, -6.2, 3.2, 2, S.dark, 0.6); ell(ctx, 6.5, 6.2, 3.2, 2, S.dark, -0.6); ell(ctx, 10.5, 0, 6.4, 6, S.head); eyes(c, 12.8, 3.5, 1.5); }
+    else if (c.sp === 'dab') { ell(ctx, -15, 0, 6.5, 4.2, S.dark); ell(ctx, 0, 0, 11, 9.5, S.paper); ell(ctx, -2, 0, 5, 6, S.pale); ell(ctx, 6.5, -5.6, 2.1, 2.1, S.dark); ell(ctx, 6.5, 5.6, 2.1, 2.1, S.dark); ell(ctx, 10, 0, 6, 5.8, S.head); eyes(c, 12.2, 3.3, 1.5);
+      if (c.carry) { for (let i = 0; i < 3; i++) { const q = i * TAU / 3; ell(ctx, 18.5 + Math.cos(q) * 2.6, Math.sin(q) * 2.6, 2.8, 2.8, '#5c9c54'); } } }
+    else { ctx.fillStyle = S.dark; ctx.beginPath(); ctx.moveTo(-10, -3); ctx.lineTo(-22, 0); ctx.lineTo(-10, 3); ctx.closePath(); ctx.fill();
+      ell(ctx, 0, 0, 13, 6.2, S.paper); ell(ctx, -1, 0, 8, 1.7, S.dark);
+      for (const q of [-1, 1]) { ctx.fillStyle = S.dark; ctx.beginPath(); ctx.moveTo(5, q * 3); ctx.lineTo(7, q * 7.2); ctx.lineTo(10, q * 3.4); ctx.closePath(); ctx.fill(); }
+      ell(ctx, 10.5, 0, 7, 4.7, S.head); ell(ctx, 16, 0, 1.3, 1.6, S.dark); eyes(c, 11.5, 2.5, 1.4); }
+    if (c.hurt > 0.15) { ctx.rotate(0.6); ctx.fillStyle = '#fbf3dc'; ctx.fillRect(-7, -1.7, 9, 3.4); ctx.fillStyle = '#b8443c'; ctx.fillRect(-3.4, -0.8, 1.8, 1.6); }
+    ctx.restore();
+    if (c.cold) { ctx.strokeStyle = '#3f77b8'; ctx.lineWidth = 1.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (const q of [-1, 1]) { const bx = c.x + q * (R + 6); ctx.beginPath(); ctx.moveTo(bx, c.y - 5); ctx.lineTo(bx + q * 2.6, c.y - 2); ctx.lineTo(bx, c.y + 1); ctx.lineTo(bx + q * 2.6, c.y + 4); ctx.stroke(); } }
+    if (c.moodOn) { const x = c.x + R * 0.7, y = c.y - R - 13; ctx.fillStyle = 'rgba(50,45,20,0.25)'; ctx.fillRect(x - 5, y - 6.5, 11, 16); ctx.fillStyle = '#fffdf6'; ctx.fillRect(x - 5.5, y - 8, 11, 16); ctx.fillStyle = '#d0457a'; ctx.fillRect(x - 1.3, y - 5.5, 2.6, 7); ctx.fillRect(x - 1.3, y + 3, 2.6, 2.6); }
+  }
+  function arrow(x, y, dx, dy, from, len, col, wid) {
+    const m = Math.hypot(dx, dy) || 1, ux = dx / m, uy = dy / m, x1 = x + ux * from, y1 = y + uy * from, x2 = x1 + ux * len, y2 = y1 + uy * len;
+    for (const pass of [0, 1]) {
+      ctx.strokeStyle = ctx.fillStyle = pass ? col : '#fffdf6'; ctx.lineWidth = wid + (pass ? 0 : 2.4); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x2 + ux * 5, y2 + uy * 5); ctx.lineTo(x2 - ux * 3 - uy * 4.6, y2 - uy * 3 + ux * 4.6); ctx.lineTo(x2 - ux * 3 + uy * 4.6, y2 - uy * 3 - ux * 4.6); ctx.closePath(); ctx.fill(); if (!pass) ctx.stroke();
+    }
+  }
+  function topPulls(c) {
+    const a = []; c.S.brain.forEach((r, i) => { if (r.kind !== 'mood' && c.disp[i] > 0.06) a.push({ i, s: c.disp[i] }); });
+    a.sort((p, q) => q.s - p.s); return a.slice(0, 3);
+  }
+  function draw() {
+    const open = !!sel, visH = cssH - (open ? card.offsetHeight : 0), maxCam = Math.max(0, H * k - visH + (open ? 30 : 0));
+    const target = clamp(sel ? sel.y * k - visH * 0.5 : (H * k - cssH) / 2, 0, maxCam);
+    camY += (target - camY) * 0.12; if (Math.abs(target - camY) < 0.3) camY = target;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#c6db96'; ctx.fillRect(0, 0, cssW, cssH);
+    ctx.drawImage(bg, 0, -camY, cssW, bg.height / dpr);
+    ctx.save(); ctx.translate(0, -camY); ctx.scale(k, k);
+    ell(ctx, NEST.x, NEST.y + 2, 15, 13, 'rgba(50,45,20,0.25)'); ell(ctx, NEST.x, NEST.y, 15, 13, '#b08a55'); ell(ctx, NEST.x, NEST.y, 9.5, 8, '#8a6a3c');
+    for (let i = 0; i < Math.min(6, NEST.store); i++) ell(ctx, NEST.x + Math.cos(i * 1.05) * 5, NEST.y + Math.sin(i * 1.05) * 4, 2.3, 2.3, '#5c9c54');
+    for (const p of plants) drawPlant(p);
+    const mine = sel && sel.S.mine, t = sel && sel.think;
+    if (mine && view === 'page') {   // what it can notice, and what it has noticed
+      ctx.strokeStyle = 'rgba(43,42,38,0.4)'; ctx.lineWidth = 1.3; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.arc(sel.x, sel.y, sel.S.see, 0, TAU); ctx.stroke();
+      ctx.setLineDash([2, 5]); ctx.beginPath(); ctx.arc(sel.x, sel.y, sel.S.smell, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+      t.out.forEach((o, i) => { if (!o.o || (o.s <= 0 && !o.why)) return; const q = o.o; ctx.strokeStyle = sel.S.brain[i].color; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q.x, q.y, q.S ? rad(q) + 7 : q.r ? q.r * 0.7 : 10, 0, TAU); ctx.stroke(); });
+    }
+    for (const c of [...things].sort((a, b) => a.y - b.y)) drawCreature(c);
+    COVER.forEach(drawCover);
+    if (sel) {
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.8; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.arc(sel.x, sel.y, rad(sel) + 10, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+      if (mine && t) {
+        const R = rad(sel) + 12;
+        for (const p of topPulls(sel).reverse()) { const o = t.out[p.i]; if (o && o.vx !== undefined) arrow(sel.x, sel.y, o.vx, o.vy, R, 8 + 30 * p.s, sel.S.brain[p.i].color, 3.2); }
+        if (view === 'page') { const m = Math.hypot(t.sx, t.sy); if (m > 0.05) arrow(sel.x, sel.y, t.sx, t.sy, R, 8 + 30 * Math.min(1, m), INK, 2); }
+      }
+    }
+    ctx.restore();
+  }
+
+  // ---------- faces: the front-on view, only for the card ----------
+  function faceSVG(sp, lk, young) {
+    const S = SPECIES[sp], P = S.paper, D = S.dark, L = S.pale, my = sp === 'jaw' ? 38 : 35;
+    let s = '';
+    if (sp === 'reed') s += `<ellipse cx="11" cy="13" rx="6" ry="8.5" fill="${D}" transform="rotate(-24 11 13)"/><ellipse cx="37" cy="13" rx="6" ry="8.5" fill="${D}" transform="rotate(24 37 13)"/><ellipse cx="24" cy="28.5" rx="17" ry="15.5" fill="rgba(50,45,20,.2)"/><ellipse cx="24" cy="27" rx="17" ry="15.5" fill="${P}"/><ellipse cx="24" cy="15" rx="5" ry="3" fill="${L}"/>`;
+    else if (sp === 'dab') s += `<circle cx="9.5" cy="15" r="5" fill="${D}"/><circle cx="38.5" cy="15" r="5" fill="${D}"/><ellipse cx="24" cy="28.5" rx="18.5" ry="14.5" fill="rgba(50,45,20,.2)"/><ellipse cx="24" cy="27" rx="18.5" ry="14.5" fill="${P}"/><ellipse cx="24" cy="34" rx="9" ry="6" fill="${L}"/>`;
+    else s += `<path d="M7 21 L9 4 L20 14 Z" fill="${D}"/><path d="M41 21 L39 4 L28 14 Z" fill="${D}"/><path d="M24 46 C9 43 5 30 8 20 C11 11 37 11 40 20 C43 30 39 43 24 46 Z" fill="${P}"/><ellipse cx="24" cy="37" rx="7.5" ry="6.5" fill="${L}"/><ellipse cx="24" cy="32.5" rx="2.4" ry="1.7" fill="${D}"/>`;
+    for (const x of [16.5, 31.5]) {
+      const y = 25, q = x < 24 ? 1 : -1;
+      if (lk === 'eating') s += `<path d="M${x - 4} ${y + 1} Q${x} ${y - 4} ${x + 4} ${y + 1}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`;
+      else if (lk === 'scared') s += `<circle cx="${x}" cy="${y}" r="6" fill="#fffdf6"/><circle cx="${x}" cy="${y}" r="1.9" fill="${INK}"/><path d="M${x - 5 * q} ${y - 8} L${x + 3 * q} ${y - 10.5}" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`;
+      else { s += `<circle cx="${x}" cy="${y}" r="4.6" fill="#fffdf6"/><circle cx="${x}" cy="${y + (lk === 'tired' ? 1 : 0)}" r="2.4" fill="${INK}"/>`;
+        if (lk === 'fierce') s += `<path d="M${x - 6 * q} ${y - 7.5} L${x + 6 * q} ${y - 2.5} L${x + 6 * q} ${y - 8} Z" fill="${P}"/><path d="M${x - 6 * q} ${y - 7.5} L${x + 6 * q} ${y - 2.5}" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`;
+        if (lk === 'tired') s += `<path d="M${x - 5} ${y - 0.5} A5 5 0 0 1 ${x + 5} ${y - 0.5} Z" fill="${D}"/>`; }
+    }
+    if (lk === 'scared') s += `<ellipse cx="24" cy="${my + 1}" rx="3" ry="4" fill="${INK}"/>`;
+    else if (lk === 'eating') s += `<path d="M19.5 ${my - 1} Q24 ${my + 5} 28.5 ${my - 1} Z" fill="${INK}"/><circle cx="30.5" cy="${my + 2}" r="2" fill="#5c9c54"/>`;
+    else if (lk === 'fierce') s += `<path d="M17 ${my - 1} L20 ${my + 2.5} L22.7 ${my - 1} L25.3 ${my + 2.5} L28 ${my - 1} L31 ${my + 2.5}" fill="none" stroke="${INK}" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>`;
+    else if (lk === 'tired') s += `<ellipse cx="24" cy="${my + 1}" rx="2.4" ry="1.7" fill="${INK}"/>`;
+    else s += `<path d="M20 ${my - 1} Q24 ${my + 3} 28 ${my - 1}" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`;
+    return `<svg viewBox="0 0 48 48" width="100%" height="100%" aria-hidden="true">${young ? '<g transform="translate(24 27) scale(0.78) translate(-24 -27)">' + s + '</g>' : s}</svg>`;
+  }
+  function look(c) {
+    if (c.moodOn) return 'scared';
+    if (c.acting && c.S.brain[c.acting.i].act === 'bite') return 'eating';
+    const tp = topPulls(c)[0]; if (tp && c.S.brain[tp.i].kind === 'hunt') return 'fierce';
+    return c.tired ? 'tired' : 'calm';
+  }
+  const LOOKWORD = { scared: 'Frightened', eating: 'Calm', fierce: 'Fierce', tired: 'Tired', calm: 'Calm' };
+  const OBJ = { plant: 'a plant', 'bigger creature': 'a bigger creature', 'smaller creature': 'a smaller creature', 'my kind': 'its kind', cover: 'cover', nest: 'its nest' };
+  function doing(c, top) {
+    if (!top.length) return 'Standing still';
+    const r = c.S.brain[top[0].i], o = OBJ[r.what];
+    return r.act === 'approach' ? 'Approaching ' + o : r.act === 'move away' ? 'Moving away from ' + o : r.act === 'stay near' ? 'Staying near ' + o : r.act === 'bite' ? 'Biting ' + o
+      : r.act === 'pick up' ? 'Picking up ' + o : r.act === 'drop' ? 'Dropping a plant at ' + o : r.act === 'hold still' ? 'Holding still' : 'Wandering';
+  }
+  function how(c) {
+    const t = c.think; if (!t || c.acting || t.damp >= 1) return ' ';
+    return c.pace + (c.cold ? ', slowed by cold' : '') + (c.hurt > 0.15 ? ', slowed by its hurt' : '');
+  }
+
+  // ---------- the card ----------
+  const set = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+  const setFace = (el, c) => { const key = c.sp + look(c) + form(c); if (el.dataset.k !== key) { el.dataset.k = key; el.innerHTML = faceSVG(c.sp, look(c), form(c) === 'young'); } };
+  const pullEls = [];
+  for (let i = 0; i < 3; i++) { const d = document.createElement('div'); d.className = 'pull'; d.innerHTML = '<span class="t"><span class="m"></span><span class="cond"></span></span><span class="bar"><i></i></span>'; $('cPulls').append(d); pullEls.push(d); }
+  $('cKey').innerHTML = ['eat', 'flee', 'kind', 'wander'].map((q) => `<span><i style="background:${KINDS[q][2]}"></i>${KINDS[q][1]}</span>`).join('');
+  const STRIP = [null, KINDS.eat[2], KINDS.flee[2], KINDS.kind[2], KINDS.wander[2]];
+  let kinEls = [], rowEls = [];
+  function kinBtn(o, what) {
+    const b = document.createElement('button'); b.className = 'kin'; b.setAttribute('aria-label', 'Show its ' + what); b.addEventListener('click', () => select(o)); kinEls.push([b, o]); return b;
+  }
+  const none = (s) => { const e = document.createElement('span'); e.className = 'none'; e.textContent = s; return e; };
+  function build(c) {   // the parts of the card that only change with the creature
+    const S = c.S;
+    set($('cName'), S.name); set($('cOwner'), S.owner); $('cOwner').classList.toggle('yours', !!S.mine);
+    $('cOwn').hidden = !S.mine; $('cTheirs').hidden = !!S.mine;
+    if (!S.mine) { set($('cTheirs'), `Its thinking is ${S.who}'s to see.`); return; }
+    kinEls = []; $('cParent').replaceChildren(c.parent ? kinBtn(c.parent, 'parent') : none('None living')); $('cYoung').replaceChildren(...(c.young.length ? c.young.map((y) => kinBtn(y, 'young')) : [none('None yet')]));
+    rowEls = S.brain.map((r) => { const d = document.createElement('div'); d.className = 'slip'; d.style.setProperty('--c', r.color);
+      d.innerHTML = '<span class="glow"></span><span class="n"></span><span class="why"></span>'; d.children[1].textContent = fullText(r);
+      if (r.conds.length) { const e = document.createElement('span'); e.className = 'cond'; e.textContent = condText(r); d.children[1].append(e); }
+      return d; });
+    $('pRows').replaceChildren(...rowEls);
+  }
+  function drawDay(c) {
+    const el = $('cDay'), w = el.clientWidth, h = el.clientHeight; if (!w) return;
+    if (el.width !== Math.round(w * dpr)) { el.width = Math.round(w * dpr); el.height = Math.round(h * dpr); }
+    const g = el.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#efe6cc'; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x++) {
+      const a = Math.floor(x / w * DAY), b = Math.min(dayBeat, Math.floor((x + 1) / w * DAY)); if (a >= b) break;
+      const n = [0, 0, 0, 0, 0]; let best = 0; for (let i = a; i < b; i++) { const q = c.day[i]; if (q > 0 && q < 5 && ++n[q] > n[best]) best = q; }
+      if (best) { g.fillStyle = STRIP[best]; g.fillRect(x, 0, 1.05, h); }
+    }
+    g.fillStyle = INK; g.fillRect(dayBeat / DAY * w - 1, 0, 2, h);
+    g.fillStyle = 'rgba(43,42,38,0.35)'; for (const q of [0.25, 0.5, 0.75]) g.fillRect(q * w, h - 4, 1, 4);
+  }
+  function renderCard() {
+    if (!sel) return; const c = sel, S = c.S, top = topPulls(c);
+    $('vCard').hidden = view !== 'card'; $('vPage').hidden = view !== 'page';
+    if (view === 'card') {
+      set($('cForm'), form(c)); setFace($('cFace'), c); set($('cMood'), S.mine ? (c.moodOn ? 'Fear' : 'Calm') : LOOKWORD[look(c)]);
+      $('cAge').style.width = clamp(c.age / S.life * 100, 2, 100) + '%'; set($('cAgeT'), `Day ${Math.floor(c.age) + 1} of ${S.life}`);
+      $('mFed').hidden = c.energy < 0.7; $('mHurt').hidden = c.hurt <= 0.15; $('mCold').hidden = !c.cold; $('mCarry').hidden = !c.carry;
+      set($('cDoing'), doing(c, top)); set($('cHow'), how(c));
+      if (S.mine) {
+        pullEls.forEach((el, j) => { const p = top[j]; el.style.visibility = p ? 'visible' : 'hidden'; if (!p) return; const r = S.brain[p.i];
+          set(el.querySelector('.m'), `${noticeText(r)} → ${r.act}`); set(el.querySelector('.cond'), r.conds.length ? '  ' + condText(r) : '');
+          el.style.setProperty('--c', r.color); el.querySelector('i').style.width = Math.round(Math.min(1, p.s) * 100) + '%'; });
+        drawDay(c); for (const [b, o] of kinEls) setFace(b, o);
+      }
+    } else {
+      setFace($('pFace'), c); $('pMood').style.width = Math.round(c.mood * 100) + '%'; set($('pOn'), c.moodOn ? 'on' : 'off');
+      rowEls.forEach((el, i) => { const s = c.disp[i], on = s > 0.06; el.classList.toggle('on', on);
+        el.children[0].style.opacity = on ? 0.14 + 0.26 * s : 0; el.children[0].style.transform = `scaleX(${on ? 0.1 + 0.9 * Math.min(1, s) : 0})`; set(el.children[2], on ? '' : c.think.out[i].why); });
+    }
+  }
+  function select(c) {
+    sel = c || null; card.classList.toggle('open', !!sel); card.inert = !sel; if (sel) $('hint').classList.add('off');   /* the hint has done its job after the first tap */
+    if (!sel) { view = 'card'; return; }
+    if (!sel.S.mine) view = 'card';
+    build(sel); renderCard(); card.querySelector('.sheet').scrollTop = 0;
+  }
+  cv.addEventListener('click', (e) => {
+    const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) / k, y = (e.clientY - b.top + camY) / k;
+    let best = null, bd = 30; for (const c of things) { const d = Math.hypot(c.x - x, c.y - y) - rad(c) * 0.6; if (d < bd) { bd = d; best = c; } }
+    select(best);
+  });
+  $('cClose').addEventListener('click', () => select(null)); $('pClose').addEventListener('click', () => select(null));
+  $('cWatch').addEventListener('click', () => { view = 'page'; renderCard(); });
+  $('pBack').addEventListener('click', () => { view = 'card'; renderCard(); });
+  $('pause').addEventListener('click', () => { paused = !paused; $('pause').textContent = paused ? 'Play' : 'Pause'; $('pause').setAttribute('aria-pressed', paused); });
+  $('hungry').addEventListener('click', () => { const h = things.find((c) => c.sp === 'jaw'); h.energy = 0.3; h.breath = 1; h.tired = false; });
+
+  // ---------- running ----------
+  function fit() {
+    const b = box.getBoundingClientRect(); if (b.width < 50) return;
+    cssW = b.width; cssH = b.height; k = cssW / W; dpr = Math.min(2.5, window.devicePixelRatio || 1);
+    cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr); paintBg();
+  }
+  const PHASE = [[0.1, 'dawn'], [0.4, 'morning'], [0.6, 'midday'], [0.88, 'afternoon'], [2, 'dusk']];
+  let last = performance.now(), acc = 0, lastCard = 0;
+  function frame(now) {
+    const dt = Math.min(100, now - last); last = now;
+    if (!paused) { acc += dt; let n = 0; while (acc >= 1000 / 60 && n < 4) { step(); acc -= 1000 / 60; n++; } if (n === 4) acc = 0; }
+    draw();
+    if (now - lastCard > 160) { lastCard = now; renderCard(); set($('clock'), `Day ${dayNo} · ${PHASE.find((p) => dayBeat / DAY < p[0])[1]}${paused ? ' · paused' : ''}`); }
+    requestAnimationFrame(frame);
+  }
+  fit(); new ResizeObserver(fit).observe(box); requestAnimationFrame(frame);
+  // for the check script: where each creature is on the screen, and how it is
+  window.cardTest = { where: () => { const b = cv.getBoundingClientRect(); return things.map((c) => ({ id: c.id, sp: c.sp, form: form(c), x: b.left + c.x * k, y: b.top + c.y * k - camY, fear: c.moodOn, doing: doing(c, topPulls(c)) })); },
+    shares: () => things.map((c) => { const n = [0, 0, 0, 0, 0, 0, 0, 0]; for (let i = 0; i <= dayBeat; i++) n[c.day[i]]++; return c.sp + ' ' + n.join(','); }) };
+})();
+</script>
