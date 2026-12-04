@@ -146,10 +146,11 @@
       <h2>What is real</h2>
       <ul>
         <li>Every creature runs a short brain twenty times a second. Each instinct whose condition holds adds a pull, the pulls add as arrows, and the body moves along the sum at the pace of the strongest.</li>
-        <li>The rows on the card are those pulls, averaged over about a fifth of a second so they can be read. The arrows on the creature are the same pulls.</li>
+        <li>The rows on the card are those pulls, averaged over about a fifth of a second so they can be read. The arrows on the creature are the same pulls. The row that raises Fear moves nothing, so it is left off the card and shown on the page.</li>
         <li>What it is doing is the act of the strongest pull. Fear rises while a bigger creature is in view and fades afterwards.</li>
         <li>Fed, hurt, cold and carrying are states the toy keeps: food eaten, a bite from the hunter, time in the water or the chill at dawn, and a plant picked up.</li>
         <li>The day strip is the strongest pull of every beat since dawn.</li>
+        <li>Other players' creatures run brains of their own in the same way. The card does not show them.</li>
       </ul>
     </section>
     <section>
@@ -157,6 +158,7 @@
       <ul>
         <li>Nobody is born and nobody dies. A bite only hurts, and the families were set at the start.</li>
         <li>A day lasts two minutes and has no night. The first part of today was run fast before the page opened.</li>
+        <li>The hunter gets hungry far sooner than a real one would, so that there is something to see.</li>
         <li>The bodies and faces are stand-ins for the kit's drawing.</li>
         <li>The reach of each sense is a plain circle, with no facing.</li>
       </ul>
@@ -206,12 +208,12 @@
         row('touch', 'nest', 'drop', { conds: [['only when', 'carrying']], kind: 'carry' }),
         row('always', '', 'wander', { str: 'weak', kind: 'wander' }),
       ] },
-    jaw: { name: 'Greyjaw', owner: "Sam's", who: 'Sam', life: 40, grownAt: 6, size: 1.9, r: 10, speed: 0.76, see: 170, smell: 170, burn: 0.0009, paper: '#6a4a72', head: '#775780', dark: '#4a2f52', pale: '#cdb9d1', sh: [16, 7.5],
+    jaw: { name: 'Greyjaw', owner: "Sam's", who: 'Sam', life: 40, grownAt: 6, size: 1.9, r: 10, speed: 0.76, see: 200, smell: 200, burn: 0.0014, paper: '#6a4a72', head: '#775780', dark: '#4a2f52', pale: '#cdb9d1', sh: [16, 7.5],
       brain: [
         row('see', 'smaller creature', 'approach', { str: 'strong', pace: 'sprinting', conds: [['only when', 'hungry'], ['not when', 'tired']], kind: 'hunt' }),
         row('touch', 'smaller creature', 'bite', { conds: [['only when', 'hungry']], kind: 'hunt' }),
         row('feel', 'tired', 'hold still', { str: 'strong', kind: 'rest' }),
-        row('always', '', 'wander', { kind: 'wander' }),
+        row('always', '', 'wander', { str: 'weak', kind: 'wander' }),
       ] },
   };
 

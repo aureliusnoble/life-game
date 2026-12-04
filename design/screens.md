@@ -44,11 +44,11 @@ A screen here is anything that takes over the phone or rises over it as a sheet.
 | **Since yesterday** | The first thing on a return: what happened while away, as the map run through that time | "Since yesterday. 14 hatched, 9 died. The name passed to Pip the Fourth." Then one pointer: "Six of the nine were caught while feeding" | The recorded moment; the instrument the pointer lights; skip |
 | **A recorded moment** | The few seconds around a headline, played back | "Yesterday at dusk. Pip the Third was caught at the water's edge" | Watch it think on that moment; the place where it happened |
 | **Tending** | Time with the named one, close and front-on | Nothing, at first. Then what it answers, in its own way. Later, a short list of things to say | Back to the place; the named line |
-| **The creature card** | One creature: what it is doing and why | "Pip the Fourth. Pip, grown. Day 2 of about 5. Moving away from a bigger creature. Scared." For the player's own, what is pulling it, its day so far, its parent and young | Watch it think; its parent or young; try a change |
+| **The creature card** | One creature: what it is doing and why | "Pip the Fourth. Pip, grown. Day 2 of about 5. Moving away from a bigger creature. Scared." Or, when pulls are close: "Torn between a plant and a bigger creature." Marks only when true: hungry, hurt, cold, carrying. For the player's own, what is pulling it; then, pulled up, its day as shares and its parent and young | Watch it think; its parent or young; try a change |
 | **Watch it think** | The page of instincts lit by what is pulling, and what the creature has noticed | The player's own rows, as they wrote them. Rings on what it has noticed; the reach of each sense | The behaviour editor with this page open |
 | **The biome** | One kind of place opened up: its patches, who is in it | "Marsh. 31 of yours. Two hunters. Seeds going uneaten" | A place; the basin; an opening |
 | **The basin** | The whole world: eight places along the river | Each place by name, with how much of the player's species lives there | A biome; find mine; an opening |
-| **An opening** | Room for something new, said plainly | "Nobody hunts in the Dunes. A hunter that can cross sand would have them to itself" | The Bench, with this place chosen |
+| **An opening** | Room for something new, said plainly, under the lens that shows why | Under "who else": "Nobody hunts in the Dunes. A hunter that can cross sand would have them to itself." Under "food": "Seeds going uneaten in the Heath" | The Bench, with this place chosen |
 | **Lenses** | The same map seen another way | "My kind. Food. Deaths. Who else is here. Through time" | The same view, recoloured |
 | **The keeper's tools** | The few things a keeper can do to the living species | "Drop a scent. Call. Stir a mood. Hold to gather them" | Back to the place |
 
@@ -169,14 +169,39 @@ These are for the layouts to keep, and are stated here because they change what 
 | A number is never alone: it has yesterday's beside it, or a share, or a count of how many | This project's own rule (`design/feedback.md`) |
 | A screen with nothing to show says what would make it show something, in one line | This project's own rule |
 
-## 8. Questions for the owner
+## 8. What the two concept tests changed
+
+Made on 4 December, each by an agent to a one-question brief, and each checked at phone size from its screenshots. They are rough, their data is made up or run by a toy simulation in the page, and their drawings are stand-ins, not the kit.
+
+**The creature card** (`design/mockups/creature-card.html`). The question: can someone who taps a creature tell what it is doing, and why, within a few seconds? For the player's own creature, yes: the act in words, the face and the marks read at a glance, and the rows of what is pulling it match arrows drawn on the creature itself. It is a real toy: the rows on the card are the pulls the simulation is adding.
+
+| What it showed | What changes here |
+|---|---|
+| The card is too tall: it leaves a third of a phone for the world, so the hunter that explains the "why" is often under it | The card opens short: species and age, the act, the face, the marks, and what is pulling it. Its day and its family are a pull-up. The creature and what it has noticed stay in sight |
+| The headline names only the strongest pull, and misleads when two or three are nearly equal | When the top pulls are close the card says so: "Torn between a plant and a bigger creature". "Torn" is already a word of the vocabulary |
+| "Fed" was the only mark for hunger, though instincts say "only when hungry" | The marks are hungry, hurt, cold and carrying: each one something an instinct can depend on |
+| Another player's creature gives little "why": "Wandering, calm" | Kept. What a creature could be seen doing is open to all; its thinking is its owner's |
+| An instinct with its settings does not fit one line | A row on the card is the notice and the act. Its settings and conditions are on the page, in "watch it think" |
+| The day as a strip is mostly texture at this width | The day on the card is shares, as in the day instrument, not a strip |
+
+**The views of the world** (`design/mockups/world-views.html`). The question: can a player go from the whole basin down to one place and back, and see at each level where their species lives, who else is there, and where there is room? Mostly yes. Three levels, a line that says where you are, one control to go back out, and four lenses work at phone size.
+
+| What it showed | What changes here |
+|---|---|
+| Openings as notes that are always on cover a quarter of the basin and sit over the lens marks | An opening belongs to the lens that is its evidence: "Nobody hunts here" is seen under "who else", "going uneaten" under "food". At the basin a place with an opening carries one small mark, and the words are in the biome |
+| One share of food eaten for a whole biome hides the food nobody is eating | The food lens shows each food of a place, not one number |
+| Faces with counts fit a label only where a biome has two other species | At the basin, "who else" shows how many species and the two heaviest. The rest are in the list under the map |
+| "Find mine" skipped the level that says the most, and did nothing for a species spread over three biomes | It goes to the biome that holds most of them, with the fullest patch ringed. Pressed again, it goes to the next |
+| The middle level read as a list of patches drawn as blobs | Open, for the key screens: try the biome as one map that can be moved about, beside the three-level version, and a way to step sideways to the next biome |
+
+## 9. Questions for the owner
 
 1. **Four places.** World, Species, Bench and Friends. Is that the right cut, and are those the right names?
 2. **Tending as part of World.** It is reached from the named one, not from the bar. Should it have a place of its own?
 3. **The end.** Four screens in a row. Should a player be able to leave part way and find it again on the bench?
 
-## 9. Next
+## 10. Next
 
-1. The two missing concept tests, the creature card and the views of the world, and what they change here.
+1. Done on 4 December: the two missing concept tests, and what they change (section 8).
 2. Done on 4 December: the research on interfaces checked at its sources, and section 7 written from what was confirmed.
 3. The flows as plain frames at phone size, joined up, for the UI pass on words and order.
