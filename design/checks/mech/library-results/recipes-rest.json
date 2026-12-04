@@ -1,0 +1,82 @@
+[
+ {
+  "name": "Choosy courtship",
+  "group": "recipes-rest",
+  "from": "neural-blocks.md, section 11",
+  "says": "A fertile female calls; males come, and some of them display. She is slowly charmed by one that displays close to her, and mates with that one and no other",
+  "unit": "matings in a hundred that go to males that display",
+  "gap": null,
+  "note": "Run on twenty maps: on ten, the gain over the female charmed by a display close by is inside the noise (93 against 86). All of them have eyes on stalks. On the plain body, with eyes on the sides, a suitor that follows a female stands in the blind arc behind her: a displaying male was within reach of \"near\" on 47 beats in a hundred and seen on 17, the charm hardly ever filled, and ten maps gave 23 matings against 1191 for the female that accepts anyone. The bond does not reach the hundred in a hundred of the document's own test, for two reasons that are the rig's. A female that wants to mate is mated by any male that touches her and wants to, whoever her instinct was aimed at. And a male that displays turns to face the female, so he cannot walk to food while one is near; he goes hungry and stops being fertile, and the male beside her that never displayed takes his place. In the first 1000 beats fewer than 2 matings in a hundred went to a male that does not display; between beats 1500 and 2000, about a quarter.",
+  "settled": null,
+  "why": null,
+  "text": "\n    Mood\n      Charmed: Bond, lingers briefly, kicks in high\n    see plant → approach                    only when hungry\n    touch plant → bite\n    always → wander (weak)\n    Female\n      feel fertile → call \"Here\"\n      near male showing → raise Charmed (slowly)\n      touch my Charmed one → mate           only when Charmed\n    Male\n      hear \"Here\" → approach\n      see female → approach\n      see female → show red\n      touch female → mate",
+  "written": true,
+  "notes": [],
+  "fits": true,
+  "over": [],
+  "lines": 10,
+  "moods": 1,
+  "with": 100,
+  "does": true,
+  "against": {
+   "a female that accepts any male at once": 49.764352904044685,
+   "one charmed by any displaying male in sight": 66.5327853702939,
+   "one charmed only by a displaying male close by": 71.17110662281854
+  },
+  "pays": true,
+  "pass": true
+ },
+ {
+  "name": "Nesting ground",
+  "group": "recipes-rest",
+  "from": "neural-blocks.md, section 11",
+  "says": "A female ready to lay goes under cover, settles if nothing big is about, lays and scents the place; later females follow the scent and lay beside her, so one patch becomes the nesting ground",
+  "unit": "females of twelve that lay in the busiest of six patches",
+  "gap": null,
+  "note": "Each female leaves one mark, as she lays. With the first setting and scent glands alone it was 4 of twelve against 2.8",
+  "settled": "fair setting",
+  "why": "It failed because an approach to cover stopped outside it; that is put right. Three things in the setting were also unfair to the scent. The females had no scent glands, so a mark reached 40 steps where the patches lay 50 from the start. They wandered for up to 1300 beats before coming into lay, and so began anywhere. And each came into lay before the one before had laid. They now have scent glands, the patches are 40 steps out, and they come to the middle one at a time, 200 beats apart. All twelve lay in one patch, against four without the scent rows.",
+  "text": "\n    Mood\n      Settled: lingers briefly, kicks in high\n    see cover → approach                   only when gravid\n    feel covered → raise Settled (slowly)  only when gravid\n    see bigger creature → calm Settled (quickly)\n    see bigger creature → move away (strong)\n    feel gravid → lay                      only when Settled\n    feel gravid → mark \"Nest\"              only when Settled\n    smell \"Nest\" → approach (strong)       only when gravid\n    always → wander (weak)",
+  "written": true,
+  "notes": [],
+  "fits": true,
+  "over": [],
+  "lines": 8,
+  "moods": 1,
+  "with": 12,
+  "does": true,
+  "against": {
+   "no scent rows": 3.8
+  },
+  "pays": true,
+  "pass": true
+ },
+ {
+  "name": "Choosing a target",
+  "group": "recipes-rest",
+  "from": "neural-blocks.md, section 11",
+  "says": "Each hunter fixes on one of the shoal and runs to where that one is going, and is not drawn off by whichever comes nearer",
+  "unit": "prey caught of 16 in 1000 beats",
+  "gap": null,
+  "note": "Two things are as the document found: heading off the nearest does a little better than approaching it, and picking a lone one does worst. Catches are fewer than in the document's test: 3 or 4 of 16 here, 10 to 12 of 24 there",
+  "settled": "cut",
+  "why": "Locking on to one of the shoal catches no more than heading off whichever is nearest (3.7 of 16 against 4.1), now that a bond leaves the dead. Nothing in the rules could make it better: a hunter sees every one of the shoal exactly, so the nearest is always at least as easy to reach as the one it chose. The same would hold in the game unless a hunter among many moving bodies aims worse, a confusion rule the design does not have.",
+  "text": "\n    Mood\n      Chasing: Bond, lingers a while\n    see smaller creature → raise Chasing (quickly)\n    see my Chasing one → head off (strong)\n    touch smaller creature → bite\n    always → wander (weak)",
+  "written": true,
+  "notes": [],
+  "fits": true,
+  "over": [],
+  "lines": 4,
+  "moods": 1,
+  "with": 3.6,
+  "does": true,
+  "against": {
+   "approach the nearest": 3.3,
+   "approach a lone one": 1.1,
+   "lock on to one and approach it": 3.2,
+   "head off the nearest": 3.7
+  },
+  "pays": false,
+  "pass": false
+ }
+]

@@ -1,0 +1,427 @@
+<title>World Views</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=Patrick+Hand&display=swap">
+<style>
+  /* Layout: one phone-sized scrapbook page. A line at the top says where you are and which lens is on; the map fills the middle; a slip, the four lenses, and the two controls a thumb needs most sit at the bottom. On a wide screen the notes sit beside it. */
+  :root {
+    --bg: #e7dfcb; --ink: #2b2a26; --muted: #625c4f; --paper: #f6efdc; --slip: #fffdf4; --slip-a: rgba(255, 253, 244, 0.9); --line: #d6c9a8;
+    --tape: rgba(214, 186, 104, 0.62); --note: #fbe99a; --note-ink: #33290f; --mine: #e4502e; --mine-ink: #2b1208;
+    --press: #2b2a26; --press-ink: #fbf5e6; --accent: #b8355b; --shadow: rgba(60, 48, 20, 0.28); --map-bright: 1;
+    --c-hunted: #a3232f; --c-starved: #8a5f00; --c-drowned: #1f5f99;
+    --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif; --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --hand: "Patrick Hand", "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #15130f; --ink: #efe8d6; --muted: #b9b09b; --paper: #26221b; --slip: #343026; --slip-a: rgba(44, 40, 32, 0.9); --line: #4d4638; --tape: rgba(170, 150, 90, 0.55); --note: #e9d98a; --note-ink: #2b2513; --mine: #ff7a55; --mine-ink: #2b1208; --press: #efe8d6; --press-ink: #1d1a14; --accent: #ff8fab; --shadow: rgba(0, 0, 0, 0.5); --map-bright: 0.84; --c-hunted: #ff8a8a; --c-starved: #e8b84a; --c-drowned: #7fbdf0; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --bg: #15130f; --ink: #efe8d6; --muted: #b9b09b; --paper: #26221b; --slip: #343026; --slip-a: rgba(44, 40, 32, 0.9); --line: #4d4638; --tape: rgba(170, 150, 90, 0.55); --note: #e9d98a; --note-ink: #2b2513; --mine: #ff7a55; --mine-ink: #2b1208; --press: #efe8d6; --press-ink: #1d1a14; --accent: #ff8fab; --shadow: rgba(0, 0, 0, 0.5); --map-bright: 0.84; --c-hunted: #ff8a8a; --c-starved: #e8b84a; --c-drowned: #7fbdf0; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--ink); font: 15px/1.4 var(--body); overflow-x: hidden; }
+  p { margin: 0; }
+  button { font: 600 15px/1.2 var(--body); color: var(--ink); min-height: 44px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .phone { position: relative; width: 100%; max-width: 460px; height: 100dvh; min-height: 600px; margin: 0 auto; background: var(--paper); display: flex; flex-direction: column; overflow: hidden; }
+  .top { flex: none; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 5px 6px 5px 14px; border-bottom: 1.5px dashed var(--line); }
+  .where { flex: 1; min-width: 0; }
+  #crumb { font: 700 17px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #crumb span { color: var(--muted); font-weight: 500; }
+  #lensName { margin-top: 2px; font-size: 14px; line-height: 1.25; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #lensName b { color: var(--ink); }
+  #aboutBtn { flex: none; min-width: 58px; border: 1.5px solid var(--line); border-radius: 10px; background: transparent; font-size: 14px; }
+  .map { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; cursor: pointer; filter: brightness(var(--map-bright)); }
+  #tags { position: absolute; inset: 0; pointer-events: none; }
+  #tags.in, canvas.in { animation: arrive 0.26s ease-out; }
+  @keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { #tags.in, canvas.in { animation: none; } }
+  .tag, .pin { pointer-events: auto; position: absolute; width: max-content; min-width: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; }
+  .tag { transform: translate(-50%, -50%) rotate(var(--r, 0deg)); }
+  .tag > span { display: block; background: var(--slip-a); color: var(--ink); border-radius: 3px; padding: 2px 7px 3px; font: 18px/1.1 var(--hand); box-shadow: 0 1px 2px var(--shadow); white-space: nowrap; text-align: center; }
+  .tag small { display: flex; gap: 3px; align-items: center; justify-content: center; font: 600 14px/1.3 var(--body); }
+  .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--mine); border: 1.5px solid var(--slip); box-shadow: 0 0 0 1px var(--mine); vertical-align: -1px; margin-right: 3px; flex: none; }
+  .face { flex: none; vertical-align: -5px; }
+  .pin { transform: translate(-50%, -50%) rotate(-2deg); z-index: 2; }
+  .pin > span { position: relative; display: block; width: max-content; max-width: 112px; background: var(--note); color: var(--note-ink); font: 600 14px/1.15 var(--body); padding: 8px 8px 6px; box-shadow: 1px 2px 3px var(--shadow); text-align: center; }
+  .pin > span::before, .note::before { content: ""; position: absolute; left: 50%; top: -5px; width: 32px; height: 11px; margin-left: -16px; background: var(--tape); transform: rotate(-3deg); }
+  .pin em { font-style: normal; font-weight: 400; white-space: nowrap; }
+  .pin[aria-pressed="true"] > span { outline: 2px solid var(--note-ink); }
+  .deck { flex: none; display: flex; flex-direction: column; gap: 8px; padding: 6px 10px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1.5px dashed var(--line); background: var(--paper); }
+  .slipwrap { position: relative; height: 126px; }
+  .slip { height: 100%; overflow: hidden; background: var(--slip); border-radius: 3px; box-shadow: 0 1px 3px var(--shadow); padding: 8px 12px; font-size: 14px; line-height: 1.36; }
+  .h { display: block; font: 700 16px/1.25 var(--display); margin-bottom: 2px; }
+  .msg { font-weight: 600; color: var(--mine); }
+  .faces { display: flex; flex-wrap: wrap; gap: 1px 12px; }
+  .faces span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .cause { white-space: nowrap; } .cause i { font-style: normal; font-weight: 700; }
+  .cause .hunted { color: var(--c-hunted); } .cause .starved { color: var(--c-starved); } .cause .drowned { color: var(--c-drowned); }
+  .note { position: absolute; left: 0; right: 0; bottom: 0; min-height: 100%; z-index: 5; background: var(--note); color: var(--note-ink); padding: 12px 12px 10px; box-shadow: 0 3px 10px var(--shadow); font-size: 14px; line-height: 1.38; transform: rotate(-0.5deg); }
+  .note[hidden] { display: none; }
+  .note .x { float: right; width: 44px; height: 44px; margin: -10px -8px 0 4px; border: 0; background: transparent; color: var(--note-ink); font-size: 24px; }
+  .note .closer { margin-top: 8px; padding: 0 14px; border: 1.5px solid var(--note-ink); border-radius: 10px; background: transparent; color: var(--note-ink); font-size: 14px; }
+  .lenses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .lenses button { min-height: 44px; padding: 2px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--slip); font-size: 14px; }
+  .lenses button[aria-pressed="true"] { background: var(--press); color: var(--press-ink); border-color: var(--press); }
+  .acts { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 8px; }
+  .acts button { min-height: 48px; border-radius: 12px; border: 1.5px solid var(--ink); background: var(--slip); }
+  #back:disabled { opacity: 0.55; border-style: dashed; cursor: default; }
+  #find { background: var(--mine); color: var(--mine-ink); border-color: var(--mine); }
+  .notes { display: none; position: fixed; inset: 0; z-index: 20; overflow: auto; background: var(--paper); padding: 16px 16px 40px; flex-direction: column; gap: 16px; }
+  .notes.open { display: flex; }
+  .notes h1 { font: 700 26px/1.1 var(--display); margin: 0; } .notes h2 { font: 700 18px/1.2 var(--display); margin: 0 0 4px; }
+  .notes ul, .notes ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; } .notes li { max-width: 62ch; }
+  .notes .lede { color: var(--muted); max-width: 62ch; }
+  #closeNotes { align-self: flex-start; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--slip); }
+  @media (min-width: 760px) {
+    .wrap { grid-template-columns: 420px minmax(0, 1fr); gap: 32px; max-width: 1040px; margin: 0 auto; padding: 20px; align-items: start; }
+    .phone { height: min(780px, calc(100dvh - 40px)); border-radius: 22px; box-shadow: 0 10px 30px var(--shadow); }
+    .notes { display: flex; position: static; background: transparent; padding: 8px 0; overflow: visible; }
+    #aboutBtn, #closeNotes { display: none; }
+  }
+</style>
+
+<main class="wrap">
+  <section class="phone" aria-label="The world, in three levels">
+    <header class="top">
+      <div class="where">
+        <p id="crumb" aria-live="polite">Basin</p>
+        <p id="lensName">Lens: my kind</p>
+      </div>
+      <button type="button" id="aboutBtn">About</button>
+    </header>
+    <div class="map"><canvas id="cv" aria-label="Map"></canvas><div id="tags"></div></div>
+    <div class="deck">
+      <div class="slipwrap"><div class="slip" id="slip" aria-live="polite"></div><div class="note" id="note" hidden></div></div>
+      <div class="lenses" role="group" aria-label="Lens">
+        <button type="button" data-lens="mine">My kind</button>
+        <button type="button" data-lens="food">Food</button>
+        <button type="button" data-lens="deaths">Deaths</button>
+        <button type="button" data-lens="others">Who else</button>
+      </div>
+      <div class="acts">
+        <button type="button" id="back">The whole basin</button>
+        <button type="button" id="find">Find mine</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="notes" id="notes">
+    <button type="button" id="closeNotes">Back to the map</button>
+    <h1>World views</h1>
+    <p class="lede">A concept test of one question: on a phone, can a player go from the whole basin down to one place and back, and see at each level where their species lives, who else is there, and where there is room for something new?</p>
+    <section>
+      <h2>What to try</h2>
+      <ol>
+        <li>Tap one of the eight on the basin, then a patch inside it. The button at the bottom left steps back out.</li>
+        <li>Press "Find mine" from anywhere.</li>
+        <li>Switch the lens at each level. The map keeps its shapes and changes what its colour means.</li>
+        <li>Tap a yellow note. It says what kind of animal would have room there.</li>
+        <li>At the closest level, tap a creature.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>What is made up</h2>
+      <ul>
+        <li>Eight species, their names, whose they are, where they live and how many: all invented, and written as one small table in the page. Every level reads that one table, so the basin, the biome and the place cannot disagree.</li>
+        <li>Food: each patch grows a fixed amount a day, and each animal in the patch that eats that food takes a fixed amount for its weight. There are no seasons, no weather and no moving between patches.</li>
+        <li>Deaths: eleven, written by hand to fit the table. Yours are hunted only where a hunter stands and starve only where the food is all eaten.</li>
+        <li>The yellow notes are worked out from the table by two rules: a biome with a fair weight of prey and no hunter, and a food that grows well and that nothing in its patch eats.</li>
+        <li>One mark is one creature. The game will hold many more, and a mark would have to stand for a group.</li>
+        <li>The patches' shapes, the layout, the look and the wording are not designs. The creatures are drawn by a small stand-in routine, not by the kit.</li>
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const TAU = Math.PI * 2, $ = (id) => document.getElementById(id);
+  const rng = (s) => () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+  const mix = (a, b, t) => { const A = hex(a), C = hex(b); return '#' + A.map((v, i) => Math.round(v + (C[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+  const list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+  const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'], cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const PAPER = '#f6efdc', INK = '#2b2a26', MINE = '#e4502e', WATER = '#79b4cb', RIM = '#fff8ea';
+  const STILL = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- the made-up world: one table, read by every level ----------
+  // A lens gives every biome and patch a number; the map is washed with the lens's colour by that number.
+  const LENS = {
+    mine: { name: 'my kind', says: 'where they are', col: '#e4502e', k: 0 },
+    food: { name: 'food', says: 'what grows, what is eaten', col: '#2f7d3f', k: 0.42 },
+    deaths: { name: 'deaths', says: 'yours, since yesterday', col: '#5a2436', k: 0.4 },
+    others: { name: 'who else is here', says: '', col: '#3f56a3', k: 0.38 },
+  };
+  // food: name, who would have room for it, colour, plural
+  const FOOD = {
+    seeds: ['Seeds', 'A seed eater', '#d9b45a', 1], grass: ['Grass', 'A grazer', '#7fb04f', 0], shoots: ['Shoots', 'An animal that eats shoots', '#a5d46e', 1], flowers: ['Flowers', 'An animal that eats flowers', '#d7a3e0', 1],
+    weed: ['Weed', 'A weed eater', '#4f9a6a', 0], fruit: ['Fruit', 'A fruit eater', '#b5447a', 0], nuts: ['Nuts', 'A nut eater', '#8a5a33', 1], fungus: ['Fungus', 'An animal that can eat fungus', '#f3e3c2', 0],
+    lichen: ['Lichen', 'An animal that can eat lichen', '#a9bf8c', 0], insects: ['Insects', 'An insect eater', '#55504a', 1], buried: ['Buried food', 'An animal that can find food by smell or touch and dig it out', '#8d7b6a', 0],
+    drift: ['Sea drift', 'An animal that picks over what the sea leaves', '#c9b89a', 0], plants: ['Plants', 'A plant eater', '#6fa35a', 1], litter: ['Bottom litter', 'An animal that feeds on the bottom', '#6b5d4a', 0],
+  };
+  const CAUSE = { hunted: '#a3232f', starved: '#8a5f00', drowned: '#1f5f99' };
+  // a species is a row: whose it is, its colour, its weight, what it eats or hunts, and a row of numbers for its body seen from above
+  const SP = {
+    pip: { name: 'Pipwick', owner: 'you', mine: true, col: MINE, w: 1, eats: ['seeds'], row: { len: 9, wid: 6.4, head: 3.6, tail: 3, ears: 1 } },
+    tuft: { name: 'Tuftback', owner: 'Mina', col: '#7a6a3a', w: 4, eats: ['grass', 'shoots', 'flowers'], row: { len: 13, wid: 9, head: 4.2, tail: 2, tuft: 1 } },
+    shank: { name: 'Longshank', owner: 'Tom', col: '#5a3d6e', w: 6, hunts: ['pip', 'tuft'], row: { len: 14, wid: 5.2, head: 3.2, tail: 6, legs: 1, snout: 1 } },
+    dab: { name: 'Dabbler', owner: 'Ife', col: '#2f8f86', w: 2, eats: ['weed'], row: { len: 10, wid: 6.5, head: 3.4, tail: 3, fins: 1 } },
+    pike: { name: 'Pikejaw', owner: 'Sol', col: '#27467a', w: 8, hunts: ['dab', 'pip'], row: { len: 17, wid: 5.6, head: 3.4, tail: 5, fins: 1, snout: 1 } },
+    nut: { name: 'Nutcache', owner: 'Ana', col: '#b9892a', w: 2, eats: ['fruit', 'nuts'], row: { len: 9, wid: 6, head: 3.6, tail: 7, ears: 1, bush: 1 } },
+    crag: { name: 'Cragmouse', owner: 'Leo', col: '#6e7480', w: 1, eats: ['lichen'], row: { len: 7, wid: 5, head: 3, tail: 5, ears: 1 } },
+    skip: { name: 'Sandskipper', owner: 'Kit', col: '#6a6fc0', w: 2, eats: ['buried', 'drift'], row: { len: 9, wid: 5, head: 3.2, tail: 2, legs: 1 } },
+  };
+  const P = (name, kind, food, grow, at) => ({ name, kind, food, grow, at });
+  const ORDER = ['highlands', 'woodland', 'heath', 'grassland', 'lakeland', 'marsh', 'dunes', 'tidal'];
+  // a biome: its paper, its cut shape on a sheet 100 wide and 124 tall, where its label, mark and note go, what is hard about it, and its patches
+  const B = {
+    highlands: { name: 'Highlands', the: 'the Highlands', prep: 'in', col: '#b8b2c9', dark: '#8f88a8', bit: ['#e7e4ee', 'tri'], poly: [[4, 6], [28, 3], [57, 5], [62, 17], [55, 30], [40, 32], [24, 30], [9, 30], [3, 18]], tag: [30, 10], mark: [30, 23], pin: [47, 22],
+      hard: 'It is the coldest place, with the least food on the map.',
+      patches: [P('Crags', 'cover', 'lichen', 30), P('Scree slope', 'ground', 'seeds', 14), P('Cold pools', 'water', 'weed', 12), P('Caves', 'cover', 'fungus', 16)] },
+    woodland: { name: 'Woodland', the: 'the Woodland', prep: 'in', col: '#6c9656', dark: '#4f7a44', bit: ['#55793f', 'disc'], poly: [[65, 4], [95, 5], [98, 24], [96, 44], [81, 46], [71, 41], [64, 31], [66, 17]], tag: [81, 11], mark: [81, 24], pin: [81, 38],
+      hard: 'It is always dim under the trees, so eyes work poorly, and the dense stands slow big bodies.',
+      patches: [P('Dense stands', 'cover', 'fruit', 60), P('Glade', 'ground', 'grass', 30), P('Fallen logs', 'cover', 'fungus', 40, 'on the fallen logs'), P('Forest brook', 'water', null, 0), P('Gorge', 'ground', 'nuts', 30)] },
+    heath: { name: 'Heath', the: 'the Heath', prep: 'on', col: '#c7a57a', dark: '#a8845a', bit: ['#a8845a', 'disc'], poly: [[3, 34], [21, 33], [28, 38], [30, 55], [27, 71], [14, 73], [3, 70]], tag: [16, 40], mark: [16, 52], pin: [17, 64],
+      hard: 'The Heath is dry, with little water and thin cover.',
+      patches: [P('Dry scrub', 'cover', 'seeds', 36), P('Burnt ground', 'ground', 'shoots', 40), P('Sandy banks', 'ground', 'insects', 14), P('Water hole', 'water', null, 0)] },
+    grassland: { name: 'Grassland', the: 'the Grassland', prep: 'in', col: '#b5cf78', dark: '#8fae58', bit: ['#cfe39a', 'arc'], poly: [[30, 35], [42, 35], [56, 33], [63, 35], [68, 44], [69, 57], [66, 69], [50, 71], [33, 72], [32, 58], [31, 44]], tag: [50, 42], mark: [50, 57], pin: [50, 66],
+      hard: 'There is little cover, and the winters are the hardest on the map.',
+      patches: [P('Open plain', 'ground', 'grass', 120), P('Tussock', 'cover', 'seeds', 12), P('Flower field', 'ground', 'flowers', 30), P('Copse', 'cover', null, 0), P('River crossing', 'water', null, 0)] },
+    lakeland: { name: 'Lakeland', the: 'Lakeland', prep: 'in', col: '#b3d6c6', dark: '#7fae90', bit: ['#5d9dbb', 'disc'], poly: [[73, 48], [96, 47], [98, 66], [97, 86], [85, 88], [73, 85], [71, 71], [72, 58]], tag: [85, 55], mark: [85, 69], pin: [85, 80],
+      hard: 'Much of it can only be reached with fins or paddles.',
+      patches: [P('Deep lake', 'water', 'litter', 18), P('Ponds', 'water', 'weed', 50), P('Lily shallows', 'water', 'weed', 30), P('Reed fringe', 'cover', 'seeds', 14), P('Island', 'ground', 'grass', 16)] },
+    marsh: { name: 'Marsh', the: 'the Marsh', prep: 'in', col: '#86aa97', dark: '#5f8a6a', bit: ['#5f8a6a', 'arc'], poly: [[36, 75], [52, 74], [68, 72], [71, 87], [84, 91], [96, 89], [97, 101], [70, 103], [46, 102], [38, 97], [35, 85]], tag: [52, 81], mark: [54, 94], pin: [83, 96],
+      hard: 'Heavy and armoured bodies bog down in mud, and nothing can see far in the Marsh.',
+      patches: [P('Reed bed', 'cover', 'seeds', 40), P('Open lanes', 'water', 'weed', 30), P('Floating mats', 'cover', 'seeds', 12), P('Mud bank', 'ground', 'buried', 36, 'in the mud bank'), P('Drowned trees', 'cover', null, 0)] },
+    dunes: { name: 'Dunes', the: 'the Dunes', prep: 'in', col: '#ead9a4', dark: '#cdb87a', bit: ['#f6edcc', 'arc'], poly: [[3, 76], [16, 76], [29, 74], [32, 86], [35, 98], [40, 104], [24, 107], [4, 106]], tag: [17, 81], mark: [17, 91], pin: [19, 100],
+      hard: 'Legs are slow on sand, and the wind wipes away scent and tracks within the hour.',
+      patches: [P('Sand ridges', 'ground', null, 0), P('Damp hollows', 'cover', 'plants', 16), P('Grass tufts', 'cover', 'seeds', 12), P('Driftline', 'ground', 'drift', 30)] },
+    tidal: { name: 'Tidal flats', the: 'the Tidal flats', prep: 'on', col: '#bcae9a', dark: '#9d8f7c', bit: ['#8fb4c2', 'arc'], poly: [[3, 110], [24, 110], [42, 107], [70, 106], [97, 104], [97, 116], [62, 119], [30, 118], [3, 119]], tag: [22, 114], mark: [47, 113], pin: [68, 112],
+      hard: 'The flats are under water part of the day, and there is no cover at all.',
+      patches: [P('Mud', 'ground', 'buried', 60), P('Channels', 'water', null, 0), P('Sandbars', 'ground', null, 0), P('Tide pools', 'water', 'weed', 24, 'in the tide pools'), P('Salt pans', 'ground', null, 0)] },
+  };
+  // how many of each species live in each patch of each biome, in the order of the patches above
+  const POP = {
+    pip: { marsh: [12, 0, 4, 3, 0], grassland: [0, 6, 2, 0, 0], lakeland: [0, 0, 0, 5, 0] },
+    tuft: { grassland: [12, 0, 2, 0, 0], heath: [0, 4, 0, 2], woodland: [0, 3, 0, 0, 0] },
+    shank: { grassland: [2, 1, 1, 0, 0], marsh: [1, 0, 0, 2, 0], heath: [0, 0, 0, 2] },
+    dab: { lakeland: [0, 6, 7, 0, 0], marsh: [0, 5, 0, 0, 0] },
+    pike: { lakeland: [3, 0, 0, 1, 0] },
+    nut: { woodland: [14, 2, 0, 0, 6] },
+    crag: { highlands: [9, 4, 0, 0] },
+    skip: { dunes: [8, 0, 0, 6], tidal: [7, 0, 0, 0, 0] },
+  };
+  // the player's deaths since yesterday: biome, patch, cause, and who by
+  const DEATHS = [['marsh', 0, 'hunted', 'shank'], ['marsh', 0, 'hunted', 'shank'], ['marsh', 3, 'hunted', 'shank'], ['marsh', 3, 'hunted', 'shank'], ['marsh', 2, 'drowned'],
+    ['grassland', 1, 'starved'], ['grassland', 1, 'starved'], ['grassland', 1, 'hunted', 'shank'], ['grassland', 2, 'hunted', 'shank'], ['lakeland', 3, 'hunted', 'pike'], ['lakeland', 3, 'drowned']]
+    .reduce((all, [b, p, cause, by], i) => { const r = rng(900 + i * 7); let u, v, n = 0; do { const a = r() * TAU, d = 0.2 + r() * 0.6; u = Math.cos(a) * d; v = Math.sin(a) * d; } while (n++ < 60 && all.some((o) => o.b === b && o.p === p && Math.hypot(o.u - u, o.v - v) < 0.55)); all.push({ b, p, cause, by, u, v, h: r() * TAU }); return all; }, []);
+  // where the patches sit when a biome is opened, and where a note about the whole biome is pinned
+  const LAY = { 4: [[29, 26, 24, 19], [72, 36, 22, 21], [29, 78, 23, 22], [71, 90, 23, 21]], 5: [[29, 23, 23, 16], [72, 30, 22, 18], [27, 64, 21, 19], [72, 74, 22, 19], [47, 106, 30, 13]] };
+  const BPIN = { 4: [22, 114], 5: [86, 110] };
+
+  // ---------- what the table says ----------
+  const count = (s, b, p) => { const a = (POP[s] || {})[b]; return !a ? 0 : p == null ? a.reduce((x, y) => x + y, 0) : a[p]; };
+  const total = (s) => Object.keys(POP[s]).reduce((n, b) => n + count(s, b), 0);
+  const others = (b, p) => Object.keys(SP).filter((k) => !SP[k].mine && count(k, b, p)).map((k) => ({ k, n: count(k, b, p) })).sort((a, c) => c.n - a.n);
+  const hunters = (b, p) => Object.keys(SP).filter((k) => SP[k].hunts && count(k, b, p));
+  const eatenIn = (b, p) => { const Q = B[b].patches[p]; if (!Q.food) return null; let want = 0; const by = []; for (const k in SP) if ((SP[k].eats || []).includes(Q.food) && count(k, b, p)) { want += count(k, b, p) * SP[k].w * 2; by.push(k); } const eaten = Math.min(Q.grow, want); return { food: Q.food, grow: Q.grow, eaten, share: eaten / Q.grow, by, p }; };
+  const foodOf = (b) => { let grow = 0, eaten = 0; B[b].patches.forEach((Q, i) => { const f = eatenIn(b, i); if (f) { grow += f.grow; eaten += f.eaten; } }); return { grow, eaten, share: grow ? eaten / grow : 0 }; };
+  const deathsIn = (b, p) => DEATHS.filter((d) => (b == null || d.b === b) && (p == null || d.p === p));
+  const preyWeight = (b) => Object.keys(SP).reduce((n, k) => n + (SP[k].hunts ? 0 : count(k, b) * SP[k].w), 0);
+  // an opening: a biome with a fair weight of prey and no hunter, or a food that grows well and nothing in its patch eats
+  const openings = (b) => { const out = []; if (!hunters(b).length && preyWeight(b) >= 24) out.push({ id: b + ':h', kind: 'hunt', b, p: null, words: 'Nobody hunts here' });
+    B[b].patches.forEach((Q, i) => { const f = eatenIn(b, i); if (f && f.grow >= 20 && f.share <= 0.1) out.push({ id: b + ':' + i, kind: 'food', b, p: i, words: FOOD[f.food][0] + ' going uneaten' }); }); return out; };
+  const findOpening = (id) => openings(id.split(':')[0]).find((o) => o.id === id);
+  const bestBiome = () => ORDER.slice().sort((a, c) => count('pip', c) - count('pip', a))[0];
+  const raw = (L, b, p) => (L === 'mine' ? count('pip', b, p) : L === 'food' ? (p == null ? foodOf(b).grow : (B[b].patches[p].food ? B[b].patches[p].grow : 0)) : L === 'deaths' ? deathsIn(b, p).length : others(b, p).reduce((n, o) => n + o.n, 0));
+  const MAX = {}; for (const L in LENS) MAX[L] = [Math.max(...ORDER.map((b) => raw(L, b, null))), Math.max(...ORDER.flatMap((b) => B[b].patches.map((_, i) => raw(L, b, i))))];
+  const pc = (s) => Math.round(s * 100) + '%', pw = (s) => (s <= 0 ? 'none eaten' : s >= 0.995 ? 'all eaten' : pc(s) + ' eaten');
+
+  // every creature in the table, as a point in its patch: u and v are places inside the patch, the same at the biome level and the place level
+  const CRE = []; { const r = rng(42); for (const s in POP) for (const b in POP[s]) POP[s][b].forEach((n, p) => { for (let i = 0; i < n; i++) { const a = r() * TAU, d = Math.sqrt(r()) * 0.85, a2 = r() * TAU, d2 = Math.sqrt(r()) * 0.85, a3 = r() * TAU; CRE.push({ sp: s, b, p, u: Math.cos(a) * d, v: Math.sin(a) * d, tu: Math.cos(a2) * d2, tv: Math.sin(a2) * d2, du: Math.cos(a3), dv: Math.sin(a3), wait: r() * 3 }); } }); }
+  const R = rng(7);
+  function step(dt) { for (const c of CRE) { if (c.b !== st.b || (st.level === 2 && c.p !== st.p)) continue; if (c.wait > 0) { c.wait -= dt; continue; }
+    const dx = c.tu - c.u, dy = c.tv - c.v, d = Math.hypot(dx, dy); if (d < 0.04) { c.wait = 0.5 + R() * 3.5; const a = R() * TAU, rr = Math.sqrt(R()) * 0.85; c.tu = Math.cos(a) * rr; c.tv = Math.sin(a) * rr; continue; }
+    const k = Math.min(1, dt * 4), sp = SP[c.sp].hunts ? 0.13 : 0.085; c.du += (dx / d - c.du) * k; c.dv += (dy / d - c.dv) * k; c.u += c.du * sp * dt; c.v += c.dv * sp * dt; } }
+
+  // ---------- where the player is ----------
+  const st = { level: 0, b: null, p: null, lens: 'mine', open: null, sel: null, msg: '', t0: -1e9, dir: 0, flash: -1e9 };
+
+  // ---------- drawing ----------
+  const cv = $('cv'), g = cv.getContext('2d'); let W = 0, H = 0, S = 1, OX = 0, OY = 0, DPR = 1, dirty = true;
+  const X = (x) => OX + x * S, Y = (y) => OY + y * S;
+  const inPoly = (pts, x, y) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  ORDER.forEach((k, n) => { const b = B[k], r = rng(n * 97 + 5), xs = b.poly.map((q) => q[0]), ys = b.poly.map((q) => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); b.bits = []; let tries = 0;
+    while (b.bits.length < 11 && tries++ < 400) { const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0); if ([[0, 0], [2.5, 0], [-2.5, 0], [0, 2.5], [0, -2.5]].every(([a, c]) => inPoly(b.poly, x + a, y + c))) b.bits.push([x, y, 1 + r() * 1.5, r() * 3]); } });
+  // paper: a flat shape with a copy of itself beneath it as a shadow
+  function cut(path, col, h = 1) { if (h) { g.save(); g.translate(1.1 * h, 2 * h); g.fillStyle = 'rgba(50,40,20,0.26)'; g.fill(path); g.restore(); } g.fillStyle = col; g.fill(path); }
+  const polyPath = (pts) => { const p = new Path2D(); pts.forEach(([x, y], i) => (i ? p.lineTo(X(x), Y(y)) : p.moveTo(X(x), Y(y)))); p.closePath(); return p; };
+  const blobPath = (cx, cy, rx, ry, seed, n = 12, j = 0.1) => { const r = rng(seed), pts = []; for (let i = 0; i < n; i++) { const a = i / n * TAU, k = 1 + (r() - 0.5) * 2 * j; pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]); }
+    const p = new Path2D(), m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], s = m(pts[n - 1], pts[0]); p.moveTo(s[0], s[1]); for (let i = 0; i < n; i++) { const e = m(pts[i], pts[(i + 1) % n]); p.quadraticCurveTo(pts[i][0], pts[i][1], e[0], e[1]); } p.closePath(); return p; };
+  const disc = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); };
+  const wash = (base, b, p) => { const L = LENS[st.lens], v = Math.sqrt(raw(st.lens, b, p) / (MAX[st.lens][p == null ? 0 : 1] || 1)), near = st.level === 2; return mix(mix(base, PAPER, near ? 0.1 : 0.12 + (st.level ? 0.26 : 0.5) * (1 - v)), L.col, L.k * v * (near ? 0.4 : 1)); };
+  const patchBase = (b, Q) => (Q.kind === 'water' ? WATER : Q.kind === 'cover' ? B[b].dark : mix(B[b].col, '#ffffff', 0.05));
+  function mineDisc(x, y, r) { g.fillStyle = 'rgba(50,40,20,0.28)'; disc(x + 1, y + 1.8, r); g.fill(); g.fillStyle = MINE; disc(x, y, r); g.fill(); g.strokeStyle = RIM; g.lineWidth = 2; g.stroke(); }
+  function pie(x, y, r, share) { g.fillStyle = 'rgba(50,40,20,0.28)'; disc(x + 1, y + 1.8, r); g.fill(); g.fillStyle = '#8ccf6a'; disc(x, y, r); g.fill();
+    if (share > 0) { g.fillStyle = '#4a3a28'; g.beginPath(); g.moveTo(x, y); g.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + TAU * Math.min(1, share)); g.closePath(); g.fill(); } g.strokeStyle = RIM; g.lineWidth = 1.6; disc(x, y, r); g.stroke(); }
+  function cross(x, y, col, s = 3.6) { g.fillStyle = RIM; disc(x, y, s + 3.2); g.fill(); g.strokeStyle = col; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - s, y - s); g.lineTo(x + s, y + s); g.moveTo(x + s, y - s); g.lineTo(x - s, y + s); g.stroke(); }
+  function label(x, y, text, col = INK) { g.font = '600 14px Inter, system-ui, sans-serif'; const w = g.measureText(text).width + 12; x = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, x)); g.fillStyle = 'rgba(255,253,244,0.92)'; g.beginPath(); if (g.roundRect) g.roundRect(x - w / 2, y - 11, w, 22, 3); else g.rect(x - w / 2, y - 11, w, 22); g.fill(); g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x, y + 1); }
+  // a creature seen from above, built from its row of numbers and turned to where it is heading; a dead one keeps its eyes, as crosses
+  function creature(sp, x, y, h, k, alpha, dead) { const r = sp.row, col = dead ? mix(sp.col, '#cfc4ae', 0.6) : sp.col, dk = mix(col, '#000000', 0.28), L = r.len / 2, Wd = r.wid / 2, hx = L - r.head * 0.25;
+    g.save(); g.globalAlpha = alpha; g.translate(x + 1.2 * k, y + 2 * k); g.rotate(h); g.fillStyle = 'rgba(40,34,20,0.24)'; g.beginPath(); g.ellipse(0, 0, (L + 1) * k, Wd * k, 0, 0, TAU); g.fill(); g.restore();
+    g.save(); g.globalAlpha = alpha; g.translate(x, y); g.rotate(h); g.scale(k, k);
+    const tw = r.bush ? 3.2 : 1.5; g.fillStyle = dk; g.beginPath(); g.moveTo(-L + 1.5, 0); g.quadraticCurveTo(-L - r.tail * 0.5, -tw, -L - r.tail, 0); g.quadraticCurveTo(-L - r.tail * 0.5, tw, -L + 1.5, 0); g.fill();
+    if (r.legs) { g.strokeStyle = dk; g.lineWidth = 1.1; g.lineCap = 'round'; for (const s of [-1, 1]) for (const lx of [-L * 0.45, L * 0.3]) { g.beginPath(); g.moveTo(lx, s * Wd * 0.7); g.lineTo(lx + 1.6, s * (Wd + 3.4)); g.stroke(); } }
+    if (r.fins) { g.fillStyle = dk; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(1.5, s * Wd * 0.7); g.lineTo(-3, s * (Wd + 3.2)); g.lineTo(-4, s * Wd * 0.6); g.closePath(); g.fill(); } }
+    g.fillStyle = col; g.beginPath(); g.ellipse(0, 0, L, Wd, 0, 0, TAU); g.fill();
+    if (r.tuft) { g.fillStyle = dk; g.beginPath(); g.ellipse(-1, 0, L * 0.55, Wd * 0.32, 0, 0, TAU); g.fill(); }
+    if (r.ears) { g.fillStyle = dk; for (const s of [-1, 1]) { disc(hx - r.head * 0.55, s * r.head * 0.85, r.head * 0.42); g.fill(); } }
+    g.fillStyle = col; g.beginPath(); if (r.snout) { g.moveTo(hx + r.head * 1.8, 0); g.quadraticCurveTo(hx, -r.head * 1.25, hx - r.head, 0); g.quadraticCurveTo(hx, r.head * 1.25, hx + r.head * 1.8, 0); } else g.arc(hx, 0, r.head, 0, TAU); g.fill();
+    for (const s of [-1, 1]) { const ex = hx + r.head * 0.3, ey = s * r.head * 0.5; if (dead) { g.strokeStyle = INK; g.lineWidth = 0.7; g.beginPath(); g.moveTo(ex - 1, ey - 1); g.lineTo(ex + 1, ey + 1); g.moveTo(ex + 1, ey - 1); g.lineTo(ex - 1, ey + 1); g.stroke(); } else { g.fillStyle = '#fff'; disc(ex, ey, 1.25); g.fill(); g.fillStyle = INK; disc(ex + 0.35, ey, 0.6); g.fill(); } }
+    g.restore(); }
+  // a small face, front on, for lists and labels
+  function face(k, s = 20) { const sp = SP[k], r = sp.row, c = sp.col, d = mix(c, '#000000', 0.3); let x = '';
+    if (r.ears) x += `<circle cx="6" cy="6" r="3.8" fill="${d}"/><circle cx="18" cy="6" r="3.8" fill="${d}"/>`; if (r.fins) x += `<path d="M1 14 L7 9 L7 18Z M23 14 L17 9 L17 18Z" fill="${d}"/>`; if (r.tuft) x += `<path d="M8 6 L12 0 L16 6Z" fill="${d}"/>`; if (r.legs && !r.snout) x += `<path d="M5 4 L8 8 M19 4 L16 8" stroke="${d}" stroke-width="2" stroke-linecap="round"/>`;
+    const nose = r.snout ? `<path d="M8.5 15.5 L12 23 L15.5 15.5Z" fill="${d}"/>` : `<ellipse cx="12" cy="17" rx="2" ry="1.3" fill="rgba(0,0,0,0.4)"/>`;
+    return `<svg class="face" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${x}<circle cx="12" cy="13" r="9" fill="${c}"/><circle cx="8.6" cy="11.5" r="2.5" fill="#fff"/><circle cx="15.4" cy="11.5" r="2.5" fill="#fff"/><circle cx="8.9" cy="11.8" r="1.1" fill="#222"/><circle cx="15.1" cy="11.8" r="1.1" fill="#222"/>${nose}</svg>`; }
+
+  function drawBasin() {
+    const sea = new Path2D(); sea.moveTo(0, Y(113.5)); for (let i = 0; i <= 12; i++) sea.lineTo(W * i / 12, Y(113.5 + (i % 2 ? 1.1 : 0))); sea.lineTo(W, H); sea.lineTo(0, H); sea.closePath(); cut(sea, '#6fa6c0', 0);
+    for (const k of ORDER) { const b = B[k]; cut(polyPath(b.poly), wash(b.col, k, null), 1.2); const bc = wash(b.bit[0], k, null);
+      for (const [x, y, r, a] of b.bits) { g.fillStyle = bc; g.strokeStyle = bc; g.lineWidth = 1.6; g.lineCap = 'round'; g.beginPath(); if (b.bit[1] === 'tri') { g.moveTo(X(x), Y(y - r * 1.3)); g.lineTo(X(x + r * 1.2), Y(y + r)); g.lineTo(X(x - r * 1.2), Y(y + r)); g.closePath(); g.fill(); } else if (b.bit[1] === 'arc') { g.arc(X(x), Y(y + r), r * S * 1.5, Math.PI * 1.2, Math.PI * 1.8); g.stroke(); } else { g.ellipse(X(x), Y(y), r * S * (k === 'lakeland' ? 1.5 : 1), r * S * 0.8, a, 0, TAU); g.fill(); } } }
+    // three brooks, two rivers, and the fan across the flats
+    const rivers = [[1.5, [[26, 10], [33, 20], [31, 33], [29, 45], [31, 58], [30, 70], [33, 82], [36, 96], [42, 106], [40, 120]]], [1.5, [[46, 14], [50, 26], [55, 36], [60, 46], [70, 58], [78, 63], [76, 76], [70, 88], [64, 98], [62, 108], [66, 121]]], [1, [[84, 10], [78, 22], [68, 33], [60, 41], [59, 45]]], [1, [[62, 108], [54, 114], [51, 121]]]];
+    g.lineCap = 'round'; g.lineJoin = 'round'; for (const [w, pts] of rivers) { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.strokeStyle = 'rgba(50,40,20,0.18)'; g.lineWidth = w * S + 1.5; g.stroke(); g.strokeStyle = '#5d9dbb'; g.lineWidth = w * S; g.stroke(); }
+    g.font = '600 14px Inter, system-ui, sans-serif'; g.fillStyle = '#f4fbff'; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText('The sea', X(96), Y(121.2));
+    const L = st.lens; for (const k of ORDER) { const b = B[k], n = count('pip', k), x = X(b.mark[0]), y = Y(b.mark[1]), f = foodOf(k), ds = deathsIn(k);
+      const r = n ? 3 + 2.6 * Math.sqrt(n * SP.pip.w) : 0, R2 = L === 'food' ? 5 + Math.sqrt(f.grow) * 0.8 : L === 'deaths' && ds.length ? Math.min(ds.length, 3) * 6.5 : 0;
+      const wide = (r ? 2 * r : 0) + (R2 ? 2 * R2 : 0) + (r && R2 ? 7 : 0), x0 = x - wide / 2; if (r) mineDisc(x0 + r, y, r); const lx = x0 + wide - R2;
+      if (L === 'food') pie(lx, y, R2, f.share); if (L === 'deaths') ds.forEach((d, i) => cross(lx - R2 + 6.5 + (i % 3) * 13, y - (Math.ceil(ds.length / 3) - 1) * 6.5 + Math.floor(i / 3) * 13, CAUSE[d.cause])); }
+  }
+  // where a creature or a body is on screen at this level, and how far a step of one carries it each way
+  function pos(c) { if (st.level === 1) { const [cx, cy, rx, ry] = LAY[B[c.b].patches.length][c.p]; return [X(cx + c.u * rx * 0.8), Y(cy + ry * 0.12 + c.v * ry * 0.7), rx * S, ry * S]; } return [W / 2 + c.u * W * 0.42, H / 2 + c.v * H * 0.43, W, H]; }
+  function drawBiome() {
+    const k = st.b, b = B[k], n = ORDER.indexOf(k), lay = LAY[b.patches.length], L = st.lens;
+    g.fillStyle = mix(b.col, PAPER, 0.7); g.fillRect(0, 0, W, H); const r = rng(n * 31 + 7); g.fillStyle = mix(b.col, PAPER, 0.52); for (let i = 0; i < 26; i++) { g.beginPath(); g.ellipse(r() * W, r() * H, 3 + r() * 5, 2 + r() * 3, r() * 3, 0, TAU); g.fill(); }
+    b.patches.forEach((Q, i) => { const [cx, cy, rx, ry] = lay[i], path = blobPath(X(cx), Y(cy), rx * S, ry * S, i * 13 + n * 5 + 3, 13, Q.kind === 'water' ? 0.07 : 0.12); cut(path, wash(patchBase(k, Q), k, i), 1.4);
+      const q = rng(i * 7 + n * 3 + 11); g.save(); g.clip(path);
+      if (Q.kind === 'water') { g.strokeStyle = 'rgba(255,255,255,0.4)'; g.lineWidth = 1.6; g.lineCap = 'round'; for (let j = 0; j < 5; j++) { g.beginPath(); g.arc(X(cx + (q() - 0.5) * rx * 1.4), Y(cy + (q() - 0.3) * ry * 1.3), 8 + q() * 8, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); } }
+      else if (Q.kind === 'cover') { g.fillStyle = 'rgba(30,40,20,0.15)'; for (let j = 0; j < 24; j++) { g.beginPath(); g.ellipse(X(cx + (q() - 0.5) * rx * 2), Y(cy + (q() - 0.5) * ry * 2), 2.2, 6, (q() - 0.5) * 0.9, 0, TAU); g.fill(); } }
+      else { g.fillStyle = 'rgba(255,255,255,0.3)'; for (let j = 0; j < 12; j++) { disc(X(cx + (q() - 0.5) * rx * 2), Y(cy + (q() - 0.5) * ry * 2), 1.5 + q() * 2.5); g.fill(); } }
+      g.restore(); if (L === 'food' && Q.food) { const f = eatenIn(k, i); pie(X(cx), Y(cy + ry * 0.3), 6 + Math.sqrt(f.grow) * 1.3, f.share); } });
+    const here = CRE.filter((c) => c.b === k);
+    for (const c of here) { if (SP[c.sp].mine) continue; const [x, y, sx, sy] = pos(c), sp = SP[c.sp]; g.fillStyle = L === 'others' ? sp.col : '#4b473e'; g.strokeStyle = 'rgba(255,250,235,0.9)'; g.lineWidth = 1;
+      if (sp.hunts) { g.save(); g.translate(x, y); g.rotate(Math.atan2(c.dv * sy, c.du * sx)); g.beginPath(); g.moveTo(7.5, 0); g.lineTo(-4.5, -5); g.lineTo(-4.5, 5); g.closePath(); g.fill(); g.stroke(); g.restore(); } else { disc(x, y, 3.4); g.fill(); g.stroke(); } }
+    for (const c of here) { if (!SP[c.sp].mine) continue; const [x, y] = pos(c); g.fillStyle = MINE; disc(x, y, 4.8); g.fill(); g.strokeStyle = RIM; g.lineWidth = 1.6; g.stroke(); }
+    if (L === 'deaths') for (const d of deathsIn(k)) { const [x, y] = pos(d); cross(x, y, CAUSE[d.cause]); }
+  }
+  function drawPlace(t) {
+    const k = st.b, i = st.p, b = B[k], Q = b.patches[i], L = st.lens, base = wash(patchBase(k, Q), k, i), seed = ORDER.indexOf(k) * 17 + i * 5 + 1;
+    g.fillStyle = mix(b.col, PAPER, 0.7); g.fillRect(0, 0, W, H); const path = blobPath(W / 2, H / 2, W * 0.6, H * 0.56, seed, 14, 0.06); cut(path, base, 2);
+    const q = rng(seed + 9); g.save(); g.clip(path);
+    if (Q.kind === 'water') { g.fillStyle = mix(base, '#ffffff', 0.14); for (let j = 0; j < 3; j++) { g.beginPath(); g.ellipse(q() * W, q() * H, 50 + q() * 40, 30 + q() * 24, q() * 3, 0, TAU); g.fill(); } g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 2; g.lineCap = 'round'; for (let j = 0; j < 14; j++) { g.beginPath(); g.arc(q() * W, q() * H, 12 + q() * 14, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); } }
+    else if (Q.kind === 'cover') { for (let j = 0; j < 60; j++) { g.fillStyle = j % 3 ? mix(base, '#16240f', 0.2) : mix(base, '#ffffff', 0.16); g.beginPath(); g.ellipse(q() * W, q() * H, 4, 15 + q() * 8, (q() - 0.5) * 1.1, 0, TAU); g.fill(); } }
+    else { for (let j = 0; j < 26; j++) { g.fillStyle = j % 3 ? mix(base, '#ffffff', 0.28) : mix(base, '#3a2f1c', 0.14); g.beginPath(); g.ellipse(q() * W, q() * H, 4 + q() * 8, 3 + q() * 5, q() * 3, 0, TAU); g.fill(); } }
+    g.restore();
+    if (Q.food) { const f = eatenIn(k, i), n = Math.max(4, Math.min(26, Math.round(f.grow / 3))), ne = Math.round(f.share * n), fq = rng(seed + 50), col = FOOD[Q.food][2];
+      for (let j = 0; j < n; j++) { const a = fq() * TAU, rr = Math.sqrt(fq()) * 0.94, x = W / 2 + Math.cos(a) * rr * W * 0.43, y = H / 2 + Math.sin(a) * rr * H * 0.44;
+        if (j < ne) { if (L === 'food') { g.setLineDash([3, 3]); g.strokeStyle = 'rgba(30,25,15,0.7)'; g.lineWidth = 1.6; disc(x, y, 6); g.stroke(); g.setLineDash([]); } }
+        else { g.globalAlpha = L === 'food' ? 1 : 0.7; g.fillStyle = 'rgba(50,40,20,0.26)'; disc(x + 1, y + 1.6, 6); g.fill(); g.fillStyle = col; disc(x, y, 6); g.fill(); g.fillStyle = mix(col, '#ffffff', 0.4); disc(x - 1.5, y - 1.5, 2.2); g.fill(); if (L === 'food') { g.strokeStyle = RIM; g.lineWidth = 1.4; disc(x, y, 6); g.stroke(); } g.globalAlpha = 1; } } }
+    const labs = [], kOf = (sp) => 2.5 + 0.3 * Math.sqrt(sp.w), ds = deathsIn(k, i), f = Q.food ? eatenIn(k, i) : null;
+    for (const d of ds) { const [x, y] = pos(d); if (L === 'deaths') { g.strokeStyle = CAUSE[d.cause]; g.lineWidth = 2.5; g.setLineDash([5, 4]); disc(x, y, 23); g.stroke(); g.setLineDash([]); } creature(SP.pip, x, y, d.h, kOf(SP.pip), L === 'deaths' ? 1 : 0.8, true); }
+    const here = CRE.filter((c) => c.b === k && c.p === i).sort((a, c) => (SP[a.sp].mine ? 1 : 0) - (SP[c.sp].mine ? 1 : 0)), named = {};
+    for (const c of here) { const sp = SP[c.sp], [x, y, sx, sy] = pos(c), h = Math.atan2(c.dv * sy, c.du * sx);
+      const alpha = sp.mine || L === 'others' ? 1 : L === 'food' ? (f && f.by.includes(c.sp) ? 1 : 0.45) : L === 'deaths' ? (ds.some((d) => d.by === c.sp) ? 1 : 0.45) : 0.72;
+      if (sp.mine && t - st.flash < 1700) { const a = ((t - st.flash) % 850) / 850; g.strokeStyle = MINE; g.globalAlpha = 1 - a; g.lineWidth = 2; disc(x, y, 12 + a * 14); g.stroke(); g.globalAlpha = 1; }
+      if (c === st.sel) { g.strokeStyle = INK; g.lineWidth = 2; g.setLineDash([4, 4]); disc(x, y, sp.row.len * kOf(sp) * 0.5 + 9); g.stroke(); g.setLineDash([]); }
+      creature(sp, x, y, h, kOf(sp), alpha, false); c.x = x; c.y = y; if (L === 'others' && !sp.mine && !named[c.sp]) named[c.sp] = [x, y + sp.row.wid * kOf(sp) * 0.5 + 16]; }
+    for (const s in named) labs.push([named[s][0], named[s][1], SP[s].name, INK]);
+    if (L === 'deaths') for (const d of ds) { const [x, y] = pos(d); labs.push([x, y + 36, d.cause + (d.by ? ' by ' + SP[d.by].name : ''), CAUSE[d.cause]]); }
+    labs.sort((a, c) => a[1] - c[1]); const put = []; for (const l of labs) { l[4] = l[2].length * 7.6 + 14; let moved = true, n = 0; while (moved && n++ < 20) { moved = false; for (const o of put) if (Math.abs(o[1] - l[1]) < 24 && Math.abs(o[0] - l[0]) < (o[4] + l[4]) / 2) { l[1] = o[1] + 24; moved = true; } } put.push(l); label(l[0], l[1], l[2], l[3]); }
+  }
+  function draw(t) { g.setTransform(DPR, 0, 0, DPR, 0, 0); g.globalAlpha = 1; g.fillStyle = PAPER; g.fillRect(0, 0, W, H); const a = Math.min(1, (t - st.t0) / 260), e = 1 - Math.pow(1 - a, 3), s = STILL ? 1 : st.dir > 0 ? 0.82 + 0.18 * e : st.dir < 0 ? 1.18 - 0.18 * e : 1;
+    g.save(); g.translate(W / 2, H / 2); g.scale(s, s); g.translate(-W / 2, -H / 2); [drawBasin, drawBiome, drawPlace][st.level](t); g.restore(); }
+
+  // ---------- the words: labels and notes on the map, the slip under it ----------
+  function lensLine(b, p) { const L = st.lens;
+    if (L === 'mine') { const n = count('pip', b, p); return n ? `<i class="dot"></i>${n} of yours` : ''; }
+    if (L === 'food') { if (p == null) return pc(foodOf(b).share) + ' eaten'; const f = eatenIn(b, p); return f ? `${FOOD[f.food][0]} · ${pw(f.share)}` : 'No food'; }
+    if (L === 'deaths') { const n = deathsIn(b, p).length; return n ? n + ' died' : ''; }
+    return others(b, p).map((o) => face(o.k, 18) + o.n).join('&nbsp;'); }
+  function layout() { const T = $('tags'); let html = '';
+    const tag = (x, y, name, line, data, i) => `<button type="button" class="tag" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--r:${i % 2 ? 1 : -1}deg" ${data}><span>${name}${line ? `<small>${line}</small>` : ''}</span></button>`;
+    const pin = (x, y, o, more) => `<button type="button" class="pin" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" data-o="${o.id}" aria-pressed="${st.open === o.id}"><span>${o.words}${more ? ` <em>+${more} more</em>` : ''}</span></button>`;
+    if (st.level === 0) ORDER.forEach((k, i) => { const b = B[k], os = openings(k); html += tag(X(b.tag[0]), Y(b.tag[1]), b.name, lensLine(k, null), `data-b="${k}"`, i); if (os.length) html += pin(X(b.pin[0]), Y(b.pin[1]), os[0], os.length - 1); });
+    else if (st.level === 1) { const b = B[st.b], lay = LAY[b.patches.length]; b.patches.forEach((Q, i) => { const [cx, cy, , ry] = lay[i]; html += tag(X(cx), Y(cy - ry + 6), Q.name, lensLine(st.b, i), `data-p="${i}"`, i); });
+      for (const o of openings(st.b)) { const q = o.p != null && lay[o.p], at = !q ? BPIN[b.patches.length] : [q[0] + (q[2] > 26 ? 0 : q[0] < 50 ? -0.3 : 0.3) * q[2], q[1] + q[3] - 3]; html += pin(X(at[0]), Y(at[1]), o, 0); } }
+    T.innerHTML = html;
+    for (const el of T.children) { const w = el.offsetWidth / 2 + 3, hh = el.offsetHeight / 2 + 2; el.style.left = Math.max(w, Math.min(W - w, parseFloat(el.style.left))) + 'px'; el.style.top = Math.max(hh, Math.min(H - hh, parseFloat(el.style.top))) + 'px'; } }
+  function tally(ds) { const by = {}; for (const d of ds) (by[d.cause] = by[d.cause] || []).push(d);
+    return Object.keys(CAUSE).filter((c) => by[c]).map((c) => { let s = `<span class="cause"><i class="${c}">✕</i> ${c} ${by[c].length}</span>`; if (c === 'hunted') { const h = {}; by[c].forEach((d) => (h[d.by] = (h[d.by] || 0) + 1)); const hk = Object.keys(h); s += ' (' + (hk.length < 2 ? 'by ' + SP[hk[0]].name : hk.map((k) => `${h[k]} by ${SP[k].name}`).join(', ')) + ')'; } return s; }).join(' · '); }
+  function slipHTML() {
+    const L = st.lens, lv = st.level, k = st.b, i = lv === 2 ? st.p : null, b = k && B[k], N = total('pip'), me = SP.pip.name;
+    const Hd = (s) => `<b class="h">${s}</b>`, T = (s) => `<p>${s}</p>`, msg = st.msg ? `<p class="msg">${st.msg}</p>` : '';
+    if (st.sel) { const s = st.sel.sp, sp = SP[s]; return Hd(`${face(s, 22)} ${sp.name} · ${sp.mine ? 'yours' : sp.owner + '’s'}`) + T(sp.hunts ? `It hunts ${list(sp.hunts.map((x) => SP[x].name))}.` : `It eats ${list(sp.eats.map((x) => FOOD[x][0].toLowerCase()))}.`) + T(`${count(s, k, i)} here, ${count(s, k)} ${b.prep} ${b.the}, ${total(s)} in the whole basin.`); }
+    if (L === 'mine') {
+      if (lv === 0) { const rows = ORDER.filter((x) => count('pip', x)).sort((a, c) => count('pip', c) - count('pip', a)); return Hd(`${N} ${me} alive`) + T(rows.map((x) => `${B[x].name} ${count('pip', x)}`).join(' · ') + `. None in the other ${NUM[8 - rows.length]}.`) + T('<i class="dot"></i>The dot is sized by their living weight.'); }
+      const n = count('pip', k, i);
+      if (lv === 1) { if (!n) { const top = bestBiome(); return Hd(`None of yours live ${b.prep} ${b.the}`) + T(`Most of yours are ${B[top].prep} ${B[top].the}: ${count('pip', top)} of ${N}.`); }
+        return Hd(`${n} of your ${N} live ${b.prep} ${b.the}`) + T(b.patches.map((Q, j) => [Q.name, count('pip', k, j)]).filter((x) => x[1]).sort((a, c) => c[1] - a[1]).map((x) => `${x[0]} ${x[1]}`).join(' · ') + '.') + T('<i class="dot"></i>Yours are the larger dots with a pale rim.'); }
+      const o = others(k, i); return msg + Hd(n ? `${n} of yours here` : 'None of yours here') + T(o.length ? (n ? 'With them: ' : 'Here: ') + list(o.map((x) => `${x.n} ${SP[x.k].name}`)) + '.' : n ? 'Nobody else is here.' : 'Nobody is here at all.') + (n ? T(`${count('pip', k)} ${b.prep} ${b.the} in all.`) : '');
+    }
+    if (L === 'food') {
+      if (lv === 0) { const rows = ORDER.map((x) => [x, foodOf(x).share]).sort((a, c) => c[1] - a[1]); return Hd('What grows, and how much is eaten') + T(`Most eaten: ${B[rows[0][0]].name}, ${pc(rows[0][1])}. Least: ${B[rows[7][0]].name}, ${pc(rows[7][1])}.`) + T('Circle: how much grows. Dark slice: how much is eaten.'); }
+      if (lv === 1) { const fs = b.patches.map((Q, j) => eatenIn(k, j)).filter(Boolean), nm = (f) => FOOD[f.food][0].toLowerCase(), uq = (a) => [...new Set(a)], un = uq(fs.filter((f) => f.share <= 0.1).map(nm)), out = fs.filter((f) => f.share >= 0.995).map((f) => `${nm(f)} in the ${b.patches[f.p].name.toLowerCase()}`);
+        return Hd(`${pc(foodOf(k).share)} of what grows ${b.prep} ${b.the} is eaten`) + T('Growing: ' + list(uq(fs.map(nm))) + '.') + T((un.length ? `Not eaten: ${list(un)}. ` : '') + (out.length ? `All eaten: ${list(out)}.` : '')); }
+      const f = eatenIn(k, i); if (!f) return msg + Hd('No food grows here') + T('Animals here are resting, hiding or passing through.');
+      return msg + Hd(`${FOOD[f.food][0]} ${FOOD[f.food][3] ? 'grow' : 'grows'} here: ${pw(f.share)}`) + T(f.by.length ? `Eaten by ${list(f.by.map((x) => SP[x].name))}.` + (f.share >= 0.995 ? ' There is none left over.' : '') : 'Nothing here eats it.') + T('Whole: still there. Dashed ring: eaten.');
+    }
+    if (L === 'deaths') { const ds = deathsIn(k, i), n = ds.length, where = lv ? ' here' : '';
+      if (!n) return msg + Hd(`None of yours died${where} since yesterday`) + T(count('pip', k, i) ? 'Yours here all lived through the day.' : 'None of yours live here.');
+      let extra = ''; if (lv === 0) { const top = ORDER.slice().sort((a, c) => deathsIn(c).length - deathsIn(a).length)[0]; extra = T(`Most ${B[top].prep} ${B[top].the}: ${deathsIn(top).length}.`); }
+      return msg + Hd(`${n} of yours died${where} since yesterday`) + T(tally(ds)) + extra; }
+    const o = lv === 0 ? Object.keys(SP).filter((x) => !SP[x].mine).map((x) => ({ k: x, n: total(x) })).sort((a, c) => c.n - a.n) : others(k, i);
+    const faces = `<p class="faces">${o.map((x) => `<span>${face(x.k, 20)}${SP[x.k].name} ${x.n}</span>`).join('')}</p>`;
+    if (lv === 0) return Hd(`${cap(NUM[o.length])} other species share the basin`) + faces;
+    const hs = hunters(k, i); return msg + Hd(o.length ? `${cap(NUM[o.length])} other species here` : 'Nobody else is here') + (o.length ? faces + T(hs.length ? `${list(hs.map((x) => SP[x].name))} ${hs.length > 1 ? 'hunt' : 'hunts'} here.` : 'None of them is a hunter.') : '');
+  }
+  // a note says what kind of animal would have room, and what is hard about the place; it does not say what to build
+  function noteHTML(o) { const b = B[o.b]; let t;
+    if (o.kind === 'hunt') { const prey = Object.keys(SP).filter((k) => !SP[k].hunts && count(k, o.b)), n = prey.reduce((s, k) => s + count(k, o.b), 0); t = `Nothing hunts the ${n} animals living ${b.prep} ${b.the} (${prey.map((k) => `${count(k, o.b)} ${SP[k].name}`).join(', ')}). A hunter would find prey and no rival. ${b.hard}`; }
+    else { const Q = b.patches[o.p], F = FOOD[Q.food], it = F[3] ? 'them' : 'it'; t = `${F[0]} ${F[3] ? 'grow' : 'grows'} ${Q.at || 'in the ' + Q.name.toLowerCase()} and nothing eats ${it}. ${F[1]} would have ${it} all to itself.` + (SP.pip.eats.includes(Q.food) && !count('pip', o.b) ? ` Your ${SP.pip.name} eat ${F[0].toLowerCase()}, and none of them live here.` : '') + ' ' + b.hard; }
+    const closer = st.level === 0 ? `<button type="button" class="closer">Go into ${b.the}</button>` : o.p != null ? `<button type="button" class="closer">Go into the ${b.patches[o.p].name.toLowerCase()}</button>` : '';
+    return `<button type="button" class="x" aria-label="Close note">×</button><b class="h">${o.words}</b><p>${t}</p>${closer}`; }
+  function render() {
+    const b = st.b && B[st.b], parts = ['Basin']; if (st.level > 0) parts.push(b.name); if (st.level > 1) parts.push(b.patches[st.p].name);
+    $('crumb').innerHTML = (parts.length > 1 ? `<span>${parts.slice(0, -1).join(' › ')} › </span>` : '') + parts[parts.length - 1];
+    $('lensName').innerHTML = `Lens: <b>${LENS[st.lens].name}</b>` + (LENS[st.lens].says ? ' · ' + LENS[st.lens].says : '');
+    for (const el of document.querySelectorAll('[data-lens]')) el.setAttribute('aria-pressed', String(el.dataset.lens === st.lens));
+    const back = $('back'); back.disabled = st.level === 0; back.textContent = st.level === 0 ? 'The whole basin' : st.level === 1 ? '‹ Out to the basin' : '‹ Out to ' + b.the;
+    $('slip').innerHTML = slipHTML(); const o = st.open && findOpening(st.open), N = $('note'); N.hidden = !o; if (o) N.innerHTML = noteHTML(o);
+    layout(); dirty = true;
+  }
+
+  // ---------- moving between the levels ----------
+  function go(level, b = null, p = null) { st.dir = Math.sign(level - st.level); st.level = level; st.b = b; st.p = p; st.open = null; st.sel = null; st.msg = ''; st.t0 = performance.now();
+    for (const el of [cv, $('tags')]) { el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); } render(); }
+  const out = () => { if (st.level === 2) go(1, st.b); else if (st.level === 1) go(0); };
+  function findMine() { let best = null; for (const b in POP.pip) POP.pip[b].forEach((n, i) => { if (!best || n > best.n) best = { b, i, n }; }); go(2, best.b, best.i); st.msg = `Most of yours are here: ${best.n} of ${total('pip')}.`; st.flash = performance.now(); render(); }
+  cv.addEventListener('click', (e) => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, ux = (x - OX) / S, uy = (y - OY) / S;
+    if (st.level === 0) { for (const k of ORDER) if (inPoly(B[k].poly, ux, uy)) return go(1, k); if (st.open) { st.open = null; render(); } }
+    else if (st.level === 1) { const lay = LAY[B[st.b].patches.length]; let best = -1, bd = 1.2; lay.forEach(([cx, cy, rx, ry], i) => { const d = ((ux - cx) / rx) ** 2 + ((uy - cy) / ry) ** 2; if (d < bd) { bd = d; best = i; } }); if (best >= 0) go(2, st.b, best); else if (st.open) { st.open = null; render(); } }
+    else { let best = null, bd = 30; for (const c of CRE) if (c.b === st.b && c.p === st.p && c.x != null) { const d = Math.hypot(c.x - x, c.y - y); if (d < bd) { bd = d; best = c; } } st.sel = best; st.msg = ''; render(); } });
+  $('tags').addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; if (t.dataset.o) { st.open = st.open === t.dataset.o ? null : t.dataset.o; render(); } else if (t.dataset.b) go(1, t.dataset.b); else if (t.dataset.p) go(2, st.b, +t.dataset.p); });
+  $('note').addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; if (t.classList.contains('x')) { st.open = null; render(); } else { const o = findOpening(st.open); if (st.level === 0) go(1, o.b); else go(2, o.b, o.p); } });
+  for (const el of document.querySelectorAll('[data-lens]')) el.addEventListener('click', () => { st.lens = el.dataset.lens; st.open = null; render(); });
+  $('back').addEventListener('click', out); $('find').addEventListener('click', findMine);
+  $('aboutBtn').addEventListener('click', () => { $('notes').classList.add('open'); $('closeNotes').focus(); }); $('closeNotes').addEventListener('click', () => { $('notes').classList.remove('open'); $('aboutBtn').focus(); });
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if ($('notes').classList.contains('open')) $('closeNotes').click(); else if (st.open) { st.open = null; render(); } else out(); });
+
+  function size() { const r = cv.parentNode.getBoundingClientRect(); if (!r.width || !r.height) return; DPR = Math.min(3, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); S = Math.min(W / 100, H / 124); OX = (W - 100 * S) / 2; OY = (H - 124 * S) / 2; layout(); dirty = true; }
+  window.addEventListener('resize', size); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { layout(); dirty = true; });
+  let last = 0; function frame(t) { const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t; if (st.level > 0 && !STILL) { step(dt); dirty = true; } if (t - st.t0 < 320 || t - st.flash < 1800) dirty = true; if (dirty && W) { dirty = false; draw(t); } requestAnimationFrame(frame); }
+  render(); size(); requestAnimationFrame(frame);
+})();
+</script>
