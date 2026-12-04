@@ -1,0 +1,1933 @@
+
+=== Home  [place]
+World. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: Home. The named one in its surroundings, alive. A player reads its own name, "Reed bed". Known in the documents as the place.
+First met: The first night, with three controls and no bar. Day 2, with the bar. The first nudge on day 5. Lenses and the rest from the second week.
+  TODAY    Since yesterday: 14 hatched, 9 died  (on most days)  ->  Since yesterday  [since]
+  TODAY    The Pips are fading: about 2 more days. See where there is room  (with two days to go)  ->  Where there is room  [room]
+  SAYS     Reed bed, Marsh. Dusk, late summer.
+  SEEN     The reed bed from above. Pips feeding along the water's edge. A mark over Pip the Fourth.
+  UNDER THE LENS "mine":  12 of yours in this reed bed, most of them at the water's edge.
+  UNDER THE LENS "food":  Reed seed: nearly all eaten. Weed: half eaten. Buried food in the mud: going uneaten.
+  UNDER THE LENS "deaths":  Since yesterday, 5 of yours died in this reed bed, all at the water's edge. The day before, 2.
+  UNDER THE LENS "others":  Yips, 2, at the water's edge. Frizzles, 9, in the reeds.
+  UNDER THE LENS "room":  No room is marked in this reed bed. Out in the Marsh: seed going uneaten on the floating mats.
+  CONTROL  Since yesterday  (with two days to go)  ->  Since yesterday: with two days to go  [since#fading]
+  CONTROL  Pip the Fourth  ->  The creature card  [card]
+  CONTROL  Tend  ->  Tending  [tending]
+  CONTROL  A Pip  ->  The creature card: when the pulls are close  [card#torn]
+  CONTROL  A Yip (Ana's)  ->  The creature card: another player's creature  [card#other]
+  CONTROL  Out to the Marsh  ->  A place  [biome]
+  CONTROL  Show: mine  (after the first week)  ->  Lenses  [lenses]
+  CONTROL  How they are doing  (only under the lens "mine")  ->  How they are doing  [line]
+  CONTROL  How they died  (only under the lens "deaths")  ->  How they died  [tally]
+  CONTROL  Who eats whom  (only under the lens "others")  ->  Who eats whom  [web]
+  CONTROL  Play the last day again  ->  stays; the screen answers: The last day plays again, with the same things showing.
+  CONTROL  Nudge the Pips  ->  Nudge the Pips  [tools]
+
+=== Home: the first night  [place#night]
+World. A whole screen. No bar.
+  SEEN     The Marsh, close in, at dusk. Pip beside the rest of the eggs.
+  SAYS     The rest hatch tonight.
+  CONTROL  Pip  ->  Tending: the first hour  [tending#first]
+  CONTROL  A puzzle: the greedy one  ->  Puzzles: the first night  [puzzles#night]
+  CONTROL  My link  ->  My link and code: asked for on the first night  [comeback#asked]
+
+=== Home: day 2, when the first morning ends  [place#day2]
+World. A whole screen. Bar shown: World, Pips.
+  TODAY    Since yesterday  (only when alt is no)  ->  Since yesterday: the first morning  [since#first]
+  TODAY    Since yesterday  (only when alt is yes)  ->  Since yesterday: the first morning, shown by the living one  [since#shown]
+  SAYS     Reed bed, Marsh. Morning, late summer.
+  SEEN     The reed bed from above. Pips feeding along the water's edge. A mark over Pip the Second.
+  SAYS     That is today. They carry on without you. Each morning: what happened, and one change.
+  CONTROL  Pip the Second  ->  The creature card  [card]
+  CONTROL  Tend  ->  Tending: the first week  [tending#week]
+  CONTROL  A Yip (Ana's)  ->  The creature card: another player's creature  [card#other]
+  CONTROL  Out to the Marsh  ->  A place  [biome]
+  CONTROL  A puzzle: the greedy one  (until it is solved)  ->  Puzzles: in the first week  [puzzles#week]
+
+=== Home: days 3 and 4  [place#week]
+World. A whole screen. Bar shown: World, Pips, Friends.
+  TODAY    Since yesterday: 12 hatched, 8 died  ->  Since yesterday: day 3  [since#day3]
+  SAYS     Reed bed, Marsh. Morning, late summer.
+  SEEN     The reed bed from above. Pips feeding along the water's edge. A mark over Pip the Second.
+  CONTROL  Pip the Second  ->  The creature card  [card]
+  CONTROL  Tend  ->  Tending: the first week  [tending#week]
+  CONTROL  A Yip (Ana's)  ->  The creature card: another player's creature  [card#other]
+  CONTROL  Out to the Marsh  ->  A place  [biome]
+  CONTROL  A puzzle: the greedy one  (until it is solved)  ->  Puzzles: in the first week  [puzzles#week]
+
+=== Home: day 3, under deaths  [place#deaths]
+World. A whole screen. Bar shown: World, Pips, Friends.
+  SAYS     Reed bed, Marsh. Morning, late summer.
+  SEEN     The reed bed from above, with a mark where each of yours died.
+  SAYS     Since yesterday, 5 of yours died in this reed bed, all at the water's edge. The day before, 4.
+  CONTROL  How they died  ->  How they died: the first week  [tally#day3]
+  CONTROL  Pip the Second  ->  The creature card  [card]
+  CONTROL  Tend  ->  Tending: the first week  [tending#week]
+  CONTROL  Show: mine  ->  Home: days 3 and 4  [place#week]
+
+=== Home: day 5, the first nudge  [place#day5]
+World. A whole screen. Bar shown: World, Pips, Design, Friends.
+  TODAY    The Pips are fading: about 2 more days. See where there is room  ->  Where there is room  [room]
+  SAYS     Reed bed, Marsh. Morning, late summer.
+  SEEN     The reed bed from above. Pips feeding along the water's edge. A mark over Pip the Second.
+  CONTROL  Since yesterday  ->  Since yesterday: day 5  [since#day5]
+  CONTROL  Pip the Second  ->  The creature card  [card]
+  CONTROL  Tend  ->  Tending: the first week  [tending#week]
+  CONTROL  Out to the Marsh  ->  A place  [biome]
+  CONTROL  Nudge the Pips  ->  Nudge the Pips: the first nudge  [tools#first]
+
+=== Home: with the next design begun  [place#draft]
+World. A whole screen. Bar shown: World, Pips, Design, Friends.
+  TODAY    Since yesterday: 14 hatched, 9 died  (on most days)  ->  Since yesterday  [since]
+  TODAY    The Pips are fading: about 2 more days. See where there is room  (with two days to go)  ->  Where there is room  [room]
+  SAYS     Reed bed, Marsh. Dusk, late summer.
+  SEEN     The reed bed from above. Pips feeding along the water's edge. A mark over Pip the Fourth.
+  UNDER THE LENS "mine":  12 of yours in this reed bed, most of them at the water's edge.
+  UNDER THE LENS "food":  Reed seed: nearly all eaten. Weed: half eaten. Buried food in the mud: going uneaten.
+  UNDER THE LENS "deaths":  Since yesterday, 5 of yours died in this reed bed, all at the water's edge. The day before, 2.
+  UNDER THE LENS "others":  Yips, 2, at the water's edge. Frizzles, 9, in the reeds.
+  UNDER THE LENS "room":  No room is marked in this reed bed. Out in the Marsh: seed going uneaten on the floating mats.
+  CONTROL  Since yesterday  (with two days to go)  ->  Since yesterday: with two days to go  [since#fading]
+  CONTROL  Pip the Fourth  ->  The creature card  [card]
+  CONTROL  Tend  ->  Tending  [tending]
+  CONTROL  A Pip  ->  The creature card: when the pulls are close  [card#torn]
+  CONTROL  A Yip (Ana's)  ->  The creature card: another player's creature  [card#other]
+  CONTROL  Out to the Marsh  ->  A place  [biome]
+  CONTROL  Show: mine  (after the first week)  ->  Lenses  [lenses]
+  CONTROL  How they are doing  (only under the lens "mine")  ->  How they are doing  [line]
+  CONTROL  How they died  (only under the lens "deaths")  ->  How they died  [tally]
+  CONTROL  Who eats whom  (only under the lens "others")  ->  Who eats whom  [web]
+  CONTROL  Play the last day again  ->  stays; the screen answers: The last day plays again, with the same things showing.
+  CONTROL  Nudge the Pips  ->  Nudge the Pips  [tools]
+  ABOVE THE BAR  Next design: from the Pips, 2 changes, for the Dunes.  CONTROL  Open  ->  The body: with a place in mind  [body#place]
+
+=== Home: after a release  [place#eggs]
+World. A whole screen. Bar shown: World, Yours, Design, Friends.
+  SEEN     The Marsh, close in on a new clutch of eggs.
+  SAYS     The first will hatch within the hour.
+  SAYS     The Pips are ending: no more of their eggs will hatch, and the 19 alive now will live out their days.
+  CONTROL  Out to the basin  ->  The basin  [basin]
+  CONTROL  How they are doing  ->  How they are doing: with two living  [line#two]
+
+=== Home: after a release, with none before  [place#eggs0]
+World. A whole screen. Bar shown: World, Yours, Design, Friends.
+  SEEN     The Marsh, close in on a new clutch of eggs.
+  SAYS     The first will hatch within the hour.
+  CONTROL  Out to the basin  ->  The basin  [basin]
+  CONTROL  How they are doing  ->  How they are doing: the new ones  [line#new]
+
+=== Home: with none living  [place#none]
+World. A whole screen. Bar shown: World, Yours, Design, Friends.
+  SAYS     Reed bed, Marsh. Morning, autumn.
+  SEEN     The reed bed from above. Other people's creatures, and none of yours.
+  SAYS     None of yours are living. Release a design to begin again.
+  CONTROL  My designs  ->  The list of designs: after the end  [designs#after]
+  CONTROL  A Yip (Ana's)  ->  The creature card: another player's creature  [card#other]
+  CONTROL  Out to the Marsh  ->  A place  [biome]
+
+=== Home: the last one  [place#last]
+World. A whole screen. Bar shown: World, Pips, Design, Friends.
+  SAYS     Reed bed, Marsh. Dawn, autumn.
+  SEEN     Frost on the reeds. A Pip at the water's edge. It lies down.
+  SAYS     One Pip left.
+  CONTROL  The last Pip  ->  The end: 1, the last one  [end]
+
+=== Since yesterday  [since]
+World. A whole screen. Bar shown: World, Pips, Design, Friends. The bar does not reopen this screen.
+For: What happened while away, as the map played through that time. It is not asked for: it plays on opening after time away, and it ends on today's list, then on the way home.
+First met: The first morning, as the first night said plainly. With a score and a list from day 3.
+  HEADING  Since yesterday
+  SEEN     The Marsh, played through the night in ten seconds. The line draws itself along the bottom. It stops once, on the headline.
+  SAYS     14 hatched, 9 died.
+  SAYS     Pip the Third died at dusk, caught by a Yip at the water's edge. It lived two days and left two young. One of them is Pip the Fourth now.
+  SAYS     Total life 2,310. Second of 4 on the board.
+  SAYS     The Pips are fading: about 3 more days.
+  CONTROL  Watch Pip the Third's last moments  ->  A recorded moment  [moment]
+  CONTROL  6 of the 9 were caught while feeding  ->  How they died: from the recap  [tally#lit]
+  CONTROL  Play it again  ->  stays; the screen answers: It plays again, from yesterday at this hour.
+  TODAY'S LIST, at the end. A screen entered from a row offers "Next", with the next row's words, in place of Back:
+  ROW 1    Three changes on offer  ->  Today's changes  [change]
+  ROW 2    A puzzle: the greedy one  ->  Puzzles  [puzzles]
+  ROW 3    Sam's Glumps crossed into the Lakeland  ->  The basin  [basin]
+  LAST ROW To Pip the Fourth  ->  Tending  [tending]
+  CONTROL  To the reed bed  ->  Home  [place]
+
+=== Since yesterday: the first morning  [since#first]
+World. A whole screen. No bar. The bar does not reopen this screen.
+  HEADING  The first night
+  SEEN     The Marsh, played through the night in ten seconds. Eggs hatch along the water. It stops once, on the headline.
+  SAYS     22 hatched, 7 died.
+  SAYS     Pip did not live through the night. A Yip caught it at the water's edge. One of the others is Pip the Second now.
+  CONTROL  Watch what happened to Pip  ->  Watch it think: the first morning  [think#first]
+
+=== Since yesterday: the first morning, where Pip lived  [since#lived]
+World. A whole screen. No bar. The bar does not reopen this screen.
+  HEADING  The first night
+  SEEN     The Marsh, played through the night in ten seconds. Eggs hatch along the water. It stops once, on the headline.
+  SAYS     22 hatched, 7 died.
+  SAYS     Pip lived through the night. A Yip caught 4 of the others at the water's edge.
+  CONTROL  Watch what happened  ->  Watch it think: the first morning, where Pip lived  [think#lived]
+
+=== Since yesterday: the first morning, shown by the living one  [since#shown]
+World. A whole screen. No bar. The bar does not reopen this screen.
+  HEADING  The first night
+  SEEN     The Marsh, played through the night in ten seconds. Eggs hatch along the water. It stops once, on the headline.
+  SAYS     22 hatched, 7 died.
+  SAYS     A Yip caught Pip at the water's edge.
+  CONTROL  Watch what happened to Pip  ->  Watch it think: the first morning  [think#first]
+
+=== Since yesterday: day 3  [since#day3]
+World. A whole screen. Bar shown: World, Pips, Friends. The bar does not reopen this screen.
+  HEADING  Since yesterday
+  SEEN     The Marsh, played through the night in ten seconds. It stops once, on the headline.
+  SAYS     12 hatched, 8 died.
+  SAYS     Pip the Second lived through the night.
+  SAYS     Total life 540: the weight of every living Pip, added up hour by hour. It is your score. Fourth of 4 on the board.
+  CONTROL  Play it again  ->  stays; the screen answers: It plays again, from yesterday at this hour.
+  TODAY'S LIST, at the end. A screen entered from a row offers "Next", with the next row's words, in place of Back:
+  ROW 1    Ana's Yips caught 6 of yours  ->  How they died: the first week  [tally#day3]
+  ROW 2    Three changes on offer  ->  Today's changes  [change]
+  LAST ROW To Pip the Second  ->  Tending: the first week  [tending#week]
+  CONTROL  To the reed bed  ->  Home: days 3 and 4  [place#week]
+
+=== Since yesterday: day 4  [since#day4]
+World. A whole screen. Bar shown: World, Pips, Friends. The bar does not reopen this screen.
+  HEADING  Since yesterday
+  SEEN     The Marsh, played through the night in ten seconds. It stops once, on the headline.
+  SAYS     11 hatched, 9 died.
+  SAYS     Pip the Second lived through the night.
+  SAYS     Total life 1,020. Fourth of 4 on the board.
+  CONTROL  Play it again  ->  stays; the screen answers: It plays again, from yesterday at this hour.
+  TODAY'S LIST, at the end. A screen entered from a row offers "Next", with the next row's words, in place of Back:
+  ROW 1    One of your instincts never pulls hardest  ->  Which instincts they use: day 4  [used#day4]
+  ROW 2    Three changes on offer  ->  Today's changes  [change]
+  ROW 3    A puzzle: the one in the dark  ->  Puzzles: day 4  [puzzles#day4]
+  LAST ROW To Pip the Second  ->  Tending: the first week  [tending#week]
+  CONTROL  To the reed bed  ->  Home: days 3 and 4  [place#week]
+
+=== Since yesterday: day 5  [since#day5]
+World. A whole screen. Bar shown: World, Pips, Design, Friends. The bar does not reopen this screen.
+  HEADING  Since yesterday
+  SEEN     The Marsh, played through the night in ten seconds. It stops once, on the headline.
+  SAYS     9 hatched, 12 died.
+  SAYS     Pip the Second lived through the night.
+  SAYS     Total life 1,480. Third of 4 on the board.
+  CONTROL  Play it again  ->  stays; the screen answers: It plays again, from yesterday at this hour.
+  TODAY'S LIST, at the end. A screen entered from a row offers "Next", with the next row's words, in place of Back:
+  ROW 1    The Pips are fading: about 2 more days. Design is open: begin what comes after them  ->  Where there is room  [room]
+  ROW 2    Three changes on offer  ->  Today's changes  [change]
+  LAST ROW To Pip the Second  ->  Tending: the first week  [tending#week]
+  CONTROL  To the reed bed  ->  Home: day 5, the first nudge  [place#day5]
+
+=== Since yesterday: with two days to go  [since#fading]
+World. A whole screen. Bar shown: World, Pips, Design, Friends. The bar does not reopen this screen.
+  HEADING  Since yesterday
+  SEEN     The Marsh, played through the night in ten seconds. The line falls along the bottom. It stops once, on the headline.
+  SAYS     6 hatched, 14 died.
+  SAYS     Pip the Third died at dusk, caught by a Yip at the water's edge. It lived two days and left two young. One of them is Pip the Fourth now.
+  SAYS     Total life 2,190. Second of 4 on the board.
+  CONTROL  Watch Pip the Third's last moments  ->  A recorded moment  [moment]
+  CONTROL  Play it again  ->  stays; the screen answers: It plays again, from yesterday at this hour.
+  TODAY'S LIST, at the end. A screen entered from a row offers "Next", with the next row's words, in place of Back:
+  ROW 1    The Pips are fading: about 2 more days. See where there is room  ->  Where there is room  [room]
+  ROW 2    Three changes on offer  ->  Today's changes  [change]
+  ROW 3    A puzzle: the greedy one  ->  Puzzles  [puzzles]
+  ROW 4    Sam's Glumps crossed into the Lakeland  ->  The basin  [basin]
+  LAST ROW To Pip the Fourth  ->  Tending  [tending]
+  CONTROL  To the reed bed  ->  Home: with the next design begun  [place#draft]
+
+=== Since yesterday: when the species has ended  [since#ended]
+World. A whole screen. Bar shown: World, Pips, Design, Friends. The bar does not reopen this screen.
+  HEADING  Since yesterday
+  SEEN     The Marsh, played through the night. The Pips thin out. The line falls to nothing.
+  SAYS     2 hatched, 11 died.
+  SAYS     The last Pip died at dawn, of cold.
+  SAYS     Total life 2,310. Second of 4 on the board.
+  CONTROL  See its end  ->  The end: 1, the last one  [end]
+
+=== A recorded moment  [moment]
+World. A whole screen. Bar shown: World, Pips, Design, Friends. The bar does not reopen this screen.
+For: The few seconds around a headline, played back. Kept only for the day's headline and for each named one's death.
+First met: The first morning, already inside "watch it think". By itself from the next recap on.
+  HEADING  Yesterday at dusk
+  SAYS     Pip the Third was caught at the water's edge.
+  SEEN     The few seconds around it, played back: Pip the Third feeding, a Yip coming out of the reeds behind it.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Play it again  ->  stays; the screen answers: It plays again, from a little before.
+  CONTROL  Pip the Third  ->  The creature card: remains  [card#gone]
+  CONTROL  Watch it think  ->  Watch it think: on a recorded moment  [think#moment]
+  CONTROL  Go to where it happened  ->  Home  [place]
+
+=== Tending  [tending]
+World. A whole screen. Bar shown: World, Pips, Design, Friends. The bar does not reopen this screen.
+For: Time with the named one, close and front-on. It is joined to the card and to "watch it think". Nothing here changes the species' chances, and the player is told so once.
+First met: First open: the first hour ends on it. Five controls in the first week; the rest arrive one at a time.
+  SEEN     Pip the Fourth, close and front-on. It looks up at the finger.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Stroke  ->  stays; the screen answers: It flinches, then leans in.
+  CONTROL  Feed a treat  ->  stays; the screen answers: It eats the seed and looks for more.
+  CONTROL  Call it  ->  stays; the screen answers: It lifts its head, comes two steps, and goes back to the seed.
+  CONTROL  Groom  ->  stays; the screen answers: It holds still. A burr comes off its back.
+  CONTROL  How are you?  ->  stays; the screen answers: "Tired. We ran all night."
+  CONTROL  What happened?  ->  stays; the screen answers: "The third one went to the water and did not come back."
+  CONTROL  Where is the danger?  ->  stays; the screen answers: It turns to face the water's edge, and the view follows.
+  CONTROL  Come with me  ->  stays; the screen answers: It looks up, and goes back to the seed.
+  CONTROL  Keep its portrait  ->  stays; the screen answers: It looks up. Its portrait is kept with its name.
+  CONTROL  Watch it think  ->  Watch it think  [think]
+  CONTROL  Pip to Pip the Fourth  ->  Pip to Pip the Fourth  [named]
+
+=== Tending: the first hour  [tending#first]
+World. A whole screen. No bar. The bar does not reopen this screen.
+  SEEN     The egg, close in. It hatches and looks about. Pip, front-on, looking at the finger.
+  SAYS     Nothing here changes the Pips' chances. This is only the two of you.
+  CONTROL  Stroke  ->  stays; the screen answers: It flinches, then leans in.
+  CONTROL  Feed a treat  ->  stays; the screen answers: It eats the seed and looks for more.
+  CONTROL  Say hello  ->  stays; the screen answers: It turns one eye to you and makes a small sound.
+  CONTROL  Leave it for the night  (the first time)  ->  My link and code: until tomorrow  [comeback#first]
+  CONTROL  Leave it for the night  (after the first time)  ->  Home: the first night  [place#night]
+
+=== Tending: the first morning  [tending#morning]
+World. A whole screen. No bar. The bar does not reopen this screen.
+  SEEN     Pip the Second, close and front-on. It looks up at the finger.
+  CONTROL  Stroke  ->  stays; the screen answers: It flinches, then leans in.
+  CONTROL  Feed a treat  ->  stays; the screen answers: It eats the seed and looks for more.
+  CONTROL  Say hello  ->  stays; the screen answers: It turns one eye to you and makes a small sound.
+  CONTROL  Leave it to feed  ->  Home: day 2, when the first morning ends  [place#day2]
+
+=== Tending: the first morning, the living one first  [tending#living]
+World. A whole screen. No bar. The bar does not reopen this screen.
+  SEEN     Pip the Second, close and front-on. It looks up at the finger.
+  SAYS     This is Pip the Second. Pip did not come back.
+  CONTROL  Stroke  ->  stays; the screen answers: It flinches, then leans in.
+  CONTROL  What happened?  ->  Tending: the first morning, it answers  [tending#told]
+
+=== Tending: the first morning, it answers  [tending#told]
+World. A whole screen. No bar. The bar does not reopen this screen.
+  SEEN     Pip the Second turns to the water's edge, and goes still.
+  SAYS     "It went back to the plant."
+  CONTROL  Show me  ->  Since yesterday: the first morning, shown by the living one  [since#shown]
+
+=== Tending: the first week  [tending#week]
+World. A whole screen. Bar shown: World, Pips. The bar does not reopen this screen.
+  SEEN     Pip the Second, close and front-on. It looks up at the finger.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Stroke  ->  stays; the screen answers: It flinches, then leans in.
+  CONTROL  Feed a treat  ->  stays; the screen answers: It eats the seed and looks for more.
+  CONTROL  Call it  ->  stays; the screen answers: It lifts its head, comes two steps, and goes back to the seed.
+  CONTROL  How are you?  ->  stays; the screen answers: "Tired. We ran all night."
+  CONTROL  Watch it think  ->  Watch it think  [think]
+
+=== The creature card  [card]
+World. A sheet, over Home. Bar shown: World, Pips, Design, Friends.
+For: One creature: what it is doing and why. It opens short, so the creature and what it has noticed stay in sight. A Pip leads to its species.
+First met: First open, for the inviter's named creature. For the player's own, on day 2. The door to the next design, once Design is in the bar.
+  HEADING  Pip the Fourth
+  SAYS     Grown. Day 2 of 5 at most.
+  SAYS     Fleeing a hunter.
+  SAYS     Scared.
+  SAYS     Hungry.
+  SAYS     Its instincts, strongest pull first:
+  SAYS     see a bigger creature → move away
+  SAYS     see a plant → approach
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  Tend  ->  Tending  [tending]
+  CONTROL  Watch it think  ->  Watch it think  [think]
+  CONTROL  Its day and its family  ->  The creature card: pulled up  [card#up]
+  CONTROL  The Pips: how they are doing  ->  How they are doing  [line]
+  CONTROL  Take this to the next design  (once Design is in the bar)  ->  Its instincts  [editor]
+
+=== The creature card: pulled up  [card#up]
+World. A sheet, over Home. Bar shown: World, Pips, Design, Friends.
+  HEADING  Pip the Fourth
+  SAYS     Grown. Day 2 of 5 at most.
+  SAYS     Fleeing a hunter.
+  SAYS     Scared.
+  SAYS     Hungry.
+  SAYS     Its instincts, strongest pull first:
+  SAYS     see a bigger creature → move away
+  SAYS     see a plant → approach
+  SAYS     Today: fleeing 38% (most Pips, 12%), feeding 31%, wandering 22%, resting 9%.
+  SAYS     Parent: Pip the Third. Young: 2, both alive.
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  Tend  ->  Tending  [tending]
+  CONTROL  Watch it think  ->  Watch it think  [think]
+  CONTROL  Pip the Third, its parent  ->  The creature card: remains  [card#gone]
+  CONTROL  One of its young  ->  The creature card: one of its young  [card#young]
+  CONTROL  The Pips: how they are doing  ->  How they are doing  [line]
+  CONTROL  Take this to the next design  (once Design is in the bar)  ->  Its instincts  [editor]
+  CONTROL  Less  ->  The creature card  [card]
+
+=== The creature card: when the pulls are close  [card#torn]
+World. A sheet, over Home. Bar shown: World, Pips, Design, Friends.
+  HEADING  A Pip
+  SAYS     Grown. Day 3 of 5 at most.
+  SAYS     Torn between a plant and a hunter.
+  SAYS     Scared.
+  SAYS     Hungry.
+  SAYS     Its instincts, strongest pull first:
+  SAYS     see a bigger creature → move away
+  SAYS     see a plant → approach
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  Watch it think  ->  Watch it think  [think]
+  CONTROL  The Pips: how they are doing  ->  How they are doing  [line]
+  CONTROL  Take this to the next design  (once Design is in the bar)  ->  Its instincts  [editor]
+
+=== The creature card: one of its young  [card#young]
+World. A sheet, over Home. Bar shown: World, Pips, Design, Friends.
+  HEADING  A Pip
+  SAYS     Young. Day 1 of 5 at most.
+  SAYS     Approaching a plant.
+  SAYS     Calm.
+  SAYS     Hungry.
+  SAYS     Its instincts, strongest pull first:
+  SAYS     see a plant → approach
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  Watch it think  ->  Watch it think  [think]
+  CONTROL  Pip the Fourth, its parent  ->  The creature card  [card]
+  CONTROL  The Pips: how they are doing  ->  How they are doing  [line]
+  CONTROL  Take this to the next design  (once Design is in the bar)  ->  Its instincts  [editor]
+
+=== The creature card: another player's creature  [card#other]
+World. A sheet, over Home. Bar shown: World, Pips, Design, Friends.
+  HEADING  A Yip
+  SAYS     Ana's. Grown. Day 3 of 6 at most.
+  SAYS     Wandering.
+  SAYS     Calm.
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  Ana's Yips  ->  A friend's species  [friend]
+
+=== The creature card: remains  [card#gone]
+World. A sheet, over Home. Bar shown: World, Pips, Design, Friends.
+  HEADING  Pip the Third
+  SAYS     Grown. Lived 2 days.
+  SAYS     Caught by a Yip at the water's edge, yesterday at dusk.
+  SAYS     It was feeding.
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  Watch Pip the Third's last moments  ->  A recorded moment  [moment]
+
+=== The creature card: the inviter's creature, on arriving  [card#yip]
+World. A sheet, over Arrive. No bar.
+  HEADING  Yip the Sixth
+  SAYS     Grown. Day 3 of 6 at most.
+  SAYS     Hunting a Frizzle.
+  SAYS     Calm. Hungry.
+  SAYS     Ana shaped its body and taught it what to do. You will do the same for yours.
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  Now make yours  ->  Arrive: the name  [arrive#name]
+
+=== Watch it think  [think]
+World. A whole screen. Bar shown: World, Pips, Design, Friends. The bar does not reopen this screen.
+For: A creature's instincts, with what is pulling, and what the creature has noticed. The scene above, the instincts below. It leads back to the card and on to the species.
+First met: The first morning, on Pip's last moments. From tending and from the card on day 2.
+  SEEN     Above: Pip the Fourth in the reed bed. The reach of its eyes is drawn. Rings on a Yip and on a plant: it has noticed both.
+  HEADING  The Pips' instincts
+  SAYS     see a bigger creature → move away, strong. Pulling hardest.
+  SAYS     see a plant → approach. Pulling.
+  SAYS     touch a plant → bite. Not pulling.
+  SAYS     smell a plant → approach. Not pulling.
+  SAYS     Scared: on.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Pip the Fourth  ->  The creature card  [card]
+  CONTROL  The Pips: how they are doing  ->  How they are doing  [line]
+  CONTROL  Take this to the next design  (once Design is in the bar)  ->  Its instincts  [editor]
+
+=== Watch it think: on a recorded moment  [think#moment]
+World. A whole screen. Bar shown: World, Pips, Design, Friends. The bar does not reopen this screen.
+  SEEN     Above: yesterday at dusk, stopped. Pip the Third at the water's edge. A ring on a plant. No ring on the Yip: it is behind, outside the reach of its eyes.
+  HEADING  The Pips' instincts, at that moment
+  SAYS     see a plant → approach. Pulling hardest.
+  SAYS     see a bigger creature → move away, strong. Not pulling.
+  SAYS     touch a plant → bite. Not pulling.
+  SAYS     Scared: off.
+  CONTROL  Back  ->  the screen before
+  CONTROL  A moment on  ->  stays; the screen answers: The Yip comes into the reach of its eyes. "see a bigger creature → move away" begins to pull. It is too late.
+  CONTROL  Pip the Fourth  ->  The creature card  [card]
+  CONTROL  The Pips: how they are doing  ->  How they are doing  [line]
+  CONTROL  Take this to the next design  (once Design is in the bar)  ->  Its instincts  [editor]
+
+=== Watch it think: the first morning  [think#first]
+World. A whole screen. No bar. The bar does not reopen this screen.
+  SEEN     Above: last night, played to its end. Pip at the water's edge, at a plant. The Yip, out of the reeds again.
+  HEADING  Pip's instincts, at that moment
+  SAYS     see a plant → approach. Pulling hardest.
+  SAYS     see a bigger creature → move away, strong. Not pulling: the Yip had gone out of sight.
+  SAYS     touch a plant → bite. Not pulling.
+  SAYS     It moved away from the Yip. Once the Yip was out of sight, only the plant pulled, and it went straight back.
+  CONTROL  Play it again  ->  stays; the screen answers: It plays again: Pip moves away, the Yip goes into the reeds, Pip comes straight back.
+  CONTROL  What would have kept it away?  ->  Today's changes: the first morning  [change#first]
+
+=== Watch it think: the first morning, where Pip lived  [think#lived]
+World. A whole screen. No bar. The bar does not reopen this screen.
+  SEEN     Above: last night, played to its end. A Pip at the water's edge, at a plant. The Yip, out of the reeds again.
+  HEADING  Its instincts, at that moment
+  SAYS     see a plant → approach. Pulling hardest.
+  SAYS     see a bigger creature → move away, strong. Not pulling: the Yip had gone out of sight.
+  SAYS     touch a plant → bite. Not pulling.
+  SAYS     It moved away from the Yip. Once the Yip was out of sight, only the plant pulled, and it went straight back. Three more did the same.
+  CONTROL  Play it again  ->  stays; the screen answers: It plays again: the Pip moves away, the Yip goes into the reeds, the Pip comes straight back.
+  CONTROL  What would have kept them away?  ->  Today's changes: the first morning  [change#first]
+
+=== Watch it think: in the tank  [think#tank]
+World. A whole screen. No bar. The bar does not reopen this screen.
+  SEEN     Above: the tank, with the design live. The reach of its eyes is drawn. A ring on a plant.
+  HEADING  Its instincts
+  SAYS     see a plant → approach. Pulling hardest.
+  SAYS     touch a plant → bite. Not pulling.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Pause  ->  stays; the screen answers: Stopped. What is pulling stays as it is.
+  CONTROL  A moment on  ->  stays; the screen answers: One moment on. It touches the plant, and "touch a plant → bite" begins to pull.
+  CONTROL  Its instincts  ->  Its instincts  [editor]
+
+=== A place  [biome]
+World. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: One of the eight places, opened up: its parts, and who is in it. A player reads its own name, "Marsh". Known in the documents as the biome.
+First met: Day 2, on the way out from home. Its lenses arrive from the second week.
+  HEADING  Marsh
+  SAYS     31 of yours. 2 Yips hunting them. Seed going uneaten.
+  UNDER THE LENS "mine":  Reed bed, 12 of yours. Mud banks, 10. Open water, 9.
+  UNDER THE LENS "food":  Reed seed in the reed bed: nearly all eaten. Seed on the floating mats: going uneaten. Weed: half eaten. Buried food in the mud: going uneaten.
+  UNDER THE LENS "deaths":  Since yesterday, 9 of yours: 5 in the reed bed, 3 on the mud banks, 1 in open water. The day before, 5.
+  UNDER THE LENS "others":  Yips, 2 (Ana's). They caught 6 of yours since yesterday. Frizzles, 22 (Mara's). They eat the same seed.
+  UNDER THE LENS "room":  Seed going uneaten on the floating mats.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Seed going uneaten  (only under the lens "room")  ->  A place with room  [opening]
+  CONTROL  Go into the reed bed  ->  Home  [place]
+  CONTROL  Out to the basin  ->  The basin  [basin]
+  CONTROL  Show: mine  (after the first week)  ->  Lenses  [lenses]
+  CONTROL  How they are doing  (only under the lens "mine")  ->  How they are doing  [line]
+  CONTROL  How they died  (only under the lens "deaths")  ->  How they died  [tally]
+  CONTROL  Who eats whom  (only under the lens "others")  ->  Who eats whom  [web]
+  CONTROL  Play the last day again  ->  stays; the screen answers: The last day plays again, with the same things showing.
+
+=== A place: found mine  [biome#found]
+World. A whole screen. Bar shown: World, Pips, Design, Friends.
+  HEADING  Marsh
+  SAYS     31 of yours. 2 Yips hunting them. Seed going uneaten.
+  SAYS     All 31 of yours are in the Marsh, most in the reed bed.
+  UNDER THE LENS "mine":  Reed bed, 12 of yours. Mud banks, 10. Open water, 9.
+  UNDER THE LENS "food":  Reed seed in the reed bed: nearly all eaten. Seed on the floating mats: going uneaten. Weed: half eaten. Buried food in the mud: going uneaten.
+  UNDER THE LENS "deaths":  Since yesterday, 9 of yours: 5 in the reed bed, 3 on the mud banks, 1 in open water. The day before, 5.
+  UNDER THE LENS "others":  Yips, 2 (Ana's). They caught 6 of yours since yesterday. Frizzles, 22 (Mara's). They eat the same seed.
+  UNDER THE LENS "room":  Seed going uneaten on the floating mats.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Find mine again  ->  stays; the screen answers: That is all of them.
+  CONTROL  Seed going uneaten  (only under the lens "room")  ->  A place with room  [opening]
+  CONTROL  Go into the reed bed  ->  Home  [place]
+  CONTROL  Out to the basin  ->  The basin  [basin]
+  CONTROL  Show: mine  (after the first week)  ->  Lenses  [lenses]
+  CONTROL  How they are doing  (only under the lens "mine")  ->  How they are doing  [line]
+  CONTROL  How they died  (only under the lens "deaths")  ->  How they died  [tally]
+  CONTROL  Who eats whom  (only under the lens "others")  ->  Who eats whom  [web]
+  CONTROL  Play the last day again  ->  stays; the screen answers: The last day plays again, with the same things showing.
+
+=== A place: the Dunes  [biome#dunes]
+World. A whole screen. Bar shown: World, Pips, Design, Friends.
+  HEADING  Dunes
+  SAYS     None of yours. 1 other species.
+  UNDER THE LENS "mine":  None of yours here.
+  UNDER THE LENS "food":  Seeds: half eaten. Plants in the hollows: half eaten. What the sea leaves on the driftline: going uneaten.
+  UNDER THE LENS "deaths":  None of yours have died here.
+  UNDER THE LENS "others":  Glumps, 14 (Sam's). They eat seeds and the plants in the hollows. Nobody hunts here.
+  UNDER THE LENS "room":  Nobody hunts here.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Nobody hunts here  (only under the lens "room")  ->  A place with room  [opening]
+  CONTROL  Out to the basin  ->  The basin  [basin]
+  CONTROL  Show: room  (after the first week)  ->  Lenses  [lenses]
+  CONTROL  How they are doing  (only under the lens "mine")  ->  How they are doing  [line]
+  CONTROL  How they died  (only under the lens "deaths")  ->  How they died  [tally]
+  CONTROL  Who eats whom  (only under the lens "others")  ->  Who eats whom  [web]
+  CONTROL  Play the last day again  ->  stays; the screen answers: The last day plays again, with the same things showing.
+
+=== A place: the Heath  [biome#heath]
+World. A whole screen. Bar shown: World, Pips, Design, Friends.
+  HEADING  Heath
+  SAYS     None of yours. 2 other species.
+  UNDER THE LENS "mine":  None of yours here.
+  UNDER THE LENS "food":  Seeds: going uneaten. Shoots on burnt ground: nearly all eaten. Insects: half eaten.
+  UNDER THE LENS "deaths":  None of yours have died here.
+  UNDER THE LENS "others":  Mooches, 30 (nobody's). They eat shoots. Yips, 3 (Ana's). They hunt the Mooches.
+  UNDER THE LENS "room":  Seeds going uneaten.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Seeds going uneaten  (only under the lens "room")  ->  A place with room  [opening]
+  CONTROL  Out to the basin  ->  The basin  [basin]
+  CONTROL  Show: room  (after the first week)  ->  Lenses  [lenses]
+  CONTROL  How they are doing  (only under the lens "mine")  ->  How they are doing  [line]
+  CONTROL  How they died  (only under the lens "deaths")  ->  How they died  [tally]
+  CONTROL  Who eats whom  (only under the lens "others")  ->  Who eats whom  [web]
+  CONTROL  Play the last day again  ->  stays; the screen answers: The last day plays again, with the same things showing.
+
+=== The basin  [basin]
+World. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: The whole of it: eight places along the river. A history entry opens it as it was on that day.
+First met: First open, with three places that answer legs or fins, each saying who hunts there. Whole on day 2.
+  HEADING  The basin
+  SEEN     Eight places along the river, from the Highlands down to the sea.
+  UNDER THE LENS "mine":  All 31 of yours are in the Marsh.
+  UNDER THE LENS "food":  Marsh: seed going uneaten. Heath: seeds going uneaten. Dunes: the driftline going uneaten. Grassland: grass nearly all eaten.
+  UNDER THE LENS "deaths":  Since yesterday, 9 of yours died, all in the Marsh. The day before, 5.
+  UNDER THE LENS "others":  Marsh: Frizzles, Yips. Dunes: Glumps; nobody hunts. Heath: Mooches, Yips. Lakeland: Glumps, Mooches.
+  UNDER THE LENS "room":  A mark on each place that has room. Dunes: nobody hunts. Heath: seeds going uneaten. Marsh: seed going uneaten.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Marsh: 31 of yours  ->  A place  [biome]
+  CONTROL  Dunes  ->  A place: the Dunes  [biome#dunes]
+  CONTROL  Heath  ->  A place: the Heath  [biome#heath]
+  CONTROL  Find mine  ->  A place: found mine  [biome#found]
+  CONTROL  Show: mine  (after the first week)  ->  Lenses  [lenses]
+  CONTROL  How they are doing  (only under the lens "mine")  ->  How they are doing  [line]
+  CONTROL  How they died  (only under the lens "deaths")  ->  How they died  [tally]
+  CONTROL  Who eats whom  (only under the lens "others")  ->  Who eats whom  [web]
+  CONTROL  Play the last day again  ->  stays; the screen answers: The last day plays again, with the same things showing.
+
+=== The basin: the first hour  [basin#first]
+World. A whole screen. No bar.
+  SEEN     The basin from above: eight places along one river. Three are marked.
+  CALLOUT  This is the basin: eight places along one river, where your friends' creatures live. Three have food and room for yours.
+  CONTROL  Marsh. The best cover, for hiding and for nests. Nothing can see far. Ana's Yips hunt here  ->  Release, or keep it: the first hour, the eggs  [release#first]
+  CONTROL  Grassland. The most food, and open ground. Hard winters. Nobody hunts here  (after legs)  ->  Release, or keep it: the first hour, the eggs  [release#first]
+  CONTROL  Heath. Seeds, and few to eat them. Fire in late summer. Ana's Yips hunt here too  (after legs)  ->  Release, or keep it: the first hour, the eggs  [release#first]
+  CONTROL  Lakeland. Water to escape into. Each pond is small. Nobody hunts here  (after fins)  ->  Release, or keep it: the first hour, the eggs  [release#first]
+  CONTROL  Tidal flats. Food left by every tide. The water comes and goes. Nobody hunts here  (after fins)  ->  Release, or keep it: the first hour, the eggs  [release#first]
+
+=== The basin: the first hour, need first: legs or fins  [basin#need]
+World. A whole screen. No bar.
+  SEEN     The basin from above: eight places along one river. Land and water are both in sight.
+  CALLOUT  This is the basin: eight places along one river, where your friends' creatures live. Land and water are both in sight. Legs, or fins?
+  CONTROL  Legs: for the land  ->  The basin: the first hour  [basin#first]
+  CONTROL  Fins: for the water  ->  The basin: the first hour  [basin#first]
+
+=== The basin: as it was on a day  [basin#then]
+World. A whole screen. Bar shown: World, Pips, Design, Friends.
+  HEADING  The basin, as it was
+  SAYS     To the end of the second winter, when the age of the Lollops ended.
+  SEEN     The eight places as they stood that day. It plays forward from then to now.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Play it again  ->  stays; the screen answers: It plays again, from that day.
+  CONTROL  Back to today  ->  The basin  [basin]
+
+=== A place with room  [opening]
+World. A sheet, over A place: the Dunes. Bar shown: World, Pips, Design, Friends.
+For: Room for something new, said plainly with its evidence. It is seen under the lens "Room". Known in the documents as an opening.
+First met: Day 5, with Design, the lens "Room" and where there is room.
+  HEADING  Nobody hunts in the Dunes
+  SAYS     A hunter that can cross sand would have the Glumps to itself.
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  Design for the Dunes  ->  The body: with a place in mind  [body#place]
+
+=== Lenses  [lenses]
+World. A sheet, over A place. Bar shown: World, Pips, Design, Friends.
+For: The same map seen another way. One tap on "Show" opens this list. A player is never told the word "lens".
+First met: Deaths on day 3, by landing on it from "How they died". The others from the second week, one at a time, as each has something to show.
+  HEADING  Show
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  Mine  ->  closes the sheet
+  CONTROL  Food  ->  closes the sheet
+  CONTROL  Deaths  ->  closes the sheet
+  CONTROL  Others  ->  closes the sheet
+  CONTROL  Room  ->  closes the sheet
+
+=== Nudge the Pips  [tools]
+World. A sheet, over Home. Bar shown: World, Pips, Design, Friends.
+For: The few things a player can do to the living species. Known in the documents as the keeper's tools.
+First met: Day 5, with one nudge. The stronger nudges come later, each with a kit and its puzzle.
+  HEADING  Nudge the Pips
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  Drop a scent  ->  stays; the screen answers: Tap the ground to drop it. The Pips that smell it turn toward it.
+  CONTROL  Call them  ->  stays; the screen answers: The Pips that hear it lift their heads. Some come.
+  CONTROL  Stir a mood  ->  stays; the screen answers: "Scared" rises in the Pips nearby, and fades as it would by itself.
+  CONTROL  Hold to gather them  ->  stays; the screen answers: While your finger is down, they come to it if their instincts allow. Tap once and they gather for a short while.
+
+=== Nudge the Pips: the first nudge  [tools#first]
+World. A sheet, over Home: day 5, the first nudge. Bar shown: World, Pips, Design, Friends.
+  HEADING  Nudge the Pips
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  Hold to gather them  ->  stays; the screen answers: While your finger is down, they come to it if their instincts allow. Tap once and they gather for a short while.
+
+=== How they are doing  [line]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: The species at a glance: how much of it is alive over time. Total life, the score, is what that adds up to. It is the second place's root, and has a state for none living and for two living. Known in the documents as the line.
+First met: Day 2, with its pins, "How they died" and the names. The rest of the instruments a day at a time.
+  TODAY    Three changes on offer  (until one is picked)  ->  Today's changes  [change]
+  TODAY    Longer legs picked. Three more tomorrow  (once one is picked)  ->  With a change, and without  [before]
+  HEADING  How the Pips are doing
+  SAYS     31 alive; 26 yesterday.
+  SEEN     The line: how much of the species is alive, over four days, with pins on it. Yesterday's line dashed behind today's. Fading is a band rising above it.
+  SAYS     Total life: 2,310, up 470 since yesterday. Second of 4 on the board.
+  SAYS     Every species fades as it ages, and after about a week it cannot keep up. The Pips have about 3 more days.
+  CONTROL  Pin, yesterday at dusk: Pip the Third was caught  ->  A recorded moment  [moment]
+  CONTROL  Pin, this morning: 8 hatched in the reed bed  ->  Home  [place]
+  CONTROL  How they died  ->  How they died  [tally]
+  CONTROL  How they spend the day  ->  How they spend the day  [day]
+  CONTROL  Which instincts they use  ->  Which instincts they use  [used]
+  CONTROL  Who eats whom  ->  Who eats whom  [web]
+  CONTROL  Pip to Pip the Fourth  ->  Pip to Pip the Fourth  [named]
+  CONTROL  Where their food goes  ->  Where their food goes  [energy]
+  CONTROL  Compare with a friend's  ->  How they are doing: compared with a friend's  [line#over]
+
+=== How they are doing: the first week  [line#week]
+Pips. A whole screen. Bar shown: World, Pips.
+  TODAY    Three changes on offer  (until one is picked)  ->  Today's changes  [change]
+  TODAY    "Scared" picked. Three more tomorrow  (once one is picked)  ->  Today's changes: picked  [change#picked]
+  HEADING  How the Pips are doing
+  SAYS     15 alive. 22 hatched in the night, and 7 died.
+  SEEN     The line: how much of the species is alive, since the eggs, with two pins on it. Fading is a band rising above it.
+  SAYS     Every species fades as it ages, and after about a week it cannot keep up. The Pips have about 6 more days.
+  CONTROL  Pin, last night: 22 hatched in the reed bed  ->  Home: day 2, when the first morning ends  [place#day2]
+  CONTROL  Pin, last night: Pip was caught  ->  Pip to Pip the Fourth: the first week  [named#week]
+  CONTROL  How they died  ->  How they died: the first week  [tally#day3]
+  CONTROL  Pip to Pip the Second  ->  Pip to Pip the Fourth: the first week  [named#week]
+
+=== How they are doing: fading, with two days to go  [line#ending]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends.
+  TODAY    The Pips are fading: about 2 more days. See where there is room  ->  Where there is room  [room]
+  HEADING  How the Pips are doing
+  SAYS     19 alive; 27 yesterday.
+  SEEN     The line, falling, with pins on it. Yesterday's line dashed behind today's. Fading is a band above it, and it has met the line.
+  SAYS     Total life: 2,190, up 180 since yesterday. Second of 4 on the board.
+  SAYS     Every species fades as it ages, and after about a week it cannot keep up. The Pips have about 2 more days.
+  CONTROL  Today's changes  ->  Today's changes  [change]
+  CONTROL  Pin, yesterday at dusk: Pip the Third was caught  ->  A recorded moment  [moment]
+  CONTROL  Pin, this morning: 8 hatched in the reed bed  ->  Home  [place]
+  CONTROL  How they died  ->  How they died  [tally]
+  CONTROL  How they spend the day  ->  How they spend the day  [day]
+  CONTROL  Which instincts they use  ->  Which instincts they use  [used]
+  CONTROL  Who eats whom  ->  Who eats whom  [web]
+  CONTROL  Pip to Pip the Fourth  ->  Pip to Pip the Fourth  [named]
+  CONTROL  Where their food goes  ->  Where their food goes  [energy]
+  CONTROL  Compare with a friend's  ->  How they are doing: compared with a friend's  [line#over]
+
+=== How they are doing: compared with a friend's  [line#over]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends.
+  HEADING  How the Pips are doing
+  SAYS     31 alive; 26 yesterday.
+  SEEN     The line: how much of the species is alive, over four days, with pins on it. Yesterday's line dashed behind today's. Fading is a band rising above it.
+  SAYS     Total life: 2,310, up 470 since yesterday. Second of 4 on the board.
+  SAYS     Every species fades as it ages, and after about a week it cannot keep up. The Pips have about 3 more days.
+  SAYS     Ana's Yips are laid over it. Their line rises each time yours falls.
+  CONTROL  Stop comparing  ->  How they are doing  [line]
+  CONTROL  Ana's Yips  ->  A friend's species  [friend]
+  CONTROL  How they died  ->  How they died  [tally]
+  CONTROL  Who eats whom  ->  Who eats whom  [web]
+
+=== How they are doing: with none living  [line#ended]
+Pips. A whole screen. Bar shown: World, Yours, Design, Friends.
+  HEADING  The Pips
+  SAYS     The Pips ended on day 6. Total life 2,310.
+  SEEN     Their line, from release to the end.
+  CONTROL  The Pips, first to last  ->  The end: 2, first to last  [end#life]
+  CONTROL  My designs  ->  The list of designs: after the end  [designs#after]
+
+=== How they are doing: with two living  [line#two]
+Pips. A whole screen. Bar shown: World, Yours, Design, Friends.
+  SAYS     Two of yours are living: the Pips, ending, 19. The new ones, eggs.
+  HEADING  How the Pips are doing
+  SAYS     19 alive; 27 yesterday.
+  SEEN     The line, falling, with pins on it.
+  SAYS     The Pips are ending: no more of their eggs will hatch, and the 19 alive now will live out their days.
+  CONTROL  Show the new ones  ->  How they are doing: the new ones  [line#new]
+  CONTROL  Today's changes, for the Pips  ->  Today's changes  [change]
+  CONTROL  How they died  ->  How they died  [tally]
+  CONTROL  Pip to Pip the Fourth  ->  Pip to Pip the Fourth  [named]
+
+=== How they are doing: the new ones  [line#new]
+Pips. A whole screen. Bar shown: World, Yours, Design, Friends.
+  HEADING  How the new ones are doing
+  SAYS     Eggs in the Dunes. The first will hatch within the hour.
+  SEEN     Their line has not begun.
+  SAYS     Changes are offered for them from tomorrow.
+  CONTROL  Show the Pips  (while the Pips are ending)  ->  How they are doing: with two living  [line#two]
+  CONTROL  See the eggs  ->  Home: after a release  [place#eggs]
+
+=== How they died  [tally]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: How they died, as counts that can be turned. A row leads to where it happened, under the deaths lens. It leads to today's changes until one is picked. Known in the documents as the tally.
+First met: Day 2, from the line. On day 3 the recap points at it. Two turns at first; the other three in the second week.
+  HEADING  How they died
+  SAYS     Since yesterday, 9. The day before, 5.
+  CONTROL  Back  ->  the screen before
+  CONTROL  6 caught. 2 of them had seen the hunter. The day before, 3  ->  Home  [place]
+  CONTROL  2 starved. The day before, 2  ->  Home  [place]
+  CONTROL  1 of cold. The day before, none  ->  Home  [place]
+  CONTROL  What killed them  ->  How they died  [tally]
+  CONTROL  What they were doing  ->  How they died: turned  [tally#turned]
+  CONTROL  Today's changes  (until one is picked)  ->  Today's changes  [change]
+  CONTROL  Which instincts they use  ->  Which instincts they use  [used]
+  CONTROL  With longer legs, and without  (only once a change has been picked)  ->  With a change, and without  [before]
+
+=== How they died: from the recap  [tally#lit]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends.
+  HEADING  How they died
+  SAYS     Since yesterday, 9. The day before, 5.
+  SEEN     The row "6 caught" is pointed at.
+  CONTROL  Back  ->  the screen before
+  CONTROL  6 caught. 2 of them had seen the hunter. The day before, 3  ->  Home  [place]
+  CONTROL  2 starved. The day before, 2  ->  Home  [place]
+  CONTROL  1 of cold. The day before, none  ->  Home  [place]
+  CONTROL  What killed them  ->  How they died  [tally]
+  CONTROL  What they were doing  ->  How they died: turned  [tally#turned]
+  CONTROL  Today's changes  (until one is picked)  ->  Today's changes  [change]
+  CONTROL  Which instincts they use  ->  Which instincts they use  [used]
+  CONTROL  With longer legs, and without  (only once a change has been picked)  ->  With a change, and without  [before]
+
+=== How they died: turned  [tally#turned]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends.
+  HEADING  How they died: what they were doing
+  SAYS     Since yesterday, 9. The day before, 5.
+  CONTROL  Back  ->  the screen before
+  CONTROL  6 while feeding. The day before, 2  ->  Home  [place]
+  CONTROL  2 while wandering. The day before, 2  ->  Home  [place]
+  CONTROL  1 while resting. The day before, 1  ->  Home  [place]
+  CONTROL  What killed them  ->  How they died  [tally]
+  CONTROL  What they were doing  ->  How they died: turned  [tally#turned]
+  CONTROL  Today's changes  (until one is picked)  ->  Today's changes  [change]
+  CONTROL  Which instincts they use  ->  Which instincts they use  [used]
+  CONTROL  With longer legs, and without  (only once a change has been picked)  ->  With a change, and without  [before]
+
+=== How they died: from the second week  [tally#later]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends.
+  HEADING  How they died
+  SAYS     Since yesterday, 9. The day before, 5.
+  CONTROL  Back  ->  the screen before
+  CONTROL  6 caught. 2 of them had seen the hunter. The day before, 3  ->  Home  [place]
+  CONTROL  2 starved. The day before, 2  ->  Home  [place]
+  CONTROL  1 of cold. The day before, none  ->  Home  [place]
+  CONTROL  Where  ->  How they died: turned  [tally#turned]
+  CONTROL  When  ->  How they died: turned  [tally#turned]
+  CONTROL  Which of them  ->  How they died: turned  [tally#turned]
+  CONTROL  What killed them  ->  How they died  [tally]
+  CONTROL  What they were doing  ->  How they died: turned  [tally#turned]
+  CONTROL  Today's changes  (until one is picked)  ->  Today's changes  [change]
+  CONTROL  Which instincts they use  ->  Which instincts they use  [used]
+  CONTROL  With longer legs, and without  (only once a change has been picked)  ->  With a change, and without  [before]
+
+=== How they died: the first week  [tally#day3]
+Pips. A whole screen. Bar shown: World, Pips, Friends.
+  HEADING  How they died
+  SAYS     Since yesterday, 8. The day before, 7.
+  SEEN     The row "6 caught" is pointed at.
+  CONTROL  Back  ->  the screen before
+  CONTROL  6 caught. The day before, 4  ->  Home: day 3, under deaths  [place#deaths]
+  CONTROL  1 starved. The day before, 2  ->  Home: day 3, under deaths  [place#deaths]
+  CONTROL  1 of cold. The day before, 1  ->  Home: day 3, under deaths  [place#deaths]
+  CONTROL  Who catches the Pips  (from day 3)  ->  Who eats whom: day 3, the first meeting  [web#day3]
+  CONTROL  Today's changes  (until one is picked)  ->  Today's changes  [change]
+  CONTROL  Which instincts they use  (from day 4)  ->  Which instincts they use: day 4  [used#day4]
+  CONTROL  Which instincts they use  (from day 4)  ->  Which instincts they use: day 4  [used#day4]
+
+=== How they spend the day  [day]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: How the species spends its time. Known in the documents as the day.
+First met: Day 4, with "Which instincts they use".
+  HEADING  How the Pips spend the day
+  SEEN     Each share drawn over yesterday's.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Feeding 41%. Yesterday 48%  ->  Which instincts they use: with the instincts behind a share  [used#lit]
+  CONTROL  Wandering 30%. Yesterday 31%  ->  Which instincts they use: with the instincts behind a share  [used#lit]
+  CONTROL  Fleeing 12%. Yesterday 6%  ->  Which instincts they use: with the instincts behind a share  [used#lit]
+  CONTROL  Resting 11%. Yesterday 10%  ->  Which instincts they use: with the instincts behind a share  [used#lit]
+  CONTROL  Courting 6%. Yesterday 5%  ->  Which instincts they use: with the instincts behind a share  [used#lit]
+
+=== Which instincts they use  [used]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: Each instinct with how much of the day it was pulling, and how much it was pulling hardest. Once Design is in the bar each is a door: it opens the draft at that instinct. Known in the documents as the page, used.
+First met: Day 4, to read. Its doors on day 5, with Design.
+  HEADING  Which instincts the Pips use
+  SAYS     Since yesterday.
+  SAYS     see a plant → approach: pulling 62% of the day, pulling hardest 44%.
+  SAYS     touch a plant → bite: pulling 9% of the day, pulling hardest 9%.
+  SAYS     see a bigger creature → move away: pulling 12% of the day, pulling hardest 11%.
+  SAYS     smell a plant → approach: never pulled hardest.
+  SAYS     Scared: on for 14% of the day. Yesterday 9%.
+  CONTROL  Back  ->  the screen before
+  CONTROL  see a plant → approach. Take this to the next design  (once Design is in the bar)  ->  Its instincts  [editor]
+  CONTROL  touch a plant → bite. Take this to the next design  (once Design is in the bar)  ->  Its instincts  [editor]
+  CONTROL  see a bigger creature → move away. Take this to the next design  (once Design is in the bar)  ->  Its instincts  [editor]
+  CONTROL  smell a plant → approach. Take this to the next design  (once Design is in the bar)  ->  Its instincts  [editor]
+  CONTROL  Take this to the next design  (once Design is in the bar)  ->  Its instincts  [editor]
+  CONTROL  Where there is room  (once Design is in the bar)  ->  Where there is room  [room]
+  CONTROL  How they spend the day  ->  How they spend the day  [day]
+
+=== Which instincts they use: with the instincts behind a share  [used#lit]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends.
+  HEADING  Which instincts the Pips use
+  SAYS     Since yesterday.
+  SAYS     see a plant → approach: pulling 62% of the day, pulling hardest 44%.
+  SAYS     touch a plant → bite: pulling 9% of the day, pulling hardest 9%.
+  SAYS     see a bigger creature → move away: pulling 12% of the day, pulling hardest 11%.
+  SAYS     smell a plant → approach: never pulled hardest.
+  SAYS     Scared: on for 14% of the day. Yesterday 9%.
+  SAYS     The instincts behind fleeing: see a bigger creature → move away.
+  CONTROL  Back  ->  the screen before
+  CONTROL  see a plant → approach. Take this to the next design  (once Design is in the bar)  ->  Its instincts  [editor]
+  CONTROL  touch a plant → bite. Take this to the next design  (once Design is in the bar)  ->  Its instincts  [editor]
+  CONTROL  see a bigger creature → move away. Take this to the next design  (once Design is in the bar)  ->  Its instincts  [editor]
+  CONTROL  smell a plant → approach. Take this to the next design  (once Design is in the bar)  ->  Its instincts  [editor]
+  CONTROL  Take this to the next design  (once Design is in the bar)  ->  Its instincts  [editor]
+  CONTROL  Where there is room  (once Design is in the bar)  ->  Where there is room  [room]
+  CONTROL  How they spend the day  ->  How they spend the day  [day]
+
+=== Which instincts they use: day 4  [used#day4]
+Pips. A whole screen. Bar shown: World, Pips, Friends.
+  HEADING  Which instincts the Pips use
+  SAYS     Since yesterday.
+  SAYS     see a plant → approach: pulling 62% of the day, pulling hardest 44%.
+  SAYS     touch a plant → bite: pulling 9% of the day, pulling hardest 9%.
+  SAYS     see a bigger creature → move away: pulling 12% of the day, pulling hardest 11%.
+  SAYS     smell a plant → approach: never pulled hardest.
+  SAYS     Scared: on for 14% of the day. Yesterday 9%.
+  SAYS     One of your instincts never pulls hardest.
+  CONTROL  Back  ->  the screen before
+  CONTROL  How they spend the day  ->  How they spend the day  [day]
+  CONTROL  A puzzle: the one in the dark  ->  Puzzles: day 4  [puzzles#day4]
+
+=== Who eats whom  [web]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: Who catches the species, what it eats, and who shares its food, each said as a relation. Known in the documents as the web.
+First met: Day 3, the first time a friend's species does something to the player's.
+  HEADING  Who catches the Pips, and what they eat
+  CONTROL  Back  ->  the screen before
+  CONTROL  Caught by: Yips, 6 since yesterday  ->  Who eats whom: another species in the middle  [web#face]
+  CONTROL  Eats: reed seed, 80% of meals. Weed, 20%  ->  A place  [biome]
+  CONTROL  Shares food with: Frizzles  ->  Who eats whom: another species in the middle  [web#face]
+
+=== Who eats whom: another species in the middle  [web#face]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends.
+  HEADING  Who catches the Yips, and what they eat
+  SAYS     Caught by: nobody.
+  SAYS     Catches: Pips, 6 since yesterday. Frizzles, 3.
+  SAYS     Shares food with: nobody.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Pips  ->  Who eats whom  [web]
+  CONTROL  See the Yips in the Marsh  (where they live in the Marsh)  ->  A place  [biome]
+  CONTROL  See the Yips in the Marsh  (where they live in the Dunes)  ->  A place: the Dunes  [biome#dunes]
+
+=== Who eats whom: day 3, the first meeting  [web#day3]
+Pips. A whole screen. Bar shown: World, Pips, Friends.
+  HEADING  Who catches the Pips, and what they eat
+  SAYS     Caught by: Yips, 6 since yesterday.
+  SAYS     Eats: reed seed, 80% of meals.
+  SAYS     Ana made the Yips. Everyone's species are on the board.
+  CONTROL  Back  ->  the screen before
+  CONTROL  The board  ->  The board: the first week  [board#week]
+
+=== Today's changes  [change]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: Three changes on offer, one a day at most. The one way to change the living species, and only those still to hatch. "Change" means only this. A word won in a puzzle is among the next day's three. Known in the documents as mutations.
+First met: The first morning, where it says its rule and which change answers the night.
+  HEADING  Today's changes
+  SAYS     One change a day for the living Pips, from three on offer. Nothing else changes them.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Longer legs  ->  Today's changes: one change  [change#one]
+  CONTROL  "Scared" lasts longer  ->  Today's changes: one change  [change#one]
+  CONTROL  Lay fewer, larger eggs  ->  Today's changes: one change  [change#one]
+  CONTROL  None today  ->  How they are doing  [line]
+
+=== Today's changes: one change  [change#one]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends.
+  HEADING  Longer legs
+  SAYS     Faster, and hungrier.
+  SAYS     Every Pip hatched from now on has it.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Try it in the tank  ->  The test tank: trying a change  [tank#change]
+  CONTROL  Pick this one  ->  Today's changes: picked  [change#picked]
+  CONTROL  See all three  ->  Today's changes  [change]
+
+=== Today's changes: picked  [change#picked]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends.
+  HEADING  Longer legs
+  SAYS     Picked. Every Pip hatched from now on has it.
+  SAYS     Three more changes are offered tomorrow.
+  CONTROL  Back  ->  the screen before
+  CONTROL  With longer legs, and without  ->  With a change, and without  [before]
+  CONTROL  How they are doing  ->  How they are doing  [line]
+
+=== Today's changes: the first morning  [change#first]
+Pips. A whole screen. No bar.
+  HEADING  Today's changes
+  SAYS     The Pips already alive cannot be rewritten. Once a day you may give those still to hatch one change, from three on offer.
+  SAYS     "Scared" would have kept Pip away last night.
+  CONTROL  "Scared". After they see a hunter they stay scared for a while, and keep away  ->  Today's changes: the first morning, picked  [change#first2]
+  CONTROL  Longer legs. Faster, and hungrier  ->  Today's changes: the first morning, picked  [change#first2]
+  CONTROL  Lay fewer, larger eggs. Fewer young, and each starts stronger  ->  Today's changes: the first morning, picked  [change#first2]
+  CONTROL  None today  (as it is)  ->  Tending: the first morning  [tending#morning]
+  CONTROL  None today  (the living one first)  ->  Home: day 2, when the first morning ends  [place#day2]
+
+=== Today's changes: the first morning, picked  [change#first2]
+Pips. A whole screen. No bar.
+  HEADING  "Scared"
+  SAYS     After they see a hunter they stay scared for a while, and keep away.
+  SAYS     Last night again, with "Scared": Pip stays in the reeds. The Yip goes by.
+  SAYS     Picked. Every Pip hatched from now on has it.
+  SAYS     Pip the Second hatched before this, and does not have it. Its young will.
+  SAYS     Three more changes are offered tomorrow.
+  CONTROL  Go to Pip the Second  (as it is)  ->  Tending: the first morning  [tending#morning]
+  CONTROL  To the reed bed  (the living one first)  ->  Home: day 2, when the first morning ends  [place#day2]
+
+=== Pip to Pip the Fourth  [named]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: The family of names, from the first named one to now. Known in the documents as the named line.
+First met: When the name first goes on to another: the first morning.
+  HEADING  Pip to Pip the Fourth
+  SAYS     Pip. Lived 1 day. Caught by a Yip.
+  SAYS     Pip the Second. Lived 2 days. Starved.
+  SAYS     Pip the Third. Lived 2 days. Caught by a Yip at the water's edge.
+  SAYS     Pip the Fourth. Day 2 of 5 at most. Alive.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Pip the Fourth: tend  ->  Tending  [tending]
+  CONTROL  Pip the Third: its last moments  ->  A recorded moment  [moment]
+
+=== Pip to Pip the Fourth: the first week  [named#week]
+Pips. A whole screen. Bar shown: World, Pips.
+  HEADING  Pip to Pip the Second
+  SAYS     Pip. Lived 1 day. Caught by a Yip.
+  SAYS     Pip the Second. Day 1 of 5 at most. Alive.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Pip the Second: tend  ->  Tending: the first week  [tending#week]
+
+=== Where their food goes  [energy]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: What came in and where it went, said in bites. Late. Known in the documents as energy.
+First met: Later, with the inside of the body, by a kit and its puzzle.
+  HEADING  Where a Pip's food goes, over a day
+  SAYS     Of every 10 bites: 4 go on moving, 3 on keeping warm, 3 on eggs.
+  SAYS     It ate a little less than yesterday.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Take this to the next design  (once Design is in the bar)  ->  The body: the inside  [body#inside]
+
+=== With a change, and without  [before]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: Any instrument split by those hatched with a change and those without. Shown only once a change has been picked. Known in the documents as before and after.
+First met: Once a first change has been picked after the first morning.
+  HEADING  With longer legs, and without
+  SAYS     How they died, since the change.
+  SAYS     With longer legs: 2 of 14 caught.
+  SAYS     Without: 6 of 17.
+  CONTROL  Back  ->  the screen before
+  CONTROL  All deaths  ->  How they died  [tally]
+
+=== The end: 1, the last one  [end]
+Pips. A whole screen. No bar. The bar and Back are shown when it is found again. The bar does not reopen this screen.
+For: A species' last screens, in order: the last one, the species first to last, what stays, what next. It is kept: it can be left part way, and found again from the list of designs and from the board. No bar while it plays the first time. Found again, each screen has Back.
+First met: First species ended.
+  SEEN     The reed bed at dawn, close in on the last Pip.
+  SAYS     The last Pip died at dawn, of cold.
+  SAYS     That was the Pips: six days, fourteen generations, six names.
+  CONTROL  The Pips, first to last  ->  The end: 2, first to last  [end#life]
+  CONTROL  Later  (the first time it plays)  ->  Home: with none living  [place#none]
+
+=== The end: 2, first to last  [end#life]
+Pips. A whole screen. No bar. The bar does not reopen this screen.
+  HEADING  The Pips, first to last
+  SAYS     6 days, 14 generations. Total life: 2,310.
+  SEEN     The line from release to the end, with a band rising above it until the two meet.
+  SAYS     The band is fading: after about a week no species can keep up.
+  SAYS     Day 1, hatched in the Marsh. Day 2, the first was caught by a Yip. Day 5, the first frost. Day 6, the last one died of cold.
+  SAYS     The names: Pip to Pip the Sixth.
+  SAYS     Second of 4 on the board. Ana's Yips: 3,100.
+  CONTROL  Share  ->  stays; the screen answers: A link with a picture is copied. For a friend it opens on this ending.
+  CONTROL  Pip to Pip the Sixth  ->  Pip to Pip the Fourth  [named]
+  CONTROL  What stays  ->  The end: 3, what stays  [end#kept]
+  CONTROL  Take this to the next design  (when found again)  ->  The body  [body]
+  CONTROL  Later  (the first time it plays)  ->  Home: with none living  [place#none]
+
+=== The end: 3, what stays  [end#kept]
+Pips. A whole screen. No bar. The bar does not reopen this screen.
+  HEADING  What stays
+  SAYS     The design, and what it earned you.
+  SAYS     New words and parts: a nose, "Scared", "only when".
+  SAYS     Your friends can now read this design, and start from it.
+  CONTROL  What next  ->  The end: 4, what next  [end#next]
+  CONTROL  Later  (the first time it plays)  ->  Home: with none living  [place#none]
+
+=== The end: 4, what next  [end#next]
+Pips. A whole screen. No bar. The bar does not reopen this screen.
+  HEADING  What next
+  SEEN     The basin as it stands, under "Room": a mark on each place that has room.
+  SAYS     Winter in two days: cold, and little food.
+  CONTROL  Release Marsh hunter  ->  Release, or keep it  [release]
+  CONTROL  Where there is room  ->  Where there is room  [room]
+  CONTROL  Later  (the first time it plays)  ->  Home: with none living  [place#none]
+
+=== The end: an earlier species, found again  [end#old]
+Pips. A whole screen. Bar shown: World, Pips, Design, Friends. The bar does not reopen this screen.
+  HEADING  The Dabblers, first to last
+  SAYS     6 days, 12 generations. Total life: 2,650.
+  SEEN     The line from release to the end.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Share  ->  stays; the screen answers: A link with a picture is copied. For a friend it opens on this ending.
+  CONTROL  Take this to the next design  ->  The body  [body]
+
+=== The list of designs  [designs]
+Design. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: Every design the player has, each leading to where it stands: alive, to "How they are doing"; not released, to release; ended, to its end. Opening a design kept earlier makes it the draft. Puzzles come first. Known in the documents as the bench.
+First met: Day 5, when Design joins the bar with the first sign of fading.
+  TODAY    A puzzle: the greedy one  ->  Puzzles  [puzzles]
+  HEADING  Your designs
+  CONTROL  Pips, alive, day 4  ->  How they are doing  [line]
+  CONTROL  Marsh hunter, not released  ->  Release, or keep it  [release]
+  CONTROL  Throw away Marsh hunter  ->  stays; the screen answers: Marsh hunter is thrown away.
+  CONTROL  Dabblers, ended after 6 days  ->  The end: an earlier species, found again  [end#old]
+  CONTROL  A new design  ->  Where there is room  [room]
+  CONTROL  Start from the Mooches (nobody's)  ->  The body  [body]
+
+=== The list of designs: day 5, when Design arrives  [designs#week]
+Design. A whole screen. Bar shown: World, Pips, Design, Friends.
+  TODAY    The Pips are fading: about 2 more days. See where there is room  ->  Where there is room  [room]
+  HEADING  Your designs
+  SAYS     Design is open: begin what comes after the Pips.
+  CONTROL  Pips, alive, day 5  ->  How they are doing: the first week  [line#week]
+  CONTROL  A new design  ->  Where there is room  [room]
+  CONTROL  Start from the Mooches (nobody's)  ->  The body  [body]
+
+=== The list of designs: on coming back from a draft  [designs#kept]
+Design. A whole screen. Bar shown: World, Pips, Design, Friends.
+  HEADING  Your designs
+  SAYS     Kept: Dunes hunter, not released.
+  CONTROL  Dunes hunter, not released  ->  Release, or keep it  [release]
+  CONTROL  Throw away Dunes hunter  ->  The list of designs: day 5, when Design arrives  [designs#week]
+  CONTROL  Pips, alive, day 5  ->  How they are doing: the first week  [line#week]
+  CONTROL  Start from the Mooches (nobody's)  ->  The body  [body]
+
+=== The list of designs: after the end  [designs#after]
+Design. A whole screen. Bar shown: World, Yours, Design, Friends.
+  TODAY    Marsh hunter is not released  ->  Release, or keep it  [release]
+  HEADING  Your designs
+  SAYS     None of yours are living. Release a design to begin again.
+  CONTROL  A puzzle: the greedy one  ->  Puzzles  [puzzles]
+  CONTROL  Pips, ended after 6 days  ->  The end: 2, first to last  [end#life]
+  CONTROL  Marsh hunter, not released  ->  Release, or keep it  [release]
+  CONTROL  Dabblers, ended after 6 days  ->  The end: an earlier species, found again  [end#old]
+  CONTROL  A new design  ->  Where there is room  [room]
+  CONTROL  Start from the Mooches (nobody's)  ->  The body  [body]
+
+=== Where there is room  [room]
+Design. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: The basin under the lens "Room", with the season ahead, before designing. Each note says its evidence.
+First met: Day 5, as the first row of that day's list.
+  HEADING  Where there is room
+  SEEN     The basin under "Room": a mark on each place that has room.
+  SAYS     Winter in two days: cold, and little food.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Nobody hunts in the Dunes  ->  The body: with a place in mind  [body#place]
+  CONTROL  Seeds going uneaten in the Heath  ->  The body: with a place in mind  [body#place]
+  CONTROL  Look over the basin  ->  The basin  [basin]
+  CONTROL  No place in mind  ->  The body  [body]
+
+=== The body  [body]
+Design. A whole screen. No bar.
+For: Shape and paint one body. The points have a unit, and each part says its price. Designing is a mode: no bar from here through release. Every screen of a draft opens by saying that the living do not change. Known in the documents as the body designer.
+First met: First open, with three choices. The whole of it and the points on day 5.
+  SAYS     A new design, from the Pips. The living Pips do not change.
+  HEADING  The next design
+  SAYS     14 of 16 points spent. 2 left.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Try it in the tank  (with no place picked)  ->  The test tank  [tank]
+  CONTROL  Try it in the tank  (with a place picked)  ->  The test tank: with what lives there  [tank#there]
+  CONTROL  Keep it for later  (the first time: it asks for a name)  ->  Call this design  [callit]
+  CONTROL  Keep it for later  (once it has a name)  ->  leaves, back where you were before it, which then says "Kept: The next design, not released."; with nothing before it, The list of designs: on coming back from a draft  [designs#kept]
+  CONTROL  Its shape  ->  stays; the screen answers: Length, width, how it narrows and size. A bigger body costs more: 2 to 5 points.
+  CONTROL  Its skin  ->  stays; the screen answers: Front, sides and back, each smooth, bristles, slime, spikes or shell. And camouflage. Smooth is free; the others, 1 to 3 points each.
+  CONTROL  Head and senses  ->  stays; the screen answers: Eyes: none, facing forward, on the sides or on stalks. A nose, ears, feelers. Each, 1 or 2 points.
+  CONTROL  How it moves  ->  stays; the screen answers: Legs, stilts, webbed feet, fins, paddles, one broad foot or wriggling. 2 to 4 points.
+  CONTROL  What it carries  ->  stays; the screen answers: A pouch, for food, seed or young. 1 point.
+  CONTROL  Its colours  ->  stays; the screen answers: Any colours. They cost nothing.
+  CONTROL  Its instincts  ->  Its instincts  [editor]
+  CONTROL  Add a second body  (once its kit is won)  ->  A second body  [forms]
+  CONTROL  How it breeds  (once its kit is won)  ->  How it breeds  [breeding]
+
+=== The body: first hour, choice 1  [body#first1]
+Design. A whole screen. No bar.
+  SEEN     A plain body, turning to show itself.
+  CALLOUT  This will be your creature. Where should its eyes look?
+  CONTROL  Facing forward: it sees far ahead and nothing beside it. Good for finding  ->  The body: first hour, choice 2  [body#first2]
+  CONTROL  On the sides: it sees all round, and not far. Hard to creep up on  ->  The body: first hour, choice 2  [body#first2]
+
+=== The body: first hour, choice 2  [body#first2]
+Design. A whole screen. No bar.
+  SEEN     The same body, with its eyes.
+  CALLOUT  Legs, or fins?
+  CONTROL  Legs: for the land  ->  The body: first hour, choice 3  [body#first3]
+  CONTROL  Fins: for the water  ->  The body: first hour, choice 3  [body#first3]
+
+=== The body: first hour, choice 3  [body#first3]
+Design. A whole screen. No bar.
+  SEEN     The same body, with its eyes and its limbs.
+  CALLOUT  Now its colours. Any you like.
+  CONTROL  Its body colour  ->  stays; the screen answers: A wheel of colours. The body takes the one under the finger.
+  CONTROL  Its markings  ->  stays; the screen answers: Spots, bands or plain, in a second colour.
+  CONTROL  Done  ->  Its instincts: first hour, the first instinct  [editor#first1]
+
+=== The body: first hour, need first: its colours  [body#need]
+Design. A whole screen. No bar.
+  SEEN     Above, in the tank: a plain body with two small eyes. It moves about, and does not feed.
+  CALLOUT  This is the test tank. Nothing counts in here. This will be your creature, and it is hungry. First its colours. Any you like.
+  CONTROL  Its body colour  ->  stays; the screen answers: A wheel of colours. The body takes the one under the finger.
+  CONTROL  Its markings  ->  stays; the screen answers: Spots, bands or plain, in a second colour.
+  CONTROL  Done  ->  Its instincts: first hour, need first: the first instinct  [editor#need1]
+
+=== The body: first hour, need first: a hunter, and its eyes  [body#needeyes]
+Design. A whole screen. No bar.
+  SEEN     Above, in the tank: it goes to the plant and eats.
+  SEEN     A Yip comes in from the side. It catches yours.
+  SEEN     Yours hatches again.
+  CALLOUT  That is a Yip, like Ana's. Yips eat creatures like yours. It never saw it. Where should its eyes look?
+  CONTROL  Facing forward: it sees far ahead and nothing beside it. Good for finding  ->  Its instincts: first hour, need first: an instinct for the hunter  [editor#need3]
+  CONTROL  On the sides: it sees all round, and not far. Hard to creep up on  ->  Its instincts: first hour, need first: an instinct for the hunter  [editor#need3]
+
+=== The body: with a place in mind  [body#place]
+Design. A whole screen. No bar.
+  SAYS     A new design, from the Pips. The living Pips do not change.
+  HEADING  The next design
+  SAYS     For the Dunes.
+  SAYS     14 of 16 points spent. 2 left.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Try it in the tank  (with no place picked)  ->  The test tank  [tank]
+  CONTROL  Try it in the tank  (with a place picked)  ->  The test tank: with what lives there  [tank#there]
+  CONTROL  Keep it for later  (the first time: it asks for a name)  ->  Call this design  [callit]
+  CONTROL  Keep it for later  (once it has a name)  ->  leaves, back where you were before it, which then says "Kept: The next design, not released."; with nothing before it, The list of designs: on coming back from a draft  [designs#kept]
+  CONTROL  Its shape  ->  stays; the screen answers: Length, width, how it narrows and size. A bigger body costs more: 2 to 5 points.
+  CONTROL  Its skin  ->  stays; the screen answers: Front, sides and back, each smooth, bristles, slime, spikes or shell. And camouflage. Smooth is free; the others, 1 to 3 points each.
+  CONTROL  Head and senses  ->  stays; the screen answers: Eyes: none, facing forward, on the sides or on stalks. A nose, ears, feelers. Each, 1 or 2 points.
+  CONTROL  How it moves  ->  stays; the screen answers: Legs, stilts, webbed feet, fins, paddles, one broad foot or wriggling. 2 to 4 points.
+  CONTROL  What it carries  ->  stays; the screen answers: A pouch, for food, seed or young. 1 point.
+  CONTROL  Its colours  ->  stays; the screen answers: Any colours. They cost nothing.
+  CONTROL  Its instincts  ->  Its instincts  [editor]
+  CONTROL  Add a second body  (once its kit is won)  ->  A second body  [forms]
+  CONTROL  How it breeds  (once its kit is won)  ->  How it breeds  [breeding]
+
+=== The body: a second body  [body#form]
+Design. A whole screen. No bar.
+  SAYS     A new design, from the Pips. The living Pips do not change.
+  HEADING  The next design: a second body
+  SAYS     It starts as a copy of the first.
+  SAYS     14 of 16 points spent. 2 left.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Try it in the tank  (with no place picked)  ->  The test tank  [tank]
+  CONTROL  Try it in the tank  (with a place picked)  ->  The test tank: with what lives there  [tank#there]
+  CONTROL  Keep it for later  (the first time: it asks for a name)  ->  Call this design  [callit]
+  CONTROL  Keep it for later  (once it has a name)  ->  leaves, back where you were before it, which then says "Kept: The next design, not released."; with nothing before it, The list of designs: on coming back from a draft  [designs#kept]
+  CONTROL  Its shape  ->  stays; the screen answers: Length, width, how it narrows and size. A bigger body costs more: 2 to 5 points.
+  CONTROL  Its skin  ->  stays; the screen answers: Front, sides and back, each smooth, bristles, slime, spikes or shell. And camouflage. Smooth is free; the others, 1 to 3 points each.
+  CONTROL  Head and senses  ->  stays; the screen answers: Eyes: none, facing forward, on the sides or on stalks. A nose, ears, feelers. Each, 1 or 2 points.
+  CONTROL  How it moves  ->  stays; the screen answers: Legs, stilts, webbed feet, fins, paddles, one broad foot or wriggling. 2 to 4 points.
+  CONTROL  What it carries  ->  stays; the screen answers: A pouch, for food, seed or young. 1 point.
+  CONTROL  Its colours  ->  stays; the screen answers: Any colours. They cost nothing.
+  CONTROL  Its instincts  ->  Its instincts  [editor]
+  CONTROL  Add a second body  (once its kit is won)  ->  A second body  [forms]
+  CONTROL  How it breeds  (once its kit is won)  ->  How it breeds  [breeding]
+
+=== The body: the inside  [body#inside]
+Design. A whole screen. No bar.
+  SAYS     A new design, from the Pips. The living Pips do not change.
+  HEADING  The next design: the inside
+  SAYS     Gut, fat, muscle, lungs, brood. What each takes, and what it gives back.
+  SAYS     14 of 16 points spent. 2 left.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Try it in the tank  (with no place picked)  ->  The test tank  [tank]
+  CONTROL  Try it in the tank  (with a place picked)  ->  The test tank: with what lives there  [tank#there]
+  CONTROL  Keep it for later  (the first time: it asks for a name)  ->  Call this design  [callit]
+  CONTROL  Keep it for later  (once it has a name)  ->  leaves, back where you were before it, which then says "Kept: The next design, not released."; with nothing before it, The list of designs: on coming back from a draft  [designs#kept]
+  CONTROL  Its shape  ->  stays; the screen answers: Length, width, how it narrows and size. A bigger body costs more: 2 to 5 points.
+  CONTROL  Its skin  ->  stays; the screen answers: Front, sides and back, each smooth, bristles, slime, spikes or shell. And camouflage. Smooth is free; the others, 1 to 3 points each.
+  CONTROL  Head and senses  ->  stays; the screen answers: Eyes: none, facing forward, on the sides or on stalks. A nose, ears, feelers. Each, 1 or 2 points.
+  CONTROL  How it moves  ->  stays; the screen answers: Legs, stilts, webbed feet, fins, paddles, one broad foot or wriggling. 2 to 4 points.
+  CONTROL  What it carries  ->  stays; the screen answers: A pouch, for food, seed or young. 1 point.
+  CONTROL  Its colours  ->  stays; the screen answers: Any colours. They cost nothing.
+  CONTROL  Its instincts  ->  Its instincts  [editor]
+  CONTROL  Add a second body  (once its kit is won)  ->  A second body  [forms]
+  CONTROL  How it breeds  (once its kit is won)  ->  How it breeds  [breeding]
+
+=== A second body  [forms]
+Design. A whole screen. No bar.
+For: A second body for a caste, a sex or a stage of life. Late. Known in the documents as forms.
+First met: Later, by a kit and its puzzle.
+  SAYS     A new design, from the Pips. The living Pips do not change.
+  HEADING  The next design
+  SAYS     One body so far, for the grown. A second can be for the young, for one sex, or for workers.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Add a second body  ->  The body: a second body  [body#form]
+  CONTROL  The grown  ->  The body  [body]
+
+=== Its instincts  [editor]
+Design. A whole screen. No bar.
+For: The instincts of a design and its moods. The tank is in sight above them while an instinct is written: always, not only in the first hour. A door from a living creature opens it at that instinct. Known in the documents as the behaviour editor.
+First met: First open, with two instincts.
+  SAYS     A new design, from the Pips. The living Pips do not change.
+  HEADING  The next design
+  SEEN     Above: the tank, with the design live in it.
+  SAYS     Its instincts
+  CONTROL  Back  ->  the screen before
+  CONTROL  see a plant → approach  ->  A slot's sheet  [slot]
+  CONTROL  touch a plant → bite  ->  A slot's sheet  [slot]
+  CONTROL  see a bigger creature → move away, strong  ->  A slot's sheet  [slot]
+  CONTROL  smell a plant → ...  ->  A slot's sheet  [slot]
+  CONTROL  Scared  ->  A mood's card  [mood]
+  CONTROL  Its body  ->  The body  [body]
+  CONTROL  Try it in the tank  (with no place picked)  ->  The test tank  [tank]
+  CONTROL  Try it in the tank  (with a place picked)  ->  The test tank: with what lives there  [tank#there]
+  CONTROL  Keep it for later  (the first time: it asks for a name)  ->  Call this design  [callit]
+  CONTROL  Keep it for later  (once it has a name)  ->  leaves, back where you were before it, which then says "Kept: The next design, not released."; with nothing before it, The list of designs: on coming back from a draft  [designs#kept]
+
+=== Its instincts: first hour, the first instinct  [editor#first1]
+Design. A whole screen. No bar.
+  SEEN     Above, in the tank: it walks right past a plant.
+  CALLOUT  This is the test tank. Nothing counts in here. It is hungry, and it walked right past a plant. Tell it what to do: see a plant → ...
+  CONTROL  see a plant → ...  ->  A slot's sheet: first hour, what to do about a plant  [slot#first1]
+
+=== Its instincts: first hour, the second instinct  [editor#first2]
+Design. A whole screen. No bar.
+  SEEN     Above, in the tank: it turns and walks to the plant. It stops against it.
+  SAYS     see a plant → approach
+  CALLOUT  Now it finds food. That is an instinct. One more: touch a plant → ...
+  CONTROL  touch a plant → ...  ->  A slot's sheet: first hour, what to do on touching it  [slot#first2]
+
+=== Its instincts: first hour, an instinct for the hunter  [editor#first3]
+Design. A whole screen. No bar.
+  SEEN     Above, in the tank: the Yip waits at the far side.
+  SAYS     see a plant → approach
+  SAYS     touch a plant → bite
+  CALLOUT  Tell it what to do about one: see a bigger creature → ...
+  CONTROL  see a bigger creature → ...  ->  A slot's sheet: first hour, what to do about a hunter  [slot#first3]
+
+=== Its instincts: first hour, strength  [editor#first4]
+Design. A whole screen. No bar.
+  SEEN     Above, in the tank: the Yip comes back. Yours turns away, then turns back to the plant. It is caught.
+  SAYS     see a plant → approach
+  SAYS     touch a plant → bite
+  SAYS     see a bigger creature → move away
+  CALLOUT  It saw the hunter, but the plant pulled just as hard. When two instincts pull, it follows the stronger. Make this one strong.
+  CONTROL  Strong  ->  The test tank: first hour, it gets away  [tank#first2]
+  CONTROL  Leave it  ->  stays; the screen answers: In the tank: it turns away, turns back, and is caught again.
+
+=== Its instincts: first hour, need first: the first instinct  [editor#need1]
+Design. A whole screen. No bar.
+  SEEN     Above, in the tank: it goes right past a plant.
+  CALLOUT  It went right past a plant. Tell it what to do: see a plant → ...
+  CONTROL  see a plant → ...  ->  A slot's sheet: need first, what to do about a plant  [slot#need1]
+
+=== Its instincts: first hour, need first: the second instinct  [editor#need2]
+Design. A whole screen. No bar.
+  SEEN     Above, in the tank: it turns and goes to the plant. It stops against it.
+  SAYS     see a plant → approach
+  CALLOUT  Now it finds food. That is an instinct. One more: touch a plant → ...
+  CONTROL  touch a plant → ...  ->  A slot's sheet: need first, what to do on touching it  [slot#need2]
+
+=== Its instincts: first hour, need first: an instinct for the hunter  [editor#need3]
+Design. A whole screen. No bar.
+  SEEN     Above, in the tank: the Yip comes in from the side again. Yours turns an eye to it, and goes on feeding.
+  SAYS     see a plant → approach
+  SAYS     touch a plant → bite
+  CALLOUT  Now it sees the Yip, and does nothing. Tell it what to do about one: see a bigger creature → ...
+  CONTROL  see a bigger creature → ...  ->  A slot's sheet: need first, what to do about a hunter  [slot#need3]
+
+=== Its instincts: first hour, need first: strength  [editor#need4]
+Design. A whole screen. No bar.
+  SEEN     Above, in the tank: the Yip comes back. Yours turns away, then turns back to the plant. It is caught.
+  SAYS     see a plant → approach
+  SAYS     touch a plant → bite
+  SAYS     see a bigger creature → move away
+  CALLOUT  It saw the hunter, but the plant pulled just as hard. When two instincts pull, it follows the stronger. Make this one strong.
+  CONTROL  Strong  ->  The test tank: first hour, need first: it gets away  [tank#need2]
+  CONTROL  Leave it  ->  stays; the screen answers: In the tank: it turns away, turns back, and is caught again.
+
+=== A slot's sheet  [slot]
+Design. A sheet, over Its instincts. No bar.
+For: Choosing a word for one slot of an instinct. Only the words this body can use and the player has.
+First met: First open, with the first instinct.
+  SAYS     Notice with
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  see  ->  closes the sheet
+  CONTROL  smell  ->  closes the sheet
+  CONTROL  touch  ->  closes the sheet
+
+=== A slot's sheet: first hour, what to do about a plant  [slot#first1]
+Design. A sheet, over Its instincts: first hour, the first instinct. No bar.
+  SAYS     see a plant →
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  approach  ->  Its instincts: first hour, the second instinct  [editor#first2]
+  CONTROL  move away  ->  stays; the screen answers: In the tank: it turns its back on the plant.
+  CONTROL  wander  ->  stays; the screen answers: In the tank: it wanders, as before.
+
+=== A slot's sheet: first hour, what to do on touching it  [slot#first2]
+Design. A sheet, over Its instincts: first hour, the second instinct. No bar.
+  SAYS     touch a plant →
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  bite  ->  The test tank: first hour, it eats and is caught  [tank#first1]
+  CONTROL  approach  ->  stays; the screen answers: In the tank: it stays against the plant and does not eat.
+  CONTROL  move away  ->  stays; the screen answers: In the tank: it reaches the plant and backs off.
+
+=== A slot's sheet: first hour, what to do about a hunter  [slot#first3]
+Design. A sheet, over Its instincts: first hour, an instinct for the hunter. No bar.
+  SAYS     see a bigger creature →
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  move away  ->  Its instincts: first hour, strength  [editor#first4]
+  CONTROL  approach  ->  stays; the screen answers: In the tank: it goes up to the Yip, and is caught.
+  CONTROL  wander  ->  stays; the screen answers: In the tank: it takes no notice, and is caught.
+
+=== A slot's sheet: need first, what to do about a plant  [slot#need1]
+Design. A sheet, over Its instincts: first hour, need first: the first instinct. No bar.
+  SAYS     see a plant →
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  approach  ->  Its instincts: first hour, need first: the second instinct  [editor#need2]
+  CONTROL  move away  ->  stays; the screen answers: In the tank: it turns its back on the plant.
+  CONTROL  wander  ->  stays; the screen answers: In the tank: it wanders, as before.
+
+=== A slot's sheet: need first, what to do on touching it  [slot#need2]
+Design. A sheet, over Its instincts: first hour, need first: the second instinct. No bar.
+  SAYS     touch a plant →
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  bite  ->  The body: first hour, need first: a hunter, and its eyes  [body#needeyes]
+  CONTROL  approach  ->  stays; the screen answers: In the tank: it stays against the plant and does not eat.
+  CONTROL  move away  ->  stays; the screen answers: In the tank: it reaches the plant and backs off.
+
+=== A slot's sheet: need first, what to do about a hunter  [slot#need3]
+Design. A sheet, over Its instincts: first hour, need first: an instinct for the hunter. No bar.
+  SAYS     see a bigger creature →
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  move away  ->  Its instincts: first hour, need first: strength  [editor#need4]
+  CONTROL  approach  ->  stays; the screen answers: In the tank: it goes up to the Yip, and is caught.
+  CONTROL  wander  ->  stays; the screen answers: In the tank: it takes no notice, and is caught.
+
+=== A mood's card  [mood]
+Design. A sheet, over Its instincts. No bar.
+For: One mood: what raises and calms it, how long it lasts, what it switches on.
+First met: After the first morning, where "Scared" is the change that answers the night: when "Scared" is first opened among the instincts.
+  HEADING  Scared
+  SAYS     Raised by: see a bigger creature.
+  SAYS     Calmed by: nothing. It fades by itself.
+  SAYS     While scared: see a plant → approach is off.
+  CONTROL  Back to its instincts  ->  closes the sheet
+  CONTROL  Lasts: a long time  ->  stays; the screen answers: A short time, a while or a long time.
+
+=== How it breeds  [breeding]
+Design. A whole screen. No bar.
+For: How the species breeds. Late. Known in the documents as species settings.
+First met: Later, by a kit and its puzzle.
+  SAYS     A new design, from the Pips. The living Pips do not change.
+  HEADING  How it breeds
+  SAYS     In pairs. Many small eggs, laid and left.
+  CONTROL  Back  ->  the screen before
+  CONTROL  In pairs  ->  stays; the screen answers: Alone, both sexes in one, in pairs, or one breeder with helpers.
+  CONTROL  Many small eggs  ->  stays; the screen answers: Many small eggs, or fewer and larger.
+  CONTROL  Laid and left  ->  stays; the screen answers: Laid and left, guarded, fed, or carried.
+  CONTROL  Back to its body  ->  The body  [body]
+
+=== The test tank  [tank]
+Design. A whole screen. No bar.
+For: The creature live, with things to drop in. Nothing counts in here: it only tries, and a change tried here is not picked. With a place picked, it opens with what lives there.
+First met: First open, where it is named.
+  SAYS     A new design, from the Pips. The living Pips do not change.
+  SEEN     The next design, live in the tank.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Drop food  ->  stays; the screen answers: It turns and goes to the seed. It eats.
+  CONTROL  Add a hunter  ->  stays; the screen answers: It sees the hunter and moves away. It gets clear.
+  CONTROL  Add 10 of its species  ->  stays; the screen answers: They spread out along the plants.
+  CONTROL  Make it night  ->  stays; the screen answers: It goes past the plant in the dark. It cannot see it.
+  CONTROL  Make it the Marsh  ->  The test tank: with what lives there  [tank#there]
+  CONTROL  Watch it think  ->  Watch it think: in the tank  [think#tank]
+  CONTROL  Its body  ->  The body  [body]
+  CONTROL  Its instincts  ->  Its instincts  [editor]
+  CONTROL  Keep it for later  (the first time: it asks for a name)  ->  Call this design  [callit]
+  CONTROL  Keep it for later  (once it has a name)  ->  leaves, back where you were before it, which then says "Kept: The next design, not released."; with nothing before it, The list of designs: on coming back from a draft  [designs#kept]
+  CONTROL  Release  ->  Release, or keep it  [release]
+
+=== The test tank: with what lives there  [tank#there]
+Design. A whole screen. No bar.
+  SAYS     A new design, from the Pips. The living Pips do not change.
+  SEEN     The next design, in the tank as the Marsh is now: its ground, its food and the creatures that live there.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Drop food  ->  stays; the screen answers: It turns and goes to the seed. It eats.
+  CONTROL  Add a hunter  ->  stays; the screen answers: It sees the hunter and moves away. It gets clear.
+  CONTROL  Add 10 of its species  ->  stays; the screen answers: They spread out along the plants.
+  CONTROL  Make it night  ->  stays; the screen answers: It goes past the plant in the dark. It cannot see it.
+  CONTROL  Watch it think  ->  Watch it think: in the tank  [think#tank]
+  CONTROL  Its body  ->  The body  [body]
+  CONTROL  Its instincts  ->  Its instincts  [editor]
+  CONTROL  Keep it for later  (the first time: it asks for a name)  ->  Call this design  [callit]
+  CONTROL  Keep it for later  (once it has a name)  ->  leaves, back where you were before it, which then says "Kept: The next design, not released."; with nothing before it, The list of designs: on coming back from a draft  [designs#kept]
+  CONTROL  Release  ->  Release, or keep it  [release]
+
+=== The test tank: trying a change  [tank#change]
+Design. A whole screen. No bar.
+  SEEN     2 Pips in the tank: one with the change, one without.
+  SAYS     Longer legs. Faster, and hungrier.
+  SAYS     Trying it here does not pick it.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Drop food  ->  stays; the screen answers: Both go to the seed. The one with the change gets there first.
+  CONTROL  Add a hunter  ->  stays; the screen answers: Both move away. The one with the change gets clear.
+  CONTROL  Back to this change  ->  Today's changes: one change  [change#one]
+  CONTROL  See all three  ->  Today's changes  [change]
+
+=== The test tank: a puzzle  [tank#puzzle]
+Design. A whole screen. No bar.
+  SAYS     A plant-eater that eats too much. Make it stop when it is full.
+  SEEN     It eats until it can hardly move. A hunter catches it.
+  SAYS     see a plant → approach
+  CONTROL  Add "only when" to the instinct  ->  The test tank: a puzzle, solved  [tank#solved]
+  CONTROL  Later  ->  leaves, back where you were before it; with nothing before it, Home  [place]
+
+=== The test tank: a puzzle, solved  [tank#solved]
+Design. A whole screen. No bar.
+  SAYS     see a plant → approach, only when hungry
+  SEEN     It eats, stops and moves off. The hunter misses it.
+  SAYS     Solved. "only when" is yours. It will be among tomorrow's three changes.
+  CONTROL  Done  ->  leaves, back where you were before it; with nothing before it, Home  [place]
+
+=== The test tank: the puzzle of day 4  [tank#puzzle2]
+Design. A whole screen. No bar.
+  SAYS     A plant-eater that goes hungry every night, because it cannot see the plants. Make it follow its nose in the dark.
+  SEEN     Night in the tank. It goes past a plant it cannot see.
+  SAYS     smell a plant → approach
+  CONTROL  Add "dark" to the instinct  ->  The test tank: the puzzle of day 4, solved  [tank#solved2]
+  CONTROL  Later  ->  leaves, back where you were before it; with nothing before it, Home: days 3 and 4  [place#week]
+
+=== The test tank: the puzzle of day 4, solved  [tank#solved2]
+Design. A whole screen. No bar.
+  SAYS     smell a plant → approach, only when dark
+  SEEN     Night in the tank. It turns to the plant, and finds it.
+  SAYS     Solved. "dark" is yours. It will be among tomorrow's three changes.
+  CONTROL  Done  ->  leaves, back where you were before it; with nothing before it, Home: days 3 and 4  [place#week]
+
+=== The test tank: first hour, it eats and is caught  [tank#first1]
+Design. A whole screen. No bar.
+  SEEN     It walks to the plant and eats.
+  SEEN     A Yip comes in. It catches yours.
+  SEEN     Yours hatches again.
+  CALLOUT  That is a Yip, like Ana's. Yips eat creatures like yours. Yours hatches again, because this is only the tank. Give it a reason to flee.
+  CONTROL  Add an instinct  ->  Its instincts: first hour, an instinct for the hunter  [editor#first3]
+
+=== The test tank: first hour, it gets away  [tank#first2]
+Design. A whole screen. No bar.
+  SEEN     The Yip comes in. Yours moves away in time, and gets clear.
+  CONTROL  Find it a place to live  ->  The basin: the first hour  [basin#first]
+
+=== The test tank: first hour, need first: it gets away  [tank#need2]
+Design. A whole screen. No bar.
+  SEEN     The Yip comes in. Yours moves away in time, and gets clear.
+  CONTROL  Find it a place  ->  The basin: the first hour, need first: legs or fins  [basin#need]
+
+=== Release, or keep it  [release]
+Design. A whole screen. No bar.
+For: Choosing where and when. A design that is not released opens here from the list of designs. With a species living, "Release" leads to a screen of its own that says what a release ends. Known in the documents as release, or hold.
+First met: First open, as the eggs and then the name.
+  SAYS     A new design, from the Pips. The living Pips do not change.
+  HEADING  The next design
+  SAYS     Release into the Marsh now, or keep it for later.
+  SAYS     Winter in two days: cold, and little food.
+  SAYS     The first to hatch carries a name, and the species is named after it. What is its name?
+  BOX      Its name
+  CONTROL  Back  ->  the screen before
+  CONTROL  Release  (while a species of yours is living)  ->  Release, or keep it: what a release ends  [release#ends]
+  CONTROL  Release now  (with none living)  ->  Home: after a release, with none before  [place#eggs0]
+  CONTROL  Keep it for later  (the first time: it asks for a name)  ->  Call this design  [callit]
+  CONTROL  Keep it for later  (once it has a name)  ->  leaves, back where you were before it, which then says "Kept: The next design, not released."; with nothing before it, The list of designs: on coming back from a draft  [designs#kept]
+  CONTROL  Choose another place  ->  Another place  [where]
+  CONTROL  Its body  ->  The body  [body]
+  CONTROL  Its instincts  ->  Its instincts  [editor]
+
+=== Release, or keep it: what a release ends  [release#ends]
+Design. A whole screen. No bar.
+  HEADING  The next design
+  SAYS     If you release this, the Pips end. No more of their eggs will hatch. The 19 alive now will live out their days.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Release, and end the Pips  ->  Home: after a release  [place#eggs]
+  CONTROL  Keep it for later  (the first time: it asks for a name)  ->  Call this design  [callit]
+  CONTROL  Keep it for later  (once it has a name)  ->  leaves, back where you were before it, which then says "Kept: The next design, not released."; with nothing before it, The list of designs: on coming back from a draft  [designs#kept]
+
+=== Release, or keep it: the first hour, the eggs  [release#first]
+Design. A whole screen. No bar.
+  SEEN     A clutch of eggs in the Marsh.
+  CALLOUT  These eggs are your species.
+  CONTROL  Release them into the Marsh  ->  Release, or keep it: the first hour, the name  [release#name]
+  CONTROL  Choose another place  ->  The basin: the first hour  [basin#first]
+
+=== Release, or keep it: the first hour, the name  [release#name]
+Design. A whole screen. No bar.
+  SEEN     The eggs in the Marsh. The first one hatches, and looks up.
+  CALLOUT  One of them at a time carries a name. It lives five days at most, and few get that far. When it dies, the name goes on to another. Name the first.
+  BOX      Its name: Pip
+  BOX      Your species: the Pips
+  CONTROL  Meet Pip  ->  Tending: the first hour  [tending#first]
+
+=== Call this design  [callit]
+Design. A sheet, over The body: with a place in mind. No bar.
+For: A name for the draft, asked the first time it is kept for later. The screen returned to then says that it is kept.
+First met: Day 5, the first time a draft is left.
+  HEADING  Call this design
+  BOX      Dunes hunter
+  CONTROL  Not yet  ->  closes the sheet
+  CONTROL  Done  ->  leaves, back where you were before it, which then says "Kept: Dunes hunter, not released."; with nothing before it, The list of designs: on coming back from a draft  [designs#kept]
+
+=== Another place  [where]
+Design. A sheet, over Release, or keep it. No bar.
+For: The places with room, as a list over release. Choosing one does not leave release.
+First met: First design session.
+  HEADING  Another place
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  The Dunes: nobody hunts  ->  closes the sheet
+  CONTROL  The Heath: seeds going uneaten  ->  closes the sheet
+  CONTROL  The Marsh: seed going uneaten  ->  closes the sheet
+
+=== Puzzles  [puzzles]
+Design. A whole screen. Bar shown: World, Pips, Design, Friends. The bar does not reopen this screen.
+For: Small puzzles in the tank, each teaching one word or body part and giving it to the player. Named by what is new. "Later" goes back where the player was, and so does "Done". A word won is among the next day's three changes.
+First met: The first night, for a player who stays. On Home through the first week, until it is solved. On Design from day 5.
+  HEADING  A puzzle: the greedy one
+  SAYS     A plant-eater that eats too much. Make it stop when it is full.
+  SAYS     3 of 12 puzzles solved. Each gives you a new word or body part.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Try it in the tank  ->  The test tank: a puzzle  [tank#puzzle]
+  CONTROL  Later  ->  back where you were
+
+=== Puzzles: the first night  [puzzles#night]
+Design. A whole screen. No bar. The bar does not reopen this screen.
+  HEADING  A puzzle: the greedy one
+  SAYS     A plant-eater that eats too much. Make it stop when it is full.
+  SAYS     Each puzzle gives you a new word or body part.
+  CONTROL  Try it in the tank  ->  The test tank: a puzzle  [tank#puzzle]
+  CONTROL  Later  ->  Home: the first night  [place#night]
+
+=== Puzzles: in the first week  [puzzles#week]
+Design. A whole screen. Bar shown: World, Pips. The bar does not reopen this screen.
+  HEADING  A puzzle: the greedy one
+  SAYS     A plant-eater that eats too much. Make it stop when it is full.
+  SAYS     Each puzzle gives you a new word or body part.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Try it in the tank  ->  The test tank: a puzzle  [tank#puzzle]
+  CONTROL  Later  ->  back where you were
+
+=== Puzzles: day 4  [puzzles#day4]
+Design. A whole screen. Bar shown: World, Pips, Friends. The bar does not reopen this screen.
+  HEADING  A puzzle: the one in the dark
+  SAYS     A plant-eater that goes hungry every night, because it cannot see the plants. Make it follow its nose in the dark.
+  SAYS     1 of 12 puzzles solved. Each gives you a new word or body part.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Try it in the tank  ->  The test tank: the puzzle of day 4  [tank#puzzle2]
+  CONTROL  Later  ->  back where you were
+
+=== The board  [board]
+Friends. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: Everyone's living species by total life, the ended kept apart, and one notable thing, which is a control. Behind the player's own name: settings, and their link. The rest is behind "More".
+First met: Day 3, when Friends joins the bar.
+  TODAY    Sam's Glumps crossed into the Lakeland  ->  The basin  [basin]
+  HEADING  The board: living now, by total life
+  CONTROL  1. Ana's Yips, 3,100  ->  A friend's species  [friend]
+  CONTROL  2. Your Pips, 2,310  ->  How they are doing  [line]
+  CONTROL  3. Sam's Glumps, 1,480  ->  A friend's species  [friend]
+  CONTROL  4. Mara's Frizzles, 990  ->  A friend's species  [friend]
+  LABEL    Ended
+  CONTROL  Jon's Glimmerfish, ended after 5 days  ->  A friend's species: an ended species  [friend#ended]
+  CONTROL  Ask a friend in  ->  Ask a friend in  [invite]
+  CONTROL  You  ->  Settings  [settings]
+  CONTROL  More  ->  More  [more]
+
+=== The board: the first week  [board#week]
+Friends. A whole screen. Bar shown: World, Pips, Friends.
+  HEADING  The board: living now, by total life
+  SAYS     4. Your Pips, 540.
+  CONTROL  1. Ana's Yips, 3,100  ->  A friend's species  [friend]
+  CONTROL  2. Sam's Glumps, 1,480  ->  A friend's species  [friend]
+  CONTROL  3. Mara's Frizzles, 990  ->  A friend's species  [friend]
+  CONTROL  Ask a friend in  ->  Ask a friend in  [invite]
+  CONTROL  You  ->  Settings  [settings]
+
+=== The board: after the Pips have ended  [board#after]
+Friends. A whole screen. Bar shown: World, Yours, Design, Friends.
+  TODAY    Sam's Glumps crossed into the Lakeland  ->  The basin  [basin]
+  HEADING  The board: living now, by total life
+  CONTROL  1. Ana's Yips, 3,480  ->  A friend's species  [friend]
+  CONTROL  2. Sam's Glumps, 1,720  ->  A friend's species  [friend]
+  CONTROL  3. Mara's Frizzles, 1,150  ->  A friend's species  [friend]
+  LABEL    Ended
+  CONTROL  Your Pips, ended after 6 days. Total life: 2,310  ->  The end: 2, first to last  [end#life]
+  CONTROL  Jon's Glimmerfish, ended after 5 days  ->  A friend's species: an ended species  [friend#ended]
+  CONTROL  Ask a friend in  ->  Ask a friend in  [invite]
+  CONTROL  You  ->  Settings  [settings]
+  CONTROL  More  ->  More  [more]
+
+=== More  [more]
+Friends. A sheet, over The board. Bar shown: World, Pips, Design, Friends.
+For: The rest of the board, behind one control: this year, all time, records and the basin's history.
+First met: The second week, from the board.
+  HEADING  More
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  This year  ->  stays; the screen answers: This year, which is about 8 days long: 1. Ana's Yips, 3,100. 2. Your Pips, 2,310. 3. Jon's Glimmerfish, 1,900.
+  CONTROL  All time  ->  stays; the screen answers: All time: 1. Mara's Fidgets, 4,420. 2. Ana's Yips, 3,100. 3. Your Dabblers, 2,650.
+  CONTROL  Records  ->  Records  [records]
+  CONTROL  The basin's history  ->  The basin's history  [history]
+
+=== A friend's species  [friend]
+Friends. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: Their creatures in the basin, how they are doing, and doors to who eats whom around them and to a comparison with the player's own.
+First met: Day 3, from the board or from one of its creatures.
+  HEADING  Ana's Yips
+  SAYS     Generation 5. 12 alive.
+  SEEN     Its line, with yours dashed behind it.
+  CONTROL  Back  ->  the screen before
+  CONTROL  See them in the Marsh  (where they live in the Marsh)  ->  A place  [biome]
+  CONTROL  See them in the Marsh  (where they live in the Dunes)  ->  A place: the Dunes  [biome#dunes]
+  CONTROL  Who eats whom  ->  Who eats whom: another species in the middle  [web#face]
+  CONTROL  Compare with mine  ->  How they are doing: compared with a friend's  [line#over]
+
+=== A friend's species: an ended species  [friend#ended]
+Friends. A whole screen. Bar shown: World, Pips, Design, Friends.
+  HEADING  Jon's Glimmerfish
+  SAYS     Ended after 5 days. 11 generations. Total life: 1,900.
+  SEEN     Its line from release to the end.
+  CONTROL  Back  ->  the screen before
+  CONTROL  Open its design  ->  An ended design  [ended]
+
+=== An ended design  [ended]
+Friends. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: The design of a species that has ended, open to read, and to start from.
+First met: First species ended.
+  HEADING  Jon's Glimmerfish
+  SEEN     Its body, as Jon shaped it: long, with fins, eyes on the sides and a tail fin.
+  SAYS     Its instincts, as Jon wrote them:
+  SAYS     see a plant → approach
+  SAYS     see a bigger creature → move away, strong
+  SAYS     see my kind → approach
+  CONTROL  Back  ->  the screen before
+  CONTROL  Try it in the tank  ->  The test tank  [tank]
+  CONTROL  Take this to the next design  (once Design is in the bar)  ->  The body  [body]
+
+=== The basin's history  [history]
+Friends. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: What has happened in this basin since it began. An entry opens the basin as it was on that day.
+First met: Days 6 and 7, with an entry about the player's own species.
+  HEADING  The basin's history
+  SEEN     Every species through time, as bands, one for each. Entries are pinned along it.
+  CONTROL  Back  ->  the screen before
+  CONTROL  The age of the Lollops ended in the second winter  ->  The basin: as it was on a day  [basin#then]
+  CONTROL  Sam's Glumps crossed into the Lakeland  ->  The basin: as it was on a day  [basin#then]
+  CONTROL  First to winter in the Highlands: Ana's Yips  ->  The basin: as it was on a day  [basin#then]
+  CONTROL  Records  ->  Records  [records]
+
+=== Records  [records]
+Friends. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: Firsts and bests, each by a plain name.
+First met: Days 6 and 7, from "More" on the board.
+  HEADING  Records
+  SAYS     Firsts are kept for good. Bests can be beaten.
+  CONTROL  Back  ->  the screen before
+  CONTROL  First to winter in the Highlands: Ana's Yips  ->  A friend's species  [friend]
+  CONTROL  Longest family of names: your Pips, 4 names  ->  Pip to Pip the Fourth  [named]
+  CONTROL  Most alive at once: Sam's Glumps, 212  ->  A friend's species  [friend]
+
+=== Ask a friend in  [invite]
+Friends. A sheet, over The board. Bar shown: World, Pips, Design, Friends.
+For: Letting a friend in. Known in the documents as invite.
+First met: Day 3, from the board.
+  HEADING  Ask a friend in
+  SAYS     Send this link. They type a name and they are in.
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  Copy the link  ->  stays; the screen answers: Copied.
+
+=== Arrive  [arrive]
+Around the edges. A whole screen. No bar.
+For: The first open, from a friend's link. It opens on the inviter's named creature in its place, then says who asked the player in, what the aim is and what the game will ask.
+First met: First open.
+  SEEN     The Marsh, close in on a reed bed. A Yip at the water's edge, with a mark over it.
+  CALLOUT  This is Yip the Sixth. Ana made it. It lives here whether she is looking or not.
+  CONTROL  Yip the Sixth  ->  The creature card: the inviter's creature, on arriving  [card#yip]
+
+=== Arrive: the name  [arrive#name]
+Around the edges. A whole screen. No bar.
+  SEEN     Yip the Sixth, still in sight.
+  SAYS     Ana asked you in. Nearly every creature here was made by one of your friends. Now you make yours.
+  SAYS     Make something that can live beside it. About ten minutes today, and a few each day after.
+  CALLOUT  What are you called?
+  BOX      Your name
+  CONTROL  Make a creature  (as it is)  ->  The body: first hour, choice 1  [body#first1]
+  CONTROL  Make a creature  (need first)  ->  The body: first hour, need first: its colours  [body#need]
+
+=== My link and code  [comeback]
+Around the edges. A sheet, over Settings. Bar shown: World, Pips, Design, Friends.
+For: Keeping a species across phones. On the first night it rises once by itself: what happens tonight, then, as a plain line, how to come back. It offers one message in the morning. Known in the documents as come back in.
+First met: The first night, once. After that, behind the player's own name on Friends.
+  SAYS     Keep this link, or this code, to come back in on another phone.
+  SAYS     Your code: tern moss 41.
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  Copy my link  ->  stays; the screen answers: Copied.
+
+=== My link and code: until tomorrow  [comeback#first]
+Around the edges. A sheet, over Home: the first night. No bar.
+  CALLOUT  The rest hatch tonight, and they live on while you are away. Not all of them will see the morning, and Pip may not. Come back tomorrow to see how they did.
+  SAYS     This phone will remember you: Ana's link brings you back. For another phone, keep your link.
+  CONTROL  Copy my link  ->  stays; the screen answers: Copied. Send it to yourself.
+  CONTROL  Tell me in the morning  ->  One notification: the first night  [notify#first]
+  CONTROL  Until tomorrow  ->  Home: the first night  [place#night]
+
+=== My link and code: asked for on the first night  [comeback#asked]
+Around the edges. A sheet, over Home: the first night. No bar.
+  SAYS     Keep this link, or this code, to come back in on another phone.
+  SAYS     Your code: tern moss 41.
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  Copy my link  ->  stays; the screen answers: Copied. Send it to yourself.
+
+=== One notification  [notify]
+Around the edges. A sheet, over Settings. Bar shown: World, Pips, Design, Friends.
+For: Offered once, on the first night's come-back sheet, where the player has just been told the eggs hatch overnight. On an iPhone it can only be offered to a player who has put the game on the Home Screen.
+First met: The first night, from "Tell me in the morning". After that, from settings.
+  SAYS     One message a day, when something has happened. You can turn it off.
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  Yes  ->  closes the sheet
+  CONTROL  No  ->  closes the sheet
+
+=== One notification: the first night  [notify#first]
+Around the edges. A sheet, over Home: the first night. No bar.
+  SAYS     One message tomorrow morning, when the night is over. After that, one a day at most. You can turn it off.
+  CONTROL  Close  ->  closes the sheet
+  CONTROL  Yes  ->  closes the sheet
+  CONTROL  Only tomorrow  ->  closes the sheet
+  CONTROL  No  ->  closes the sheet
+
+=== Settings  [settings]
+Around the edges. A whole screen. Bar shown: World, Pips, Design, Friends.
+For: The few switches, and the player's link. Behind the player's own name on Friends, not on home. In these frames the name reads "You".
+First met: Day 3, with Friends.
+  HEADING  Settings
+  CONTROL  Back  ->  the screen before
+  CONTROL  Text size: medium  ->  stays; the screen answers: Small, medium or large.
+  CONTROL  Sound: on  ->  stays; the screen answers: On or off.
+  CONTROL  Less motion: off  ->  stays; the screen answers: On or off.
+  CONTROL  Left hand: off  ->  stays; the screen answers: On or off.
+  CONTROL  Notifications: off  ->  One notification  [notify]
+  CONTROL  My link and code  ->  My link and code  [comeback]
+
+
+######## THE BAR
+It has no marks. Day 2: World, Pips. Day 3: Friends joins. Day 5: Design joins. With none living, and while two are living, its second word is "Yours".
+It reopens a place where it was left, and a second tap goes to its root. It never reopens the recap, tending, watch it think, a recorded moment, a puzzle, an end screen or a sheet.
+Once a draft is begun, one line sits above the bar in World and Pips: "Next design: from the Pips, 2 changes, for the Dunes. Open".
+
+
+######## THE WALKS
+
+=== The first hour. As it is: the body first. No bar anywhere. It ends on the first night, with the come-back sheet over it once.
+  1. Arrive: a friend's creature: Arrive  [arrive]   then "Yip the Sixth"
+  2. Its card: The creature card: the inviter's creature, on arriving  [card#yip]   then "Now make yours"
+  3. A name, and the aim: Arrive: the name  [arrive#name]   then "Make a creature"
+  4. A body, 1: The body: first hour, choice 1  [body#first1]   then "Facing forward: it sees far ahead and nothing beside it. Good for finding"
+  5. A body, 2: The body: first hour, choice 2  [body#first2]   then "Legs: for the land"
+  6. A body, 3: The body: first hour, choice 3  [body#first3]   then "Done"
+  7. First instinct: Its instincts: first hour, the first instinct  [editor#first1]   then "see a plant → ..."
+  8. First instinct: the word: A slot's sheet: first hour, what to do about a plant  [slot#first1]   then "approach"
+  9. It eats: Its instincts: first hour, the second instinct  [editor#first2]   then "touch a plant → ..."
+  10. It eats: the word: A slot's sheet: first hour, what to do on touching it  [slot#first2]   then "bite"
+  11. A hunter: The test tank: first hour, it eats and is caught  [tank#first1]   then "Add an instinct"
+  12. A hunter: an instinct for it: Its instincts: first hour, an instinct for the hunter  [editor#first3]   then "see a bigger creature → ..."
+  13. A hunter: the word: A slot's sheet: first hour, what to do about a hunter  [slot#first3]   then "move away"
+  14. Strength: Its instincts: first hour, strength  [editor#first4]   then "Strong"
+  15. It gets away: The test tank: first hour, it gets away  [tank#first2]   then "Find it a place to live"
+  16. Where to live: The basin: the first hour  [basin#first]   then "Marsh. The best cover, for hiding and for nests. Nothing can see far. Ana's Yips hunt here"
+  17. The eggs: Release, or keep it: the first hour, the eggs  [release#first]   then "Release them into the Marsh"
+  18. The name: Release, or keep it: the first hour, the name  [release#name]   then "Meet Pip"
+  19. Meet it: Tending: the first hour  [tending#first]   then "Leave it for the night"
+  20. Until tomorrow: My link and code: until tomorrow  [comeback#first]   then "Until tomorrow"
+  21. The first night: Home: the first night  [place#night]
+
+=== The first hour, need first. The other order, for round 3 to judge beside the first: each part of the body is asked for when the creature needs it. The body is still finished before anything lives.
+  1. Arrive: a friend's creature: Arrive  [arrive]   then "Yip the Sixth"
+  2. Its card: The creature card: the inviter's creature, on arriving  [card#yip]   then "Now make yours"
+  3. A name, and the aim: Arrive: the name  [arrive#name]   then "Make a creature"
+  4. In the tank, and hungry: its colours: The body: first hour, need first: its colours  [body#need]   then "Done"
+  5. First instinct: Its instincts: first hour, need first: the first instinct  [editor#need1]   then "see a plant → ..."
+  6. First instinct: the word: A slot's sheet: need first, what to do about a plant  [slot#need1]   then "approach"
+  7. It eats: Its instincts: first hour, need first: the second instinct  [editor#need2]   then "touch a plant → ..."
+  8. It eats: the word: A slot's sheet: need first, what to do on touching it  [slot#need2]   then "bite"
+  9. A hunter, and its eyes: The body: first hour, need first: a hunter, and its eyes  [body#needeyes]   then "Facing forward: it sees far ahead and nothing beside it. Good for finding"
+  10. The hunter again: an instinct for it: Its instincts: first hour, need first: an instinct for the hunter  [editor#need3]   then "see a bigger creature → ..."
+  11. The hunter: the word: A slot's sheet: need first, what to do about a hunter  [slot#need3]   then "move away"
+  12. Strength: Its instincts: first hour, need first: strength  [editor#need4]   then "Strong"
+  13. It gets away: The test tank: first hour, need first: it gets away  [tank#need2]   then "Find it a place"
+  14. Find it a place: legs or fins: The basin: the first hour, need first: legs or fins  [basin#need]   then "Legs: for the land"
+  15. Where to live: The basin: the first hour  [basin#first]   then "Marsh. The best cover, for hiding and for nests. Nothing can see far. Ana's Yips hunt here"
+  16. The eggs: Release, or keep it: the first hour, the eggs  [release#first]   then "Release them into the Marsh"
+  17. The name: Release, or keep it: the first hour, the name  [release#name]   then "Meet Pip"
+  18. Meet it: Tending: the first hour  [tending#first]   then "Leave it for the night"
+  19. Until tomorrow: My link and code: until tomorrow  [comeback#first]   then "Until tomorrow"
+  20. The first night: Home: the first night  [place#night]
+
+=== The first morning. As it is: the recap first. Three beats, then the new named one. The bar arrives when it ends, with World and Pips.
+  1. Beat 1: the first night, said plainly: Since yesterday: the first morning  [since#first]   then "Watch what happened to Pip"
+  2. Beat 2: what happened to Pip: Watch it think: the first morning  [think#first]   then "What would have kept it away?"
+  3. Beat 3: the rule of a change, and the one that answers the night: Today's changes: the first morning  [change#first]   then ""Scared". After they see a hunter they stay scared for a while, and keep away"
+  4. Picked: last night again, with it: Today's changes: the first morning, picked  [change#first2]   then "Go to Pip the Second"
+  5. Pip the Second: Tending: the first morning  [tending#morning]   then "Leave it to feed"
+  6. Home, and the bar arrives: Home: day 2, when the first morning ends  [place#day2]
+
+=== The first morning, the living one first. The other order, for round 3 to judge beside the first: it opens on tending, and the named one is the one that tells it.
+  1. Pip the Second: Pip did not come back: Tending: the first morning, the living one first  [tending#living]   then "What happened?"
+  2. What happened? It answers in its own way: Tending: the first morning, it answers  [tending#told]   then "Show me"
+  3. Show me: the night: Since yesterday: the first morning, shown by the living one  [since#shown]   then "Watch what happened to Pip"
+  4. What happened to Pip: Watch it think: the first morning  [think#first]   then "What would have kept it away?"
+  5. The rule of a change, and the one that answers the night: Today's changes: the first morning  [change#first]   then ""Scared". After they see a hunter they stay scared for a while, and keep away"
+  6. Picked: last night again, with it: Today's changes: the first morning, picked  [change#first2]   then "To the reed bed"
+  7. Home, and the bar arrives: Home: day 2, when the first morning ends  [place#day2]
+
+=== The first week. Days 2 to 7, one arrival a day. Each day begins a new visit, and each arrival is the first row of that day's list.
+  1. Day 2: that is today: Home: day 2, when the first morning ends  [place#day2]   then Pips in the bar
+  2. Day 2: Pips, with the line, its pins and the names: How they are doing: the first week  [line#week]   then "Pin, last night: 22 hatched in the reed bed", then "A puzzle: the greedy one"
+  3. Day 2: the first puzzle, still on Home: Puzzles: in the first week  [puzzles#week]   then "Try it in the tank"
+  4. Day 2: the puzzle, in the tank: The test tank: a puzzle  [tank#puzzle]   then "Add "only when" to the instinct"
+  5. Day 2: a word won, for tomorrow's changes: The test tank: a puzzle, solved  [tank#solved]   then a new day begins
+  6. Day 3: the score, and Ana's Yips caught 6 of yours: Since yesterday: day 3  [since#day3]   then "Ana's Yips caught 6 of yours"
+  7. Day 3: how they died: How they died: the first week  [tally#day3]   then "6 caught. The day before, 4"
+  8. Day 3: Home, under deaths: Home: day 3, under deaths  [place#deaths]   then "How they died", then "Who catches the Pips"
+  9. Day 3: who catches the Pips: Who eats whom: day 3, the first meeting  [web#day3]   then "The board"
+  10. Day 3: the board, and Friends joins the bar: The board: the first week  [board#week]   then a new day begins
+  11. Day 4: one of your instincts never pulls hardest: Since yesterday: day 4  [since#day4]   then "One of your instincts never pulls hardest"
+  12. Day 4: which instincts they use: Which instincts they use: day 4  [used#day4]   then "A puzzle: the one in the dark"
+  13. Day 4: a puzzle for it: Puzzles: day 4  [puzzles#day4]   then "Try it in the tank"
+  14. Day 4: the puzzle, in the tank: The test tank: the puzzle of day 4  [tank#puzzle2]   then "Add "dark" to the instinct"
+  15. Day 4: a word won, for tomorrow's changes: The test tank: the puzzle of day 4, solved  [tank#solved2]   then a new day begins
+  16. Day 5: the Pips are fading, and Design is open: Since yesterday: day 5  [since#day5]   then "The Pips are fading: about 2 more days. Design is open: begin what comes after them"
+  17. Day 5: where there is room: Where there is room  [room]   then "Nobody hunts in the Dunes"
+  18. Day 5: the next design is begun: The body: with a place in mind  [body#place]   then "Keep it for later"
+  19. Day 5: keep it for later, and call it something: Call this design  [callit]   then "Done"
+  20. Day 5: kept, not released: The list of designs: on coming back from a draft  [designs#kept]   then a new day begins
+  21. Day 6: the next design waits above the bar: Home: with the next design begun  [place#draft]   then "Open", on the line above the bar
+  22. Day 6: open it: The body: with a place in mind  [body#place]   then "Try it in the tank", then "Release"
+  23. Day 6: release, or keep it for later: Release, or keep it  [release]   then "Release"
+  24. Day 6: what a release ends: Release, or keep it: what a release ends  [release#ends]   then "Release, and end the Pips"
+  25. Day 6: the new eggs: Home: after a release  [place#eggs]   then "How they are doing"
+  26. Day 6: two of yours are living: How they are doing: with two living  [line#two]   then a new day begins
+  27. Day 7: the Pips have ended: Since yesterday: when the species has ended  [since#ended]   then "See its end"
+  28. Day 7: the last one: The end: 1, the last one  [end]   then "The Pips, first to last"
+  29. Day 7: the Pips, first to last: The end: 2, first to last  [end#life]
+
+=== The daily visit. The recap plays by itself and ends on today's list. Each screen entered from the list offers Next. Nothing is marked on the bar, and the bar does not reopen the recap.
+  1. Open: since yesterday, ending on today's list: Since yesterday  [since]   then "Three changes on offer"
+  2. Row 1: today's changes: Today's changes  [change]   then "Longer legs"
+  3. One change: Today's changes: one change  [change#one]   then "Pick this one"
+  4. Picked: Today's changes: picked  [change#picked]   then "Next: A puzzle: the greedy one"
+  5. Next: the puzzle: Puzzles  [puzzles]   then "Next: Sam's Glumps crossed into the Lakeland"
+  6. Next: the friends' news, in the basin: The basin  [basin]   then "Next: To Pip the Fourth"
+  7. Next: to Pip the Fourth: Tending  [tending]   then "Watch it think"
+  8. Watch it think: Watch it think  [think]   then "The Pips: how they are doing"
+  9. The Pips: how they are doing: How they are doing  [line]   then "Pin, this morning: 8 hatched in the reed bed"
+  10. World in the bar: home, not the recap: Home  [place]
+
+=== The design session. For a species that is fading. The player chooses when. One draft, from the Pips. No bar from the body through release.
+  1. What happened: how they are doing: How they are doing: fading, with two days to go  [line#ending]   then "How they died"
+  2. How they died: How they died  [tally]   then "Which instincts they use"
+  3. Which instincts they use: Which instincts they use  [used]   then "Where there is room"
+  4. Where there is room: Where there is room  [room]   then "Nobody hunts in the Dunes"
+  5. The body of the next design: The body: with a place in mind  [body#place]   then "Its instincts"
+  6. Its instincts: Its instincts  [editor]   then "Try it in the tank"
+  7. The test tank, with what lives there: The test tank: with what lives there  [tank#there]   then "Release"
+  8. Release, or keep it: Release, or keep it  [release]   then "Release"
+  9. What a release ends: Release, or keep it: what a release ends  [release#ends]   then "Release, and end the Pips"
+  10. Home, on the new eggs: Home: after a release  [place#eggs]
+
+=== The end. It begins on since yesterday if the player was away, or on home if they are watching. No bar the first time. It can be left, and found again, and then each screen has Back.
+  1. If the player was away: Since yesterday: when the species has ended  [since#ended]   then "See its end"
+  2. Or, if they are watching: Home: the last one  [place#last]   then "The last Pip"
+  3. The last one: The end: 1, the last one  [end]   then "The Pips, first to last"
+  4. The Pips, first to last: The end: 2, first to last  [end#life]   then "What stays"
+  5. What stays: The end: 3, what stays  [end#kept]   then "What next"
+  6. What next: The end: 4, what next  [end#next]   then "Release Marsh hunter"
+  7. Release what was kept for later, now or later: Release, or keep it  [release]   then "Release now"
+  8. Home, on the new eggs: Home: after a release, with none before  [place#eggs0]
