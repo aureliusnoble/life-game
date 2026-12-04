@@ -4,9 +4,9 @@ Draft 4, 16 November 2026. Adds where the project stands, the species sheet as a
 
 ## Where the project stands
 
-| Stage | What it is | State on 16 November |
+| Stage | What it is | State on 4 December |
 |---|---|---|
-| 1. Design | Fifteen areas, each written down, tested for direction, answered and closed; mockups to react to | Twelve areas are written and their questions answered. The look has had two rounds of independent review and is closed for the mockup stage. Left: the species sheet (area 13), the screens (area 14), and the audits that have been waiting |
+| 1. Design | Fifteen areas, each written down, tested for direction, answered and closed; mockups to react to | Thirteen areas are written and their questions answered. The look has had two rounds of independent review and is closed for the mockup stage, and the species sheet (area 13) is closed for it too, but for a check with a person who has not seen it. Left: the screens (area 14), then balance and the build plan (area 15) |
 | 2. Mechanics pass | Every body part and every part of a brain shown to matter in play somewhere, and every complex behaviour the design promises written in the vocabulary and run (section 3) | **Done, 4 December.** All 41 body choices and all 351 words pass their tests. All 216 promised behaviours are written and run: 153 pass, and each of the other 63 is merged, cut or waits for a named rule. Record: `design/mechanics.md` |
 | 3. UI pass | The screens reviewed over several rounds by independent reviewers, who comment and propose small changes and other layouts; each proposal is accepted or rejected (section 4) | Not started. It runs inside area 14, on the flows, the style system and each batch of key screens |
 | 4. Balance pass | The whole design run through the balance tests in section 3, and its numbers set | Not started. It comes after the mechanics pass and the screens |
