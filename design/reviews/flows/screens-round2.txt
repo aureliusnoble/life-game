@@ -20,7 +20,7 @@ First met: The first night, with three controls and no bar. When the first morni
   CONTROL  How they are doing  (only under the lens "mine")  ->  How they are doing  [line]
   CONTROL  How they died  (only under the lens "deaths")  ->  How they died  [tally]
   CONTROL  Who eats whom  (only under the lens "others")  ->  Who eats whom  [web]
-  CONTROL  Run the last day again  ->  stays; the screen answers: It runs again through the last day, under the lens that is on.
+  CONTROL  Run the last day again  ->  stays; the screen answers: The last day runs again, with the same things showing.
   CONTROL  Nudge the Pips  ->  Nudge the Pips  [tools]
 
 === Home: the first night  [place#night]
@@ -237,9 +237,8 @@ World. A sheet, over Arrive. No bar.
   HEADING  Yip the Sixth
   SAYS     Ana made it. Grown. Day 3 of about 6.
   SAYS     Approaching a smaller creature.
-  SAYS     Its instincts, strongest pull first:
-  SAYS     see a smaller creature → approach. Pulling.
-  SAYS     touch a smaller creature → bite. Not pulling.
+  SAYS     Calm. Hungry.
+  SAYS     Ana shaped its body and taught it what to do. Its thinking is hers to see.
   CONTROL  Close  ->  closes the sheet
   CONTROL  Now make yours  ->  Arrive: the name  [arrive#name]
 
@@ -310,7 +309,7 @@ First met: When the first morning ends, on the way out from home. Its lenses arr
   CONTROL  How they are doing  (only under the lens "mine")  ->  How they are doing  [line]
   CONTROL  How they died  (only under the lens "deaths")  ->  How they died  [tally]
   CONTROL  Who eats whom  (only under the lens "others")  ->  Who eats whom  [web]
-  CONTROL  Run the last day again  ->  stays; the screen answers: It runs again through the last day, under the lens that is on.
+  CONTROL  Run the last day again  ->  stays; the screen answers: The last day runs again, with the same things showing.
 
 === A place: found mine  [biome#found]
 World. A whole screen. Bar shown: World, Pips, Design, Friends.
@@ -331,7 +330,7 @@ World. A whole screen. Bar shown: World, Pips, Design, Friends.
   CONTROL  How they are doing  (only under the lens "mine")  ->  How they are doing  [line]
   CONTROL  How they died  (only under the lens "deaths")  ->  How they died  [tally]
   CONTROL  Who eats whom  (only under the lens "others")  ->  Who eats whom  [web]
-  CONTROL  Run the last day again  ->  stays; the screen answers: It runs again through the last day, under the lens that is on.
+  CONTROL  Run the last day again  ->  stays; the screen answers: The last day runs again, with the same things showing.
 
 === A place: the Dunes  [biome#dunes]
 World. A whole screen. Bar shown: World, Pips, Design, Friends.
@@ -349,7 +348,7 @@ World. A whole screen. Bar shown: World, Pips, Design, Friends.
   CONTROL  How they are doing  (only under the lens "mine")  ->  How they are doing  [line]
   CONTROL  How they died  (only under the lens "deaths")  ->  How they died  [tally]
   CONTROL  Who eats whom  (only under the lens "others")  ->  Who eats whom  [web]
-  CONTROL  Run the last day again  ->  stays; the screen answers: It runs again through the last day, under the lens that is on.
+  CONTROL  Run the last day again  ->  stays; the screen answers: The last day runs again, with the same things showing.
 
 === A place: the Heath  [biome#heath]
 World. A whole screen. Bar shown: World, Pips, Design, Friends.
@@ -367,7 +366,7 @@ World. A whole screen. Bar shown: World, Pips, Design, Friends.
   CONTROL  How they are doing  (only under the lens "mine")  ->  How they are doing  [line]
   CONTROL  How they died  (only under the lens "deaths")  ->  How they died  [tally]
   CONTROL  Who eats whom  (only under the lens "others")  ->  Who eats whom  [web]
-  CONTROL  Run the last day again  ->  stays; the screen answers: It runs again through the last day, under the lens that is on.
+  CONTROL  Run the last day again  ->  stays; the screen answers: The last day runs again, with the same things showing.
 
 === The basin  [basin]
 World. A whole screen. Bar shown: World, Pips, Design, Friends.
@@ -389,7 +388,7 @@ First met: First open, with three places lit that answer legs or fins. Whole whe
   CONTROL  How they are doing  (only under the lens "mine")  ->  How they are doing  [line]
   CONTROL  How they died  (only under the lens "deaths")  ->  How they died  [tally]
   CONTROL  Who eats whom  (only under the lens "others")  ->  Who eats whom  [web]
-  CONTROL  Run the last day again  ->  stays; the screen answers: It runs again through the last day, under the lens that is on.
+  CONTROL  Run the last day again  ->  stays; the screen answers: The last day runs again, with the same things showing.
 
 === The basin: the first hour  [basin#first]
 World. A whole screen. No bar.

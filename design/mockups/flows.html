@@ -122,7 +122,7 @@ const HUNTER0 = { set: { design: 'Marsh hunter', note: '', where: 'the Marsh', i
 const SCARED = { mut: '"Scared"', mutl: '"Scared"', does: 'After they see a hunter they stay scared for a while, and keep away.', picked: 'yes' };
 /* a lens leads to its instrument */
 const JOINS = [['How they are doing', 'line', { when: { lens: 'mine' } }], ['How they died', 'tally', { when: { lens: 'deaths' } }], ['Who eats whom', 'web', { when: { lens: 'who' } }]];
-const run = (id) => ['Run the last day again', id, '~It runs again through the last day, under the lens that is on.'];
+const run = (id) => ['Run the last day again', id, '~The last day runs again, with the same things showing.'];
 const TRY = [['Try it in the tank', 'tank', { when: { inplace: 'no' }, note: 'with no place picked' }], ['Try it in the tank', 'tank#there', { when: { inplace: 'yes' }, note: 'with a place picked' }]];
 const LATER = ['Later', 'place#none', { when: { again: 'no' }, note: 'the first time it plays' }];
 const DIED = [['6 caught. 2 of them had seen the hunter. The day before, 3', 'place', DEATHS], ['2 starved. The day before, 2', 'place', DEATHS], ['1 of cold. The day before, none', 'place', DEATHS]];
@@ -208,8 +208,7 @@ const SCREENS = [
         controls: [['Watch it think', 'think'], ['Pip the Fourth, its parent', 'card'], ['The Pips: how they are doing', 'line'], ['Start the next design from this', 'editor', DRAFT]] },
       other: { name: "another player's creature", says: ['# A Yip', "Ana's. Grown. Day 3 of about 6.", 'Wandering.', 'Calm.'], controls: [["Ana's Yips", 'friend', ANA]] },
       gone: { name: 'remains', says: ['# Pip the Third', 'Grown. Lived 2 days.', "Caught by a Yip at the water's edge, yesterday at dusk.", 'It was feeding.'], controls: [['Watch its last moments', 'moment']] },
-      yip: { name: "the inviter's creature, on arriving", over: 'arrive', says: ['# Yip the Sixth', 'Ana made it. Grown. Day 3 of about 6.', 'Approaching a smaller creature.', 'Its instincts, strongest pull first:',
-        'see a smaller creature → approach. Pulling.', 'touch a smaller creature → bite. Not pulling.'], controls: [['Now make yours', 'arrive#name']] },
+      yip: { name: "the inviter's creature, on arriving", over: 'arrive', says: ['# Yip the Sixth', 'Ana made it. Grown. Day 3 of about 6.', 'Approaching a smaller creature.', 'Calm. Hungry.', 'Ana shaped its body and taught it what to do. Its thinking is hers to see.'], controls: [['Now make yours', 'arrive#name']] },
     } },
   { id: 'think', place: 'World', kind: 'screen', title: 'Watch it think',
     for: "A creature's instincts, lit by what is pulling, and what the creature has noticed. The scene above, the instincts below.",

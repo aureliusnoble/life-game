@@ -21,7 +21,7 @@ It gathers what the other documents already decided: the loops (`design/loops.md
 - It works in a browser tab from a link, with nothing to install and no account first.
 - The world is seen from above. The front-on view of a creature is for close-ups only: tending, portraits and the card for one creature.
 - A player never picks a type of creature. Lists are for parts.
-- Another player's living species can be watched by anyone. Its thinking is its owner's to see. Round 1 makes one exception: on Arrive, the card of the inviter's named creature shows two of its instincts.
+- Another player's living species can be watched by anyone. Its thinking is its owner's to see. This holds on Arrive too: the card of the inviter's named creature shows what any creature's card shows, and no instincts.
 - The instruments are few, and each looks and works the same wherever it appears.
 
 ## 2. Four places, and what joins them
@@ -120,7 +120,7 @@ A screen here is anything that takes over the phone or rises over it as a sheet.
 
 | Screen | What it is for | What it says | Leads to |
 |---|---|---|---|
-| **Arrive** | The first open, from a friend's link. It opens on the inviter's named creature in its place, and then says what this is and who asked the player in | "This is Yip the Sixth. Ana made it." Its card shows two of its instincts, one pulling, and "Now make yours". Then: "Ana asked you in. Every creature here was designed by one of your friends. Next you make yours. What are you called?" A box for a name | "Make a creature": the body, with a plain body on the table |
+| **Arrive** | The first open, from a friend's link. It opens on the inviter's named creature in its place, and then says what this is and who asked the player in | "This is Yip the Sixth. Ana made it." Its card shows what it is doing and how it is, with "Ana shaped its body and taught it what to do. Its thinking is hers to see", and "Now make yours". Then: "Ana asked you in. Every creature here was designed by one of your friends. Next you make yours. What are you called?" A box for a name | "Make a creature": the body, with a plain body on the table |
 | **My link and code** (come back in) | Keeping a species across phones | "Keep this link, or this code, to come back in on another phone." On the first night, once: the words of "Until tomorrow" in section 6 | "Copy my link". On the first night, also "Tell me in the morning" and "Not now" |
 | **One notification** | Offered once, on the first night's come-back sheet, where the player has just been told the eggs hatch overnight. On an iPhone it can only be offered to a player who has put the game on the Home Screen | "Tell me once a day when something has happened? You can turn it off" | |
 | **Settings** | The few switches, and the player's link. Behind the player's own name on Friends, not on home | "Text size. Sound. Less motion. Left hand. Notifications. My link and code" | |
@@ -195,7 +195,7 @@ One idea a step, each beside the control it is about, each asking for one real a
 | Step | Callout |
 |---|---|
 | Arrive | "This is Yip the Sixth. Ana made it." |
-| Its card | Two of its instincts, one pulling. The control is "Now make yours" |
+| Its card | "Ana shaped its body and taught it what to do. Its thinking is hers to see." The control is "Now make yours" |
 | A name | "Ana asked you in. Every creature here was designed by one of your friends. Next you make yours. What are you called?" |
 | A body, 1 | "This will be your creature. Where should its eyes look?" |
 | A body, 2 | "Legs, or fins?" The answers: "Legs: for the land." "Fins: for the water." |
